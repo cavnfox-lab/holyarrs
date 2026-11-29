@@ -260,7 +260,8 @@ type AdoptEpisodeFile struct {
 	// Check says how the episodes were found: agree (the episode name in
 	// the file name, or its running number, agrees with them), number (by
 	// the numbers alone), by_name (the numbers give another episode; the
-	// name placed it) or disagree (they disagree, so it is left alone).
+	// name placed it) or disagree (they do not fit: left alone, or on
+	// TheTVDB kept by its numbers when the name is no episode's).
 	Check string `json:"check,omitempty"`
 }
 
@@ -321,9 +322,9 @@ func (noShows) RegisterJobs(*jobs.Queue)                              {}
 
 // EpisodeChecks counts, in a show folder's adopt plan, the files whose
 // episode name (or, with none, running number) agrees with the episodes
-// their numbers give, and the files whose numbers and episode name give
-// different episodes, whether the name placed them or they are left
-// alone. AdoptCandidate.Unknown counts every file left alone.
+// their numbers give, and the files whose numbers and episode name do not
+// fit, whether the name placed them, TheTVDB's numbers kept them or they
+// are left alone. AdoptCandidate.Unknown counts every file left alone.
 type EpisodeChecks struct {
 	Agree    int `json:"agree,omitempty"`
 	Disagree int `json:"disagree,omitempty"`

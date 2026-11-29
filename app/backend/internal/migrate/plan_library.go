@@ -633,6 +633,11 @@ func (b *builder) titleList(s *Snapshot) {
 		}
 		tp.Qualities, tp.OldEpisodes = fileFacts(t.Files)
 		tp.EpisodeOrder = showOrder(str(anyKey(t.Extra, "show_type")))
+		if tp.EpisodeOrder == library.OrderAbsolute && b.showSource != "tvdb" {
+			// Running numbers are TheTVDB's; another source's are counted by place.
+			tp.EpisodeOrder = ""
+			b.not(GroupTitles, from+".show_type", clip(name, 140)+": Sonarr's anime type", "absolute order needs TheTVDB as the show details source here; the show keeps this server's default episode order")
+		}
 		if kind == "movie" && len(t.Files) == 1 {
 			tp.File = t.Files[0].Name
 			if t.Files[0].Path != "" {
