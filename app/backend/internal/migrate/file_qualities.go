@@ -7,6 +7,7 @@ import (
 	"path"
 	"strconv"
 	"strings"
+	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
 )
@@ -208,13 +209,30 @@ func oldEpisodesByFile(rows []any) map[int64][]OldEpisode {
 		if len(day) > 10 {
 			day = day[:10]
 		}
-		e := OldEpisode{Season: int(num(m["seasonnumber"])), Number: int(num(m["episodenumber"])), AirDate: day, Title: str(m["title"])}
+		e := OldEpisode{Season: int(num(m["seasonnumber"])), Number: int(num(m["episodenumber"])), Absolute: int(num(m["absoluteepisodenumber"])),
+			AirDate: day, AirDateUTC: utcDay(str(m["airdateutc"])), Title: str(m["title"])}
 		if id := num(m["tvdbid"]); id > 0 {
 			e.TVDB = strconv.FormatInt(id, 10)
 		}
 		out[num(m["episodefileid"])] = append(out[num(m["episodefileid"])], e)
 	}
 	return out
+}
+
+// utcDay is the UTC day, as YYYY-MM-DD, of a time the old app keeps in
+// UTC, as its API (RFC 3339) or a backup (a space for the "T") writes it;
+// "" when it is none.
+func utcDay(s string) string {
+	s = strings.TrimSpace(s)
+	for _, layout := range []string{time.RFC3339, "2006-01-02 15:04:05Z07:00", "2006-01-02T15:04:05", "2006-01-02 15:04:05"} {
+		if t, err := time.Parse(layout, s); err == nil {
+			return t.UTC().Format(time.DateOnly)
+		}
+	}
+	if t, err := time.Parse(time.DateOnly, s); err == nil {
+		return t.Format(time.DateOnly)
+	}
+	return ""
 }
 
 // fileFacts is the recorded quality and the old app's episodes of each

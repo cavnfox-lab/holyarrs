@@ -58,7 +58,9 @@
               {
                 "season": 7,
                 "number": 7,
+                "absolute": 7,
                 "air_date": "s",
+                "air_date_utc": "s",
                 "title": "s",
                 "tvdb": "s"
               }

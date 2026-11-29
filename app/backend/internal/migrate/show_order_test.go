@@ -157,7 +157,8 @@ func TestMoveSonarrListEntryNotHereLeavesFileAlone(t *testing.T) {
 	old[0].Episodes[0].Title = "In the Beginnings (Extended)"
 	l := sonarrShowLab(t, "tmdb", "standard", []metadata.Show{sh}, old, files...)
 	dry := l.mv.Run(context.Background(), 0, l.plan(t), true, domain.Actor{Kind: "user", ID: 1}, nil)
-	if got := lineOf(t, dry, cunkKey); !strings.Contains(got.Detail, "1 files stay unlinked, as Sonarr's own list has them on episodes that are not each exactly one episode here") {
+	if got := lineOf(t, dry, cunkKey); !strings.Contains(got.Detail, "1 files stay unlinked, as Sonarr's own list has them on episodes that are not each exactly one episode here") ||
+		!strings.Contains(got.Detail, "Sonarr's own list finds its files' episodes here: 1 by name") {
 		t.Fatalf("dry run %+v", got)
 	}
 	if got := lineOf(t, l.move(t, Choices{}).Report, cunkKey); got.Result != ResAdopted {
@@ -184,16 +185,22 @@ func TestMoveShowDailyType(t *testing.T) {
 	}
 }
 
-// Sonarr's TheTVDB episode id comes over with each file's episodes.
+// Sonarr's TheTVDB episode id, running number and UTC air day come over
+// with each file's episodes.
 func TestOldEpisodesKeepTheTVDBID(t *testing.T) {
 	got := oldEpisodesByFile([]any{
-		map[string]any{"episodeFileId": int64(7), "seasonNumber": int64(1), "episodeNumber": int64(2), "title": "Faith/Off", "airDate": "2022-09-21", "tvdbId": int64(9001)},
-		map[string]any{"episodeFileId": int64(8), "seasonNumber": int64(1), "episodeNumber": int64(3), "title": "Renaissance Woman"},
+		map[string]any{"episodeFileId": int64(7), "seasonNumber": int64(1), "episodeNumber": int64(2), "title": "Faith/Off", "airDate": "2022-09-21", "tvdbId": int64(9001),
+			"absoluteEpisodeNumber": int64(2), "airDateUtc": "2022-09-21T23:30:00Z"},
+		map[string]any{"episodeFileId": int64(8), "seasonNumber": int64(1), "episodeNumber": int64(3), "title": "Renaissance Woman", "airDateUtc": "2022-09-22 01:00:00+02:00"},
 	})
 	if got[7][0].TVDB != "9001" || got[8][0].TVDB != "" || got[7][0].Title != "Faith/Off" {
 		t.Fatalf("%+v", got)
 	}
-	if keepEpisode(map[string]any{"episodefileid": int64(7), "tvdbid": int64(9001)})["tvdbid"] == nil {
-		t.Fatal("the API read drops the TheTVDB id")
+	if got[7][0].Absolute != 2 || got[7][0].AirDateUTC != "2022-09-21" || got[8][0].Absolute != 0 || got[8][0].AirDateUTC != "2022-09-21" {
+		t.Fatalf("running number and UTC air day %+v", got)
+	}
+	kept := keepEpisode(map[string]any{"episodefileid": int64(7), "tvdbid": int64(9001), "absoluteepisodenumber": int64(2), "airdateutc": "2022-09-21T23:30:00Z"})
+	if kept["tvdbid"] == nil || kept["absoluteepisodenumber"] == nil || kept["airdateutc"] == nil {
+		t.Fatalf("the API read drops the TheTVDB id, running number or UTC air time: %v", kept)
 	}
 }

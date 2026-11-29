@@ -320,5 +320,5 @@ func keepEpisode(m map[string]any) map[string]any {
 	if num(m["episodefileid"]) == 0 && (m["monitored"] == nil || boolean(m["monitored"])) {
 		return nil
 	}
-	return pick(m, []string{"episodefileid", "airdate", "seasonnumber", "episodenumber", "title", "monitored", "tvdbid"})
+	return pick(m, []string{"episodefileid", "airdate", "airdateutc", "seasonnumber", "episodenumber", "absoluteepisodenumber", "title", "monitored", "tvdbid"})
 }
