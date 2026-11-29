@@ -348,14 +348,12 @@ type ShowAdoption struct {
 	Adopted  int
 	Episodes int
 	Unknown  []string
-	// Old is the old app's episodes in each file, by base name (the move
-	// from other apps); AddShow fills Overruled with the files it placed
-	// against their names.
-	Old       map[string][]library.OldEpisode
+	// Old is what the old app knew of the show folder (the move from other
+	// apps), nil outside a move; even with no file in its list, the show
+	// came from it, so a file it did not track is left alone. AddShow fills
+	// Overruled with the files it placed against their names.
+	Old       *library.OldShow
 	Overruled []string
-	// OldSeasons is every regular episode the old app lists, with a file
-	// or not, for its seasons that match one for one.
-	OldSeasons []library.OldEpisode
 }
 
 // adoptFileInfo is the media info of one mapped file: the quality step its
@@ -504,7 +502,7 @@ func (s *Service) adoptShowOne(ctx context.Context, lf mediafiles.LibraryFolder,
 	a := &ShowAdoption{FolderName: c.Folder, LibraryPath: lf.Path}
 	opt := ShowAddOptions{LibraryFolderID: lf.ID, WhyAdded: "import", Adopt: a, SeasonsDiffer: c.SeasonsDiffer}
 	if c.Old != nil {
-		a.Old, a.OldSeasons, opt.EpisodeOrder = c.Old.Episodes, c.Old.Seasons, c.Old.EpisodeOrder
+		a.Old, opt.EpisodeOrder = c.Old, c.Old.EpisodeOrder
 	}
 	id, _, err := s.AddShow(ctx, c.ID, opt, by)
 	if err != nil {

@@ -182,10 +182,13 @@ func TestMoveBringsSonarrReleases(t *testing.T) {
 	}{{1, 1, "Pilot"}, {1, 3, "Third"}, {2, 2, "Part"}} {
 		sh.Episodes = append(sh.Episodes, metadata.Episode{Season: e.s, Number: e.n, Name: e.name, AirDate: &aired})
 	}
+	// Sonarr tracks each file, with its episode: a file it does not list
+	// waits in Leftover files.
+	day := aired.Format(time.DateOnly)
 	old := []TitleFile{
-		{Name: renamedFile, Quality: "WEBDL-1080p", SceneName: renamedFrom, Group: "NTb"},
-		{Name: ringsFile, Quality: "WEBDL-1080p", Group: "HONE"},
-		{Name: plainFile, Quality: "WEBDL-1080p"},
+		{Name: renamedFile, Quality: "WEBDL-1080p", SceneName: renamedFrom, Group: "NTb", Episodes: []OldEpisode{{Season: 1, Number: 1, Title: "Pilot", AirDate: day}}},
+		{Name: ringsFile, Quality: "WEBDL-1080p", Group: "HONE", Episodes: []OldEpisode{{Season: 2, Number: 2, Title: "Part", AirDate: day}}},
+		{Name: plainFile, Quality: "WEBDL-1080p", Episodes: []OldEpisode{{Season: 1, Number: 3, Title: "Third", AirDate: day}}},
 	}
 	l, _ := cunkSetupOld(t, cunkSonarr, []metadata.Show{sh}, old, "Season 01/"+renamedFile, "Season 02/"+ringsFile, "Season 01/"+plainFile)
 	groupRules(t, l.st)

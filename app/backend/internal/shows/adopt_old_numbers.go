@@ -2,6 +2,7 @@ package shows
 
 import (
 	"fmt"
+	"maps"
 	"slices"
 	"time"
 
@@ -22,7 +23,8 @@ const (
 	checkListNumberDate = "list_number_date"
 	// checkListNumberName: its numbers and a close episode name.
 	checkListNumberName = "list_number_name"
-	// checkListDateName: a special's air day and a close episode name.
+	// checkListDateName: its air day and its episode name: close for a
+	// special, agreeing (the name written another way) against its numbers.
 	checkListDateName = "list_date_name"
 )
 
@@ -46,13 +48,14 @@ const (
 )
 
 // oldPlace is the episode here the old app's episode is (i, -1 for none),
-// how it was found, and why none was: a short reason key and the steps
-// tried, in plain words.
+// how it was found and how many signals agree on it, and why none was: a
+// short reason key and the steps tried, in plain words.
 type oldPlace struct {
-	i      int
-	rule   string
-	reason string
-	why    string
+	i       int
+	rule    string
+	signals int
+	reason  string
+	why     string
 }
 
 // byNumbersAndDay is the last way to find the old app's episode o here,
@@ -64,15 +67,17 @@ type oldPlace struct {
 //     place among the regular episodes), or the episode's number in a
 //     show whose source numbers episodes on across seasons;
 //   - and its air day (where it aired, or in UTC) is exactly the episode's,
-//     when no other regular episode aired within a day of it, or the old
-//     app's episodes of that day are the ones here one for one by their
-//     numbers (dayGroup): episodes a day apart, which a source may date a
-//     day off, a day cannot tell apart; or its name confirms the episode
-//     (episodeIndex.agree), close though not the same.
+//     when no other regular episode aired within a day of it and none next
+//     to it has no air day (alone), or the old app's episodes of that day
+//     are the ones here one for one by their numbers and a name confirms
+//     one of them (dayGroup): episodes a day apart, which a source may date
+//     a day off, a day cannot tell apart; or its name confirms the episode
+//     (episodeIndex.confirms), close though not the same.
 //
-// Its air day and a close name that only one episode has, and that aired
-// that day, place it too, though its numbers give another: the seasons
-// are laid out apart. Otherwise, when its numbers and its air day, or its
+// Its air day and a name that only one episode has, and that aired that
+// day, place it too, though its numbers give another (the seasons are laid
+// out apart), when the name agrees, not only is close. Otherwise, when its
+// numbers and its air day, or its
 // numbers and its name, point at different episodes, none is taken, as
 // when more than one episode has its numbers and air day. A special is
 // taken only by its air day and a close name together, as the sources
@@ -90,7 +95,7 @@ func (x *episodeIndex) byNumbersAndDay(o library.OldEpisode, title nameForm) old
 		if onDay(i) {
 			day = append(day, i)
 		}
-		if title.plain != "" && x.agree(title, i) {
+		if title.plain != "" && x.confirms(title, i) {
 			confirmed = append(confirmed, i)
 		}
 	}
@@ -104,17 +109,19 @@ func (x *episodeIndex) byNumbersAndDay(o library.OldEpisode, title nameForm) old
 	number := x.numberHits(o)
 	both := slices.DeleteFunc(slices.Clone(number), func(i int) bool { return !onDay(i) })
 	named := slices.DeleteFunc(slices.Clone(number), func(i int) bool { return !slices.Contains(confirmed, i) })
-	// Its air day and a close name, which only that episode has, place it
-	// though its numbers say otherwise: the seasons are laid out apart.
+	// Its air day and a name that only that episode has place it though
+	// its numbers say otherwise (the seasons are laid out apart): the name
+	// must then agree, not only be close.
 	dated := slices.DeleteFunc(slices.Clone(day), func(i int) bool { return !slices.Contains(confirmed, i) })
 	if len(dated) == 1 && len(confirmed) == 1 && x.eps[dated[0]].Season > 0 && (len(both) == 0 || both[0] == dated[0]) {
-		if len(both) == 1 && x.alone(both[0]) {
+		switch {
+		case len(both) == 1 && x.alone(both[0]):
 			return oldPlace{i: both[0], rule: checkListNumberDate}
-		}
-		if slices.Contains(number, dated[0]) {
+		case slices.Contains(number, dated[0]):
 			return oldPlace{i: dated[0], rule: checkListNumberName}
+		case x.agreesHere(title, dated[0]):
+			return oldPlace{i: dated[0], rule: checkListDateName}
 		}
-		return oldPlace{i: dated[0], rule: checkListDateName}
 	}
 	labels := func(idx []int) string {
 		out := ""
@@ -167,9 +174,11 @@ func (x *episodeIndex) numberHits(o library.OldEpisode) []int {
 
 // dayGroup says episode c, which the old app's numbers for o give and
 // which aired on o's air day, is told apart from the other episodes of
-// that day: no regular episode aired the day before or after, and the old
-// app's episodes of that day are the ones here one for one by their
-// numbers (two episodes shown back to back, say).
+// that day: no regular episode aired the day before or after (or beside
+// them with no air day); the old app's episodes of that day are the ones
+// here one for one by their numbers (two episodes shown back to back,
+// say); no name of them is, exactly or closely, another episode's here;
+// and names confirm a third of them, at least one (see nameSays).
 func (x *episodeIndex) dayGroup(o library.OldEpisode, c int) bool {
 	d := x.eps[c].AirDay
 	at, err := time.Parse(time.DateOnly, d)
@@ -197,26 +206,74 @@ func (x *episodeIndex) dayGroup(o library.OldEpisode, c int) bool {
 			old = append(old, l)
 		}
 	}
-	if len(here) < 2 || len(old) != len(here) {
+	if len(here) < 2 || len(old) != len(here) || slices.ContainsFunc(here, x.undatedBeside) {
 		return false
 	}
-	taken := map[int]bool{}
+	taken, confirmed := map[int]bool{}, 0
 	for _, l := range old {
 		hits := slices.DeleteFunc(x.numberHits(l), func(i int) bool { return !slices.Contains(here, i) })
 		if len(hits) != 1 || taken[hits[0]] {
 			return false
 		}
 		taken[hits[0]] = true
+		against, good := x.nameSays(l, hits[0])
+		if against {
+			return false
+		}
+		if good {
+			confirmed++
+		}
 	}
-	return true
+	return confirmed >= (len(old)+2)/3
+}
+
+// nameSays is what the old app's names for its episode l, its list's and
+// those of the files it keeps l in, say of episode h here: that one of
+// them is, exactly or closely, another episode's and not h's (against);
+// or that one confirms h (good): the same or close, or stand-ins numbered
+// as h on both sides ("Episode 3" for episode 3 there and here).
+func (x *episodeIndex) nameSays(l library.OldEpisode, h int) (against, good bool) {
+	n := x.eps[h].Number
+	for k, raw := range append([]string{l.Title}, x.titles[[2]int{l.Season, l.Number}]...) {
+		f := formOf(raw)
+		if k == 0 {
+			f = sourceForm(raw)
+		}
+		if hits := x.namedBy(f); slices.Contains(hits, h) {
+			good = true
+		} else if len(hits) > 0 {
+			against = true
+		}
+		good = good || l.Number == n && standInNumber(raw) == n && standInNumber(x.eps[h].Name) == n
+	}
+	return against, good
+}
+
+// undatedBeside says a regular episode next to i, in season and episode
+// order, has no air day: it may have aired within a day of i.
+func (x *episodeIndex) undatedBeside(i int) bool {
+	k := x.at[i]
+	return k > 0 && x.eps[x.regular[k-1]].AirDay == "" || k >= 0 && k+1 < len(x.regular) && x.eps[x.regular[k+1]].AirDay == ""
 }
 
 // seasonsMatch is the regular seasons the old app lists one for one with
-// the episodes here: as many episodes, the same numbers, and each aired on
-// the old app's air day (where it aired or in UTC), even when a whole
-// season came out on one day. One air day that differs, or is missing,
-// leaves the season out. listed is every episode the old app lists, with a
-// file or not.
+// the episodes here, so that its season and episode numbers decide there:
+//   - as many episodes, the same numbers, each aired on the old app's air
+//     day (where it aired or in UTC); one that differs or is missing
+//     leaves the season out;
+//   - no name of one of them, the old app's or its file's, is exactly or
+//     closely the name of another episode here: a season in another
+//     order, or with two episodes merged and a later one split, keeps its
+//     count and days;
+//   - when its air days do not tell its episodes apart (two or more on one
+//     day, a whole season at once), names confirm a third of them, and at
+//     least two (see nameSays). A season shifted by one or more episodes
+//     breaks the name at every shifted place, so a third confirmed with
+//     none against rules a shift out, and two keep one chance name from
+//     deciding a short season; a season of distinct days is told in order
+//     by its days alone.
+//
+// listed is every episode the old app lists, with a file or not.
 func (x *episodeIndex) seasonsMatch(listed []library.OldEpisode) map[int]bool {
 	old, here := map[int][]library.OldEpisode{}, map[int][]int{}
 	for _, o := range listed {
@@ -234,14 +291,30 @@ func (x *episodeIndex) seasonsMatch(listed []library.OldEpisode) map[int]bool {
 		if len(here[s]) != len(eps) {
 			continue
 		}
-		out[s] = !slices.ContainsFunc(eps, func(o library.OldEpisode) bool {
+		ok, confirmed, days := true, 0, map[string]int{}
+		for _, o := range eps {
 			hits := slices.DeleteFunc(slices.Clone(here[s]), func(i int) bool { return x.eps[i].Number != o.Number })
 			if len(hits) != 1 {
-				return true
+				ok = false
+				break
 			}
-			d := x.eps[hits[0]].AirDay
-			return d == "" || d != o.AirDate && d != o.AirDateUTC
-		})
+			h := hits[0]
+			if d := x.eps[h].AirDay; d == "" || d != o.AirDate && d != o.AirDateUTC {
+				ok = false
+				break
+			}
+			days[x.eps[h].AirDay]++
+			against, good := x.nameSays(o, h)
+			if against {
+				ok = false
+				break
+			}
+			if good {
+				confirmed++
+			}
+		}
+		apart := !slices.ContainsFunc(slices.Collect(maps.Values(days)), func(n int) bool { return n > 1 })
+		out[s] = ok && (apart || confirmed >= max(2, (len(eps)+2)/3))
 	}
 	return out
 }
@@ -274,10 +347,11 @@ func (x *episodeIndex) continuous() bool {
 	return len(seasons) > 1
 }
 
-// alone says no other regular episode aired within a day of episode i.
+// alone says no other regular episode aired within a day of episode i,
+// and none next to it has no air day, which could have.
 func (x *episodeIndex) alone(i int) bool {
 	at, err := time.Parse(time.DateOnly, x.eps[i].AirDay)
-	if err != nil {
+	if err != nil || x.undatedBeside(i) {
 		return false
 	}
 	for j, e := range x.eps {
