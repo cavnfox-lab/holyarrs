@@ -41,7 +41,7 @@ func showOrganiseSetup(t *testing.T) (url string, s *database.Store, lib string,
 	t.Cleanup(srv.Close)
 	lib = t.TempDir()
 	for _, rel := range []string{"Lab Show (2025)/Season 1/Lab.Show.S01E01.1080p.WEB-DL-GRP.mkv", "Lab Show (2025)/Season 1/Lab.Show.S01E02.1080p.WEB-DL-GRP.mkv",
-		"Lab Show (2025)/Specials/Lab.Show.S00E01.720p.HDTV-GRP.mkv", "Lab Show (2025)/Extras/interview.mkv"} {
+		"Lab Show (2025)/Specials/Lab Show - S00E01 - Behind the Lab [HDTV-720p].mkv", "Lab Show (2025)/Extras/interview.mkv"} {
 		p := filepath.Join(lib, filepath.FromSlash(rel))
 		if err := os.MkdirAll(filepath.Dir(p), 0o755); err != nil {
 			t.Fatal(err)
@@ -150,7 +150,7 @@ func TestDeleteShowPartsAPI(t *testing.T) {
 	if !done.Applied || len(done.Held) != 2 || done.Held[0].To != dry.Held[0].To {
 		t.Fatalf("done %+v", done)
 	}
-	if _, err := os.Stat(filepath.Join(lib, "Lab Show (2025)", "Specials", "Lab.Show.S00E01.720p.HDTV-GRP.mkv")); err != nil {
+	if _, err := os.Stat(filepath.Join(lib, "Lab Show (2025)", "Specials", "Lab Show - S00E01 - Behind the Lab [HDTV-720p].mkv")); err != nil {
 		t.Fatal("a special moved")
 	}
 	// The whole show, kept files, on Never-add.

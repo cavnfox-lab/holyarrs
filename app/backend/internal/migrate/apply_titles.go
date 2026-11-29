@@ -244,6 +244,9 @@ func (r *run) title(it Item) (string, string) {
 				// old app's season numbers.
 				c.ID, c.SeasonsDiffer, other = sid, o != "", o
 			}
+			if t.Kind == "show" { // Sonarr's own list of each file's episodes wins over the names
+				c.Old = &library.OldShow{EpisodeOrder: t.EpisodeOrder, Episodes: t.OldEpisodes}
+			}
 			var e error
 			res, e = r.m.Library.Adopt(r.ctx, lfID, []library.AdoptChoice{c}, r.by)
 			if e == nil && len(res) == 1 && res[0].Error != "" {
@@ -366,6 +369,9 @@ func (r *run) title(it Item) (string, string) {
 	if res[0].File != "" {
 		d += ", with " + res[0].File
 	}
+	if n := len(res[0].Overruled); n > 0 {
+		d += fmt.Sprintf("; %d files placed by Sonarr's own list where their names disagree", n)
+	}
 	if fourKKept {
 		d += fourKOnlyKept
 	} else if !t.KeepUpToDate && other == "" {
@@ -405,7 +411,7 @@ func (r *run) addNoFiles(lfID int64, t *TitlePlan, seasonsDiffer bool) (int64, e
 			ReleaseGate: t.ReleaseGate, GateDelayDays: t.GateDelayDays, Adopt: &library.Adoption{FolderName: t.Folder}}, r.by)
 		return id, err
 	case "show":
-		id, _, err := shows.New(r.m.Library).AddShow(r.ctx, t.ID, shows.ShowAddOptions{LibraryFolderID: lfID, WhyAdded: "import",
+		id, _, err := shows.New(r.m.Library).AddShow(r.ctx, t.ID, shows.ShowAddOptions{LibraryFolderID: lfID, WhyAdded: "import", EpisodeOrder: t.EpisodeOrder,
 			Adopt: &shows.ShowAdoption{FolderName: t.Folder, LibraryPath: filepath.FromSlash(t.Library)}, SeasonsDiffer: seasonsDiffer}, r.by)
 		return id, err
 	case "artist":

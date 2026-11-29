@@ -192,6 +192,7 @@
                 }
               ]
             },
+            "episode_order": "s",
             "releases": {
               "s": {
                 "name": "s",

@@ -20,6 +20,22 @@ type OldEpisode struct {
 	Title   string `json:"title,omitempty"`
 }
 
+// OldShow is what the old app that kept a show folder knew of it: the
+// episode order its series type means ("" for this server's default) and
+// the episodes it filed each video under, by the video's base name. The
+// old app organised the folder, so where its list and a file's name
+// disagree, its list wins.
+type OldShow struct {
+	EpisodeOrder string
+	Episodes     map[string][]OldEpisode
+}
+
+// OldShowPlaced lists, for a show folder adopted with an OldShow, each
+// file the old app's list placed on other episodes than its name gave.
+type OldShowPlaced struct {
+	Overruled []string `json:"-"`
+}
+
 // PlaceByOldEpisodes places the waiting files of a show whose seasons
 // differ, by the old app's episode list read at import (by file base
 // name). A file is placed only when every episode it holds there aired on

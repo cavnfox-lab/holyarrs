@@ -1,0 +1,328 @@
+package shows
+
+import (
+	"context"
+	"fmt"
+	"path/filepath"
+	"slices"
+	"strings"
+	"testing"
+
+	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
+)
+
+// fmab is Fullmetal Alchemist: Brotherhood as a details source lists it.
+// TheTVDB counts its four OVAs into the running numbers (21, 39, 56 and
+// 68), so its S01E21 is running number 22. HolyArrs' TheTVDB reader drops
+// the specials' running numbers; they are kept here so that a special
+// taking one only when the name says special is tested as well. TMDB gives
+// no running numbers and lists The Blind Alchemist as its second special;
+// blind false leaves it out.
+func fmab(source string, blind bool) metadata.Show {
+	sh := metadata.Show{Source: source, Name: "Fullmetal Alchemist: Brotherhood", Year: 2009}
+	ovas := []string{"The Blind Alchemist", "Simple People", "Tales of the Master", "Yet Another Man's Battlefield"}
+	ovaAbs := []int{21, 39, 56, 68}
+	if source == "tvdb" {
+		for i, n := range ovas {
+			sh.Episodes = append(sh.Episodes, metadata.Episode{Season: 0, Number: i + 1, Name: n, Absolute: ovaAbs[i]})
+		}
+	} else {
+		for i, n := range []string{ovas[1], ovas[0], ovas[2], ovas[3]} {
+			if n == ovas[0] && !blind {
+				continue
+			}
+			sh.Episodes = append(sh.Episodes, metadata.Episode{Season: 0, Number: i + 1, Name: n})
+		}
+	}
+	names := map[int]string{20: "Father Before the Grave", 21: "Advance of the Fool", 22: "Distant Backs"}
+	abs := 0
+	for n := 1; n <= 64; n++ {
+		abs++
+		for slices.Contains(ovaAbs, abs) {
+			abs++
+		}
+		e := metadata.Episode{Season: 1, Number: n, Name: names[n]}
+		if e.Name == "" {
+			e.Name = fmt.Sprintf("Story %02d", n)
+		}
+		if source == "tvdb" {
+			e.Absolute = abs
+		}
+		sh.Episodes = append(sh.Episodes, e)
+	}
+	return sh
+}
+
+// onePiece is the part of One Piece around running number 591. TheTVDB
+// gives its special S00E39 running number 590, so S16E12 is 591. The TMDB
+// layout here lists that special as a regular S16E12, so every later
+// episode sits one place on, and gives no running numbers.
+func onePiece(source string) metadata.Show {
+	sh := metadata.Show{Source: source, Name: "One Piece", Year: 1999}
+	if source == "tvdb" {
+		sh.Episodes = []metadata.Episode{
+			{Season: 0, Number: 39, Name: "Straw Hat Theater", Absolute: 590},
+			{Season: 16, Number: 11, Name: "Rescue the Children", Absolute: 589},
+			{Season: 16, Number: 12, Name: "Chopper Enraged", Absolute: 591},
+			{Season: 16, Number: 13, Name: "Burning Island", Absolute: 592},
+			{Season: 21, Number: 194, Name: "Toward the Moon", Absolute: 1085},
+		}
+		return sh
+	}
+	sh.Episodes = []metadata.Episode{
+		{Season: 16, Number: 11, Name: "Rescue the Children"},
+		{Season: 16, Number: 12, Name: "Straw Hat Theater"},
+		{Season: 16, Number: 13, Name: "Chopper Enraged"},
+		{Season: 16, Number: 14, Name: "Burning Island"},
+		{Season: 21, Number: 195, Name: "Toward the Moon"},
+	}
+	return sh
+}
+
+// lost is the start of Lost: TheTVDB keeps the pilot as two episodes; a
+// merged layout keeps it as one, so every later episode is one number down.
+func lost(merged bool) metadata.Show {
+	sh := metadata.Show{Source: "tvdb", Name: "Lost", Year: 2004}
+	names := []string{"Pilot (1)", "Pilot (2)", "Tabula Rasa", "Walkabout"}
+	if merged {
+		sh.Source, names = "tmdb", []string{"Pilot", "Tabula Rasa", "Walkabout"}
+	}
+	for i, n := range names {
+		sh.Episodes = append(sh.Episodes, metadata.Episode{Season: 1, Number: i + 1, Name: n})
+	}
+	return sh
+}
+
+// labSeasons is a TMDB show with named second and third seasons.
+func labSeasons() metadata.Show {
+	sh := metadata.Show{Source: "tmdb", Name: "Lab Show", Year: 2025}
+	for i, n := range []string{"Return", "Middle", "Third Time"} {
+		sh.Episodes = append(sh.Episodes, metadata.Episode{Season: 2, Number: i + 1, Name: n})
+	}
+	for n := 1; n <= 12; n++ {
+		name := fmt.Sprintf("Story %02d", n)
+		switch n {
+		case 3:
+			name = "Swap One"
+		case 4:
+			name = "Swap Two"
+		case 5, 6:
+			name = "Twin Name"
+		case 12:
+			name = "Long Lost Title"
+		}
+		sh.Episodes = append(sh.Episodes, metadata.Episode{Season: 3, Number: n, Name: name})
+	}
+	return sh
+}
+
+// dailyLab is a daily show whose episodes are found by their air day.
+func dailyLab() metadata.Show {
+	return metadata.Show{Source: "tmdb", Name: "Daily Lab", Year: 2020, Episodes: []metadata.Episode{
+		{Season: 29, Number: 1, Name: "Opening Night", AirDay: "2024-01-04"},
+		{Season: 29, Number: 2, Name: "Guest Night", AirDay: "2024-01-05"},
+	}}
+}
+
+type fileWant struct {
+	eps   []string
+	check string
+	why   string // a part of the reason a file is left alone
+}
+
+// TestMapEpisodeFilesIdentity is the table of files Sonarr named by
+// TheTVDB's numbers, adopted on TheTVDB and on a TMDB layout: each file
+// lands on the episode its name says, or is left alone with a reason.
+func TestMapEpisodeFilesIdentity(t *testing.T) {
+	cases := []struct {
+		name  string
+		show  metadata.Show
+		order string
+		want  map[string]fileWant
+	}{
+		{"running number beside S01E21 on TheTVDB", fmab("tvdb", true), "absolute", map[string]fileWant{
+			"Fullmetal Alchemist Brotherhood - S01E21 - 022 - Advance of the Fool [Bluray-1080p].mkv": {eps: []string{"S01E21"}, check: checkAgree}}},
+		{"running number beside S01E21 on TMDB", fmab("tmdb", true), "absolute", map[string]fileWant{
+			"Fullmetal Alchemist Brotherhood - S01E21 - 022 - Advance of the Fool [Bluray-1080p].mkv": {eps: []string{"S01E21"}, check: checkAgree}}},
+		{"special S00E01 on TheTVDB", fmab("tvdb", true), "absolute", map[string]fileWant{
+			"Fullmetal Alchemist Brotherhood - S00E01 - 021 - The Blind Alchemist [Bluray-1080p].mkv": {eps: []string{"S00E01"}, check: checkAgree}}},
+		{"special S00E01 on TMDB goes by its name", fmab("tmdb", true), "absolute", map[string]fileWant{
+			"Fullmetal Alchemist Brotherhood - S00E01 - 021 - The Blind Alchemist [Bluray-1080p].mkv": {eps: []string{"S00E02"}, check: checkByName}}},
+		{"special S00E01 on TMDB without it is left alone", fmab("tmdb", false), "absolute", map[string]fileWant{
+			"Fullmetal Alchemist Brotherhood - S00E01 - 021 - The Blind Alchemist [Bluray-1080p].mkv": {why: "S00E01 is a special"}}},
+		{"bare running number of a special on TheTVDB", fmab("tvdb", true), "absolute", map[string]fileWant{
+			"[SubsPlease] Fullmetal Alchemist Brotherhood - 21 (1080p).mkv": {why: "running number 21 is the special S00E01"}}},
+		{"bare running number on TMDB", fmab("tmdb", true), "absolute", map[string]fileWant{
+			"[SubsPlease] Fullmetal Alchemist Brotherhood - 21 (1080p).mkv": {why: "gives no running numbers"}}},
+		{"One Piece S16E12 on TheTVDB", onePiece("tvdb"), "absolute", map[string]fileWant{
+			"One Piece - S16E12 - 591 - Chopper Enraged [HDTV-1080p].mkv": {eps: []string{"S16E12"}, check: checkAgree}}},
+		{"One Piece S16E12 on TMDB goes by its name", onePiece("tmdb"), "absolute", map[string]fileWant{
+			"One Piece - S16E12 - 591 - Chopper Enraged [HDTV-1080p].mkv": {eps: []string{"S16E13"}, check: checkByName}}},
+		{"bare running number 1085 on TheTVDB", onePiece("tvdb"), "absolute", map[string]fileWant{
+			"[Erai-raws] One Piece - 1085 [1080p].mkv": {eps: []string{"S21E194"}, check: checkNumber}}},
+		{"bare running number 1085 on TMDB", onePiece("tmdb"), "absolute", map[string]fileWant{
+			"[Erai-raws] One Piece - 1085 [1080p].mkv": {why: "gives no running numbers"}}},
+		{"a gap shifts nothing", labSeasons(), "aired", map[string]fileWant{
+			"Season 2/Lab.Show.S02E01.1080p.WEB-DL-GRP.mkv":           {eps: []string{"S02E01"}, check: checkNumber},
+			"Season 2/Lab Show - S02E03 - Third Time [HDTV-720p].mkv": {eps: []string{"S02E03"}, check: checkAgree}}},
+		{"double episode on TheTVDB", lost(false), "aired", map[string]fileWant{
+			"Lost (2004) - S01E01-E02 - Pilot (1) + Pilot (2) [Bluray-1080p].mkv": {eps: []string{"S01E01", "S01E02"}, check: checkAgree},
+			"Lost (2004) - S01E03 - Tabula Rasa [Bluray-1080p].mkv":               {eps: []string{"S01E03"}, check: checkAgree}}},
+		{"double episode on a merged layout", lost(true), "aired", map[string]fileWant{
+			"Lost (2004) - S01E01-E02 - Pilot (1) + Pilot (2) [Bluray-1080p].mkv": {eps: []string{"S01E01"}, check: checkByName},
+			"Lost (2004) - S01E03 - Tabula Rasa [Bluray-1080p].mkv":               {eps: []string{"S01E02"}, check: checkByName}}},
+		{"swapped pair", labSeasons(), "aired", map[string]fileWant{
+			"Lab Show - S03E03 - Swap Two [HDTV-720p].mkv": {eps: []string{"S03E04"}, check: checkByName},
+			"Lab Show - S03E04 - Swap One [HDTV-720p].mkv": {eps: []string{"S03E03"}, check: checkByName}}},
+		{"number the show lacks, unique name", labSeasons(), "aired", map[string]fileWant{
+			"Lab Show - S03E33 - Long Lost Title [HDTV-720p].mkv": {eps: []string{"S03E12"}, check: checkByName}}},
+		{"daily by air day", dailyLab(), "daily", map[string]fileWant{
+			"Daily Lab - 2024-01-05 - Guest Night [WEBDL-1080p].mkv": {eps: []string{"S29E02"}, check: checkAgree},
+			"Daily Lab - 2024-01-04 - Guest Night [WEBDL-1080p].mkv": {eps: []string{"S29E01"}, check: checkNumber}}},
+		// Beyond the table: what is left alone, and what keeps its numbers.
+		{"name fits two other episodes", labSeasons(), "aired", map[string]fileWant{
+			"Lab Show - S03E01 - Twin Name [HDTV-720p].mkv": {check: checkDisagree, why: `number says S03E01, name says "Twin Name"`}}},
+		{"name no episode has keeps the numbers", labSeasons(), "aired", map[string]fileWant{
+			"Lab Show - S02E02 - Old Working Title [HDTV-720p].mkv": {eps: []string{"S02E02"}, check: checkNumber},
+			"Lab Show - S03E02 - TBA [HDTV-720p].mkv":               {eps: []string{"S03E02"}, check: checkNumber}}},
+		{"special on TMDB by number alone", fmab("tmdb", true), "aired", map[string]fileWant{
+			"Fullmetal.Alchemist.Brotherhood.S00E03.1080p.BluRay-GRP.mkv": {why: "S00E03 is a special"}}},
+		{"name placed file never takes a numbered one's episode", lost(true), "aired", map[string]fileWant{
+			"Lost (2004) - S01E01 - Pilot [Bluray-1080p].mkv":            {eps: []string{"S01E01"}, check: checkAgree},
+			"Lost (2004) - S01E02 - Pilot (2) [Bluray-1080p] big.mkv":    {check: checkDisagree, why: "holds the same episode by its numbers"},
+			"Lost (2004) - S01E03 - Walkabout [Bluray-1080p] little.mkv": {eps: []string{"S01E03"}, check: checkAgree}}},
+	}
+	for _, c := range cases {
+		t.Run(c.name, func(t *testing.T) {
+			var vids []library.AdoptVideo
+			size := int64(len(c.want)+1) << 20
+			for _, p := range sortedKeys(c.want) {
+				// "big" names the biggest file, so it is read first.
+				s := size
+				if strings.Contains(p, " big") {
+					s = 100 << 20
+				}
+				vids = append(vids, library.AdoptVideo{Path: p, Size: s})
+				size -= 1 << 20
+			}
+			slices.SortStableFunc(vids, func(a, b library.AdoptVideo) int { return int(b.Size>>20) - int(a.Size>>20) })
+			got := map[string]library.AdoptEpisodeFile{}
+			for _, f := range mapEpisodeFiles(vids, c.show, c.order) {
+				got[f.Path] = f
+			}
+			for p, w := range c.want {
+				f := got[p]
+				if !slices.Equal(f.Episodes, w.eps) && (len(f.Episodes) > 0 || len(w.eps) > 0) {
+					t.Errorf("%s: episodes %v (%s), want %v", p, f.Episodes, f.Why, w.eps)
+				}
+				if f.Check != w.check {
+					t.Errorf("%s: check %q, want %q", p, f.Check, w.check)
+				}
+				if w.why != "" && !strings.Contains(f.Why, w.why) {
+					t.Errorf("%s: why %q, want it to say %q", p, f.Why, w.why)
+				}
+				if len(f.Keys) != len(f.Episodes) {
+					t.Errorf("%s: %d keys for %d episodes", p, len(f.Keys), len(f.Episodes))
+				}
+			}
+		})
+	}
+}
+
+func sortedKeys(m map[string]fileWant) []string {
+	out := make([]string, 0, len(m))
+	for k := range m {
+		out = append(out, k)
+	}
+	slices.Sort(out)
+	return out
+}
+
+// Sonarr's names give the episode name and running number after the
+// episode numbers; scene names give neither.
+func TestFileTitleAndAbsolute(t *testing.T) {
+	cases := []struct {
+		base, title string
+		abs         []int
+	}{
+		{"Fullmetal Alchemist Brotherhood - S01E21 - 022 - Advance of the Fool [Bluray-1080p]", "Advance of the Fool", []int{22}},
+		{"One Piece - 591 - Chopper Enraged [HDTV-1080p]", "Chopper Enraged", []int{591}},
+		{"Lost (2004) - S01E01-E02 - Pilot (1) + Pilot (2) [Bluray-1080p]", "Pilot (1) + Pilot (2)", nil},
+		{"Show - S01E01-02 - 001-002 - Two Parts WEBDL-1080p Proper", "Two Parts", []int{1, 2}},
+		{"Daily Lab - 2024-01-05 - Guest Night [WEBDL-1080p]", "Guest Night", nil},
+		{"Copper Valley - S01E02 - The Mill 1080p WEB", "The Mill", nil},
+		{"The Lord of the Rings - The Rings of Power - S01E01 - A Shadow of the Past (1080p AMZN WEB-DL DDP 5.1 - HONE)", "A Shadow of the Past", nil},
+		{"The Show - S03E33 - Long Lost Title - Part 2 [HDTV-720p]", "Long Lost Title - Part 2", nil},
+		{"Show - S01E02 - TBA HDTV-720p", "", nil},
+		{"Show - S01E02 - HDTV-720p", "", nil},
+		{"Show - S01E02 - 002 - 1080p WEB", "", []int{2}},
+		{"Lab.Show.S01E01.Pilot.1080p.WEB-DL-GRP", "", nil},
+		{"[SubsPlease] Fullmetal Alchemist Brotherhood - 21 (1080p)", "", nil},
+	}
+	for _, c := range cases {
+		if got := fileTitle(c.base); got != c.title {
+			t.Errorf("%s: title %q, want %q", c.base, got, c.title)
+		}
+		if got := fileAbsolute(c.base); !slices.Equal(got, c.abs) {
+			t.Errorf("%s: running number %v, want %v", c.base, got, c.abs)
+		}
+	}
+}
+
+// Names agree in letters and digits alone; one side may leave a part
+// number off, and a name cut short agrees with its start.
+func TestTitleAgrees(t *testing.T) {
+	cases := []struct {
+		file, ep string
+		want     bool
+	}{
+		{"Advance of the Fool", "Advance of the Fool", true},
+		{"Father's Day", "Fathers Day!", true},
+		{"Pokemon Time", "Pokémon Time", true},
+		{"Pilot", "Pilot (1)", true},
+		{"Pilot (2)", "Pilot", true},
+		{"Pilot (1)", "Pilot (2)", false},
+		{"A Very Long Episode Na...", "A Very Long Episode Name Indeed", true},
+		{"Burning Island", "Chopper Enraged", false},
+		{"TBA", "TBA", false},
+		{"Episode 5", "Episode 5", false},
+		{"", "Pilot", false},
+	}
+	for _, c := range cases {
+		if got := titleAgrees(c.file, c.ep); got != c.want {
+			t.Errorf("titleAgrees(%q, %q) = %v, want %v", c.file, c.ep, got, c.want)
+		}
+	}
+}
+
+// A TMDB show's running numbers are counted by place, so a rescan never
+// links a file by one: it waits in Leftover files.
+func TestRescanSkipsRunningNumbersCountedByPlace(t *testing.T) {
+	svc, s, _, _ := addShowService(t)
+	ctx := context.Background()
+	lf := addShowFolder(t, s)
+	showTree(t, lf.Path)
+	res, err := svc.Adopt(ctx, lf.ID, []library.AdoptChoice{{Folder: "Lab Show (2025)", ID: "tmdb:100"}}, domain.System)
+	if err != nil || res[0].Error != "" {
+		t.Fatalf("adopt: %+v %v", res, err)
+	}
+	ep := episodes(t, s, res[0].TitleID)["S02E03"]
+	if ep.Abs == nil || *ep.Abs != 5 {
+		t.Fatalf("S02E03 running number %v, want 5 counted by place", ep.Abs)
+	}
+	rel := filepath.ToSlash(filepath.Join("Lab Show (2025)", "Season 2", "[Grp] Lab Show - 05 [1080p].mkv"))
+	writeFile(t, filepath.Join(lf.Path, filepath.FromSlash(rel)), "a fansub file")
+	if _, err := svc.Rescan(ctx, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	var origin string
+	if err := s.Read().QueryRow("SELECT origin FROM files WHERE relative_path = ?", rel).Scan(&origin); err != nil || origin != "found" {
+		t.Fatalf("file origin %q %v, want found", origin, err)
+	}
+	var fileID *int64
+	if err := s.Read().QueryRow("SELECT file_id FROM slots WHERE id = ?", ep.SlotID).Scan(&fileID); err != nil || fileID != nil {
+		t.Fatalf("S02E03 file %v %v: linked by a running number counted by place", fileID, err)
+	}
+}

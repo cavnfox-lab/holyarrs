@@ -278,6 +278,10 @@
       "AdoptCandidate": {
         "description": "One folder in the Library folder. status: matched (score 0.9 or more, no close runner-up), unsure, unmatched, not_looked_up (the metadata server did not answer for it), no_video, in_library, never_add.",
         "properties": {
+          "agree": {
+            "description": "A show folder: files whose episode name (or, with none, running number) agrees with the episodes their numbers give.",
+            "type": "integer"
+          },
           "albums": {
             "description": "An artist folder: each album folder, the album and Pressing it fits, and the track each file holds.",
             "items": {
@@ -289,6 +293,10 @@
             "description": "An artist folder: files lists only the first 40 loose files.",
             "type": "boolean"
           },
+          "disagree": {
+            "description": "A show folder: files whose numbers and episode name give different episodes, placed by the name or left alone.",
+            "type": "integer"
+          },
           "episodes": {
             "description": "A show folder: episodes found in its files.",
             "type": "integer"
@@ -297,6 +305,10 @@
             "description": "A show folder: every video and the episodes its name gives. An artist folder: its audio files outside album folders, left alone.",
             "items": {
               "properties": {
+                "check": {
+                  "description": "A show folder: how the episodes were found. agree: the episode name in the file name (or, with none, its running number) agrees with them; number: by the numbers alone; by_name: the numbers give another episode or none, and the episode name placed it; disagree: the numbers and the episode name give different episodes, so the file is left alone.",
+                  "type": "string"
+                },
                 "episodes": {
                   "description": "Such as S01E02; empty when the file gives no episode.",
                   "items": {

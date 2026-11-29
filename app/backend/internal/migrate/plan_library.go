@@ -632,6 +632,7 @@ func (b *builder) titleList(s *Snapshot) {
 			tp.Preset = "Standard"
 		}
 		tp.Qualities, tp.OldEpisodes = fileFacts(t.Files)
+		tp.EpisodeOrder = showOrder(str(anyKey(t.Extra, "show_type")))
 		if kind == "movie" && len(t.Files) == 1 {
 			tp.File = t.Files[0].Name
 			if t.Files[0].Path != "" {

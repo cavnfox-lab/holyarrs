@@ -84,6 +84,8 @@ type AdoptCandidate struct {
 	Cut      bool `json:"cut,omitempty"`
 	Episodes int  `json:"episodes,omitempty"`
 	Unknown  int  `json:"unknown,omitempty"`
+	// A show folder: how many files' episode names agree or disagree.
+	EpisodeChecks
 	// An artist folder: each album folder with the album it may be, and how
 	// many files hold a track.
 	Albums []AdoptAlbum `json:"albums,omitempty"`
@@ -560,6 +562,8 @@ type AdoptChoice struct {
 	// the File instead of the biggest video when it is there. Only the move
 	// from other apps sets it.
 	File string `json:"-"`
+	// Old is what the old app knew of a show folder; only the move sets it.
+	Old *OldShow `json:"-"`
 }
 
 // AdoptResult says what happened to one choice.
@@ -571,6 +575,7 @@ type AdoptResult struct {
 	// A show folder: the episodes its files filled and the files left alone.
 	Episodes int      `json:"episodes,omitempty"`
 	Unknown  []string `json:"unknown,omitempty"`
+	OldShowPlaced
 }
 
 // Adopt adds each chosen folder or collection video as a movie in place.
