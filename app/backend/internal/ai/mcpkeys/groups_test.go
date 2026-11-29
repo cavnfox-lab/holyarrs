@@ -165,6 +165,9 @@ func TestOverridesMatchRealPaths(t *testing.T) {
 		{"POST", "/api/v1/downloaders/5/test", Settings},
 		{"POST", "/api/v1/collections/5/remove/preview", See},
 		{"POST", "/api/v1/asks//approve", Add},
+		{"GET", "/api/v1/downloads/7/detail", Control},
+		{"POST", "/api/v1/downloads/7/mark-failed", Delete},
+		{"POST", "/api/v1/downloads/7/import", Delete},
 	} {
 		if g, _ := GroupFor(c.method, c.path); g != c.want {
 			t.Errorf("%s %s: %s, want %s", c.method, c.path, g, c.want)

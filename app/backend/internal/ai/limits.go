@@ -17,6 +17,7 @@ const (
 	bodyMax      = 64 << 10
 	clientsMax   = 1000
 	tokensMax    = 1000
+	tokensPerKey = 10
 	argsLogLimit = 500
 )
 
