@@ -98,6 +98,12 @@ func titleDetail(tp *TitlePlan, monitored bool, gateNote string) string {
 	if !monitored {
 		d += "; Keep up to date off"
 	}
+	switch tp.EpisodeOrder {
+	case library.OrderAbsolute:
+		d += "; episodes by running number, as Sonarr's anime type"
+	case library.OrderDaily:
+		d += "; episodes by air day, as Sonarr's daily type"
+	}
 	return d + gateNote
 }
 

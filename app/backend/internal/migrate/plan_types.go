@@ -290,6 +290,9 @@ type TitlePlan struct {
 	// OldEpisodes are the old app's episodes in each file, by the file's
 	// base name: a show whose seasons differ places a file by them.
 	OldEpisodes map[string][]OldEpisode `json:"old_episodes,omitempty"`
+	// EpisodeOrder is a show's episode order from Sonarr's series type
+	// (aired, daily or absolute); "" takes this server's default.
+	EpisodeOrder string `json:"episode_order,omitempty"`
 	// Releases are the release each file came from as the old app recorded
 	// it (scene name and group), by the file's base name.
 	Releases map[string]OldRelease `json:"releases,omitempty"`

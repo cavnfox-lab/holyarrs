@@ -113,6 +113,7 @@ age
 ageHours
 ageMinutes
 age_seconds
+agree
 ai
 ai_translated
 airDate
@@ -359,6 +360,7 @@ characters
 chart_rank
 chart_region
 chat_id
+check
 check_on
 checked
 checked_at
@@ -521,6 +523,7 @@ digital_date
 dir
 directors
 disabled_reason
+disagree
 disambiguation
 disc
 disc_count
