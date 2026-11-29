@@ -39,10 +39,11 @@ func withShowSource(ctx context.Context, st *database.Store, ch Choices) Choices
 
 // oldListNote says, in the dry run, what Sonarr's own list of each file's
 // episodes changes when a show folder is adopted: the files it places
-// where their names disagree with it, and the files whose episode names
-// disagree with their numbers. It says nothing when skip (no folder, or
-// seasons that differ, whose files wait anyway), in the plan's quick
-// preview, or when the show cannot be looked up now.
+// where their names disagree with it, the files it leaves unlinked as
+// their episodes there are not each one episode here, and the files whose
+// episode names disagree with their numbers. It says nothing when skip
+// (no folder, or seasons that differ, whose files wait anyway), in the
+// plan's quick preview, or when the show cannot be looked up now.
 func (r *run) oldListNote(t *TitlePlan, lib string, skip bool) string {
 	if skip || t.Kind != "show" || r.preview {
 		return ""
@@ -55,10 +56,13 @@ func (r *run) oldListNote(t *TitlePlan, lib string, skip bool) string {
 	}); err != nil {
 		return ""
 	}
-	placed, disagree := shows.OldListChanges(lib, t.Folder, sh, t.EpisodeOrder, t.OldEpisodes)
+	placed, unplaced, disagree := shows.OldListChanges(lib, t.Folder, sh, t.EpisodeOrder, t.OldEpisodes)
 	note := ""
 	if placed > 0 {
 		note += fmt.Sprintf("; Sonarr's own list places %d files where their names disagree with it", placed)
+	}
+	if unplaced > 0 {
+		note += fmt.Sprintf("; %d files stay unlinked, as Sonarr's own list has them on episodes that are not each exactly one episode here", unplaced)
 	}
 	if disagree > 0 {
 		note += fmt.Sprintf("; %d files' episode names disagree with their numbers", disagree)

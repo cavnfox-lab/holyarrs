@@ -258,11 +258,17 @@ type AdoptEpisodeFile struct {
 	Why      string   `json:"why,omitempty"`
 	Keys     [][2]int `json:"-"` // season, episode
 	// Check says how the episodes were found: agree (the episode name in
-	// the file name, or its running number, agrees with them), number (by
-	// the numbers alone), by_name (the numbers give another episode; the
-	// name placed it) or disagree (they do not fit: left alone, or on
-	// TheTVDB kept by its numbers when the name is no episode's).
+	// the file name, or its running number, agrees with them, the same
+	// or close enough to confirm them), number (by the numbers alone),
+	// by_name (the numbers give another episode; the name placed it) or
+	// disagree (names or running number and numbers do not fit: left
+	// alone, or on TheTVDB kept by its numbers when the name is no
+	// episode's).
 	Check string `json:"check,omitempty"`
+	// OldList says the old app's own list left the file alone, as its
+	// episode there is not exactly one episode here: no scan links it by
+	// its name after.
+	OldList bool `json:"-"`
 }
 
 // StepSearchShow is the chain step after a new show's scan when it was

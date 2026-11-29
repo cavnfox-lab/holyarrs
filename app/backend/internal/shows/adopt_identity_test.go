@@ -178,17 +178,17 @@ func TestMapEpisodeFilesIdentity(t *testing.T) {
 		{"special S00E01 on TMDB without it is left alone", fmab("tmdb", false), "absolute", map[string]fileWant{
 			blind: {check: checkDisagree, why: "which no episode here is called"}}},
 		{"bare running number of a special on TheTVDB", fmab("tvdb", true), "absolute", map[string]fileWant{
-			"[SubsPlease] Fullmetal Alchemist Brotherhood - 21 (1080p).mkv": {why: "skip one at or below 21"}}},
+			"[SubsPlease] Fullmetal Alchemist Brotherhood - 21 (1080p).mkv": {why: "numbered by its release group"}}},
 		{"bare running number on TMDB", fmab("tmdb", true), "absolute", map[string]fileWant{
-			"[SubsPlease] Fullmetal Alchemist Brotherhood - 21 (1080p).mkv": {why: "gives no running numbers"}}},
+			"[SubsPlease] Fullmetal Alchemist Brotherhood - 21 (1080p).mkv": {why: "numbered by its release group"}}},
 		{"One Piece S16E12 on TheTVDB", onePiece("tvdb"), "absolute", map[string]fileWant{
 			"One Piece - S16E12 - 591 - Chopper Enraged [HDTV-1080p].mkv": {eps: []string{"S16E12"}, check: checkAgree}}},
 		{"One Piece S16E12 on TMDB goes by its name", onePiece("tmdb"), "absolute", map[string]fileWant{
 			"One Piece - S16E12 - 591 - Chopper Enraged [HDTV-1080p].mkv": {eps: []string{"S16E13"}, check: checkByName}}},
 		{"bare running number past TheTVDB's gap", onePiece("tvdb"), "absolute", map[string]fileWant{
-			"[Erai-raws] One Piece - 1085 [1080p].mkv": {why: "skip one at or below 1085"}}},
+			"[Erai-raws] One Piece - 1085 [1080p].mkv": {why: "running number 1085 only: numbered by its release group, which can differ from the season layout; link it by hand"}}},
 		{"bare running number on TMDB, One Piece", onePiece("tmdb"), "absolute", map[string]fileWant{
-			"[Erai-raws] One Piece - 1085 [1080p].mkv": {why: "gives no running numbers"}}},
+			"[Erai-raws] One Piece - 1085 [1080p].mkv": {why: "numbered by its release group"}}},
 		{"a gap shifts nothing", labSeasons(), "aired", map[string]fileWant{
 			"Season 2/Lab.Show.S02E01.1080p.WEB-DL-GRP.mkv":           {eps: []string{"S02E01"}, check: checkNumber},
 			"Season 2/Lab Show - S02E03 - Third Time [HDTV-720p].mkv": {eps: []string{"S02E03"}, check: checkAgree}}},
@@ -207,16 +207,27 @@ func TestMapEpisodeFilesIdentity(t *testing.T) {
 			"Daily Lab - 2024-01-05 - Guest Night [WEBDL-1080p].mkv": {eps: []string{"S29E02"}, check: checkAgree},
 			"Daily.Lab.2024.01.04.1080p.WEB-DL-GRP.mkv":              {eps: []string{"S29E01"}, check: checkNumber}}},
 		// Beyond the design table: what is left alone, and why.
-		{"fansub run past TheTVDB's gap", fmab("tvdb", true), "absolute", map[string]fileWant{
-			fansub(20): {eps: []string{"S01E20"}, check: checkNumber},
-			fansub(21): {why: "skip one at or below 21"},
-			fansub(22): {why: "skip one at or below 22"},
-			fansub(23): {why: "skip one at or below 23"},
-			fansub(24): {why: "skip one at or below 24"},
-			fansub(25): {why: "skip one at or below 25"},
+		// Outside a move, a bare running number links nothing, before
+		// TheTVDB's gap or past it: TestOldAppWins places these by the old
+		// app's list.
+		{"fansub run around TheTVDB's gap", fmab("tvdb", true), "absolute", map[string]fileWant{
+			fansub(20): {why: "numbered by its release group"},
+			fansub(21): {why: "numbered by its release group"},
+			fansub(22): {why: "numbered by its release group"},
+			fansub(23): {why: "numbered by its release group"},
+			fansub(24): {why: "numbered by its release group"},
+			fansub(25): {why: "numbered by its release group"},
 			"Fullmetal Alchemist Brotherhood - S01E22 - 023 - Distant Backs [Bluray-1080p].mkv": {eps: []string{"S01E22"}, check: checkAgree}}},
 		{"bare running number with no gap on TheTVDB", cleanAnime(), "absolute", map[string]fileWant{
-			"[SubsPlease] Lab Anime - 05 (1080p).mkv": {eps: []string{"S01E05"}, check: checkNumber}}},
+			"[SubsPlease] Lab Anime - 05 (1080p).mkv": {why: "numbered by its release group"}}},
+		{"running number with a name that agrees", cleanAnime(), "absolute", map[string]fileWant{
+			"Lab Anime - 05 - Story 05 [HDTV-720p].mkv": {eps: []string{"S01E05"}, check: checkAgree}}},
+		{"running number with a name TheTVDB gives no name to check", func() metadata.Show {
+			sh := cleanAnime()
+			sh.Episodes[5].Name = "TBA"
+			return sh
+		}(), "absolute", map[string]fileWant{
+			"Lab Anime - 05 - Story 05 [HDTV-720p].mkv": {why: "running number 5 is S01E05 on TheTVDB, which gives that episode no name"}}},
 		{"daily show a day off", dailyLab(), "daily", map[string]fileWant{
 			"Daily Lab - 2024-01-04 - Guest Night [WEBDL-1080p].mkv": {check: checkDisagree, why: "which is S29E02 here"},
 			"Daily Lab - 2024-01-05 - Late Show [WEBDL-1080p].mkv":   {check: checkDisagree, why: "which is S29E03 here"},
@@ -224,10 +235,11 @@ func TestMapEpisodeFilesIdentity(t *testing.T) {
 		{"name fits two other episodes", labSeasons(), "aired", map[string]fileWant{
 			"Lab Show - S03E01 - Twin Name [HDTV-720p].mkv": {check: checkDisagree, why: `number says S03E01, name says "Twin Name"`}}},
 		{"contradiction on TMDB is left alone", labSeasons(), "aired", map[string]fileWant{
-			"Lab Show - S02E02 - Old Working Title [HDTV-720p].mkv": {check: checkDisagree, why: "which no episode here is called"},
-			"Lab Show - S03E02 - TBA [HDTV-720p].mkv":               {eps: []string{"S03E02"}, check: checkNumber}}},
+			"Lab Show - S02E02 - Old Working Title [HDTV-720p].mkv": {check: checkDisagree, why: "which no episode here is called"}}},
 		{"contradiction on TheTVDB keeps its numbers, counted", labSeasons("tvdb"), "aired", map[string]fileWant{
-			"Lab Show - S02E02 - Old Working Title [HDTV-720p].mkv": {eps: []string{"S02E02"}, check: checkDisagree}}},
+			"Lab Show - S02E01 - Return [HDTV-720p].mkv":            {eps: []string{"S02E01"}, check: checkAgree},
+			"Lab Show - S02E02 - Old Working Title [HDTV-720p].mkv": {eps: []string{"S02E02"}, check: checkDisagree},
+			"Lab Show - S02E03 - Third Time [HDTV-720p].mkv":        {eps: []string{"S02E03"}, check: checkAgree}}},
 		{"special on TMDB by number alone", fmab("tmdb", true), "aired", map[string]fileWant{
 			"Fullmetal.Alchemist.Brotherhood.S00E03.1080p.BluRay-GRP.mkv": {why: "S00E03 is a special"}}},
 		{"a file by its numbers and one by its name claim one episode", labSeasons(), "aired", map[string]fileWant{
@@ -247,42 +259,47 @@ func TestMapEpisodeFilesIdentity(t *testing.T) {
 			"Lab Show - S04E04 - Fire... [HDTV-720p].mkv": {check: checkDisagree, why: "which no episode here is called"}}},
 	}
 	for _, c := range cases {
-		t.Run(c.name, func(t *testing.T) {
-			var vids []library.AdoptVideo
-			size := int64(len(c.want)+1) << 20
-			for _, p := range sortedKeys(c.want) {
-				// "big" names the biggest file, so it is read first.
-				s := size
-				if strings.Contains(p, " big") {
-					s = 100 << 20
-				}
-				vids = append(vids, library.AdoptVideo{Path: p, Size: s})
-				size -= 1 << 20
-			}
-			slices.SortStableFunc(vids, func(a, b library.AdoptVideo) int { return int(b.Size>>20) - int(a.Size>>20) })
-			got := map[string]library.AdoptEpisodeFile{}
-			for _, f := range mapEpisodeFiles(vids, c.show, c.order) {
-				got[f.Path] = f
-			}
-			for p, w := range c.want {
-				f := got[p]
-				if !slices.Equal(f.Episodes, w.eps) && (len(f.Episodes) > 0 || len(w.eps) > 0) {
-					t.Errorf("%s: episodes %v (%s), want %v", p, f.Episodes, f.Why, w.eps)
-				}
-				if f.Check != w.check {
-					t.Errorf("%s: check %q, want %q", p, f.Check, w.check)
-				}
-				if w.why != "" && !strings.Contains(f.Why, w.why) {
-					t.Errorf("%s: why %q, want it to say %q", p, f.Why, w.why)
-				}
-				if len(f.Episodes) == 0 && f.Why == "" {
-					t.Errorf("%s: left alone with no reason", p)
-				}
-				if len(f.Keys) != len(f.Episodes) {
-					t.Errorf("%s: %d keys for %d episodes", p, len(f.Keys), len(f.Episodes))
-				}
-			}
-		})
+		t.Run(c.name, func(t *testing.T) { checkMapped(t, c.show, c.order, c.want) })
+	}
+}
+
+// checkMapped maps the files of want, read biggest first, and checks each
+// against want: its episodes, its check and a part of its reason. A file
+// with " big" in its name is the biggest.
+func checkMapped(t *testing.T, show metadata.Show, order string, want map[string]fileWant) {
+	t.Helper()
+	var vids []library.AdoptVideo
+	size := int64(len(want)+1) << 20
+	for _, p := range sortedKeys(want) {
+		s := size
+		if strings.Contains(p, " big") {
+			s = 100 << 20
+		}
+		vids = append(vids, library.AdoptVideo{Path: p, Size: s})
+		size -= 1 << 20
+	}
+	slices.SortStableFunc(vids, func(a, b library.AdoptVideo) int { return int(b.Size>>20) - int(a.Size>>20) })
+	got := map[string]library.AdoptEpisodeFile{}
+	for _, f := range mapEpisodeFiles(vids, show, order) {
+		got[f.Path] = f
+	}
+	for p, w := range want {
+		f := got[p]
+		if !slices.Equal(f.Episodes, w.eps) && (len(f.Episodes) > 0 || len(w.eps) > 0) {
+			t.Errorf("%s: episodes %v (%s), want %v", p, f.Episodes, f.Why, w.eps)
+		}
+		if f.Check != w.check {
+			t.Errorf("%s: check %q, want %q", p, f.Check, w.check)
+		}
+		if w.why != "" && !strings.Contains(f.Why, w.why) {
+			t.Errorf("%s: why %q, want it to say %q", p, f.Why, w.why)
+		}
+		if len(f.Episodes) == 0 && f.Why == "" {
+			t.Errorf("%s: left alone with no reason", p)
+		}
+		if len(f.Keys) != len(f.Episodes) {
+			t.Errorf("%s: %d keys for %d episodes", p, len(f.Keys), len(f.Episodes))
+		}
 	}
 }
 
@@ -310,7 +327,8 @@ func TestFileTitleAndAbsolute(t *testing.T) {
 		{"Copper Valley - S01E02 - The Mill 1080p WEB", "The Mill", nil},
 		{"The Lord of the Rings - The Rings of Power - S01E01 - A Shadow of the Past (1080p AMZN WEB-DL DDP 5.1 - HONE)", "A Shadow of the Past", nil},
 		{"The Show - S03E33 - Long Lost Title - Part 2 [HDTV-720p]", "Long Lost Title - Part 2", nil},
-		{"Show - S01E02 - TBA HDTV-720p", "", nil},
+		{"Show - S01E02 - TBA HDTV-720p", "TBA", nil},
+		{"Stargate SG-1 - S02E21 - 1969 [Bluray-1080p]", "1969", nil},
 		{"Show - S01E02 - HDTV-720p", "", nil},
 		{"Show - S01E02 - 002 - 1080p WEB", "", []int{2}},
 		{"Lab.Show.S01E01.Pilot.1080p.WEB-DL-GRP", "", nil},
@@ -339,7 +357,14 @@ func TestTitleAgrees(t *testing.T) {
 		{"Pilot", "Pilot (1)", true},
 		{"Pilot (2)", "Pilot", true},
 		{"Pilot (1)", "Pilot (2)", false},
+		{"Pilot Part 1", "Pilot (1)", true},
+		{"Pilot, Part I", "Pilot Part 1", true},
+		{"Pilot (Part 2)", "Pilot Pt. 2", true},
+		{"Pilot Part Two", "Pilot", true},
+		{"Pilot Part II", "Pilot (1)", false},
+		{"Pilot Part 1", "Pilot Part One", true},
 		{"A Very Long Episode Na...", "A Very Long Episode Name Indeed", true},
+		{"Very Long...", "Very Long Episode Name", false},
 		{"Burning Island", "Chopper Enraged", false},
 		{"TBA", "TBA", false},
 		{"Episode 5", "Episode 5", false},

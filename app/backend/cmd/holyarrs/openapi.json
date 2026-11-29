@@ -306,7 +306,7 @@
             "items": {
               "properties": {
                 "check": {
-                  "description": "A show folder: how the episodes were found. agree: the episode name in the file name (or, with none, its running number) agrees with them; number: by the numbers alone; by_name: the numbers give another episode or none, and the episode name (exactly one episode's) placed it; disagree: the numbers and the episode name do not fit, so the file is left alone, or on TheTVDB kept by its numbers when the name is no episode's.",
+                  "description": "A show folder: how the episodes were found. agree: the episode name in the file name (or, with none, its running number) agrees with them, the same or close enough to confirm them; number: by the numbers alone; by_name: the numbers give another episode or none, and the episode name (exactly one episode's) placed it; disagree: the numbers and the episode name, or the running number beside them, do not fit, so the file is left alone, or on TheTVDB kept by its numbers when the name or running number is no episode's and most files of its season agree.",
                   "type": "string"
                 },
                 "episodes": {

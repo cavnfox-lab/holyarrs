@@ -149,6 +149,28 @@ func TestMoveAnimeTypeNeedsTheTVDB(t *testing.T) {
 	}
 }
 
+// Sonarr's list decides every file it lists: a file whose episode there is
+// no one episode here stays unlinked, though its name agrees with its
+// numbers, and the dry run says so.
+func TestMoveSonarrListEntryNotHereLeavesFileAlone(t *testing.T) {
+	sh, old, files := cunkThree("tmdb")
+	old[0].Episodes[0].Title = "In the Beginnings (Extended)"
+	l := sonarrShowLab(t, "tmdb", "standard", []metadata.Show{sh}, old, files...)
+	dry := l.mv.Run(context.Background(), 0, l.plan(t), true, domain.Actor{Kind: "user", ID: 1}, nil)
+	if got := lineOf(t, dry, cunkKey); !strings.Contains(got.Detail, "1 files stay unlinked, as Sonarr's own list has them on episodes that are not each exactly one episode here") {
+		t.Fatalf("dry run %+v", got)
+	}
+	if got := lineOf(t, l.move(t, Choices{}).Report, cunkKey); got.Result != ResAdopted {
+		t.Fatalf("line %+v", got)
+	}
+	if n := l.count(t, `SELECT count(*) FROM files f JOIN slots s ON s.file_id = f.id WHERE f.relative_path LIKE ?`, "%"+filepath.Base(files[0])); n != 0 {
+		t.Fatalf("%s holds %d episodes: Sonarr's entry is no episode here", files[0], n)
+	}
+	if n := l.count(t, `SELECT count(*) FROM files f JOIN slots s ON s.file_id = f.id WHERE f.relative_path LIKE ?`, "%"+filepath.Base(files[1])); n != 1 {
+		t.Fatalf("%s holds %d episodes, want Sonarr's S01E02", files[1], n)
+	}
+}
+
 // A daily show comes over in daily order; a standard one keeps aired.
 func TestMoveShowDailyType(t *testing.T) {
 	sh := cunk(map[string]string{"tmdb": "211", "tvdb": "414217", "imdb": "tt16867040"})
