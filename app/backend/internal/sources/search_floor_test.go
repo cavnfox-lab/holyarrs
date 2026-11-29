@@ -307,3 +307,59 @@ func TestSweep_RetryDelayNewEpisode(t *testing.T) {
 		t.Fatal("the movie searched again within the wait")
 	}
 }
+
+// A movie out today, searched at 01:00 today before it could be found, is
+// searched again within the wait: release days are days, not times. One out
+// the day before its last search waits.
+func TestSweep_RetryDelayReleaseDay(t *testing.T) {
+	f := seed(t, "http://127.0.0.1:1/api")
+	sr := &Searcher{Store: f.s}
+	setSetting(t, f, SettingRetryDays, "7")
+	now := time.Now().UTC()
+	today := time.Date(now.Year(), now.Month(), now.Day(), 0, 0, 0, 0, time.UTC)
+	setSearchedAt(t, f, f.slotID, today.Add(time.Hour))
+	release := func(day string) {
+		exec(t, f, "UPDATE titles SET digital_date = ? WHERE id = (SELECT title_id FROM items WHERE id = (SELECT item_id FROM slots WHERE id = ?))", day, f.slotID)
+	}
+	// The day as the app stores it, and as a bare date.
+	for _, day := range []string{database.FormatTime(today), today.Format("2006-01-02")} {
+		release(day)
+		sweep(t, f, sr, nil)
+		if !queuedFor(t, f, jobs.KindSearchSlot, f.slotID) {
+			t.Fatalf("out %s and searched at 01:00 that day, yet it waited", day)
+		}
+	}
+	release(database.FormatTime(today.AddDate(0, 0, -1)))
+	sweep(t, f, sr, nil)
+	if queuedFor(t, f, jobs.KindSearchSlot, f.slotID) {
+		t.Fatal("a movie out the day before its last search skipped the wait")
+	}
+}
+
+// An album search kept to missing tracks neither searches nor marks as
+// searched a track that only wants a better copy, so once there is room the
+// retry wait does not hold that better copy back.
+func TestAlbumSearch_MissingOnlyLeavesUpgradesUnmarked(t *testing.T) {
+	ms := &musicServer{answer: func(url.Values) []string { return nil }}
+	f := seedArtist(t, ms.start(t))
+	exec(t, f.fixture, "UPDATE slots SET state = 'better_wanted' WHERE id = ?", f.slots["Low Tide Atlas 2-2"])
+	sr := &Searcher{Store: f.s, FreeSpace: func(string) int64 { return 500 << 30 }}
+	f.albumJob(t, sr, lta, map[string]any{"missing_only": true})
+	if searchedAt(t, f.fixture, f.slots["Low Tide Atlas 1-1"]) == nil || searchedAt(t, f.fixture, f.slots["Low Tide Atlas 2-2"]) != nil {
+		t.Fatalf("searched: 1-1 %v, 2-2 %v", searchedAt(t, f.fixture, f.slots["Low Tide Atlas 1-1"]), searchedAt(t, f.fixture, f.slots["Low Tide Atlas 2-2"]))
+	}
+	if st := f.state(t, "Low Tide Atlas 2-2"); st != mediafiles.SlotBetterWanted {
+		t.Fatalf("2-2 is %s", st)
+	}
+
+	// Room again, with the wait on: the better copy is looked for at once.
+	setSetting(t, f.fixture, SettingMissingBetter, "true")
+	setSetting(t, f.fixture, SettingUpgradeFloorMB, "102400")
+	setSetting(t, f.fixture, SettingRetryDays, "7")
+	sweep(t, f.fixture, sr, nil)
+	var params string
+	_ = f.s.Read().QueryRow("SELECT params FROM jobs WHERE kind = ? AND json_extract(subject, '$.id') = ?", jobs.KindSearchAlbum, f.albums[lta]).Scan(&params)
+	if params == "" || strings.Contains(params, "missing_only") {
+		t.Fatalf("album search for the better copy: %q", params)
+	}
+}

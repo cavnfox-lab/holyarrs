@@ -183,13 +183,15 @@ type missingSlot struct {
 	kind                  string
 }
 
-// outSinceSearchSQL is true when the Item came out after its last search and
-// by the time in each ?: an episode aired, a movie reached a release day or
-// an album its release day.
-const outSinceSearchSQL = `(i.air_date > i.last_searched_at AND i.air_date <= ?)
-	OR (t.kind = 'movie' AND (t.cinema_date > i.last_searched_at AND t.cinema_date <= ? OR t.digital_date > i.last_searched_at AND t.digital_date <= ?
-		OR t.physical_date > i.last_searched_at AND t.physical_date <= ?))
-	OR (i.kind = 'track' AND EXISTS (SELECT 1 FROM parts op WHERE op.id = i.part_id AND op.release_date > i.last_searched_at AND op.release_date <= ?))`
+// outSinceSearchSQL is true when the Item came out since its last search and
+// by the time in each ?: an episode aired after it, or a movie's or album's
+// release day is the day of that search or later. Release days are days, not
+// times, so a search early on the day does not count as after the release.
+const outSinceSearchSQL = `(i.kind = 'episode' AND i.air_date > i.last_searched_at AND i.air_date <= ?)
+	OR (t.kind = 'movie' AND (date(t.cinema_date) BETWEEN date(i.last_searched_at) AND date(?)
+		OR date(t.digital_date) BETWEEN date(i.last_searched_at) AND date(?)
+		OR date(t.physical_date) BETWEEN date(i.last_searched_at) AND date(?)))
+	OR (i.kind = 'track' AND EXISTS (SELECT 1 FROM parts op WHERE op.id = i.part_id AND date(op.release_date) BETWEEN date(i.last_searched_at) AND date(?)))`
 
 // missingSlots lists the Slots to search, least recently searched first, up
 // to limit (a negative limit lists all), leaving out the Titles in skipTitles
