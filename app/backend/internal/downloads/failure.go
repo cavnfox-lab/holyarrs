@@ -74,19 +74,52 @@ func (m *Manager) MarkFailed(ctx context.Context, downloadID int64, by domain.Ac
 // for good and Discard removed it.
 const refusedReason = "removed after its import was refused"
 
-// Discard removes a download whose import was refused for good, with its
-// files, only when the remove-failed setting is on. It goes as Remove takes
-// it: the row leaves the list as cleaned, files in or around a Library folder
-// or used by another torrent stay, a read-only Downloader keeps it, and a
-// Downloader that does not answer is asked again on a later sync. A download
-// the Downloader no longer has counts as done. The Release was already turned
-// down and the Slot searched by the importer.
+// Discard lets go of a download whose import was refused for good, only when
+// the remove-failed setting is on; the importer already turned its Release
+// down and searched again. A Usenet job goes at once with its files, as
+// Remove takes it (the row leaves the list as cleaned, and a Downloader that
+// does not answer is asked again later). A torrent is never cut short: it is
+// marked for the seeding cleanup, which removes it with its files under the
+// Downloader's after-import rule, seeding goal and open-pack hold, as it would
+// an imported one. History says what happened to the download.
 func (m *Manager) Discard(ctx context.Context, downloadID int64) error {
-	if !m.settings(ctx).removeFailed {
-		return nil
+	var d domain.Download
+	if err := database.Get(ctx, m.Store.Read(), "downloads", downloadID, &d); err != nil {
+		return err
 	}
-	_, err := m.removeAs(ctx, downloadID, RemoveChoice{DeleteFiles: true}, domain.System, refusedReason)
-	return err
+	var dr domain.Downloader
+	if err := database.Get(ctx, m.Store.Read(), "downloaders", d.DownloaderID, &dr); err != nil {
+		return err
+	}
+	switch {
+	case !m.settings(ctx).removeFailed:
+		m.event(ctx, &d, "download_kept", "Kept in "+dr.Name+": Remove failed downloads is off")
+	case readOnlyFor(dr):
+		m.event(ctx, &d, "download_kept", "Kept in "+dr.Name+": HolyArrs may only read this Downloader")
+	case dr.Protocol == "usenet":
+		_, err := m.removeAs(ctx, downloadID, RemoveChoice{DeleteFiles: true}, domain.System, refusedReason)
+		return err
+	default:
+		return m.seedThenRemove(ctx, dr, d)
+	}
+	return nil
+}
+
+// seedThenRemove marks a torrent refused for good for the seeding cleanup.
+func (m *Manager) seedThenRemove(ctx context.Context, dr domain.Downloader, d domain.Download) error {
+	var marked bool
+	if err := m.Store.Write(ctx, func(tx *sql.Tx) (err error) {
+		marked, err = markRefusedTx(tx, d.ID)
+		return err
+	}); err != nil || !marked {
+		return err
+	}
+	said := "Kept in " + dr.Name + " to finish seeding; it is removed with its files once seeding is done"
+	if dr.AfterImport != "remove" {
+		said = "Kept in " + dr.Name + " to seed: this Downloader keeps downloads after seeding, so remove it by hand when you like"
+	}
+	m.event(ctx, &d, "download_kept", said)
+	return nil
 }
 
 // Remove ends an active download at the user's request. The row and slots change first and the client call comes after, so a client that is down cannot block the user; a retry is queued through removal_pending.
@@ -574,7 +607,9 @@ func (m *Manager) retryRemovals(ctx context.Context) {
 		external       string
 		pending        int64
 	}
-	rows, err := m.Store.Read().QueryContext(ctx, "SELECT id, downloader_id, external_id, removal_pending FROM downloads WHERE removal_pending IS NOT NULL ORDER BY id")
+	// A torrent marked to go after seeding is the seeding cleanup's.
+	rows, err := m.Store.Read().QueryContext(ctx, "SELECT id, downloader_id, external_id, removal_pending FROM downloads WHERE removal_pending IS NOT NULL AND removal_pending != ? ORDER BY id",
+		removalAfterSeeding)
 	if err != nil {
 		return
 	}

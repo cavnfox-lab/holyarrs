@@ -2,6 +2,8 @@ package importer
 
 import (
 	"context"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 	"time"
@@ -14,14 +16,14 @@ import (
 
 // Which refusals let the download go, in the importer's own words: a fake, a
 // file that lied about itself or one no better than the copy in place is
-// final; one that may suit another Version, or whose format could not be
-// read, waits for a person.
+// final; one that may suit another Version, whose format could not be read,
+// or that is merely empty (it may still be moving) waits.
 func TestFinalRefusalReasons(t *testing.T) {
 	rules := mediafiles.GoodEveryday()
 	for why, final := range map[string]bool{
 		lieOf("Dune.Part.Two.2024.720p.WEB.H264-HOLYARRS", "Dune.Part.Two.2024.1080p.WEB.H264-HOLYARRS", false, "", rules, nil): true,
 		lieOf("Dune.Part.Two.2024.720p.HDTV.x264-OTHER", "", true, "Dune.Part.Two.2024.1080p.WEB.H264-HOLYARRS", rules, nil):    true,
-		"the file is empty; likely a fake":                                                            true,
+		emptyFileWhy: false,
 		"the file is 12 MB, too small to be the full video; likely a fake":                            true,
 		"the Release said 4.0 GB but holds 50 MB of video or audio; likely a fake":                    true,
 		"file is lossy (mp3), lower than the lossless copy in place":                                  true,
@@ -145,5 +147,93 @@ func TestShowPackRefusedForGoodNamesItsDownload(t *testing.T) {
 	}
 	if len(gone) != 0 {
 		t.Fatalf("OnDownloadRejected %v for a pack that placed an episode", gone)
+	}
+}
+
+// A pack whose run placed episodes keeps its download even when a later run
+// refuses the rest: those episodes are no longer the later run's, so it alone
+// would look like a whole refusal.
+func TestPackPlacedEarlierIsNotLetGo(t *testing.T) {
+	ctx := context.Background()
+	lie2 := strings.Replace(ep(2), "1080p", "720p", 1)
+	w := showSetup(t, []int{1, 2}, ep(1), lie2)
+	// Run one: E02 is still at 0 bytes (being moved), so only E01 is placed.
+	if err := os.Truncate(filepath.Join(w.dl, packName, lie2), 0); err != nil {
+		t.Fatal(err)
+	}
+	var gone, again []int64
+	im := &Importer{Store: w.s, OnDownloadRejected: func(_ context.Context, id int64) { gone = append(gone, id) },
+		OnRejected: func(_ context.Context, id int64) { again = append(again, id) }}
+	if imp, err := im.Import(ctx, w.dlID, false, domain.System); err != nil || imp.State != "partly_done" {
+		t.Fatalf("run one %v %+v", err, imp)
+	}
+	if sl := w.slot(t, 2); sl.State != mediafiles.SlotNeedsADecision || ptrText(sl.LastReason) != CopyingWhy {
+		t.Fatalf("E02 %s %q, want waiting for its copy", sl.State, ptrText(sl.LastReason))
+	}
+	// Run two: E02 arrived and lies about itself, as an import again finds it.
+	write(t, filepath.Join(w.dl, packName, lie2), 2048)
+	if err := execSQL(w.s, "UPDATE slots SET state = 'importing' WHERE id = ?", w.slots[2]); err != nil {
+		t.Fatal(err)
+	}
+	imp, err := im.Import(ctx, w.dlID, false, domain.System)
+	if err != nil || imp.State != "rejected" {
+		t.Fatalf("run two %v %+v", err, imp)
+	}
+	if len(gone) != 0 {
+		t.Fatalf("a pack with placed episodes was let go: %v", gone)
+	}
+	evs, _, err := w.s.Events(ctx, database.EventFilter{Kinds: []string{"download_kept"}})
+	if err != nil || len(evs) != 1 || !strings.Contains(evs[0].Summary, "some of its files are already in the Library") {
+		t.Fatalf("History %+v %v", evs, err)
+	}
+	if len(again) != 1 || again[0] != w.slots[2] {
+		t.Fatalf("searched again %v", again)
+	}
+}
+
+// A file at 0 bytes that the Downloader lists with a size is still being
+// moved: it waits, and is neither refused nor called a fake.
+func TestEmptyFileStillMovingWaits(t *testing.T) {
+	w, relID, _ := upgradeWorld(t, "Dune.Part.Two.2024.1080p.WEB.H264-HOLYARRS", "Dune.Part.Two.2024.1080p.WEB.H264-HOLYARRS", "")
+	if err := os.Truncate(filepath.Join(w.dl, "Dune.Part.Two.2024.1080p.WEB.H264-HOLYARRS.mkv"), 0); err != nil {
+		t.Fatal(err)
+	}
+	if err := execSQL(w.s, "UPDATE slots SET active_download_id = ? WHERE id = ?", w.dlID, w.slotID); err != nil {
+		t.Fatal(err)
+	}
+	var gone []int64
+	im := &Importer{Store: w.s, OnDownloadRejected: func(_ context.Context, id int64) { gone = append(gone, id) }}
+	if _, err := im.Import(context.Background(), w.dlID, false, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	if sl := slotOf(t, w); sl.State != mediafiles.SlotNeedsADecision || ptrText(sl.LastReason) != CopyingWhy {
+		t.Fatalf("slot %s %q", sl.State, ptrText(sl.LastReason))
+	}
+	if st, _ := releaseState(t, w.s, relID); st == "turned_down" || len(gone) != 0 {
+		t.Fatalf("release %s, let go %v", st, gone)
+	}
+}
+
+// A Release a person chose by hand is refused as before, but its download
+// stays for them to decide.
+func TestHandPickedRefusalKeepsItsDownload(t *testing.T) {
+	w, relID, _ := upgradeWorld(t, "Dune.Part.Two.2024.720p.HDTV.x264-OTHER", "Dune.Part.Two.2024.720p.HDTV.x264-OTHER",
+		"Dune.Part.Two.2024.1080p.WEB.H264-HOLYARRS")
+	ctx := context.Background()
+	slotID := w.slotID
+	if err := w.s.AddEvent(ctx, &domain.Event{Kind: eventChosenByHand, SlotID: &slotID, Summary: "Chosen by hand", Data: map[string]any{"release_id": relID}}); err != nil {
+		t.Fatal(err)
+	}
+	var gone []int64
+	im := &Importer{Store: w.s, OnDownloadRejected: func(_ context.Context, id int64) { gone = append(gone, id) }}
+	if imp, err := im.Import(ctx, w.dlID, false, domain.System); err != nil || imp.State != "rejected" {
+		t.Fatalf("import %+v %v", imp, err)
+	}
+	if len(gone) != 0 {
+		t.Fatalf("a hand-picked Release's download was let go: %v", gone)
+	}
+	evs, _, err := w.s.Events(ctx, database.EventFilter{Kinds: []string{"download_kept"}})
+	if err != nil || len(evs) != 1 || !strings.HasSuffix(evs[0].Summary, "for you to decide: you picked this Release by hand") {
+		t.Fatalf("History %+v %v", evs, err)
 	}
 }

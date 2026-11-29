@@ -166,9 +166,9 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 		im.publish("import", imp)
 		// The download is named here, not read back from the Slot: reject
 		// cleared the Slot's active download in the same write. It goes only
-		// for a final refusal, and not while an archive left unpacked or a
-		// file outside its folder may still hold the real movie.
-		im.afterRefusal(ctx, d.ID, ti.ID, finalRefusal(up.lie) && unpackWhy == "" && len(bad) == 0, []int64{sl.ID}, by)
+		// for a final refusal (keepWhy).
+		keep := im.keepWhy(ctx, d, dr.Name, []string{up.lie}, unpackWhy != "" || len(bad) > 0)
+		im.afterRefusal(ctx, d, ti.ID, "slot:"+strconv.FormatInt(slotID, 10), keep, []int64{sl.ID}, by)
 		return imp, nil
 	}
 	resumable := map[string]time.Time{}
