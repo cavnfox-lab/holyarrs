@@ -398,10 +398,13 @@ func adoptEpisodesTx(ctx context.Context, tx *sql.Tx, titleID, versionID, pickRu
 	for _, af := range files {
 		if len(af.Keys) == 0 {
 			a.Unknown = append(a.Unknown, af.Path+": "+af.Why)
-			if a.SeasonsDiffer {
+			if a.SeasonsDiffer || af.OldList {
 				// Noted in this same write, so no scan links it first.
 				release := strings.TrimSuffix(path.Base(af.Path), path.Ext(af.Path))
 				reason := seasonsDiffer
+				if !a.SeasonsDiffer {
+					reason = oldListUnplaced
+				}
 				f := &mediafiles.File{SlotIDs: []int64{}, VersionID: versionID, RelativePath: af.Path, Size: af.Size, AddedAt: now, Languages: []string{},
 					MediaInfo: map[string]any{}, ReleaseName: &release, Origin: "found", PlacedBy: "none", Role: "main", State: "present", LeftoverReason: &reason}
 				if _, err := database.Insert(tx, "files", f, by); err != nil {
@@ -593,8 +596,9 @@ func (s *Service) recordFoundEpisodes(ctx context.Context, lf mediafiles.Library
 	// episodes are still empty gets linked.
 	// While a show's files wait to be placed because the old app numbers
 	// its seasons differently, none is linked by the numbers in its name;
-	// a file noted for that reason never is.
-	notes, oldNumbers := map[string]int64{}, map[int64]bool{}
+	// a file noted for that reason, or left alone by the old app's list,
+	// never is.
+	notes, oldNumbers := map[string]int64{}, map[int64]string{}
 	waiting := mediafiles.SeasonsDiffer(ctx, db, t.ID) == 1
 	found, err := mediafiles.FoundNotes(ctx, db, v.ID)
 	if err != nil {
@@ -602,7 +606,9 @@ func (s *Service) recordFoundEpisodes(ctx context.Context, lf mediafiles.Library
 	}
 	for _, f := range found {
 		notes[strings.ToLower(f.Path)] = f.ID
-		oldNumbers[f.ID] = f.Reason == seasonsDiffer
+		if f.Reason == seasonsDiffer || f.Reason == oldListUnplaced {
+			oldNumbers[f.ID] = f.Reason
+		}
 	}
 	var unknown []library.AdoptVideo
 	for _, vid := range library.ListVideosN(lf.Path, v.FolderName, maxShowVideos) {
@@ -627,7 +633,7 @@ func (s *Service) recordFoundEpisodes(ctx context.Context, lf mediafiles.Library
 				slotIDs = append(slotIDs, sid)
 			}
 		}
-		differ := waiting || oldNumbers[note]
+		differ := waiting || oldNumbers[note] != ""
 		if differ {
 			slotIDs = []int64{}
 		}
@@ -703,8 +709,11 @@ func (s *Service) recordFoundEpisodes(ctx context.Context, lf mediafiles.Library
 			}
 		}
 		reason := leftoverReason(af, len(slotIDs))
-		if differ {
+		switch {
+		case waiting:
 			reason = seasonsDiffer
+		case differ:
+			reason = oldNumbers[note]
 		}
 		if note != 0 {
 			if err := s.Store.Write(ctx, func(tx *sql.Tx) error { return mediafiles.SetLeftoverReason(ctx, tx, note, reason) }); err != nil {
@@ -730,8 +739,12 @@ func (s *Service) recordFoundEpisodes(ctx context.Context, lf mediafiles.Library
 }
 
 // seasonsDiffer is the leftover reason of a file the old app numbered by
-// other seasons than the show here.
-const seasonsDiffer = "seasons_differ"
+// other seasons than the show here; oldListUnplaced of a file the old
+// app's list has on episodes that are not each exactly one episode here.
+const (
+	seasonsDiffer   = "seasons_differ"
+	oldListUnplaced = "old_list_unplaced"
+)
 
 // leftoverReason is the short key the app translates for why a found file
 // fills no episode; slots is how many of its episodes have a Slot.

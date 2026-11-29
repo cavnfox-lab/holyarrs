@@ -3,7 +3,6 @@ package shows
 import (
 	"cmp"
 	"fmt"
-	"maps"
 	"path"
 	"regexp"
 	"slices"
@@ -11,7 +10,6 @@ import (
 	"strings"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
-	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 )
@@ -27,17 +25,20 @@ import (
 // How a file's episodes were found; AdoptEpisodeFile.Check carries it.
 const (
 	// checkAgree: the episode name in the file name, or with no name its
-	// running number, agrees with the episodes its numbers give.
+	// running number, agrees with the episodes its numbers give (see
+	// nameForm.agrees and episodeIndex.close for how names agree).
 	checkAgree = "agree"
-	// checkNumber: by the numbers alone, as the file name, or the episode,
-	// gives no name to check.
+	// checkNumber: by the numbers alone, as the file name, or on TheTVDB
+	// the episode, gives no name to check.
 	checkNumber = "number"
 	// checkByName: the numbers give another episode, or none, and the
 	// episode name is exactly that of one episode: the name placed the file.
 	checkByName = "by_name"
-	// checkDisagree: the numbers and the episode name do not fit together.
-	// The file is left alone, except on TheTVDB, whose numbers Sonarr named
-	// it by, when its name is no episode's name: the numbers then stand.
+	// checkDisagree: the numbers and the episode name, or the running
+	// number beside them, do not fit together. The file is left alone,
+	// except on TheTVDB, whose numbers Sonarr named it by, when its name, or
+	// its running number, is no episode's: the numbers then stand, unless
+	// more files of that season disagree than agree.
 	checkDisagree = "disagree"
 )
 
@@ -54,12 +55,6 @@ var (
 	// With no name before it (Sonarr leaves an empty name out), it is all
 	// there is.
 	reTitleTags = regexp.MustCompile(`(?i)(?:\s*[\[{]|\s*\([^)]*\b(?:\d{3,4}p|4k|uhd|web|web-?dl|webrip|blu-?ray|bdrip|remux|hdtv|x26[45]|h\.?26[45]|hevc|avc)\b|(?:^|\s+)\d{3,4}p\b|(?:^|\s+)(?:hdtv|webdl|web-dl|webrip|bluray)-\d{3,4}p\b|(?:^|\s+)(?:sdtv|dvd|dvd-r|raw-hd|unknown)(?:\s+(?:proper|real|v\d))*\s*$).*$`)
-	// rePartNumber is the part number Sonarr leaves off the names of a
-	// two-part episode kept in one file: "Pilot (1)", "Pilot Part 1".
-	rePartNumber = regexp.MustCompile(`(?i):?\s?(?:\(\d+\)|\b(?:part|pt\.?)\s?\d+)\s*$`)
-	// rePlaceholder is an episode name that names no episode in letters
-	// and digits: a stand-in a source uses before the real name is known.
-	rePlaceholder = regexp.MustCompile(`^(?:tba|tbd|tbc|tobeannounced|untitled|episode\d*|ep\d+|folge\d+|\d+)$`)
 )
 
 // sonarrParts reads the running number and the episode name from a file
@@ -96,9 +91,6 @@ func sonarrParts(base string) ([]int, string) {
 		rest = rest[:loc[0]]
 	}
 	rest = strings.TrimSpace(strings.TrimRight(strings.TrimSpace(rest), "-"))
-	if rePlaceholder.MatchString(plainTitle(rest)) {
-		rest = ""
-	}
 	return abs, rest
 }
 
@@ -135,94 +127,6 @@ func runningPiece(s string) []int {
 	return out
 }
 
-// plainTitle is a name in letters and digits alone, in lower case.
-func plainTitle(s string) string { return strings.ReplaceAll(releasename.CleanName(s), " ", "") }
-
-// nameForm is an episode name as names are compared: plain, plain with a
-// part number left off, whether it had one, and whether it was cut short
-// with "...".
-type nameForm struct {
-	plain, base string
-	part, cut   bool
-}
-
-func formOf(s string) nameForm {
-	s = strings.TrimSpace(s)
-	var f nameForm
-	if c, ok := strings.CutSuffix(s, "..."); ok {
-		s, f.cut = c, true
-	} else if c, ok := strings.CutSuffix(s, "…"); ok {
-		s, f.cut = c, true
-	}
-	f.plain = plainTitle(s)
-	if rePlaceholder.MatchString(f.plain) {
-		return nameForm{}
-	}
-	f.part = rePartNumber.MatchString(s)
-	f.base = f.plain
-	if f.part {
-		f.base = plainTitle(rePartNumber.ReplaceAllString(s, ""))
-	}
-	return f
-}
-
-// agrees says the name f read from a file is the episode name e. Sonarr
-// leaves the part number off a two-part episode it keeps in one file
-// ("Pilot" for "Pilot (1)"), and a source may name such an episode
-// without one, so one side's part number may be missing; two different
-// part numbers never agree. A name cut short agrees with the start.
-func (f nameForm) agrees(e nameForm) bool {
-	switch {
-	case f.plain == "" || e.plain == "":
-		return false
-	case f.plain == e.plain:
-		return true
-	case f.cut:
-		return len(f.plain) >= 4 && strings.HasPrefix(e.plain, f.plain)
-	case f.part != e.part:
-		return f.base != "" && f.base == e.base
-	}
-	return false
-}
-
-// titleAgrees says the episode name read from a file names the episode
-// called ep.
-func titleAgrees(file, ep string) bool { return formOf(file).agrees(formOf(ep)) }
-
-// fileNames is the episode name a file name gives: whole, and split into
-// one name for each episode of a multi-episode file ("Pilot (1) + Pilot
-// (2)"). One episode may itself be called "Fire + Ice", so the whole name
-// is kept too.
-type fileNames struct {
-	text  string
-	whole nameForm
-	parts []nameForm
-}
-
-func namesOf(t string) fileNames {
-	n := fileNames{text: t, whole: formOf(t)}
-	if n.whole.plain == "" {
-		return fileNames{}
-	}
-	for _, p := range strings.Split(t, " + ") {
-		if f := formOf(p); f.plain != "" {
-			n.parts = append(n.parts, f)
-		}
-	}
-	return n
-}
-
-func (n fileNames) any() bool { return n.whole.plain != "" }
-
-// forCount is the names to set against k episodes: the parts, when there
-// are no more of them than episodes, else the whole name.
-func (n fileNames) forCount(k int) []nameForm {
-	if len(n.parts) > 0 && len(n.parts) <= k {
-		return n.parts
-	}
-	return []nameForm{n.whole}
-}
-
 // episodeIndex is a show's episode list as the file matcher reads it.
 type episodeIndex struct {
 	eps   []metadata.Episode
@@ -233,27 +137,14 @@ type episodeIndex struct {
 	// the ones HolyArrs counts by place (TMDB, TVmaze) are off by one after
 	// any special the old app counted, so they place no file.
 	tvdb, absolute bool
-	// clean is how far TheTVDB's running numbers run 1, 2, 3, ... over the
-	// regular episodes in aired order. Past the first gap they count a
-	// special HolyArrs lists apart, while a fansub file counts broadcasts,
-	// so a running number past it alone places no file.
-	clean int
 }
 
 func newEpisodeIndex(sh metadata.Show) *episodeIndex {
 	x := &episodeIndex{eps: sh.Episodes, refs: make([]mediafiles.EpisodeRef, len(sh.Episodes)), names: make([]nameForm, len(sh.Episodes)), tvdb: sh.Source == "tvdb"}
-	var regular []int
 	for i, e := range sh.Episodes {
 		x.refs[i] = mediafiles.EpisodeRef{ItemID: int64(i + 1), Season: e.Season, Episode: e.Number, Absolute: e.Absolute, AirDay: e.AirDay, AltSeason: e.AltSeason, AltEpisode: e.AltEpisode}
-		x.names[i] = formOf(e.Name)
+		x.names[i] = sourceForm(e.Name)
 		x.absolute = x.absolute || (x.tvdb && e.Season > 0 && e.Absolute > 0)
-		if e.Season > 0 {
-			regular = append(regular, i)
-		}
-	}
-	regular = x.sorted(regular)
-	for x.clean < len(regular) && x.eps[regular[x.clean]].Absolute == x.clean+1 {
-		x.clean++
 	}
 	return x
 }
@@ -271,9 +162,9 @@ type fileMatch struct {
 
 // matchFile finds the episodes of one file, in this order: its season and
 // episode, in the source's numbers and in release-name numbers, keeping
-// the one its episode name agrees with; its running number, only when the
-// source gave running numbers; its air day; its episode name alone. Every
-// episode of a multi-episode file must be found.
+// the one its episode name agrees with; its running number, only with an
+// episode name that agrees or places it; its air day; its episode name
+// alone. Every episode of a multi-episode file must be found.
 func (x *episodeIndex) matchFile(p releasename.Result, base, order string) fileMatch {
 	n := p.Show
 	found, why := mediafiles.MatchEpisodes(p, order, x.refs)
@@ -336,10 +227,18 @@ func (x *episodeIndex) bySeasonEpisode(season int, nums, abs []int, names fileNa
 	return x.specials(m, label)
 }
 
+// byRunningNumber places a file whose only number is a running number,
+// with no season and episode and no air day. A release group counts its
+// own way: a group that starts again each season, a double episode or a
+// recap TheTVDB numbers apart, a special TheTVDB counts in, all shift its
+// numbers off TheTVDB's, and nothing in a bare number shows it. So the
+// number alone never places the file: its episode name must agree with
+// the episode the number gives, or place it by name. In a move, the old
+// app's own list places such files (oldAppWins).
 func (x *episodeIndex) byRunningNumber(nums []int, special bool, names fileNames, why string) fileMatch {
-	label := strconv.Itoa(nums[0])
-	if len(nums) > 1 {
-		label += "-" + strconv.Itoa(nums[len(nums)-1])
+	label := runningLabel(nums)
+	if !names.any() {
+		return fileMatch{why: "running number " + label + " only: numbered by its release group, which can differ from the season layout; link it by hand"}
 	}
 	var sets [][]int
 	if x.absolute {
@@ -349,14 +248,13 @@ func (x *episodeIndex) byRunningNumber(nums []int, special bool, names fileNames
 			sets = [][]int{set}
 		}
 	}
-	past := slices.Max(nums) > x.clean
-	m := x.settle(sets, names, nil, len(nums), !past, "running number says "+label)
+	m := x.settle(sets, names, nil, len(nums), false, "running number says "+label)
 	switch {
 	case len(m.idx) > 0 || m.why != "":
 	case !x.absolute:
 		m.why = "the details source gives no running numbers, so running number " + label + " names no episode; place it by hand"
-	case past:
-		m.why = fmt.Sprintf("TheTVDB's running numbers skip one at or below %s for a special, so a file named only by running number %s may be another episode; place it by hand", label, label)
+	case len(sets) > 0:
+		m.why = fmt.Sprintf("running number %s is %s on TheTVDB, which gives that episode no name to check the file's %q by, and a release group's numbers can differ from the season layout; link it by hand", label, x.refs[sets[0][0]].Label(), names.text)
 	default:
 		m.why = why
 	}
@@ -367,6 +265,8 @@ func (x *episodeIndex) byRunningNumber(nums []int, special bool, names fileNames
 // found by MatchEpisodes. The day places the file; its name only picks
 // among the episodes of that day, and a name that is another episode's,
 // or no episode's, leaves it alone (on TheTVDB the second only counts).
+// A name with no episode name of that day to check it by leaves it alone
+// too, except on TheTVDB, whose air days Sonarr named the file by.
 func (x *episodeIndex) byAirDay(found []mediafiles.EpisodeRef, day string, names fileNames, why string) fileMatch {
 	set := make([]int, 0, len(found))
 	for _, r := range found {
@@ -380,8 +280,13 @@ func (x *episodeIndex) byAirDay(found []mediafiles.EpisodeRef, day string, names
 		}
 		return m
 	}
-	if !names.any() || slices.ContainsFunc(set, func(i int) bool { return x.names[i].plain == "" }) {
+	if !names.any() || x.tvdb && slices.ContainsFunc(set, func(i int) bool { return x.names[i].plain == "" }) {
 		return fileMatch{idx: set, check: checkNumber}
+	}
+	if slices.ContainsFunc(set, func(i int) bool { return x.names[i].plain == "" }) {
+		// Sources may date an episode a day apart; with no name here to
+		// check the file's against, the day alone places nothing.
+		return fileMatch{why: fmt.Sprintf("%s, name says %q, but the details source gives that day's episode no name to check it by; place it by hand", says, names.text)}
 	}
 	if same := slices.DeleteFunc(slices.Clone(set), func(i int) bool { return x.verdict([]int{i}, names) != agrees }); len(same) > 0 {
 		return fileMatch{idx: same, check: checkAgree}
@@ -423,11 +328,11 @@ func (x *episodeIndex) compare(set []int, titles []nameForm) verdict {
 		ok := false
 		switch {
 		case len(titles) == len(set):
-			ok = titles[j].agrees(x.names[i])
+			ok = x.agree(titles[j], i)
 		case len(titles) == 1:
-			ok = titles[0].agrees(x.names[i])
+			ok = x.agree(titles[0], i)
 		default:
-			ok = slices.ContainsFunc(titles, func(t nameForm) bool { return t.agrees(x.names[i]) })
+			ok = slices.ContainsFunc(titles, func(t nameForm) bool { return x.agree(t, i) })
 		}
 		if !ok {
 			return disagrees
@@ -442,8 +347,11 @@ func (x *episodeIndex) compare(set []int, titles []nameForm) verdict {
 // set has names and none agrees, the name and the numbers contradict each
 // other: the episode whose name is exactly the file's takes the file;
 // else it is left alone, except that TheTVDB's numbers stand (counted as
-// a disagreement) when the name is no episode's. With no name to check,
-// the numbers stand when trusted.
+// a disagreement) when the name is no episode's. A running number that is
+// another episode's contradicts the numbers the same way. With no name to
+// check, the numbers stand when trusted; with a name and no episode name
+// here to check it by, only TheTVDB's numbers, which Sonarr named the
+// file by, stand.
 func (x *episodeIndex) settle(sets [][]int, names fileNames, abs []int, k int, trusted bool, says string) fileMatch {
 	vs := make([]verdict, len(sets))
 	for i, s := range sets {
@@ -452,11 +360,17 @@ func (x *episodeIndex) settle(sets [][]int, names fileNames, abs []int, k int, t
 		}
 	}
 	if !names.any() && x.absolute && len(abs) > 0 {
-		for _, s := range sets {
-			if slices.EqualFunc(s, abs, func(i, a int) bool { return x.eps[i].Absolute == a }) {
-				return fileMatch{idx: s, check: checkAgree}
-			}
+		if m, ok := x.byFileAbsolute(sets, abs, trusted, says); ok {
+			return m
 		}
+	}
+	if names.any() && !x.tvdb && slices.Contains(vs, unchecked) {
+		// This source numbers episodes its own way, and gives the episode
+		// no name to check the file's against: only the name may place it.
+		if byName, _ := x.byTitle(names, k); byName != nil {
+			return fileMatch{idx: byName, check: checkByName}
+		}
+		return fileMatch{why: fmt.Sprintf("%s, name says %q, but the details source gives that episode no name to check it by, and numbers episodes its own way; place it by hand", says, names.text)}
 	}
 	if names.any() && !slices.Contains(vs, unchecked) {
 		switch byName, many := x.byTitle(names, k); {
@@ -485,10 +399,51 @@ func (x *episodeIndex) settle(sets [][]int, names fileNames, abs []int, k int, t
 	return fileMatch{}
 }
 
+// byFileAbsolute checks the numbers' episode sets against the running
+// number a nameless file gives beside them ("S01E21 - 022"), on TheTVDB,
+// whose running numbers Sonarr wrote. A set whose running numbers are the
+// file's agrees. When none is, the two contradict each other: if the
+// running number is another episode's, which one is the file's is
+// unknown, so it is left alone; if it is no episode's, TheTVDB's numbers
+// stand, counted as a disagreement. ok is false when no set has running
+// numbers to check (TheTVDB's specials have none here).
+func (x *episodeIndex) byFileAbsolute(sets [][]int, abs []int, trusted bool, says string) (fileMatch, bool) {
+	checked := false
+	for _, s := range sets {
+		if len(s) != len(abs) || slices.ContainsFunc(s, func(i int) bool { return x.eps[i].Absolute == 0 }) {
+			continue
+		}
+		if slices.EqualFunc(s, abs, func(i, a int) bool { return x.eps[i].Absolute == a }) {
+			return fileMatch{idx: s, check: checkAgree}, true
+		}
+		checked = true
+	}
+	switch other := x.every(abs, func(i, a int) bool { return x.eps[i].Season > 0 && x.eps[i].Absolute == a }); {
+	case !checked:
+		return fileMatch{}, false
+	case other != nil:
+		return fileMatch{check: checkDisagree, why: fmt.Sprintf("%s, running number %s says %s; place it by hand", says, runningLabel(abs), x.refs[other[0]].Label())}, true
+	case trusted && len(sets) > 0:
+		return fileMatch{idx: sets[0], check: checkDisagree}, true
+	}
+	return fileMatch{check: checkDisagree, why: fmt.Sprintf("%s, running number %s is no episode's here; place it by hand", says, runningLabel(abs))}, true
+}
+
+// runningLabel is running numbers as a file name gives them: "22",
+// "1-2".
+func runningLabel(nums []int) string {
+	label := strconv.Itoa(nums[0])
+	if len(nums) > 1 {
+		label += "-" + strconv.Itoa(nums[len(nums)-1])
+	}
+	return label
+}
+
 // byTitle finds the episodes a file's episode name places it on when its
-// numbers do not: each name must be exactly one episode's name, with no
-// part number or cut-short name read leniently, and the file must not
-// get more episodes than it holds. many says a name is several episodes'.
+// numbers do not: each name must be exactly one episode's name (a part
+// number may be written another way), with no cut-short name or missing
+// part number read leniently, and the file must not get more episodes
+// than it holds. many says a name is several episodes'.
 func (x *episodeIndex) byTitle(names fileNames, k int) ([]int, bool) {
 	try := func(titles []nameForm) ([]int, bool) {
 		var out []int
@@ -498,7 +453,7 @@ func (x *episodeIndex) byTitle(names fileNames, k int) ([]int, bool) {
 			}
 			var hits []int
 			for i := range x.names {
-				if x.names[i].plain != "" && x.names[i].plain == t.plain {
+				if t.same(x.names[i]) {
 					hits = append(hits, i)
 				}
 			}
@@ -543,77 +498,4 @@ func (x *episodeIndex) specials(m fileMatch, label string) fileMatch {
 		return fileMatch{why: label + " is a special, and specials are numbered differently on each details source: it is linked only when the episode name in the file agrees"}
 	}
 	return m
-}
-
-// claim gives each episode to one file and fills the files in, the
-// biggest file first. Two checks come before. A season where some file's
-// episode name puts it on another episode than its numbers say numbers
-// its episodes otherwise here, so no file of it is placed by its numbers
-// alone. And when a file placed by its name and another file both claim
-// an episode, which is which is unknown: both are left alone. ms are the
-// files' matches, in the same order.
-func (x *episodeIndex) claim(files []library.AdoptEpisodeFile, ms []fileMatch) {
-	shaky := map[int]bool{}
-	for _, m := range ms {
-		if m.numbered && (m.check == checkByName || m.check == checkDisagree && len(m.idx) == 0) {
-			shaky[m.season] = true
-		}
-	}
-	for i, m := range ms {
-		if m.numbered && shaky[m.season] && len(m.idx) > 0 && (m.check == checkNumber || m.check == checkDisagree) {
-			ms[i] = fileMatch{check: m.check, why: fmt.Sprintf("in season %d other files' episode names put them on other episodes than their numbers, so this file's numbers alone place nothing; place it by hand", m.season)}
-			if m.check == checkNumber {
-				ms[i].check = ""
-			}
-		}
-	}
-	claims := map[[2]int][]int{}
-	for i, m := range ms {
-		for _, j := range m.idx {
-			k := [2]int{x.refs[j].Season, x.refs[j].Episode}
-			claims[k] = append(claims[k], i)
-		}
-	}
-	keys := slices.SortedFunc(maps.Keys(claims), func(a, b [2]int) int { return cmp.Or(cmp.Compare(a[0], b[0]), cmp.Compare(a[1], b[1])) })
-	blocked := map[int]string{}
-	for _, k := range keys {
-		by := claims[k]
-		if len(by) < 2 || !slices.ContainsFunc(by, func(i int) bool { return ms[i].check == checkByName }) {
-			continue
-		}
-		for _, i := range by {
-			if _, ok := blocked[i]; !ok {
-				blocked[i] = fmt.Sprintf("S%02dE%02d", k[0], k[1])
-			}
-		}
-	}
-	taken := map[[2]int]bool{}
-	for i, m := range ms {
-		f := &files[i]
-		f.Why = m.why
-		if ep, ok := blocked[i]; ok {
-			f.Why = "more than one file in this folder claims " + ep + ", and one of them only by its episode name; place them by hand"
-			if m.check == checkByName || m.check == checkDisagree {
-				f.Check = checkDisagree
-			}
-			continue
-		}
-		if len(m.idx) == 0 {
-			if m.check == checkDisagree {
-				f.Check = m.check
-			}
-			continue
-		}
-		if slices.ContainsFunc(m.idx, func(j int) bool { return taken[[2]int{x.refs[j].Season, x.refs[j].Episode}] }) {
-			f.Why = "a bigger file in this folder holds the same episode"
-			continue
-		}
-		for _, j := range m.idx {
-			r := x.refs[j]
-			taken[[2]int{r.Season, r.Episode}] = true
-			f.Keys = append(f.Keys, [2]int{r.Season, r.Episode})
-			f.Episodes = append(f.Episodes, r.Label())
-		}
-		f.Check = m.check
-	}
 }
