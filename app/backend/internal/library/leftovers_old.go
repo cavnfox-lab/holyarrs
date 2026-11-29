@@ -14,11 +14,13 @@ import (
 // OldEpisode is one episode as the old app lists it: its numbers there,
 // the day it aired and its name.
 type OldEpisode struct {
-	Season  int    `json:"season"`
-	Number  int    `json:"number"`
-	AirDate string `json:"air_date,omitempty"` // YYYY-MM-DD
-	Title   string `json:"title,omitempty"`
-	TVDB    string `json:"tvdb,omitempty"` // TheTVDB's id of the episode, when the old app gave it
+	Season     int    `json:"season"`
+	Number     int    `json:"number"`
+	Absolute   int    `json:"absolute,omitempty"`     // its running number there, when it has one
+	AirDate    string `json:"air_date,omitempty"`     // YYYY-MM-DD, where it aired
+	AirDateUTC string `json:"air_date_utc,omitempty"` // YYYY-MM-DD, in UTC
+	Title      string `json:"title,omitempty"`
+	TVDB       string `json:"tvdb,omitempty"` // TheTVDB's id of the episode, when the old app gave it
 }
 
 // OldShow is what the old app that kept a show folder knew of it: the

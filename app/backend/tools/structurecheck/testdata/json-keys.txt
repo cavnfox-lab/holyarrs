@@ -121,6 +121,7 @@ airDateUtc
 airTime
 air_date
 air_date_style
+air_date_utc
 air_day
 air_time
 airdate

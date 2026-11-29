@@ -39,11 +39,14 @@ func withShowSource(ctx context.Context, st *database.Store, ch Choices) Choices
 
 // oldListNote says, in the dry run, what Sonarr's own list of each file's
 // episodes changes when a show folder is adopted: the files it places
-// where their names disagree with it, the files it leaves unlinked as
-// their episodes there are not each one episode here, and the files whose
-// episode names disagree with their numbers. It says nothing when skip
-// (no folder, or seasons that differ, whose files wait anyway), in the
-// plan's quick preview, or when the show cannot be looked up now.
+// where their names disagree with it, how it finds its files' episodes
+// here (by TheTVDB id, name, numbers with air day or close name, or air
+// day with close name), the files it leaves unlinked as their episodes
+// there are not each one episode here (and of those, the ones whose
+// signals point at different episodes), and the files whose episode names
+// disagree with their numbers. It says nothing when skip (no folder, or
+// seasons that differ, whose files wait anyway), in the plan's quick
+// preview, or when the show cannot be looked up now.
 func (r *run) oldListNote(t *TitlePlan, lib string, skip bool) string {
 	if skip || t.Kind != "show" || r.preview {
 		return ""
@@ -56,13 +59,26 @@ func (r *run) oldListNote(t *TitlePlan, lib string, skip bool) string {
 	}); err != nil {
 		return ""
 	}
-	placed, unplaced, disagree := shows.OldListChanges(lib, t.Folder, sh, t.EpisodeOrder, t.OldEpisodes)
+	placed, c, disagree := shows.OldListChanges(lib, t.Folder, sh, t.EpisodeOrder, t.OldEpisodes)
 	note := ""
 	if placed > 0 {
 		note += fmt.Sprintf("; Sonarr's own list places %d files where their names disagree with it", placed)
 	}
-	if unplaced > 0 {
-		note += fmt.Sprintf("; %d files stay unlinked, as Sonarr's own list has them on episodes that are not each exactly one episode here", unplaced)
+	var by []string
+	for _, r := range []struct{ key, how string }{{"list_id", "TheTVDB id"}, {"list_name", "name"}, {"list_number_date", "numbers and air day"},
+		{"list_number_name", "numbers and a close name"}, {"list_date_name", "air day and a close name"}} {
+		if n := c.By[r.key]; n > 0 {
+			by = append(by, fmt.Sprintf("%d by %s", n, r.how))
+		}
+	}
+	if len(by) > 0 {
+		note += "; Sonarr's own list finds its files' episodes here: " + strings.Join(by, ", ")
+	}
+	if c.Unplaced > 0 {
+		note += fmt.Sprintf("; %d files stay unlinked, as Sonarr's own list has them on episodes that are not each exactly one episode here", c.Unplaced)
+	}
+	if c.Conflict > 0 {
+		note += fmt.Sprintf(" (%d where its numbers and air day or name point at different episodes)", c.Conflict)
 	}
 	if disagree > 0 {
 		note += fmt.Sprintf("; %d files' episode names disagree with their numbers", disagree)

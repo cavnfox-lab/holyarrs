@@ -134,9 +134,9 @@ func TestOldAppWins(t *testing.T) {
 		{"a stand-in name a day off places nothing", miniseries(), []string{night1, night2},
 			map[string][]oe{night1: {{Season: 1, Number: 1, Title: "Episode 1", AirDate: "2020-01-01"}}, night2: {{Season: 1, Number: 2, Title: "Episode 2", AirDate: "2020-01-02"}}},
 			map[string][]string{night1: nil, night2: nil}, 0, 2},
-		{"a stand-in name on its own day with its numbers places the file", miniseries(), []string{night2},
+		{"a stand-in name on its own day with its numbers, a night from the next, places nothing", miniseries(), []string{night2},
 			map[string][]oe{night2: {{Season: 1, Number: 2, Title: "Episode 2", AirDate: "2020-01-03"}}},
-			map[string][]string{night2: {"S01E02"}}, 1, 0},
+			map[string][]string{night2: nil}, 0, 1},
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {
@@ -145,9 +145,9 @@ func TestOldAppWins(t *testing.T) {
 				vids = append(vids, library.AdoptVideo{Path: "Show/" + p, Size: int64(10-i) << 20})
 			}
 			files := mapEpisodeFiles(vids, c.show, "aired")
-			notes, lost := oldAppWins(files, c.show, c.old)
-			if len(notes) != c.notes || lost != c.lost {
-				t.Errorf("notes %q and %d left alone, want %d and %d", notes, lost, c.notes, c.lost)
+			notes, got := oldAppWins(files, c.show, c.old)
+			if len(notes) != c.notes || got.Unplaced != c.lost {
+				t.Errorf("notes %q and %d left alone, want %d and %d", notes, got.Unplaced, c.notes, c.lost)
 			}
 			for _, f := range files {
 				w := c.want[strings.TrimPrefix(f.Path, "Show/")]
