@@ -50,7 +50,14 @@ func TestOldAppWins(t *testing.T) {
 		night1  = "Show - S01E01 - Episode 1 [HDTV-720p].mkv"
 		night2  = "Show - S01E02 - Episode 2 [HDTV-720p].mkv"
 	)
-	pilotDay := func() metadata.Show { sh := lost(true); sh.Episodes[0].AirDay = "2004-09-22"; return sh }
+	pilotDay := func(apart bool) metadata.Show {
+		sh := lost(true)
+		sh.Episodes[0].AirDay = "2004-09-22"
+		if apart {
+			sh.Episodes[1].AirDay, sh.Episodes[2].AirDay = "2004-09-29", "2004-10-06"
+		}
+		return sh
+	}
 	withIDs := func() metadata.Show {
 		sh := lost(false)
 		for i := range sh.Episodes {
@@ -110,12 +117,21 @@ func TestOldAppWins(t *testing.T) {
 		{"an old episode not found here leaves the file alone, whatever its name gives", labSeasons(), []string{swapTwo},
 			map[string][]oe{swapTwo: {{Season: 3, Number: 3, Title: "Another Name"}}},
 			map[string][]string{swapTwo: nil}, 0, 1},
-		{"two listed files on one episode are both left alone", lost(true), []string{tabula, "Lost.S01E02.720p.HDTV-GRP.mkv"},
+		// Two listed files on one episode: the one more signals agree on
+		// keeps it (name and numbers over a name alone); as many, neither.
+		{"two listed files on one episode: the surer keeps it", lost(true), []string{tabula, "Lost.S01E02.720p.HDTV-GRP.mkv"},
 			map[string][]oe{tabula: {{Season: 1, Number: 3, Title: "Tabula Rasa"}}, "Lost.S01E02.720p.HDTV-GRP.mkv": {{Season: 1, Number: 2, Title: "Tabula Rasa"}}},
-			map[string][]string{tabula: nil, "Lost.S01E02.720p.HDTV-GRP.mkv": nil}, 0, 2},
-		{"a stand-in name and a shared air day place only the episode with those numbers", pilotDay(), []string{pilot1, pilot2},
+			map[string][]string{tabula: nil, "Lost.S01E02.720p.HDTV-GRP.mkv": {"S01E02"}}, 1, 1},
+		{"two listed files on one episode as surely are both left alone", lost(true), []string{tabula, "Lost.S01E04.720p.HDTV-GRP.mkv"},
+			map[string][]oe{tabula: {{Season: 1, Number: 3, Title: "Tabula Rasa"}}, "Lost.S01E04.720p.HDTV-GRP.mkv": {{Season: 1, Number: 4, Title: "Tabula Rasa"}}},
+			map[string][]string{tabula: nil, "Lost.S01E04.720p.HDTV-GRP.mkv": nil}, 0, 2},
+		{"a stand-in name and a shared air day place only the episode with those numbers", pilotDay(true), []string{pilot1, pilot2},
 			map[string][]oe{pilot1: {{Season: 1, Number: 1, Title: "TBA", AirDate: "2004-09-22"}}, pilot2: {{Season: 1, Number: 2, Title: "TBA", AirDate: "2004-09-22"}}},
 			map[string][]string{pilot1: {"S01E01"}, pilot2: nil}, 0, 1},
+		// An episode next to it with no air day may have aired within a day.
+		{"an undated episode beside it leaves its numbers and air day unconfirmed", pilotDay(false), []string{pilot1},
+			map[string][]oe{pilot1: {{Season: 1, Number: 1, Title: "TBA", AirDate: "2004-09-22"}}},
+			map[string][]string{pilot1: nil}, 0, 1},
 		{"TheTVDB episode id settles a renamed episode", withIDs(), []string{"Lost (2004) - S01E04 - Tabula Rasa [Bluray-1080p].mkv"},
 			map[string][]oe{"Lost (2004) - S01E04 - Tabula Rasa [Bluray-1080p].mkv": {{Season: 1, Number: 4, Title: "Walkabout (old name)", TVDB: "304"}}},
 			map[string][]string{"Lost (2004) - S01E04 - Tabula Rasa [Bluray-1080p].mkv": {"S01E04"}}, 1, 0},
@@ -145,7 +161,7 @@ func TestOldAppWins(t *testing.T) {
 				vids = append(vids, library.AdoptVideo{Path: "Show/" + p, Size: int64(10-i) << 20})
 			}
 			files := mapEpisodeFiles(vids, c.show, "aired")
-			notes, got := oldAppWins(files, c.show, c.old, nil)
+			notes, got := oldAppWins(files, c.show, &library.OldShow{Episodes: c.old})
 			if len(notes) != c.notes || got.Unplaced != c.lost {
 				t.Errorf("notes %q and %d left alone, want %d and %d", notes, got.Unplaced, c.notes, c.lost)
 			}

@@ -117,7 +117,7 @@ func TestOldListNumbersAndDates(t *testing.T) {
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {
 			files := mapEpisodeFiles([]library.AdoptVideo{{Path: "Show/" + c.file, Size: 1 << 20}}, c.show, "aired")
-			_, got := oldAppWins(files, c.show, map[string][]oe{c.file: c.old}, nil)
+			_, got := oldAppWins(files, c.show, &library.OldShow{Episodes: map[string][]oe{c.file: c.old}})
 			f := files[0]
 			if !slices.Equal(f.Episodes, c.eps) && (len(f.Episodes) > 0 || len(c.eps) > 0) {
 				t.Errorf("episodes %v (%s), want %v", f.Episodes, f.Why, c.eps)

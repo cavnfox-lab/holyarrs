@@ -143,10 +143,14 @@ type episodeIndex struct {
 	// episode order, as HolyArrs stores it (0 for a special). Only the old
 	// app's list, with a second signal, reads it.
 	place []int
-	// listed is every regular episode the old app lists, and matched the
-	// seasons it lists one for one with the same air days (seasonsMatch),
-	// set for its list.
+	// regular is the regular episodes in season and episode order, and at
+	// each episode's place in it (-1 for a special).
+	regular, at []int
+	// listed is every regular episode the old app lists, titles the names
+	// its files give by the episode they hold, and matched the seasons it
+	// lists one for one (seasonsMatch), set for its list.
 	listed  []library.OldEpisode
+	titles  map[[2]int][]string
 	matched map[int]bool
 }
 
@@ -164,8 +168,12 @@ func newEpisodeIndex(sh metadata.Show) *episodeIndex {
 			regular = append(regular, i)
 		}
 	}
-	for k, i := range x.sorted(regular) {
-		x.place[i] = k + 1
+	x.regular, x.at = x.sorted(regular), make([]int, len(sh.Episodes))
+	for i := range x.at {
+		x.at[i] = -1
+	}
+	for k, i := range x.regular {
+		x.at[i], x.place[i] = k, k+1
 		if given {
 			x.place[i] = x.eps[i].Absolute
 		}

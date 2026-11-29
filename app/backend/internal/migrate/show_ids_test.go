@@ -241,8 +241,14 @@ func TestMoveShowFoundOnlyByOldAppTMDB(t *testing.T) {
 func TestMoveShowTVDBFoundFilesPlaced(t *testing.T) {
 	right := cunk(map[string]string{"tmdb": "211", "tvdb": "414217", "imdb": "tt16867040"})
 	aired := time.Date(2022, 9, 1, 0, 0, 0, 0, time.UTC)
-	right.Episodes = []metadata.Episode{{Season: 1, Number: 1, AirDate: &aired, AirDay: "2022-09-01"}, {Season: 1, Number: 2, AirDate: &aired, AirDay: "2022-09-01"}}
-	l, _ := cunkSetup(t, cunkSonarr, []metadata.Show{cunkOn(), right}, cunkFiles...)
+	right.Episodes = []metadata.Episode{{Season: 1, Number: 1, Name: "Religion", AirDate: &aired, AirDay: "2022-09-01"}, {Season: 1, Number: 2, Name: "Empire", AirDate: &aired, AirDay: "2022-09-01"}}
+	// Sonarr tracks both files, by episode name: a file it does not list
+	// waits in Leftover files.
+	var old []TitleFile
+	for i, n := range []string{"Religion", "Empire"} {
+		old = append(old, TitleFile{Name: filepath.Base(cunkFiles[i]), Quality: "WEBDL-1080p", Episodes: []OldEpisode{{Season: 1, Number: i + 1, Title: n, AirDate: "2022-09-01"}}})
+	}
+	l, _ := cunkSetupOld(t, cunkSonarr, []metadata.Show{cunkOn(), right}, old, cunkFiles...)
 	got := lineOf(t, l.move(t, Choices{}).Report, cunkKey)
 	if got.Result != ResAdopted || got.Attention != "" {
 		t.Fatalf("%+v", got)

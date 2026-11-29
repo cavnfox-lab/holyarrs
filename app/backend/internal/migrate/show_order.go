@@ -58,7 +58,7 @@ func (r *run) oldListNote(t *TitlePlan, lib string, skip bool) string {
 	}); err != nil {
 		return ""
 	}
-	placed, c, disagree := shows.OldListChanges(lib, t.Folder, sh, t.EpisodeOrder, t.OldEpisodes, t.OldSeasons)
+	placed, c, disagree := shows.OldListChanges(lib, t.Folder, sh, t.EpisodeOrder, &library.OldShow{EpisodeOrder: t.EpisodeOrder, Episodes: t.OldEpisodes, Seasons: t.OldSeasons})
 	note := ""
 	if placed > 0 {
 		note += fmt.Sprintf("; Sonarr's own list places %d files where their names disagree with it", placed)

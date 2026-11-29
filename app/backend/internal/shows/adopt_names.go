@@ -176,6 +176,50 @@ func (x *episodeIndex) agree(f nameForm, i int) bool {
 	return true
 }
 
+// confirms says a name from the old app's list confirms episode i for the
+// list's rules: as agree, but a name with no part number confirms no part
+// of an episode in several parts here ("Pilot" is neither "Pilot (1)" nor
+// "Pilot (2)" when both are listed).
+func (x *episodeIndex) confirms(f nameForm, i int) bool {
+	e := x.names[i]
+	if f.part == 0 && e.part > 0 && slices.ContainsFunc(x.names, func(o nameForm) bool { return o.part > 0 && o.part != e.part && o.base == e.base }) {
+		return false
+	}
+	return x.agree(f, i)
+}
+
+// namedBy is the episodes here the name f is: the same, or confirming
+// them (see confirms).
+func (x *episodeIndex) namedBy(f nameForm) []int {
+	var out []int
+	for i := range x.names {
+		if f.plain != "" && (f.same(x.names[i]) || x.confirms(f, i)) {
+			out = append(out, i)
+		}
+	}
+	return out
+}
+
+// agreesHere is confirms without close names: the same name, a part
+// number written another way or left off, or a start no other episode's
+// name has. Moving a file against its numbers needs this much.
+func (x *episodeIndex) agreesHere(f nameForm, i int) bool {
+	return f.agrees(x.names[i]) && x.confirms(f, i)
+}
+
+// standInNumber is the number a stand-in name gives ("Episode 3": 3); -1
+// for a real name, or a stand-in with no number ("TBA").
+func standInNumber(s string) int {
+	p := plainTitle(s)
+	if !rePlaceholder.MatchString(p) {
+		return -1
+	}
+	if n, err := strconv.Atoi(reDigits.FindString(p)); err == nil {
+		return n
+	}
+	return -1
+}
+
 // close says a name read from a file is close to episode i's name, though
 // not the same: two sources may spell one name a little apart ("The
 // Colour of Magic", "The Color of Magic"). It only confirms the episode a
