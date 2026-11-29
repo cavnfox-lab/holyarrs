@@ -412,6 +412,7 @@ func (e *Engine) folders(ctx context.Context) ([]Result, error) {
 	rules, _ := importer.ReadFileRules(ctx, e.Store.Read())
 	floor := int64(rules.MinFreeMB) << 20
 	warn := int64(e.intSetting(ctx, settingLowMB, 1024, 0, 1<<24)) << 20
+	upgradeFloor := sources.UpgradeFloor(ctx, e.Store.Read())
 	free := e.FreeSpace
 	if free == nil {
 		free = importer.FreeSpace
@@ -450,6 +451,15 @@ func (e *Engine) folders(ctx context.Context) ([]Result, error) {
 			d.State, d.Message = Error, fmt.Sprintf("Only %s are free on %s; imports there are refused under %s", mb(n), name, mb(floor))
 		case n < warn:
 			d.State, d.Message = Warning, fmt.Sprintf("Only %s are free on %s", mb(n), name)
+		}
+		// Under the upgrade floor the daily search pauses better copies here.
+		// It is a note, not a problem: the state stays as it is.
+		if n >= 0 && n < upgradeFloor {
+			note := fmt.Sprintf("Searches for better copies are paused: Library disk %s has %s free, the floor is %s", name, Size(n), Size(upgradeFloor))
+			if d.Message != "" {
+				note = d.Message + ". " + note
+			}
+			d.Message = note
 		}
 		if refused && n >= need+floor {
 			e.mu.Lock()

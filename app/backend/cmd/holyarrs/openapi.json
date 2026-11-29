@@ -5183,6 +5183,12 @@
             "description": "The daily and bulk searches cover albums, one search per album (default true).",
             "type": "boolean"
           },
+          "missing_search_retry_days": {
+            "description": "Days the daily search waits before it looks again for something it searched. Something that came out since its last search (an episode aired, a release day passed) is looked for at once. A person's own searches never wait. 0 is off (the default).",
+            "maximum": 365,
+            "minimum": 0,
+            "type": "integer"
+          },
           "missing_search_shows": {
             "description": "The daily and bulk searches cover aired episodes, a season at a time when several are missing (default true).",
             "type": "boolean"
@@ -5222,6 +5228,12 @@
           "try_next_downloader": {
             "description": "When a Downloader cannot take a Release, try the next of the same protocol (default true).",
             "type": "boolean"
+          },
+          "upgrade_search_min_free_mb": {
+            "description": "Free space in MB a Library disk must keep for the daily search to look for better copies of what is on it. Under it, missing copies are still looked for, a person's own searches are not held back, and Health notes the pause on that disk's free-space row. 0 is off (the default).",
+            "maximum": 16777216,
+            "minimum": 0,
+            "type": "integer"
           }
         },
         "type": "object"

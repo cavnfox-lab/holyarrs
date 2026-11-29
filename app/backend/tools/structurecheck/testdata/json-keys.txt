@@ -1175,6 +1175,7 @@ missing
 missing_search_better
 missing_search_count
 missing_search_music
+missing_search_retry_days
 missing_search_shows
 mode
 mode_locked
@@ -2205,6 +2206,7 @@ updated_at
 upgradeAllowed
 upgrade_allowed
 upgrade_min_points
+upgrade_search_min_free_mb
 uploadLength
 uploadSpeed
 upload_payload_rate
