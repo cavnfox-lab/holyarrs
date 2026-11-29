@@ -88,8 +88,10 @@ func TestOldListNumbersAndDates(t *testing.T) {
 			[]string{"S01E04"}, checkListNumberName, 0},
 		{"a running number in a show numbered on across seasons", run, file, []oe{{Season: 2, Number: 1, Absolute: 4, Title: "Fremd", AirDate: dayOf(run, 2, 4)}},
 			[]string{"S02E04"}, checkListNumberDate, 0},
-		{"a running number is no episode number where seasons start at 1 again", w, file, []oe{{Season: 9, Number: 9, Absolute: 3, Title: "Fremd", AirDate: dayOf(w, 1, 3)}},
-			nil, "", 0},
+		{"a running number is no episode number where seasons start at 1 again", w, file, []oe{{Season: 9, Number: 9, Absolute: 2, Title: "Fremd", AirDate: dayOf(w, 2, 2)}},
+			nil, "", 1},
+		{"a running number counted by place, the seasons laid out otherwise", w, file, []oe{{Season: 9, Number: 9, Absolute: 5, Title: "Fremd", AirDate: dayOf(w, 2, 1)}},
+			[]string{"S02E01"}, checkListNumberDate, 0},
 		{"shifted numbers with exact air days", shifted, file, []oe{{Season: 1, Number: 2, Title: "Zweite", AirDate: dayOf(shifted, 1, 3)}},
 			nil, "", 1},
 		{"shifted numbers with air days a day off", nightly, file, []oe{{Season: 1, Number: 2, Title: "Zwei", AirDate: "2021-01-04"}},
@@ -115,7 +117,7 @@ func TestOldListNumbersAndDates(t *testing.T) {
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {
 			files := mapEpisodeFiles([]library.AdoptVideo{{Path: "Show/" + c.file, Size: 1 << 20}}, c.show, "aired")
-			_, got := oldAppWins(files, c.show, map[string][]oe{c.file: c.old})
+			_, got := oldAppWins(files, c.show, map[string][]oe{c.file: c.old}, nil)
 			f := files[0]
 			if !slices.Equal(f.Episodes, c.eps) && (len(f.Episodes) > 0 || len(c.eps) > 0) {
 				t.Errorf("episodes %v (%s), want %v", f.Episodes, f.Why, c.eps)

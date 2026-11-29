@@ -7,6 +7,7 @@ import (
 	"strings"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 )
 
 // Episode names, as the file matcher compares them: a name read from a
@@ -40,12 +41,12 @@ var partWords = []string{"one", "two", "three", "four", "five", "six", "seven", 
 func plainTitle(s string) string { return strings.ReplaceAll(releasename.CleanName(s), " ", "") }
 
 // nameForm is an episode name as names are compared: plain, plain with a
-// part number left off, the part number (0 for none), and whether it was
-// cut short with "...".
+// part number left off, the part number (0 for none), whether it was cut
+// short with "...", and whole: plain with a leading article kept.
 type nameForm struct {
-	plain, base string
-	part        int
-	cut         bool
+	plain, base, whole string
+	part               int
+	cut                bool
 }
 
 // formOf is a name read from a file. It is kept even when it reads like a
@@ -61,6 +62,8 @@ func formOf(s string) nameForm {
 	}
 	f.plain = plainTitle(s)
 	f.base = f.plain
+	// A word put first keeps CleanName from reading a leading article away.
+	f.whole = strings.ReplaceAll(strings.TrimPrefix(releasename.CleanName("x "+s), "x "), " ", "")
 	if m := rePartNumber.FindStringSubmatchIndex(s); m != nil {
 		word := s[max(m[2], m[4]):max(m[3], m[5])]
 		if n := partValue(word); n > 0 {
@@ -132,6 +135,23 @@ func (f nameForm) agrees(e nameForm) bool {
 // number written two ways. Placing a file by its name alone needs this.
 func (f nameForm) same(e nameForm) bool {
 	return f.plain != "" && !f.cut && (f.plain == e.plain || f.part > 0 && f.part == e.part && f.base != "" && f.base == e.base)
+}
+
+// sameAcrossSeasons says a file numbered in season, which its name put on
+// the episodes idx, may go there: an episode in another season, when the
+// show has the file's season, needs a name exactly its own, leading
+// article and part number as written ("Reunion" is not "The Reunion").
+func (x *episodeIndex) sameAcrossSeasons(idx []int, season int, names fileNames, k int) bool {
+	if !slices.ContainsFunc(x.eps, func(e metadata.Episode) bool { return e.Season == season }) {
+		return true
+	}
+	titles := append(slices.Clone(names.forCount(k)), names.whole)
+	for _, j := range idx {
+		if x.eps[j].Season != season && !slices.ContainsFunc(titles, func(t nameForm) bool { return t.whole != "" && t.whole == x.names[j].whole }) {
+			return false
+		}
+	}
+	return true
 }
 
 // titleAgrees says the episode name read from a file names the episode

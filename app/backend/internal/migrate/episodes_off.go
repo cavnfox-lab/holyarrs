@@ -34,3 +34,39 @@ func episodesOffByTitle(rows []map[string]any) map[int64][]sources.EpisodeNumber
 	}
 	return out
 }
+
+// episodeDayRows are the regular episodes of the old app's episode rows
+// (API or backup), with their numbers, air days and names, of the show
+// title (0: each row's seriesid).
+func episodeDayRows(rows []any, title int64) []map[string]any {
+	var out []map[string]any
+	for _, e := range rows {
+		m := mapOf(e)
+		if m == nil || num(m["seasonnumber"]) <= 0 {
+			continue
+		}
+		id := title
+		if id == 0 {
+			id = num(m["seriesid"])
+		}
+		day := str(m["airdate"])
+		if len(day) > 10 {
+			day = day[:10]
+		}
+		out = append(out, map[string]any{"titleid": id, "seasonnumber": m["seasonnumber"], "episodenumber": m["episodenumber"], "absoluteepisodenumber": m["absoluteepisodenumber"],
+			"airdate": day, "airdateutc": utcDay(str(m["airdateutc"])), "title": m["title"]})
+	}
+	return out
+}
+
+// episodeDaysByTitle groups the episode day rows by show.
+func episodeDaysByTitle(rows []map[string]any) map[int64][]OldEpisode {
+	out := map[int64][]OldEpisode{}
+	for _, m := range rows {
+		if id := num(m["titleid"]); id != 0 {
+			out[id] = append(out[id], OldEpisode{Season: int(num(m["seasonnumber"])), Number: int(num(m["episodenumber"])), Absolute: int(num(m["absoluteepisodenumber"])),
+				AirDate: str(m["airdate"]), AirDateUTC: str(m["airdateutc"]), Title: str(m["title"])})
+		}
+	}
+	return out
+}

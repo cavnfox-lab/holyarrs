@@ -632,6 +632,7 @@ func (b *builder) titleList(s *Snapshot) {
 			tp.Preset = "Standard"
 		}
 		tp.Qualities, tp.OldEpisodes = fileFacts(t.Files)
+		tp.OldSeasons = t.EpisodeDays
 		tp.EpisodeOrder = showOrder(str(anyKey(t.Extra, "show_type")))
 		if tp.EpisodeOrder == library.OrderAbsolute && b.showSource != "tvdb" {
 			// Running numbers are TheTVDB's; another source's are counted by place.

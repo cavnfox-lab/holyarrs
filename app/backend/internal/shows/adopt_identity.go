@@ -10,6 +10,7 @@ import (
 	"strings"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 )
@@ -137,14 +138,37 @@ type episodeIndex struct {
 	// the ones HolyArrs counts by place (TMDB, TVmaze) are off by one after
 	// any special the old app counted, so they place no file.
 	tvdb, absolute bool
+	// place is each episode's running number: the source's, or with none
+	// from the source, its place among the regular episodes in season and
+	// episode order, as HolyArrs stores it (0 for a special). Only the old
+	// app's list, with a second signal, reads it.
+	place []int
+	// listed is every regular episode the old app lists, and matched the
+	// seasons it lists one for one with the same air days (seasonsMatch),
+	// set for its list.
+	listed  []library.OldEpisode
+	matched map[int]bool
 }
 
 func newEpisodeIndex(sh metadata.Show) *episodeIndex {
-	x := &episodeIndex{eps: sh.Episodes, refs: make([]mediafiles.EpisodeRef, len(sh.Episodes)), names: make([]nameForm, len(sh.Episodes)), tvdb: sh.Source == "tvdb"}
+	x := &episodeIndex{eps: sh.Episodes, refs: make([]mediafiles.EpisodeRef, len(sh.Episodes)), names: make([]nameForm, len(sh.Episodes)), tvdb: sh.Source == "tvdb",
+		place: make([]int, len(sh.Episodes))}
+	given := false
+	var regular []int
 	for i, e := range sh.Episodes {
 		x.refs[i] = mediafiles.EpisodeRef{ItemID: int64(i + 1), Season: e.Season, Episode: e.Number, Absolute: e.Absolute, AirDay: e.AirDay, AltSeason: e.AltSeason, AltEpisode: e.AltEpisode}
 		x.names[i] = sourceForm(e.Name)
 		x.absolute = x.absolute || (x.tvdb && e.Season > 0 && e.Absolute > 0)
+		if e.Season > 0 {
+			given = given || e.Absolute > 0
+			regular = append(regular, i)
+		}
+	}
+	for k, i := range x.sorted(regular) {
+		x.place[i] = k + 1
+		if given {
+			x.place[i] = x.eps[i].Absolute
+		}
 	}
 	return x
 }
@@ -218,6 +242,9 @@ func (x *episodeIndex) bySeasonEpisode(season int, nums, abs []int, names fileNa
 	}
 	sets = slices.CompactFunc(slices.DeleteFunc(sets, func(s []int) bool { return s == nil }), slices.Equal[[]int])
 	m := x.settle(sets, names, abs, len(nums), true, "number says "+label)
+	if m.check == checkByName && !x.sameAcrossSeasons(m.idx, season, names, len(nums)) {
+		return fileMatch{check: checkDisagree, why: fmt.Sprintf("%s, name says %q, which is the name of an episode in another season only once read loosely (a leading article, a part number); place it by hand", "number says "+label, names.text)}
+	}
 	if len(m.idx) == 0 && m.why == "" {
 		m.why = why
 		if names.any() {

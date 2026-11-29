@@ -310,15 +310,12 @@ func decodeNumbers(b []byte, v any) error {
 }
 
 // keepEpisodeFile and keepEpisode are the slim rows of Sonarr's per-show
-// file and episode lists; an episode is kept when it has a file or is
-// switched off.
+// file and episode lists. Every episode is kept: its air day counts for a
+// season matched one for one even when it has no file.
 func keepEpisodeFile(m map[string]any) map[string]any {
 	return pick(m, []string{"id", "relativepath", "quality", "scenename", "releasegroup"})
 }
 
 func keepEpisode(m map[string]any) map[string]any {
-	if num(m["episodefileid"]) == 0 && (m["monitored"] == nil || boolean(m["monitored"])) {
-		return nil
-	}
 	return pick(m, []string{"episodefileid", "airdate", "airdateutc", "seasonnumber", "episodenumber", "absoluteepisodenumber", "title", "monitored", "tvdbid"})
 }

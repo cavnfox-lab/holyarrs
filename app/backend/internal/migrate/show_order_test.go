@@ -158,7 +158,8 @@ func TestMoveSonarrListEntryNotHereLeavesFileAlone(t *testing.T) {
 	l := sonarrShowLab(t, "tmdb", "standard", []metadata.Show{sh}, old, files...)
 	dry := l.mv.Run(context.Background(), 0, l.plan(t), true, domain.Actor{Kind: "user", ID: 1}, nil)
 	if got := lineOf(t, dry, cunkKey); !strings.Contains(got.Detail, "1 files stay unlinked, as Sonarr's own list has them on episodes that are not each exactly one episode here") ||
-		!strings.Contains(got.Detail, "Sonarr's own list finds its files' episodes here: 1 by name") {
+		!strings.Contains(got.Detail, "Sonarr's own list finds its files' episodes here: 1 by name") ||
+		!strings.Contains(got.Detail, "(1 no air day of its own or close name to confirm its numbers)") {
 		t.Fatalf("dry run %+v", got)
 	}
 	if got := lineOf(t, l.move(t, Choices{}).Report, cunkKey); got.Result != ResAdopted {
@@ -169,6 +170,34 @@ func TestMoveSonarrListEntryNotHereLeavesFileAlone(t *testing.T) {
 	}
 	if n := l.count(t, `SELECT count(*) FROM files f JOIN slots s ON s.file_id = f.id WHERE f.relative_path LIKE ?`, "%"+filepath.Base(files[1])); n != 1 {
 		t.Fatalf("%s holds %d episodes, want Sonarr's S01E02", files[1], n)
+	}
+	// The leftover says what was tried, for placing it by hand.
+	var id int64
+	if err := l.st.Read().QueryRow(`SELECT id FROM titles WHERE kind = 'show'`).Scan(&id); err != nil {
+		t.Fatal(err)
+	}
+	los, err := l.mv.Library.Leftovers(context.Background(), id)
+	if err != nil || len(los) != 1 || los[0].Reason != "old_list_unplaced" || !strings.Contains(los[0].Note, "no episode here has that name") ||
+		!strings.Contains(los[0].Note, "no close name confirms it") {
+		t.Fatalf("leftovers %+v %v", los, err)
+	}
+}
+
+// Sonarr's whole episode list comes over by show, every regular episode
+// with its numbers, air days and name, for seasons matched one for one.
+func TestEpisodeDaysByTitle(t *testing.T) {
+	rows := []any{
+		map[string]any{"seriesid": 1.0, "seasonnumber": 1.0, "episodenumber": 2.0, "absoluteepisodenumber": 2.0, "airdate": "2022-09-21", "airdateutc": "2022-09-21T23:30:00Z", "title": "Faith/Off"},
+		map[string]any{"seriesid": 1.0, "seasonnumber": 0.0, "episodenumber": 1.0, "airdate": "2022-09-01"},
+		map[string]any{"seriesid": 2.0, "seasonnumber": 3.0, "episodenumber": 1.0, "airdate": "2023-01-02 00:00:00", "airdateutc": "2023-01-02 05:00:00Z"},
+	}
+	got := episodeDaysByTitle(episodeDayRows(rows, 0))
+	want := map[int64][]OldEpisode{
+		1: {{Season: 1, Number: 2, Absolute: 2, AirDate: "2022-09-21", AirDateUTC: "2022-09-21", Title: "Faith/Off"}},
+		2: {{Season: 3, Number: 1, AirDate: "2023-01-02", AirDateUTC: "2023-01-02"}},
+	}
+	if len(got) != len(want) || !slices.Equal(got[1], want[1]) || !slices.Equal(got[2], want[2]) {
+		t.Fatalf("%+v", got)
 	}
 }
 

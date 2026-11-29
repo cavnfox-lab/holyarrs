@@ -104,9 +104,9 @@ func TestOldAppWins(t *testing.T) {
 		{"the list places One Piece 1085 on TMDB by its name", onePiece("tmdb"), []string{moon},
 			map[string][]oe{moon: {{Season: 21, Number: 194, Title: "Toward the Moon", TVDB: "9194"}}},
 			map[string][]string{moon: {"S21E195"}}, 1, 0},
-		{"a file the list does not hold gives up the episode", lost(false), []string{tabula, "Lost.S01E03.720p.HDTV-GRP.mkv"},
+		{"a file the list does not hold is left alone", lost(false), []string{tabula, "Lost.S01E03.720p.HDTV-GRP.mkv"},
 			map[string][]oe{"Lost.S01E03.720p.HDTV-GRP.mkv": {{Season: 1, Number: 3, Title: "Tabula Rasa"}}},
-			map[string][]string{tabula: nil, "Lost.S01E03.720p.HDTV-GRP.mkv": {"S01E03"}}, 2, 0},
+			map[string][]string{tabula: nil, "Lost.S01E03.720p.HDTV-GRP.mkv": {"S01E03"}}, 1, 1},
 		{"an old episode not found here leaves the file alone, whatever its name gives", labSeasons(), []string{swapTwo},
 			map[string][]oe{swapTwo: {{Season: 3, Number: 3, Title: "Another Name"}}},
 			map[string][]string{swapTwo: nil}, 0, 1},
@@ -145,7 +145,7 @@ func TestOldAppWins(t *testing.T) {
 				vids = append(vids, library.AdoptVideo{Path: "Show/" + p, Size: int64(10-i) << 20})
 			}
 			files := mapEpisodeFiles(vids, c.show, "aired")
-			notes, got := oldAppWins(files, c.show, c.old)
+			notes, got := oldAppWins(files, c.show, c.old, nil)
 			if len(notes) != c.notes || got.Unplaced != c.lost {
 				t.Errorf("notes %q and %d left alone, want %d and %d", notes, got.Unplaced, c.notes, c.lost)
 			}
