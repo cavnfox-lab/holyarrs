@@ -221,7 +221,13 @@ func downloadTarget(h *Handlers, r *http.Request, who webserver.Caller, id int64
 	if t := idOf(row["title_id"]); t > 0 {
 		on.titleID = &t
 	}
-	return pick(row, "id", "name", "title", "state", "label", "text", "progress", "downloader"), on
+	s := pick(row, "id", "title", "state", "label", "progress", "downloader")
+	for k, v := range downloadRow(row) {
+		if k == "name" || k == "text" {
+			s[k] = v
+		}
+	}
+	return s, on
 }
 
 func toolRetryImport(h *Handlers, r *http.Request, who webserver.Caller, args map[string]any) (any, error) {
@@ -265,7 +271,9 @@ func toolMarkFailed(h *Handlers, r *http.Request, who webserver.Caller, args map
 		code, v := h.call(r, who, webserver.ScopeWrite, http.MethodPost, path, nil)
 		out, err := h.actedOn(r, who, "mark_download_failed", args, "ai_download_marked_failed", "marked failed", on, code, v)
 		if m := asMap(out); m != nil {
-			m["result"] = pick(asMap(v), "id", "state", "label", "text")
+			res := pick(asMap(v), "id", "state", "label")
+			markIn(res, asMap(v), "text")
+			m["result"] = res
 		}
 		return out, err
 	})

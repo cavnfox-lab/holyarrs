@@ -88,6 +88,14 @@ var overrides = map[string]Group{
 	"POST /api/v1/downloaders/{id}/test":             Settings,
 	"POST /api/v1/downloaders/{id}/category":         Settings,
 	"GET /api/v1/downloaders/{id}/categories":        Settings,
+	// The Downloader's own view of a torrent: the admin scope keeps it off
+	// read-only API keys, so it is kept off See too.
+	"GET /api/v1/downloads/{id}/detail": Control,
+	// Mark failed removes the download and its files from the Downloader
+	// when Remove failed downloads is on; an import of a better copy moves
+	// the Library's old file aside, to be removed after the holding days.
+	"POST /api/v1/downloads/{id}/mark-failed": Delete,
+	"POST /api/v1/downloads/{id}/import":      Delete,
 }
 
 // wildOverrides are the override patterns with a {wildcard}, sorted so the

@@ -76,12 +76,16 @@ It acts as the person who connected it, with their permissions, request limit an
 | `approve_ask` | Approves a waiting request, after you agree | Requests is on and the person may approve requests |
 | `turn_down_ask` | Turns down a waiting request, with an optional note, after you agree | Requests is on and the person may approve requests |
 | `search_title` | Searches now for a Library title, one season or one episode, after you agree | Movies, TV shows or Music is on and the person may manage the Library |
-| `retry_import` | Imports a finished download again, after you agree | The person may manage the Library |
+| `retry_import` | Imports a finished download again, after you agree; a better copy replaces the Library's old file | The person may manage the Library |
 | `mark_download_failed` | Marks an active download failed, after you agree | The person may manage the Library |
 
-Only `ask_for_title` and the last five change anything, and each waits for your yes. `ask_for_title` counts as your own request. `mark_download_failed` turns the release down, removes the download and its unfinished files from the Downloader when **Remove failed downloads from the Downloader** is on (it is by default), then searches for another copy; it never touches Library files. An app can't change settings, people or keys, or delete requests, titles or Library files.
+Only `ask_for_title` and the last five change anything, and each asks the app to get your yes first. `ask_for_title` counts as your own request. `mark_download_failed` turns the release down, deletes the download and its unfinished files from the Downloader when **Remove failed downloads from the Downloader** is on (it is by default), then searches for another copy; it never touches Library files. When `retry_import` brings a better copy of a file already in the Library, the old file is moved aside and deleted after the holding days. An app can't change settings, people or keys, or delete requests or titles.
 
-`sources` and `downloaders` never show keys, passwords, cookies or addresses. `logs` lines are masked as in the log view and come marked as data, not instructions.
+:::caution
+A confirm token does not prove that a person agreed. The app is asked to show you the summary and wait for your yes, but HolyArrs can't see whether it did. Only the key's tick boxes and the limit of 5 actions an hour bind an AI app, so tick only the boxes you would let it use without asking.
+:::
+
+`sources` and `downloaders` never show keys, passwords, cookies or addresses. `logs` lines are masked as in the log view, and so are the download log lines `download_detail` shows. Text that people, release names or outside services wrote (request notes, the search's own words, release names, Downloader errors, log lines) comes marked as data, not instructions: inside a field with `"untrusted_content": true`, or for `logs` under `"untrusted_log_output": true`.
 
 ### What each AI key may do
 
@@ -99,7 +103,7 @@ Each AI key also has seven tick boxes, a second limit on top of the tools above.
 
 When an app tries something its key doesn't allow, it gets a message naming the tick box, such as "This key can't Delete."
 
-The read tools need **See library and activity**, except `logs`, which needs **Admin**. `ask_for_title` needs **Add and request**; `approve_ask` and `turn_down_ask` need **Approve requests** (or **Admin**); `search_title`, `retry_import` and `mark_download_failed` need **Control downloads**. An action the key can't do is refused on its first call, before you are asked.
+The read tools need **See library and activity**, with these extras: `asks`, and `ask_detail` for someone else's request, need **Approve requests** (or **Admin**), so a key sees only your own requests by default; `download_detail` needs **Control downloads**; `logs` needs **Admin**. `ask_for_title` needs **Add and request**; `approve_ask` and `turn_down_ask` need **Approve requests** (or **Admin**); `search_title` needs **Control downloads**; `retry_import` and `mark_download_failed` need **Delete**, because they can delete files. An action the key can't do is refused on its first call, before you are asked.
 
 ## If it does not work
 

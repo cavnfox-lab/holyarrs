@@ -131,7 +131,7 @@
       "annotations": {
         "readOnlyHint": true
       },
-      "description": "One request by its ask_id: who asked, its state and, in plain words, why it is waiting (approval, search, download, import or a decision a person must make). Use it when a request looks stuck.",
+      "description": "One request by its ask_id: who asked, its state and, in plain words, why it is waiting (approval, search, download, import or a decision a person must make). Someone else's request needs the Approve requests tick box.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {

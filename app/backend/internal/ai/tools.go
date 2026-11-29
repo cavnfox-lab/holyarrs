@@ -302,8 +302,10 @@ func toolHealth(h *Handlers, r *http.Request, who webserver.Caller, _ map[string
 // returns a token to hand back; on the second it checks the token and
 // says to go ahead.
 func (h *Handlers) confirmStep(who webserver.Caller, tool string, args map[string]any, summary map[string]any) (map[string]any, bool, error) {
-	key := tool + "|" + str(args, "tmdb_id") + "|" + str(args, "kind") + "|" + str(args, "ask_id") + "|" + str(args, "note") +
-		"|" + str(args, "download_id") + "|" + str(args, "title_id") + "|" + str(args, "season") + "|" + str(args, "item_id")
+	// A JSON list keeps the arguments apart: no text in one can pass for another.
+	k, _ := json.Marshal([]string{tool, str(args, "tmdb_id"), str(args, "kind"), str(args, "ask_id"), str(args, "note"),
+		str(args, "download_id"), str(args, "title_id"), str(args, "season"), str(args, "item_id")})
+	key := string(k)
 	now := h.clock()
 	h.mu.Lock()
 	defer h.mu.Unlock()
@@ -317,7 +319,14 @@ func (h *Handlers) confirmStep(who webserver.Caller, tool string, args map[strin
 	}
 	tok := str(args, "confirm_token")
 	if tok == "" {
-		if len(h.tokens) >= tokensMax {
+		// Each key has its own share, so one key cannot fill the table for all.
+		mine := 0
+		for _, t := range h.tokens {
+			if t.key == who.KeyID {
+				mine++
+			}
+		}
+		if len(h.tokens) >= tokensMax || mine >= tokensPerKey {
 			return nil, false, failure{"too many actions are waiting; try again in a few minutes"}
 		}
 		b := make([]byte, 16)
