@@ -353,6 +353,9 @@ type ShowAdoption struct {
 	// against their names.
 	Old       map[string][]library.OldEpisode
 	Overruled []string
+	// OldSeasons is every regular episode the old app lists, with a file
+	// or not, for its seasons that match one for one.
+	OldSeasons []library.OldEpisode
 }
 
 // adoptFileInfo is the media info of one mapped file: the quality step its
@@ -405,8 +408,14 @@ func adoptEpisodesTx(ctx context.Context, tx *sql.Tx, titleID, versionID, pickRu
 				if !a.SeasonsDiffer {
 					reason = oldListUnplaced
 				}
+				// The steps the old app's list tried go with the note, for
+				// placing the file by hand.
+				info := map[string]any{}
+				if af.OldList {
+					info[library.AdoptNoteKey] = af.Why
+				}
 				f := &mediafiles.File{SlotIDs: []int64{}, VersionID: versionID, RelativePath: af.Path, Size: af.Size, AddedAt: now, Languages: []string{},
-					MediaInfo: map[string]any{}, ReleaseName: &release, Origin: "found", PlacedBy: "none", Role: "main", State: "present", LeftoverReason: &reason}
+					MediaInfo: info, ReleaseName: &release, Origin: "found", PlacedBy: "none", Role: "main", State: "present", LeftoverReason: &reason}
 				if _, err := database.Insert(tx, "files", f, by); err != nil {
 					return err
 				}
@@ -495,7 +504,7 @@ func (s *Service) adoptShowOne(ctx context.Context, lf mediafiles.LibraryFolder,
 	a := &ShowAdoption{FolderName: c.Folder, LibraryPath: lf.Path}
 	opt := ShowAddOptions{LibraryFolderID: lf.ID, WhyAdded: "import", Adopt: a, SeasonsDiffer: c.SeasonsDiffer}
 	if c.Old != nil {
-		a.Old, opt.EpisodeOrder = c.Old.Episodes, c.Old.EpisodeOrder
+		a.Old, a.OldSeasons, opt.EpisodeOrder = c.Old.Episodes, c.Old.Seasons, c.Old.EpisodeOrder
 	}
 	id, _, err := s.AddShow(ctx, c.ID, opt, by)
 	if err != nil {

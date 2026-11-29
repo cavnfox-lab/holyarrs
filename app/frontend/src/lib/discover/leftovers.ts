@@ -6,6 +6,8 @@ export type Leftover = {
 	size: number;
 	resolution?: number;
 	reason: string;
+	/** What adopting the file tried, in plain words, when it noted that. */
+	note?: string;
 	dropped_season?: number;
 	guess?: { season: number; episodes: number[] };
 	dismissed: boolean;

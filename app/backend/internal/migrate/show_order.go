@@ -42,9 +42,8 @@ func withShowSource(ctx context.Context, st *database.Store, ch Choices) Choices
 // where their names disagree with it, how it finds its files' episodes
 // here (by TheTVDB id, name, numbers with air day or close name, or air
 // day with close name), the files it leaves unlinked as their episodes
-// there are not each one episode here (and of those, the ones whose
-// signals point at different episodes), and the files whose episode names
-// disagree with their numbers. It says nothing when skip (no folder, or
+// there are not each one episode here (with why, counted), and the files
+// whose episode names disagree with their numbers. It says nothing when skip (no folder, or
 // seasons that differ, whose files wait anyway), in the plan's quick
 // preview, or when the show cannot be looked up now.
 func (r *run) oldListNote(t *TitlePlan, lib string, skip bool) string {
@@ -59,14 +58,14 @@ func (r *run) oldListNote(t *TitlePlan, lib string, skip bool) string {
 	}); err != nil {
 		return ""
 	}
-	placed, c, disagree := shows.OldListChanges(lib, t.Folder, sh, t.EpisodeOrder, t.OldEpisodes)
+	placed, c, disagree := shows.OldListChanges(lib, t.Folder, sh, t.EpisodeOrder, t.OldEpisodes, t.OldSeasons)
 	note := ""
 	if placed > 0 {
 		note += fmt.Sprintf("; Sonarr's own list places %d files where their names disagree with it", placed)
 	}
 	var by []string
-	for _, r := range []struct{ key, how string }{{"list_id", "TheTVDB id"}, {"list_name", "name"}, {"list_number_date", "numbers and air day"},
-		{"list_number_name", "numbers and a close name"}, {"list_date_name", "air day and a close name"}} {
+	for _, r := range []struct{ key, how string }{{"list_id", "TheTVDB id"}, {"list_name", "name"}, {"list_season_match", "season and episode in a season that matches one for one"},
+		{"list_number_date", "numbers and air day"}, {"list_number_name", "numbers and a close name"}, {"list_date_name", "air day and a close name"}} {
 		if n := c.By[r.key]; n > 0 {
 			by = append(by, fmt.Sprintf("%d by %s", n, r.how))
 		}
@@ -76,9 +75,18 @@ func (r *run) oldListNote(t *TitlePlan, lib string, skip bool) string {
 	}
 	if c.Unplaced > 0 {
 		note += fmt.Sprintf("; %d files stay unlinked, as Sonarr's own list has them on episodes that are not each exactly one episode here", c.Unplaced)
-	}
-	if c.Conflict > 0 {
-		note += fmt.Sprintf(" (%d where its numbers and air day or name point at different episodes)", c.Conflict)
+		var why []string
+		for _, r := range []struct{ key, how string }{{"not_listed", "not in Sonarr's list"}, {"shared", "two files on one episode"},
+			{"same_name", "a name several episodes have"}, {"no_numbers", "no episode with its numbers"}, {"conflict", "numbers and air day or name disagree"},
+			{"ambiguous", "several episodes with its numbers and air day"}, {"unconfirmed", "no air day of its own or close name to confirm its numbers"},
+			{"special", "a special with no exact or close name on its air day"}} {
+			if n := c.Reasons[r.key]; n > 0 {
+				why = append(why, fmt.Sprintf("%d %s", n, r.how))
+			}
+		}
+		if len(why) > 0 {
+			note += " (" + strings.Join(why, ", ") + ")"
+		}
 	}
 	if disagree > 0 {
 		note += fmt.Sprintf("; %d files' episode names disagree with their numbers", disagree)

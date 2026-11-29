@@ -258,7 +258,7 @@ func (s *Service) AddShow(ctx context.Context, id string, opt ShowAddOptions, by
 	if opt.Adopt != nil {
 		adoptFiles = mapEpisodeFiles(library.ListVideosN(lf.Path, opt.Adopt.FolderName, maxShowVideos), sh, opt.EpisodeOrder)
 		if !opt.SeasonsDiffer {
-			opt.Adopt.Overruled, _ = oldAppWins(adoptFiles, sh, opt.Adopt.Old)
+			opt.Adopt.Overruled, _ = oldAppWins(adoptFiles, sh, opt.Adopt.Old, opt.Adopt.OldSeasons)
 		}
 		for i := range adoptFiles {
 			if opt.SeasonsDiffer {

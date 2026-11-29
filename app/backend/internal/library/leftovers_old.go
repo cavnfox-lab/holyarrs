@@ -31,6 +31,10 @@ type OldEpisode struct {
 type OldShow struct {
 	EpisodeOrder string
 	Episodes     map[string][]OldEpisode
+	// Seasons is every regular episode the old app lists, with a file or
+	// not: a season it lists one for one with the same air days is
+	// numbered as here.
+	Seasons []OldEpisode
 }
 
 // OldShowPlaced lists, for a show folder adopted with an OldShow, each

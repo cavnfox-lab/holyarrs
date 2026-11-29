@@ -245,7 +245,7 @@ func (r *run) title(it Item) (string, string) {
 				c.ID, c.SeasonsDiffer, other = sid, o != "", o
 			}
 			if t.Kind == "show" { // Sonarr's own list of each file's episodes wins over the names
-				c.Old = &library.OldShow{EpisodeOrder: t.EpisodeOrder, Episodes: t.OldEpisodes}
+				c.Old = &library.OldShow{EpisodeOrder: t.EpisodeOrder, Episodes: t.OldEpisodes, Seasons: t.OldSeasons}
 			}
 			var e error
 			res, e = r.m.Library.Adopt(r.ctx, lfID, []library.AdoptChoice{c}, r.by)

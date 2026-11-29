@@ -623,6 +623,7 @@ episodeIds
 episodeNumber
 episodeRequested
 episode_count
+episode_days
 episode_default_minutes
 episode_group
 episode_group_id
@@ -1350,6 +1351,7 @@ old_episodes
 old_id
 old_path
 old_paths
+old_seasons
 on
 on_delete
 on_disk

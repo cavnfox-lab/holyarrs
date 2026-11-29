@@ -46,7 +46,7 @@ func (r arrReader) fileQualitiesAPI(ctx context.Context, c *apiClient, out *arrR
 		})
 		out.sets["filequalities"] = rows
 	case Sonarr:
-		var rows, off []map[string]any
+		var rows, off, days []map[string]any
 		skipped := 0
 		var ids []int64
 		out.eachTitle(func(m map[string]any) { ids = append(ids, num(m["id"])) })
@@ -69,6 +69,7 @@ func (r arrReader) fileQualitiesAPI(ctx context.Context, c *apiClient, out *arrR
 			}
 			byFile := oldEpisodesByFile(eps)
 			off = append(off, episodesOffRows(eps, id)...)
+			days = append(days, episodeDayRows(eps, id)...)
 			for _, f := range got {
 				rows = append(rows, fileRow(id, f, qualityName(f["quality"], nil), byFile[num(f["id"])]))
 			}
@@ -78,6 +79,7 @@ func (r arrReader) fileQualitiesAPI(ctx context.Context, c *apiClient, out *arrR
 		}
 		out.sets["filequalities"] = rows
 		out.sets["episodesoff"] = off
+		out.sets["episodedays"] = days
 	}
 }
 
@@ -97,6 +99,7 @@ func (r arrReader) fileQualitiesBackup(ctx context.Context, t table, out *arrRow
 			}
 			byFile = oldEpisodesByFile(list)
 			out.sets["episodesoff"] = episodesOffRows(list, 0)
+			out.sets["episodedays"] = episodeDayRows(list, 0)
 		}
 	}
 	if name == "" || !t.exists(ctx, name) {
