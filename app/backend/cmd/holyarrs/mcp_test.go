@@ -243,14 +243,15 @@ func TestMCPToolsFollowPartsAndPerms(t *testing.T) {
 	if has(mem, "health") || !has(mem, "ask_for_title") {
 		t.Fatalf("member tools: %v", mem)
 	}
-	// No AI tool approves or turns down someone's request: that stays a
-	// person's click on the Requests page.
+	// Approving and turning down someone's request are tools for people who
+	// approve, and the key needs the Approve requests box, which new keys
+	// leave off: the default boxes stop it before any confirm token.
 	for _, n := range []string{"approve_ask", "turn_down_ask"} {
-		if has(own, n) {
-			t.Fatalf("owner has %s: %v", n, own)
+		if !has(own, n) || has(mem, n) {
+			t.Fatalf("%s: owner %v, member %v", n, own, mem)
 		}
-		if _, msg := f.tool(f.ownKey, n, `{"ask_id":1}`); !strings.Contains(msg, "no tool called") {
-			t.Fatalf("%s answered: %q", n, msg)
+		if _, msg := f.tool(f.ownKey, n, `{"ask_id":1}`); !strings.Contains(msg, "This key can't Approve requests.") {
+			t.Fatalf("%s with the default boxes: %q", n, msg)
 		}
 	}
 	if err := f.pc.Set(context.Background(), parts.Wishlist, false, domain.System); err != nil {

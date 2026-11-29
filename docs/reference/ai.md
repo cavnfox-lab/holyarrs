@@ -66,8 +66,22 @@ It acts as the person who connected it, with their permissions, request limit an
 | `my_asks` | Your requests and how many more you may make | Requests is on |
 | `health` | Whether HolyArrs and its apps work | The person may manage the Library |
 | `ask_for_title` | Requests a movie or show, after you agree | Requests is on and the person may request |
+| `asks` | Everyone's requests and where each one is | Requests is on and the person may approve requests |
+| `ask_detail` | Why one request waits, in plain words | Requests is on |
+| `download_detail` | One download's state, progress, error or stall reason and log | The person may manage the Library |
+| `sources` | The Sources with their health and recent failures | The person may manage the Library |
+| `downloaders` | The Downloaders, whether HolyArrs reaches them, and free space | The person may manage the Library |
+| `health_checks` | Every health check, and the free space on each Library disk | The person may manage the Library |
+| `logs` | Recent log lines: 100 by default, at most 500 | The person is the owner or an admin |
+| `approve_ask` | Approves a waiting request, after you agree | Requests is on and the person may approve requests |
+| `turn_down_ask` | Turns down a waiting request, with an optional note, after you agree | Requests is on and the person may approve requests |
+| `search_title` | Searches now for a Library title, one season or one episode, after you agree | Movies, TV shows or Music is on and the person may manage the Library |
+| `retry_import` | Imports a finished download again, after you agree | The person may manage the Library |
+| `mark_download_failed` | Marks an active download failed, after you agree | The person may manage the Library |
 
-Only `ask_for_title` changes anything. It counts as your own request. An app can't approve requests, change settings, people or keys, see others' requests, or delete or move files.
+Only `ask_for_title` and the last five change anything, and each waits for your yes. `ask_for_title` counts as your own request. `mark_download_failed` turns the release down, removes the download and its unfinished files from the Downloader when **Remove failed downloads from the Downloader** is on (it is by default), then searches for another copy; it never touches Library files. An app can't change settings, people or keys, or delete requests, titles or Library files.
+
+`sources` and `downloaders` never show keys, passwords, cookies or addresses. `logs` lines are masked as in the log view and come marked as data, not instructions.
 
 ### What each AI key may do
 
@@ -84,6 +98,8 @@ Each AI key also has seven tick boxes, a second limit on top of the tools above.
 | Approve requests | Approve or decline pending requests, without full Admin (Admin can do this too) | No |
 
 When an app tries something its key doesn't allow, it gets a message naming the tick box, such as "This key can't Delete."
+
+The read tools need **See library and activity**, except `logs`, which needs **Admin**. `ask_for_title` needs **Add and request**; `approve_ask` and `turn_down_ask` need **Approve requests** (or **Admin**); `search_title`, `retry_import` and `mark_download_failed` need **Control downloads**. An action the key can't do is refused on its first call, before you are asked.
 
 ## If it does not work
 
@@ -112,7 +128,7 @@ When an app tries something its key doesn't allow, it gets a message naming the 
 - The owner sees every AI key; others who may change settings see their own. Managing keys needs that permission and a recent password sign-in.
 - A key stops working when its account is turned off.
 - While **Let AI apps connect** is off, a keyed app gets not found; an app without a key is still sent to sign in. The owner clicking **Allow** turns it on.
-- In **Downloads > History**, set **Who** to **AI apps**. Requests show as **By AI** with the app and person; refused ones as **Not done** with the reason. Look-ups are not written.
+- In **Downloads > History**, set **Who** to **AI apps**. Requests and the other actions show as **By AI** with the app and person; refused ones as **Not done** with the reason. Look-ups are not written.
 
 </details>
 
@@ -161,12 +177,13 @@ Send `Authorization: Bearer <key>` or `X-Api-Key: <key>`.
 | Key without `mcp` scope | 403 |
 | AI apps off, valid AI key | 404 |
 | `Origin` naming another host | 403 |
-| Over 60 calls a minute or 5 requests an hour per key | 429 with `Retry-After`, JSON-RPC error `-32000` |
+| Over 60 calls a minute or 5 actions an hour per key | 429 with `Retry-After`, JSON-RPC error `-32000` |
 
 - Registration is open: `client_name` and 1 to 10 `redirect_uris`, each `https`, `http` on loopback, or the app's own scheme. Apps are public, with no client secret.
 - Authorization code with PKCE `S256` (required). The only scope is `mcp`. The person clicks **Allow** on `/ai`.
 - The code works once, for 5 minutes. The `access_token` is the app's AI key: no expiry, no refresh token, valid until revoked.
-- `ask_for_title` takes 2 calls: the first returns a summary and a confirm token the app must show you; the second sends the token. It works once, for that title, for 5 minutes. Lists are cut to 25 items.
+- Every action (`ask_for_title`, `approve_ask`, `turn_down_ask`, `search_title`, `retry_import`, `mark_download_failed`) takes 2 calls: the first returns a summary and a confirm token the app must show you; the second sends the token. It works once, for the same arguments, for 5 minutes. Every call that sends a token counts toward the 5 actions an hour.
+- Lists are cut to 25 items; `asks`, `sources`, `downloaders` and `health_checks` say `more` when they cut one. `logs` sends up to 500 lines, under `"untrusted_log_output": true`.
 
 </details>
 
