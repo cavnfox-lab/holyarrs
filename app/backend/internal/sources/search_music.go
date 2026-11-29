@@ -108,6 +108,10 @@ func (s *Searcher) HandleAlbum(ctx context.Context, r *jobs.Run) error {
 		if t.sl == nil || !(t.kept || anyTrack || show) {
 			continue
 		}
+		// missing_only: the daily run found the disk under the upgrade floor.
+		if missingOnly, _ := r.Job.Params["missing_only"].(bool); missingOnly && (t.cur != nil || t.sl.State == mediafiles.SlotBetterWanted) {
+			continue
+		}
 		notOut := t.sl.State == mediafiles.SlotNotOutYet
 		if show || slices.Contains(albumLooking, t.sl.State) || notOut && (hand && !keptOnly || skipGate) {
 			looking = append(looking, t)

@@ -144,6 +144,9 @@ func (s *Searcher) HandleSeason(ctx context.Context, r *jobs.Run) error {
 	// kept_only means a person searched the whole show, so only kept episodes
 	// count. A season or episode searched by hand counts them all.
 	keptOnly, _ := r.Job.Params["kept_only"].(bool)
+	// missing_only means the daily run found the disk under the upgrade
+	// floor, so episodes that have a copy are left out.
+	missingOnly, _ := r.Job.Params["missing_only"].(bool)
 	anyEp := hand && !keptOnly
 	show := false
 	if v, ok := r.Job.Params["choose"].(bool); ok && !v {
@@ -172,6 +175,9 @@ func (s *Searcher) HandleSeason(ctx context.Context, r *jobs.Run) error {
 			continue
 		}
 		ok := show || slices.Contains([]mediafiles.SlotState{mediafiles.SlotWanted, mediafiles.SlotBetterWanted, mediafiles.SlotFailed, mediafiles.SlotRejected, mediafiles.SlotStalled}, e.sl.State)
+		if missingOnly && (e.cur != nil || e.sl.State == mediafiles.SlotBetterWanted) {
+			ok = false
+		}
 		if ok && (e.kept || anyEp || show) {
 			looking = append(looking, e)
 		}

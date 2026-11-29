@@ -114,6 +114,13 @@ type missingFilter struct {
 	States  []string
 	Only    string // movie, show or artist; empty for every kind
 	TitleID int64  // 0 for every Title
+	// The fields below hold the daily run back. Only missingSlots reads them.
+	// NoUpgradeIn are the Library folders whose better-copy Slots are left
+	// out, because their disk has less free space than the floor.
+	NoUpgradeIn []int64
+	// SearchedBefore leaves out Items searched at or after this time, unless
+	// they came out after that search and by Now ("" leaves none out).
+	SearchedBefore, Now string
 }
 
 // from is the FROM and WHERE of the Slots that may be searched; arguments come from args.
@@ -172,25 +179,43 @@ func approvedAskTitles(ctx context.Context, db *sql.DB, f missingFilter, shows, 
 
 // missingSlot is a Slot a missing search will queue a search for.
 type missingSlot struct {
-	id, part, ver int64
-	kind          string
+	id, part, ver, folder int64
+	kind                  string
 }
+
+// outSinceSearchSQL is true when the Item came out after its last search and
+// by the time in each ?: an episode aired, a movie reached a release day or
+// an album its release day.
+const outSinceSearchSQL = `(i.air_date > i.last_searched_at AND i.air_date <= ?)
+	OR (t.kind = 'movie' AND (t.cinema_date > i.last_searched_at AND t.cinema_date <= ? OR t.digital_date > i.last_searched_at AND t.digital_date <= ?
+		OR t.physical_date > i.last_searched_at AND t.physical_date <= ?))
+	OR (i.kind = 'track' AND EXISTS (SELECT 1 FROM parts op WHERE op.id = i.part_id AND op.release_date > i.last_searched_at AND op.release_date <= ?))`
 
 // missingSlots lists the Slots to search, least recently searched first, up
 // to limit (a negative limit lists all), leaving out the Titles in skipTitles
 // (given as id text) because their own search covers them.
 func missingSlots(ctx context.Context, db *sql.DB, f missingFilter, shows, music bool, skipTitles []string, limit int) ([]missingSlot, error) {
-	q := `SELECT s.id, t.kind, COALESCE(i.part_id, 0), s.version_id` + f.from()
+	q := `SELECT s.id, t.kind, COALESCE(i.part_id, 0), s.version_id, v.library_folder_id` + f.from()
+	args := f.args(shows, music)
 	if len(skipTitles) > 0 {
 
 		// Their own search covers them, so the cap goes to the rest.
 		q += ` AND t.id NOT IN (` + strings.Join(skipTitles, ", ") + `)`
 	}
+	if len(f.NoUpgradeIn) > 0 {
+		ids, _ := json.Marshal(f.NoUpgradeIn)
+		q += ` AND NOT (s.state = ? AND v.library_folder_id IN (SELECT value FROM json_each(?)))`
+		args = append(args, string(mediafiles.SlotBetterWanted), string(ids))
+	}
+	if f.SearchedBefore != "" {
+		q += ` AND (i.last_searched_at IS NULL OR i.last_searched_at < ? OR ` + outSinceSearchSQL + `)`
+		args = append(args, f.SearchedBefore, f.Now, f.Now, f.Now, f.Now, f.Now)
+	}
 	q += ` ORDER BY i.last_searched_at IS NOT NULL, i.last_searched_at, s.id`
 	if limit >= 0 {
 		q += " LIMIT " + strconv.Itoa(limit)
 	}
-	rows, err := db.QueryContext(ctx, q, f.args(shows, music)...)
+	rows, err := db.QueryContext(ctx, q, args...)
 	if err != nil {
 		return nil, err
 	}
@@ -198,10 +223,34 @@ func missingSlots(ctx context.Context, db *sql.DB, f missingFilter, shows, music
 	var out []missingSlot
 	for rows.Next() {
 		var s missingSlot
-		if err := rows.Scan(&s.id, &s.kind, &s.part, &s.ver); err != nil {
+		if err := rows.Scan(&s.id, &s.kind, &s.part, &s.ver, &s.folder); err != nil {
 			return nil, err
 		}
 		out = append(out, s)
+	}
+	return out, rows.Err()
+}
+
+// writtenFolder is a Library folder HolyArrs places files in.
+type writtenFolder struct {
+	id   int64
+	path string
+}
+
+// writtenFolders lists the real Library folders that are not look-only.
+func writtenFolders(ctx context.Context, db *sql.DB) ([]writtenFolder, error) {
+	rows, err := db.QueryContext(ctx, "SELECT id, path FROM library_folders WHERE stand_in = 0 AND look_only = 0 ORDER BY id")
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var out []writtenFolder
+	for rows.Next() {
+		var w writtenFolder
+		if err := rows.Scan(&w.id, &w.path); err != nil {
+			return nil, err
+		}
+		out = append(out, w)
 	}
 	return out, rows.Err()
 }

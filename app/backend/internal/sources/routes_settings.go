@@ -17,6 +17,10 @@ type SearchSettings struct {
 	MissingSearchCount  int  `json:"missing_search_count"`  // per daily run; 0 is off, at most 500
 	MissingSearchBetter bool `json:"missing_search_better"` // the daily run also looks for better copies
 	TryNextDownloader   bool `json:"try_next_downloader"`
+	// The daily run skips better copies on a Library disk with less free MB than this; 0 is off.
+	UpgradeSearchMinFreeMB int `json:"upgrade_search_min_free_mb"`
+	// Days the daily run waits before it searches an Item again; 0 is off.
+	MissingSearchRetryDays int `json:"missing_search_retry_days"`
 	// Shows.
 	MissingSearchShows bool   `json:"missing_search_shows"` // the daily and bulk searches cover episodes
 	SeasonPackUpgrade  string `json:"season_pack_upgrade"`  // all: every episode a pack holds must gain; any: one is enough
@@ -56,6 +60,8 @@ func (h *Handlers) readSearchSettings(ctx context.Context) (SearchSettings, erro
 	}
 	st.MissingSearchBetter = Setting(ctx, db, SettingMissingBetter) == "true"
 	st.TryNextDownloader = Setting(ctx, db, "try_next_downloader") != "false"
+	st.UpgradeSearchMinFreeMB = int(UpgradeFloor(ctx, db) >> 20)
+	st.MissingSearchRetryDays = retryDays(ctx, db)
 	st.MissingSearchShows = Setting(ctx, db, SettingMissingShows) != "false"
 	st.SeasonPackUpgrade = "all"
 	if Setting(ctx, db, SettingPackUpgrade) == "any" {
@@ -139,6 +145,14 @@ func (h *Handlers) putSearchSettings(w http.ResponseWriter, r *http.Request) {
 	}
 	if in.MissingSearchCount < 0 || in.MissingSearchCount > 500 {
 		webserver.Fail(w, http.StatusBadRequest, "missing_search_count is 0 (off) to 500")
+		return
+	}
+	if in.UpgradeSearchMinFreeMB < 0 || in.UpgradeSearchMinFreeMB > MaxUpgradeFloorMB {
+		webserver.Fail(w, http.StatusBadRequest, "upgrade_search_min_free_mb is 0 (off) to "+strconv.Itoa(MaxUpgradeFloorMB))
+		return
+	}
+	if in.MissingSearchRetryDays < 0 || in.MissingSearchRetryDays > MaxRetryDays {
+		webserver.Fail(w, http.StatusBadRequest, "missing_search_retry_days is 0 (off) to "+strconv.Itoa(MaxRetryDays))
 		return
 	}
 	err = h.Store.Write(r.Context(), func(tx *sql.Tx) error { return saveSearchSettings(tx, in, actorOf(r), time.Now()) })

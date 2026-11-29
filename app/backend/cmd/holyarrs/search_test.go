@@ -298,6 +298,14 @@ func TestSearchSettings(t *testing.T) {
 	if st.MissingSearchShows || st.SeasonPackUpgrade != "any" || st.SeasonPackPrefer != "always" || !st.MultiSeasonPacks || st.FeedCheckMinutes != 10 || st.MissingSearchCount != 20 {
 		t.Fatalf("show choices %+v", st)
 	}
+	// The upgrade floor and the retry wait are off by default and kept as given.
+	do(t, "PUT", srv.URL+"/api/v1/settings/search", `{"upgrade_search_min_free_mb":-1}`, 400)
+	do(t, "PUT", srv.URL+"/api/v1/settings/search", `{"upgrade_search_min_free_mb":16777217}`, 400)
+	do(t, "PUT", srv.URL+"/api/v1/settings/search", `{"missing_search_retry_days":366}`, 400)
+	_ = json.Unmarshal(do(t, "PUT", srv.URL+"/api/v1/settings/search", `{"upgrade_search_min_free_mb":2097152,"missing_search_retry_days":3}`, 200), &st)
+	if st.UpgradeSearchMinFreeMB != 2097152 || st.MissingSearchRetryDays != 3 || !st.MultiSeasonPacks {
+		t.Fatalf("floor and wait %+v", st)
+	}
 }
 
 // route: GET /api/v1/searches

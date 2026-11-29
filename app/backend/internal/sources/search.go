@@ -43,6 +43,9 @@ type Searcher struct {
 	// SendWait is how long a pick by hand waits for its send, so the page can
 	// say whether the Downloader got it. Zero answers at once.
 	SendWait time.Duration
+	// FreeSpace reads free bytes on a Library disk for the upgrade floor
+	// (nil means importer.FreeSpace; -1 unknown).
+	FreeSpace func(dir string) int64
 
 	mu         sync.Mutex
 	clients    map[int64]*Client
