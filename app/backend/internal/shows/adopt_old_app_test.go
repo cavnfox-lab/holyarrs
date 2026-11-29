@@ -1,6 +1,7 @@
 package shows
 
 import (
+	"fmt"
 	"slices"
 	"strings"
 	"testing"
@@ -8,6 +9,16 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 )
+
+// sameDay is a season released all on one day, which this source opens
+// with a prologue the old app did not list.
+func sameDay() metadata.Show {
+	sh := metadata.Show{Source: "tmdb", Name: "Show", Year: 2023}
+	for i, n := range []string{"Prologue", "Alpha", "Beta", "Gamma"} {
+		sh.Episodes = append(sh.Episodes, metadata.Episode{Season: 1, Number: i + 1, Name: n, AirDay: "2023-03-10"})
+	}
+	return sh
+}
 
 // The old app's list of each file's episodes is checked for every file,
 // and wins where it and the file's name disagree.
@@ -43,9 +54,33 @@ func TestOldAppWins(t *testing.T) {
 			map[string][]string{"Lab Show - S03E03 - Swap Two [HDTV-720p].mkv": {"S03E04"}}, 0},
 		{"two listed files on one episode change nothing", func() metadata.Show { sh := lost(true); sh.Episodes[0].AirDay = "2004-09-22"; return sh }(),
 			[]string{"Lost (2004) - S01E01 - Pilot (1) [Bluray-1080p].mkv", "Lost (2004) - S01E02 - Pilot (2) [Bluray-1080p].mkv"},
-			map[string][]oe{"Lost (2004) - S01E01 - Pilot (1) [Bluray-1080p].mkv": {{Season: 1, Number: 1, Title: "Pilot (1)", AirDate: "2004-09-22"}},
-				"Lost (2004) - S01E02 - Pilot (2) [Bluray-1080p].mkv": {{Season: 1, Number: 2, Title: "Pilot (2)", AirDate: "2004-09-22"}}},
+			map[string][]oe{"Lost (2004) - S01E01 - Pilot (1) [Bluray-1080p].mkv": {{Season: 1, Number: 1, Title: "TBA", AirDate: "2004-09-22"}},
+				"Lost (2004) - S01E02 - Pilot (2) [Bluray-1080p].mkv": {{Season: 1, Number: 2, Title: "TBA", AirDate: "2004-09-22"}}},
 			map[string][]string{"Lost (2004) - S01E01 - Pilot (1) [Bluray-1080p].mkv": {"S01E01"}, "Lost (2004) - S01E02 - Pilot (2) [Bluray-1080p].mkv": nil}, 0},
+		{"TheTVDB episode id settles a renamed episode", func() metadata.Show {
+			sh := lost(false)
+			for i := range sh.Episodes {
+				sh.Episodes[i].ID = fmt.Sprint(301 + i)
+			}
+			return sh
+		}(),
+			[]string{"Lost (2004) - S01E04 - Tabula Rasa [Bluray-1080p].mkv"},
+			map[string][]oe{"Lost (2004) - S01E04 - Tabula Rasa [Bluray-1080p].mkv": {{Season: 1, Number: 4, Title: "Walkabout (old name)", TVDB: "304"}}},
+			map[string][]string{"Lost (2004) - S01E04 - Tabula Rasa [Bluray-1080p].mkv": {"S01E04"}}, 1},
+		// A season that came out on one day, laid out one episode on here:
+		// the old app's names place its files, the shared day alone never.
+		{"same-day season goes by the old app's names", sameDay(),
+			[]string{"Show - S01E01 - Alpha [WEBDL-1080p].mkv", "Show - S01E02 - Beta [WEBDL-1080p].mkv", "Show.S01E03.1080p.WEB-DL-GRP.mkv"},
+			map[string][]oe{"Show - S01E01 - Alpha [WEBDL-1080p].mkv": {{Season: 1, Number: 1, Title: "Alpha", AirDate: "2023-03-10"}},
+				"Show - S01E02 - Beta [WEBDL-1080p].mkv": {{Season: 1, Number: 2, Title: "Beta", AirDate: "2023-03-10"}},
+				"Show.S01E03.1080p.WEB-DL-GRP.mkv":       {{Season: 1, Number: 3, Title: "Gamma", AirDate: "2023-03-10"}}},
+			map[string][]string{"Show - S01E01 - Alpha [WEBDL-1080p].mkv": {"S01E02"}, "Show - S01E02 - Beta [WEBDL-1080p].mkv": {"S01E03"},
+				"Show.S01E03.1080p.WEB-DL-GRP.mkv": {"S01E04"}}, 1},
+		{"same-day season with no names in the old app's list", sameDay(),
+			[]string{"Show - S01E01 - Alpha [WEBDL-1080p].mkv", "Show.S01E03.1080p.WEB-DL-GRP.mkv"},
+			map[string][]oe{"Show - S01E01 - Alpha [WEBDL-1080p].mkv": {{Season: 1, Number: 1, AirDate: "2023-03-10"}},
+				"Show.S01E03.1080p.WEB-DL-GRP.mkv": {{Season: 1, Number: 3, AirDate: "2023-03-10"}}},
+			map[string][]string{"Show - S01E01 - Alpha [WEBDL-1080p].mkv": {"S01E02"}, "Show.S01E03.1080p.WEB-DL-GRP.mkv": nil}, 0},
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {

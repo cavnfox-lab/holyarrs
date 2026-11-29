@@ -85,41 +85,78 @@ func oldAppWins(files []library.AdoptEpisodeFile, sh metadata.Show, old map[stri
 	return notes
 }
 
+// OldListChanges is what adopting a show folder with the old app's list
+// of each file's episodes would do, for a dry run: how many files the list
+// places where their names disagree with it, and how many files' episode
+// names disagree with their numbers.
+func OldListChanges(libPath, folder string, sh metadata.Show, order string, old map[string][]library.OldEpisode) (placed, disagree int) {
+	files := mapEpisodeFiles(library.ListVideosN(libPath, folder, maxShowVideos), sh, order)
+	for _, f := range files {
+		if f.Check == checkByName || f.Check == checkDisagree {
+			disagree++
+		}
+	}
+	return len(oldAppWins(files, sh, old)), disagree
+}
+
 func sortedEpisodeKeys(keys [][2]int) [][2]int {
 	out := slices.Clone(keys)
 	slices.SortFunc(out, func(a, b [2]int) int { return cmp.Or(cmp.Compare(a[0], b[0]), cmp.Compare(a[1], b[1])) })
 	return out
 }
 
-// oldEpisode is the episode here that the old app's episode o is: the
-// only one with its numbers (TheTVDB's, which the old app used: the
-// source's own on TheTVDB, release-name numbers on another source) whose
-// name or air day agrees, or else the only one whose name and air day
-// both agree. On TheTVDB an old episode with neither name nor day goes by
-// its numbers alone. -1 when no single episode is.
+// oldEpisode is the episode here that the old app's episode o is. Both
+// sides' TheTVDB episode id decides when both have one. Else a name the
+// old app gives must be exactly one episode's name here (its numbers, in
+// TheTVDB's numbering, or its air day pick among several of that name);
+// with no name, the air day, when exactly one episode aired that day. -1
+// when nothing settles it: the old app's entry then overrides nothing, as
+// an air day alone says little when a whole season came out at once.
 func (x *episodeIndex) oldEpisode(o library.OldEpisode) int {
+	one := func(ok func(i int) bool, from []int) int {
+		var hits []int
+		for _, i := range from {
+			if ok(i) {
+				hits = append(hits, i)
+			}
+		}
+		if len(hits) == 1 {
+			return hits[0]
+		}
+		return -1
+	}
+	all := make([]int, len(x.eps))
+	for i := range all {
+		all[i] = i
+	}
+	if o.TVDB != "" && x.tvdb {
+		if i := one(func(i int) bool { return x.eps[i].ID == o.TVDB }, all); i >= 0 {
+			return i
+		}
+	}
+	day := func(i int) bool { return o.AirDate != "" && x.eps[i].AirDay == o.AirDate }
 	name := formOf(o.Title)
-	nameOK := func(i int) bool { return name.agrees(x.names[i]) }
-	dayOK := func(i int) bool { return o.AirDate != "" && x.eps[i].AirDay == o.AirDate }
-	bare := name.plain == "" && o.AirDate == ""
-	var byNumber, byBoth []int
-	for i := range x.refs {
+	if name.plain == "" {
+		return one(day, all)
+	}
+	var same []int
+	for i := range x.names {
+		if x.names[i].plain == name.plain {
+			same = append(same, i)
+		}
+	}
+	if len(same) == 1 {
+		return same[0]
+	}
+	numbers := func(i int) bool {
 		s, e := x.refs[i].Named()
 		if x.tvdb {
 			s, e = x.refs[i].Season, x.refs[i].Episode
 		}
-		if s == o.Season && e == o.Number && (nameOK(i) || dayOK(i) || (bare && x.tvdb)) {
-			byNumber = append(byNumber, i)
-		}
-		if nameOK(i) && dayOK(i) {
-			byBoth = append(byBoth, i)
-		}
+		return s == o.Season && e == o.Number
 	}
-	switch {
-	case len(byNumber) == 1:
-		return byNumber[0]
-	case len(byBoth) == 1:
-		return byBoth[0]
+	if i := one(numbers, same); i >= 0 {
+		return i
 	}
-	return -1
+	return one(day, same)
 }

@@ -85,6 +85,9 @@ type Choices struct {
 	// Names says what happens to the names of files already there and
 	// later imports: NamesKeep ("" too) or NamesRename.
 	Names string `json:"names,omitempty"`
+	// showSource is this server's show details source, which LoadPlan
+	// reads: Sonarr's anime type means absolute order only on TheTVDB.
+	showSource string
 }
 
 // Names choices: keep the files' names as they are (rename on import off),

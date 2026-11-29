@@ -174,8 +174,13 @@ func TestMoveBringsSonarrReleases(t *testing.T) {
 	aired := time.Date(2022, 9, 1, 0, 0, 0, 0, time.UTC)
 	sh := cunk(cunkSonarr)
 	sh.Seasons = []metadata.Season{{Number: 1}, {Number: 2}}
-	for _, e := range [][2]int{{1, 1}, {1, 3}, {2, 2}} {
-		sh.Episodes = append(sh.Episodes, metadata.Episode{Season: e[0], Number: e[1], Name: "Part", AirDate: &aired})
+	// The episodes carry the names in the files: a name that is no
+	// episode's would leave the file alone on TMDB.
+	for _, e := range []struct {
+		s, n int
+		name string
+	}{{1, 1, "Pilot"}, {1, 3, "Third"}, {2, 2, "Part"}} {
+		sh.Episodes = append(sh.Episodes, metadata.Episode{Season: e.s, Number: e.n, Name: e.name, AirDate: &aired})
 	}
 	old := []TitleFile{
 		{Name: renamedFile, Quality: "WEBDL-1080p", SceneName: renamedFrom, Group: "NTb"},

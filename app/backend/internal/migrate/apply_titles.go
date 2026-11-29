@@ -212,7 +212,7 @@ func (r *run) title(it Item) (string, string) {
 		if fk != nil {
 			d += r.fourKDryWords(fk)
 		}
-		return res, d
+		return res, d + r.oldListNote(t, lib, other != "" || noFiles || fallback != "")
 	}
 	var res []library.AdoptResult
 	var err error

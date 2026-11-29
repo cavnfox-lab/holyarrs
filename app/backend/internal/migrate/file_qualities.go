@@ -208,7 +208,11 @@ func oldEpisodesByFile(rows []any) map[int64][]OldEpisode {
 		if len(day) > 10 {
 			day = day[:10]
 		}
-		out[num(m["episodefileid"])] = append(out[num(m["episodefileid"])], OldEpisode{Season: int(num(m["seasonnumber"])), Number: int(num(m["episodenumber"])), AirDate: day, Title: str(m["title"])})
+		e := OldEpisode{Season: int(num(m["seasonnumber"])), Number: int(num(m["episodenumber"])), AirDate: day, Title: str(m["title"])}
+		if id := num(m["tvdbid"]); id > 0 {
+			e.TVDB = strconv.FormatInt(id, 10)
+		}
+		out[num(m["episodefileid"])] = append(out[num(m["episodefileid"])], e)
 	}
 	return out
 }

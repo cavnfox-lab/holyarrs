@@ -49,6 +49,8 @@ type builder struct {
 	label string
 	paths []pathRow // usable path rewrites from every app, placed by pathMaps
 	srcs  []srcSeen // Sources planned, to find the same one from another app
+	// showSource is this server's show details source (Choices.showSource).
+	showSource string
 }
 
 // waitFrom is one app's untagged default wait rule as Pick rules waits.
@@ -166,7 +168,7 @@ func BuildPlan(in []Input, ch Choices) *Plan {
 	p := &Plan{covered: map[string]bool{}, Snapshots: []int64{}, Apps: []string{}, NotMoved: []NotMoved{}, NeedsInput: []string{}, Paths: []string{}}
 	b := &builder{p: p, rules: ch.PathRules, skip: map[string]bool{}, items: map[string]*Group{}, keys: map[string]bool{},
 		presets: map[string]string{}, imported: map[string]bool{}, noFormats: ch.NoFormats, rename: ch.Names == NamesRename, titles: map[string]string{}, planned: map[string]bool{}, personRefs: map[string]string{}, choices: ch.People,
-		waits: map[string][]waitFrom{}, listNames: map[string]bool{}, fourK: map[string]bool{}, titleSrc: map[string]titleCopy{}, unplaced: map[string]unplacedCopy{}}
+		waits: map[string][]waitFrom{}, listNames: map[string]bool{}, fourK: map[string]bool{}, titleSrc: map[string]titleCopy{}, unplaced: map[string]unplacedCopy{}, showSource: ch.showSource}
 	for _, s := range ch.Skip {
 		b.skip[s] = true
 	}

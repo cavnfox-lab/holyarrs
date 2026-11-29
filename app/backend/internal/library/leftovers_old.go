@@ -18,6 +18,7 @@ type OldEpisode struct {
 	Number  int    `json:"number"`
 	AirDate string `json:"air_date,omitempty"` // YYYY-MM-DD
 	Title   string `json:"title,omitempty"`
+	TVDB    string `json:"tvdb,omitempty"` // TheTVDB's id of the episode, when the old app gave it
 }
 
 // OldShow is what the old app that kept a show folder knew of it: the
