@@ -787,11 +787,9 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 	if imp.State == "done" && !dryRun && im.OnImported != nil {
 		im.OnImported(ctx, d.ID)
 	}
-	if im.OnRejected != nil {
-		for _, id := range lookAgain {
-			im.OnRejected(ctx, id)
-		}
-	}
+	// The download goes only when nothing of it was placed or waits, and no
+	// archive left unpacked or file outside its folder may hold what is missing.
+	im.afterRefusal(ctx, d.ID, ti.ID, imp.State == "rejected" && len(waiting) == 0 && len(bad) == 0 && showRefusalFinal(slots), lookAgain, by)
 	if gone && im.OnFilesGone != nil {
 		im.OnFilesGone(ctx, ti.ID)
 	}

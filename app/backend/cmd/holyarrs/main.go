@@ -3,7 +3,6 @@ package main
 
 import (
 	"context"
-	"database/sql"
 	"errors"
 	"fmt"
 
@@ -342,14 +341,15 @@ func serve(ctx context.Context, c config, o runOpts) error {
 		enqueue(ctx, downloads.KindGrab, domain.Subject{Type: "slot", ID: slotID}, map[string]any{"release_id": releaseID}, downloads.GrabKey(slotID, releaseID))
 	}}
 	// A rejected Import turned its Release down: remove the Download from
-	// its Downloader and search that Slot again.
-	im.OnRejected = func(ctx context.Context, slotID int64) {
-		var dlID sql.NullInt64
-		if s.Read().QueryRowContext(ctx, "SELECT active_download_id FROM slots WHERE id = ?", slotID).Scan(&dlID) == nil && dlID.Valid {
-			if err := dm.Discard(ctx, dlID.Int64); err != nil {
-				log.Printf("remove rejected download %d: %v", dlID.Int64, err)
-			}
+	// its Downloader (when failed downloads are removed) and search that
+	// Slot again. The Download comes from the importer, since the Slot no
+	// longer names it by the time the rejection is reported.
+	im.OnDownloadRejected = func(ctx context.Context, downloadID int64) {
+		if err := dm.Discard(ctx, downloadID); err != nil {
+			log.Printf("remove rejected download %d: %v", downloadID, err)
 		}
+	}
+	im.OnRejected = func(ctx context.Context, slotID int64) {
 		enqueue(ctx, jobs.KindSearchSlot, domain.Subject{Type: "slot", ID: slotID}, nil, fmt.Sprintf("search_slot:%d", slotID))
 	}
 	// A finished Import: clear a Usenet download out of its Downloader, and

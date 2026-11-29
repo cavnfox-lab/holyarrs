@@ -246,7 +246,7 @@ HolyArrs treats these like **Mark failed**:
 - The Downloader gives up (missing parts, failed repair). Its reason is shown.
 - The download holds programs such as `.exe`, `.bat`, `.scr` or `.lnk`, including `movie.mkv.exe`.
 - The download looks fake: a password note, only archives with no video or audio, or a web shortcut with no media beside it. Torrent file lists are read as soon as they arrive, so a fake fails before it downloads.
-- The files do not match the Release name. The import is refused and the download removed.
+- The import refuses the files for good: they look fake, do not match the Release name, or are no better than the copy in place. A file that may suit another Version, or that waits for you or for more files, keeps its download. After three refused downloads in a day for the same movie, episode or track, HolyArrs stops searching again on its own until you search.
 - No progress for the give-up time. Waiting its turn, paused in the Downloader, and repairing or unpacking at 100% do not count.
 - The download was removed outside HolyArrs. It is replaced with the next Release.
 

@@ -70,29 +70,23 @@ func (m *Manager) MarkFailed(ctx context.Context, downloadID int64, by domain.Ac
 	return nil
 }
 
-// Discard removes a rejected download and its files from the client, only when the remove-failed setting is on. A download the client no longer has counts as done.
+// refusedReason is the reason a download gets when its import was refused
+// for good and Discard removed it.
+const refusedReason = "removed after its import was refused"
+
+// Discard removes a download whose import was refused for good, with its
+// files, only when the remove-failed setting is on. It goes as Remove takes
+// it: the row leaves the list as cleaned, files in or around a Library folder
+// or used by another torrent stay, a read-only Downloader keeps it, and a
+// Downloader that does not answer is asked again on a later sync. A download
+// the Downloader no longer has counts as done. The Release was already turned
+// down and the Slot searched by the importer.
 func (m *Manager) Discard(ctx context.Context, downloadID int64) error {
 	if !m.settings(ctx).removeFailed {
 		return nil
 	}
-	var d domain.Download
-	if err := database.Get(ctx, m.Store.Read(), "downloads", downloadID, &d); err != nil {
-		return err
-	}
-	var dr domain.Downloader
-	if err := database.Get(ctx, m.Store.Read(), "downloaders", d.DownloaderID, &dr); err != nil {
-		return err
-	}
-	e, err := m.engine(ctx, dr)
-	if err != nil {
-		return err
-	}
-	if err := e.Remove(ctx, d.ExternalID, true); err != nil && !errors.Is(err, ErrNotFound) {
-		m.event(ctx, &d, "download_not_removed", fmt.Sprintf("Could not remove the rejected download from %s: %v", dr.Name, firstLine(err.Error())))
-		return err
-	}
-	m.event(ctx, &d, "download_removed", "Removed the rejected download from "+dr.Name)
-	return nil
+	_, err := m.removeAs(ctx, downloadID, RemoveChoice{DeleteFiles: true}, domain.System, refusedReason)
+	return err
 }
 
 // Remove ends an active download at the user's request. The row and slots change first and the client call comes after, so a client that is down cannot block the user; a retry is queued through removal_pending.
@@ -104,6 +98,15 @@ func (m *Manager) Remove(ctx context.Context, downloadID int64, c RemoveChoice, 
 
 // RemoveSaid is Remove that also returns the Downloader's refusal in words, or "".
 func (m *Manager) RemoveSaid(ctx context.Context, downloadID int64, c RemoveChoice, by domain.Actor, who string) (string, error) {
+	reason := "removed"
+	if who != "" {
+		reason += " by " + who
+	}
+	return m.removeAs(ctx, downloadID, c, by, reason)
+}
+
+// removeAs is RemoveSaid with the reason the row and History get.
+func (m *Manager) removeAs(ctx context.Context, downloadID int64, c RemoveChoice, by domain.Actor, reason string) (string, error) {
 	var d domain.Download
 	if err := database.Get(ctx, m.Store.Read(), "downloads", downloadID, &d); err != nil {
 		return "", err
@@ -130,10 +133,6 @@ func (m *Manager) RemoveSaid(ctx context.Context, downloadID int64, c RemoveChoi
 				c.DeleteFiles = false
 			}
 		}
-	}
-	reason := "removed"
-	if who != "" {
-		reason += " by " + who
 	}
 	next := d
 	next.State, next.StateReason, next.Speed, next.UpSpeed, next.Seeds, next.Peers, next.ETA = "cleaned", &reason, 0, 0, 0, 0, nil
