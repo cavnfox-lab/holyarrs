@@ -10,21 +10,54 @@ import (
 )
 
 // seedCandidates lists the finished torrents HolyArrs grabbed, on Downloaders
-// set to remove after seeding. Whether their import is done is asked of
-// mediafiles.ImportSettled.
-func seedCandidates(ctx context.Context, db *sql.DB) ([]domain.Download, error) {
-	return database.Select[domain.Download](ctx, db, "downloads", `id IN (
+// set to remove after seeding, and which of them were refused for good
+// (removalAfterSeeding; such a row may also be in the older "seeding" state).
+// Whether their import is done is asked of mediafiles.ImportSettled, or
+// ImportRefusedSettled for the refused ones.
+func seedCandidates(ctx context.Context, db *sql.DB) ([]domain.Download, map[int64]bool, error) {
+	list, err := database.Select[domain.Download](ctx, db, "downloads", `id IN (
 		SELECT d.id FROM downloads d JOIN downloaders r ON r.id = d.downloader_id
-		WHERE d.state = 'finished' AND d.release_id IS NOT NULL AND d.removal_pending IS NULL
+		WHERE (d.state = 'finished' AND d.removal_pending IS NULL OR d.state IN ('finished', 'seeding') AND d.removal_pending = ?) AND d.release_id IS NOT NULL
 		  AND r.protocol = 'torrent' AND r.after_import = 'remove' AND r.removed = 0 AND r.state != 'disabled'
-	) ORDER BY downloader_id, id`)
+	) ORDER BY downloader_id, id`, removalAfterSeeding)
+	if err != nil || len(list) == 0 {
+		return list, nil, err
+	}
+	refused := map[int64]bool{}
+	rows, err := db.QueryContext(ctx, "SELECT id FROM downloads WHERE state IN ('finished', 'seeding') AND removal_pending = ?", removalAfterSeeding)
+	if err != nil {
+		return nil, nil, err
+	}
+	defer rows.Close()
+	for rows.Next() {
+		var id int64
+		if err := rows.Scan(&id); err != nil {
+			return nil, nil, err
+		}
+		refused[id] = true
+	}
+	return list, refused, rows.Err()
+}
+
+// markRefusedTx marks a finished torrent whose import was refused for good
+// for the seeding cleanup; the older "seeding" state is finished too. It
+// reports false when the row is no longer finished or a removal is already
+// under way.
+func markRefusedTx(tx *sql.Tx, id int64) (bool, error) {
+	res, err := tx.Exec("UPDATE downloads SET removal_pending = ? WHERE id = ? AND state IN ('finished', 'seeding') AND removal_pending IS NULL", removalAfterSeeding, id)
+	if err != nil {
+		return false, err
+	}
+	n, err := res.RowsAffected()
+	return n == 1, err
 }
 
 // markSeeded ends a finished download as cleaned, with the client removal
 // queued in removal_pending, so a client that is down is asked again on a
-// later sync. It reports false when the row is no longer finished.
+// later sync. It reports false when the row is no longer finished. A row
+// refused for good may be in the older "seeding" state.
 func markSeeded(tx *sql.Tx, next *domain.Download, deleteFiles bool) (bool, error) {
-	if err := database.UpdateWhere(tx, "downloads", next, domain.System, "state = 'finished'"); err != nil {
+	if err := database.UpdateWhere(tx, "downloads", next, domain.System, "state = 'finished' OR state = 'seeding' AND removal_pending = ?", removalAfterSeeding); err != nil {
 		if errors.Is(err, database.ErrNotFound) {
 			return false, nil
 		}

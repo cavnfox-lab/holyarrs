@@ -70,11 +70,19 @@ func (m *Manager) MarkFailed(ctx context.Context, downloadID int64, by domain.Ac
 	return nil
 }
 
-// Discard removes a rejected download and its files from the client, only when the remove-failed setting is on. A download the client no longer has counts as done.
+// refusedReason is the reason a download gets when its import was refused
+// for good and Discard removed it.
+const refusedReason = "removed after its import was refused"
+
+// Discard lets go of a download whose import was refused for good, only when
+// the remove-failed setting is on; the importer already turned its Release
+// down and searched again. A Usenet job goes at once with its files, as
+// Remove takes it (the row leaves the list as cleaned, and a Downloader that
+// does not answer is asked again later). A torrent is never cut short: it is
+// marked for the seeding cleanup, which removes it with its files under the
+// Downloader's after-import rule, seeding goal and open-pack hold, as it would
+// an imported one. History says what happened to the download.
 func (m *Manager) Discard(ctx context.Context, downloadID int64) error {
-	if !m.settings(ctx).removeFailed {
-		return nil
-	}
 	var d domain.Download
 	if err := database.Get(ctx, m.Store.Read(), "downloads", downloadID, &d); err != nil {
 		return err
@@ -83,15 +91,40 @@ func (m *Manager) Discard(ctx context.Context, downloadID int64) error {
 	if err := database.Get(ctx, m.Store.Read(), "downloaders", d.DownloaderID, &dr); err != nil {
 		return err
 	}
-	e, err := m.engine(ctx, dr)
-	if err != nil {
+	// The importer never asks for one that placed files; this holds whoever asks.
+	placed, err := mediafiles.ImportPlacedAny(ctx, m.Store.Read(), d.ID)
+	switch {
+	case !m.settings(ctx).removeFailed:
+		m.event(ctx, &d, "download_kept", "Kept in "+dr.Name+": Remove failed downloads is off")
+	case err != nil:
+		return err
+	case placed:
+		m.event(ctx, &d, "download_kept", "Kept in "+dr.Name+": some of its files are already in the Library")
+	case readOnlyFor(dr):
+		m.event(ctx, &d, "download_kept", "Kept in "+dr.Name+": HolyArrs may only read this Downloader")
+	case dr.Protocol == "usenet":
+		_, err := m.removeAs(ctx, downloadID, RemoveChoice{DeleteFiles: true}, domain.System, refusedReason)
+		return err
+	default:
+		return m.seedThenRemove(ctx, dr, d)
+	}
+	return nil
+}
+
+// seedThenRemove marks a torrent refused for good for the seeding cleanup.
+func (m *Manager) seedThenRemove(ctx context.Context, dr domain.Downloader, d domain.Download) error {
+	var marked bool
+	if err := m.Store.Write(ctx, func(tx *sql.Tx) (err error) {
+		marked, err = markRefusedTx(tx, d.ID)
+		return err
+	}); err != nil || !marked {
 		return err
 	}
-	if err := e.Remove(ctx, d.ExternalID, true); err != nil && !errors.Is(err, ErrNotFound) {
-		m.event(ctx, &d, "download_not_removed", fmt.Sprintf("Could not remove the rejected download from %s: %v", dr.Name, firstLine(err.Error())))
-		return err
+	said := "Kept in " + dr.Name + " to finish seeding; it is removed with its files once seeding is done"
+	if dr.AfterImport != "remove" {
+		said = "Kept in " + dr.Name + " to seed: this Downloader keeps downloads after seeding, so remove it by hand when you like"
 	}
-	m.event(ctx, &d, "download_removed", "Removed the rejected download from "+dr.Name)
+	m.event(ctx, &d, "download_kept", said)
 	return nil
 }
 
@@ -104,6 +137,15 @@ func (m *Manager) Remove(ctx context.Context, downloadID int64, c RemoveChoice, 
 
 // RemoveSaid is Remove that also returns the Downloader's refusal in words, or "".
 func (m *Manager) RemoveSaid(ctx context.Context, downloadID int64, c RemoveChoice, by domain.Actor, who string) (string, error) {
+	reason := "removed"
+	if who != "" {
+		reason += " by " + who
+	}
+	return m.removeAs(ctx, downloadID, c, by, reason)
+}
+
+// removeAs is RemoveSaid with the reason the row and History get.
+func (m *Manager) removeAs(ctx context.Context, downloadID int64, c RemoveChoice, by domain.Actor, reason string) (string, error) {
 	var d domain.Download
 	if err := database.Get(ctx, m.Store.Read(), "downloads", downloadID, &d); err != nil {
 		return "", err
@@ -130,10 +172,6 @@ func (m *Manager) RemoveSaid(ctx context.Context, downloadID int64, c RemoveChoi
 				c.DeleteFiles = false
 			}
 		}
-	}
-	reason := "removed"
-	if who != "" {
-		reason += " by " + who
 	}
 	next := d
 	next.State, next.StateReason, next.Speed, next.UpSpeed, next.Seeds, next.Peers, next.ETA = "cleaned", &reason, 0, 0, 0, 0, nil
@@ -575,7 +613,9 @@ func (m *Manager) retryRemovals(ctx context.Context) {
 		external       string
 		pending        int64
 	}
-	rows, err := m.Store.Read().QueryContext(ctx, "SELECT id, downloader_id, external_id, removal_pending FROM downloads WHERE removal_pending IS NOT NULL ORDER BY id")
+	// A torrent marked to go after seeding is the seeding cleanup's.
+	rows, err := m.Store.Read().QueryContext(ctx, "SELECT id, downloader_id, external_id, removal_pending FROM downloads WHERE removal_pending IS NOT NULL AND removal_pending != ? ORDER BY id",
+		removalAfterSeeding)
 	if err != nil {
 		return
 	}

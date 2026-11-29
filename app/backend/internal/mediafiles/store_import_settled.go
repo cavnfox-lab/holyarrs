@@ -58,6 +58,27 @@ func ImportRunning(ctx context.Context, db *sql.DB, downloadID int64) (bool, err
 	return ok, err
 }
 
+// ImportPlacedAny reports whether any import of the download placed a file,
+// or may have: a done or partly done one, one cut short while placing, or a
+// result that says placed. A refusal never lets such a download go.
+func ImportPlacedAny(ctx context.Context, db *sql.DB, downloadID int64) (bool, error) {
+	var ok bool
+	err := db.QueryRowContext(ctx, `SELECT EXISTS (SELECT 1 FROM imports WHERE download_id = ?1 AND state IN ('done', 'partly_done', 'placing'))
+		OR EXISTS (SELECT 1 FROM imports i, json_each(i.result) r WHERE i.download_id = ?1 AND json_extract(r.value, '$.outcome') = 'placed')`, downloadID).Scan(&ok)
+	return ok, err
+}
+
+// ImportRefusedSettled reports whether the newest import of the download was
+// refused and nothing about it is at work or waiting for a person since: the
+// seeding cleanup may then let a download refused for good go.
+func ImportRefusedSettled(ctx context.Context, db *sql.DB, downloadID int64) (bool, error) {
+	var ok bool
+	err := db.QueryRowContext(ctx, `SELECT COALESCE((SELECT i.state FROM imports i WHERE i.download_id = ?1 ORDER BY i.id DESC LIMIT 1) = 'rejected', 0)
+		AND NOT EXISTS (SELECT 1 FROM imports i WHERE i.download_id = ?1 AND i.state IN ('planned', 'waiting_for_you', 'approved', 'placing'))
+		AND NOT EXISTS (SELECT 1 FROM slots s WHERE s.active_download_id = ?1 AND s.state IN ('importing', 'needs_a_decision'))`, downloadID).Scan(&ok)
+	return ok, err
+}
+
 // ImportsAtWork counts imports placing files right now and Slots importing;
 // an in-app update waits until both are zero.
 func ImportsAtWork(ctx context.Context, db *sql.DB) (int, error) {

@@ -76,14 +76,21 @@ func (m *Manager) tidy(ctx context.Context) {
 // cleanSeeded removes every candidate whose seeding is done. Candidates are
 // read from their Downloader by hash, never from a background list.
 func (m *Manager) cleanSeeded(ctx context.Context) {
-	found, err := seedCandidates(ctx, m.Store.Read())
+	found, refused, err := seedCandidates(ctx, m.Store.Read())
 	if err != nil || len(found) == 0 {
 		return
 	}
-	// Only after a done import, with nothing placing or waiting for a person.
+	// Only after a done import, or one refused for good, with nothing placing
+	// or waiting for a person.
 	var list []domain.Download
 	for _, d := range found {
-		if ok, err := mediafiles.ImportSettled(ctx, m.Store.Read(), d.ID, d.SlotIDs); err == nil && ok {
+		settled := mediafiles.ImportSettled
+		if refused[d.ID] {
+			settled = func(ctx context.Context, db *sql.DB, id int64, _ []int64) (bool, error) {
+				return mediafiles.ImportRefusedSettled(ctx, db, id)
+			}
+		}
+		if ok, err := settled(ctx, m.Store.Read(), d.ID, d.SlotIDs); err == nil && ok {
 			list = append(list, d)
 		}
 	}
@@ -109,7 +116,7 @@ func (m *Manager) cleanSeeded(ctx context.Context) {
 				continue
 			}
 			if why := seedingDone(dr, j); why != "" {
-				m.removeSeeded(ctx, dr, e, d, j, why)
+				m.removeSeeded(ctx, dr, e, d, j, why, refused[d.ID])
 			}
 		}
 	}
@@ -220,13 +227,22 @@ func clientError(detail string) bool {
 }
 
 // removeSeeded ends d as cleaned and asks the Downloader to let go of it. A
-// client that does not answer is asked again on a later sync.
-func (m *Manager) removeSeeded(ctx context.Context, dr domain.Downloader, e Engine, d domain.Download, j Job, why string) {
-	deleteFiles, kept := dr.SeedGoal.DeleteFiles, ""
+// client that does not answer is asked again on a later sync. A download
+// refused for good put nothing in the Library, so its files go with it (as
+// "Remove failed downloads" says), unless a path pair may link the Library
+// to them or keepFilesWhy keeps them.
+func (m *Manager) removeSeeded(ctx context.Context, dr domain.Downloader, e Engine, d domain.Download, j Job, why string, refused bool) {
+	deleteFiles, kept := dr.SeedGoal.DeleteFiles || refused, ""
+	if refused && domain.HasLinkPair(dr.PathMap) {
+		deleteFiles, kept = false, "a path pair may link Library files to them"
+	}
 	if deleteFiles {
 		if kept = m.keepFilesWhy(ctx, e, dr, j); kept != "" {
 			deleteFiles = false
 		}
+	}
+	if refused {
+		why += "; its import was refused"
 	}
 	reason := "removed after seeding: " + why
 	next := d

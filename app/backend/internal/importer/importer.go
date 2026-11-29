@@ -699,7 +699,12 @@ type Importer struct {
 	Ops        Ops
 	SavePath   string
 	OnRejected func(ctx context.Context, slotID int64)
-	OnImported func(ctx context.Context, downloadID int64)
+	// OnDownloadRejected runs when an automatic import refused the whole
+	// download for good (finalRefusal), so it can leave its Downloader.
+	// OnRejected cannot find the download: the refusal has already cleared
+	// the Slot's active download.
+	OnDownloadRejected func(ctx context.Context, downloadID int64)
+	OnImported         func(ctx context.Context, downloadID int64)
 	// OnFilesGone runs when a finished download's files were all taken by
 	// another app before the import, so a rescan can link the copy that app
 	// placed in the Title's folder.

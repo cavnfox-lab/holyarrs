@@ -787,11 +787,9 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 	if imp.State == "done" && !dryRun && im.OnImported != nil {
 		im.OnImported(ctx, d.ID)
 	}
-	if im.OnRejected != nil {
-		for _, id := range lookAgain {
-			im.OnRejected(ctx, id)
-		}
-	}
+	// Only a run that refused the whole download, with nothing of it still
+	// downloading, decides about the download (keepWhy).
+	im.afterShowRefusal(ctx, d, dr.Name, ti.ID, imp.State == "rejected" && len(waiting) == 0, len(bad) > 0, slots, lookAgain, by)
 	if gone && im.OnFilesGone != nil {
 		im.OnFilesGone(ctx, ti.ID)
 	}

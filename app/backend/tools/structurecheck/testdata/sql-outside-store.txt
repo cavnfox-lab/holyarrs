@@ -1,4 +1,3 @@
-app/backend/cmd/holyarrs/main.go
 app/backend/cmd/holyarrs/wire_health.go
 app/backend/internal/accounts/store_delete_person.go
 app/backend/internal/alerts/events.go
