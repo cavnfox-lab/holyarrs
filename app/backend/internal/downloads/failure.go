@@ -91,9 +91,15 @@ func (m *Manager) Discard(ctx context.Context, downloadID int64) error {
 	if err := database.Get(ctx, m.Store.Read(), "downloaders", d.DownloaderID, &dr); err != nil {
 		return err
 	}
+	// The importer never asks for one that placed files; this holds whoever asks.
+	placed, err := mediafiles.ImportPlacedAny(ctx, m.Store.Read(), d.ID)
 	switch {
 	case !m.settings(ctx).removeFailed:
 		m.event(ctx, &d, "download_kept", "Kept in "+dr.Name+": Remove failed downloads is off")
+	case err != nil:
+		return err
+	case placed:
+		m.event(ctx, &d, "download_kept", "Kept in "+dr.Name+": some of its files are already in the Library")
 	case readOnlyFor(dr):
 		m.event(ctx, &d, "download_kept", "Kept in "+dr.Name+": HolyArrs may only read this Downloader")
 	case dr.Protocol == "usenet":

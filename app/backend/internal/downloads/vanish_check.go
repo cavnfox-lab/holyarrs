@@ -119,6 +119,9 @@ func (m *Manager) movedOut(ctx context.Context, dr domain.Downloader, d domain.D
 		if err := database.Update(tx, "downloads", &next, domain.System); err != nil {
 			return err
 		}
+		if err := clearRefusedMarkTx(tx, d.ID); err != nil {
+			return err
+		}
 		for _, sid := range next.SlotIDs {
 			state, active, file, err := mediafiles.SlotDownloadTx(tx, sid)
 			if err != nil {
@@ -154,7 +157,8 @@ func (m *Manager) movedOut(ctx context.Context, dr domain.Downloader, d domain.D
 
 // finishedGone ends a finished download whose job the person removed in the
 // Downloader after its import: it leaves the list as cleaned, with no failure
-// and no new search, since the files are already in the Library.
+// and no new search, since the files are already in the Library (or, for one
+// refused for good, its import already searched again).
 func (m *Manager) finishedGone(ctx context.Context, dr domain.Downloader, d domain.Download) {
 	reason := VanishedReason(dr.Name)
 	next := d
@@ -162,7 +166,13 @@ func (m *Manager) finishedGone(ctx context.Context, dr domain.Downloader, d doma
 	next.State, next.StateReason, next.Speed, next.UpSpeed, next.Seeds, next.Peers, next.ETA = "cleaned", &reason, 0, 0, 0, 0, nil
 	next.CleanedAt = &now
 	err := m.Store.Write(ctx, func(tx *sql.Tx) error {
-		return database.UpdateWhere(tx, "downloads", &next, domain.System, "state IN ('finished', 'seeding') AND removal_pending IS NULL AND clear_retry_at IS NULL")
+		// A torrent refused for good and marked to go after seeding ends here
+		// too when the person removed it first.
+		if err := database.UpdateWhere(tx, "downloads", &next, domain.System,
+			"state IN ('finished', 'seeding') AND (removal_pending IS NULL OR removal_pending = ?) AND clear_retry_at IS NULL", removalAfterSeeding); err != nil {
+			return err
+		}
+		return clearRefusedMarkTx(tx, d.ID)
 	})
 	if err != nil {
 		return
@@ -204,15 +214,28 @@ func (m *Manager) checkFinished(ctx context.Context, e Engine, dr domain.Downloa
 			continue
 		case goneMoved:
 			// The person took the seeding torrent over in another category.
-			if ok, err := mediafiles.ImportSettled(ctx, m.Store.Read(), d.ID, d.SlotIDs); err == nil && ok {
+			if m.importDone(ctx, d) {
 				m.movedOut(ctx, dr, d)
 			}
 			continue
 		}
 		// Only once the import is done: an import still reading the files ends on
 		// its own.
-		if ok, err := mediafiles.ImportSettled(ctx, m.Store.Read(), d.ID, d.SlotIDs); err == nil && ok {
+		if m.importDone(ctx, d) {
 			m.finishedGone(ctx, dr, d)
 		}
 	}
+}
+
+// importDone reports whether the download's import is settled, or, for one
+// refused for good and marked to go after seeding, that the refusal is still
+// its last word with nothing at work since.
+func (m *Manager) importDone(ctx context.Context, d domain.Download) bool {
+	db := m.Store.Read()
+	if refusedMark(ctx, db, d.ID) {
+		ok, err := mediafiles.ImportRefusedSettled(ctx, db, d.ID)
+		return err == nil && ok
+	}
+	ok, err := mediafiles.ImportSettled(ctx, db, d.ID, d.SlotIDs)
+	return err == nil && ok
 }

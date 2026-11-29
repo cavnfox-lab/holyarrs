@@ -2,6 +2,7 @@ package importer
 
 import (
 	"context"
+	"encoding/json"
 	"os"
 	"path/filepath"
 	"strings"
@@ -235,5 +236,22 @@ func TestHandPickedRefusalKeepsItsDownload(t *testing.T) {
 	evs, _, err := w.s.Events(ctx, database.EventFilter{Kinds: []string{"download_kept"}})
 	if err != nil || len(evs) != 1 || !strings.HasSuffix(evs[0].Summary, "for you to decide: you picked this Release by hand") {
 		t.Fatalf("History %+v %v", evs, err)
+	}
+}
+
+// The hand-pick match reads the Release id in whatever form event data
+// holds it: a JSON number read back, a Go integer, json.Number or text.
+func TestIDOfEveryForm(t *testing.T) {
+	for _, c := range []struct {
+		v  any
+		id int64
+		ok bool
+	}{
+		{float64(42), 42, true}, {int64(42), 42, true}, {42, 42, true}, {json.Number("42"), 42, true}, {"42", 42, true}, {" 42 ", 42, true},
+		{42.5, 0, false}, {json.Number("4.2"), 0, false}, {"x", 0, false}, {nil, 0, false}, {true, 0, false},
+	} {
+		if id, ok := idOf(c.v); ok != c.ok || ok && id != c.id {
+			t.Errorf("%#v: %d %v, want %d %v", c.v, id, ok, c.id, c.ok)
+		}
 	}
 }

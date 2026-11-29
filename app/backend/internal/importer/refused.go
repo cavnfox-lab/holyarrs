@@ -2,6 +2,7 @@ package importer
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"strconv"
 	"strings"
@@ -79,11 +80,32 @@ func (im *Importer) pickedByHand(ctx context.Context, d domain.Download) (bool, 
 		return false, err
 	}
 	for _, e := range evs {
-		if id, ok := e.Data["release_id"].(float64); ok && int64(id) == *d.ReleaseID {
+		if id, ok := idOf(e.Data["release_id"]); ok && id == *d.ReleaseID {
 			return true, nil
 		}
 	}
 	return false, nil
+}
+
+// idOf reads an id from event data in any form it may take: a JSON number
+// read back (float64 or json.Number), a Go integer from an event still in
+// memory, or text.
+func idOf(v any) (int64, bool) {
+	switch x := v.(type) {
+	case float64:
+		return int64(x), x == float64(int64(x))
+	case int64:
+		return x, true
+	case int:
+		return int64(x), true
+	case json.Number:
+		n, err := x.Int64()
+		return n, err == nil
+	case string:
+		n, err := strconv.ParseInt(strings.TrimSpace(x), 10, 64)
+		return n, err == nil
+	}
+	return 0, false
 }
 
 // afterRefusal runs the hooks of an import that refused the whole download.
