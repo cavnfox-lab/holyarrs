@@ -98,5 +98,11 @@
 	"settings.naming.showGroupByLetterHint": "Coloca a pasta de cada série nova numa pasta com a sua primeira letra, como O/The Office (2005).",
 	"settings.naming.unkeepMovies": "Deixar de procurar filmes apagados",
 	"settings.naming.unkeepEpisodes": "Deixar de procurar episódios apagados",
-	"settings.naming.unkeepHint": "Desliga “Manter em dia” quando uma nova verificação vê que o ficheiro desapareceu do disco"
+	"settings.naming.unkeepHint": "Desliga “Manter em dia” quando uma nova verificação vê que o ficheiro desapareceu do disco",
+	"settings.naming.idFiles": "Ficheiros de ID para servidores multimédia",
+	"settings.naming.idFilesHint": "Grava os IDs de cada série e filme na respetiva pasta, para que o Plex, o Jellyfin e o Emby o identifiquem por ID. Um .plexmatch antigo é substituído, a menos que tenha a linha # holyarrs: off; um NFO que o HolyArrs não gravou nunca é substituído.",
+	"settings.naming.idFilesOff": "Desativado",
+	"settings.naming.idFilesPlex": "Plex (.plexmatch)",
+	"settings.naming.idFilesNfo": "Jellyfin, Emby e Kodi (NFO)",
+	"settings.naming.idFilesBoth": "Ambos"
 }

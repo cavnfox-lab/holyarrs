@@ -23,6 +23,13 @@ Every variable the HolyArrs container reads. Most installs set only `PUID`, `PGI
 | `HOLYARRS_UPDATE_CHECK` | `off` starts with **Tell me about new versions** off: no update request at all. For installs updated by Watchtower or similar. Changing the switch later wins. | on | `off` |
 | `HOLYARRS_MASTER_KEY_FILE` | Read the vault's master key from its own file. The `PUID` user must be able to read it. | `/config/holyarrs.key` | `/keys/holyarrs.key` |
 
+## Tracker checks
+
+| Variable | What it does | Default | Example |
+| --- | --- | --- | --- |
+| `HOLYARRS_TRACKER_CHECK` | `off` stops the seeder check: HolyArrs asks no tracker, and every Release keeps the seeder count its site lists. The check asks the public trackers named in each torrent (its `udp://` announce addresses) and sends them only the torrent's info hash. | on | `off` |
+| `HOLYARRS_SCRAPE_RELAY` | Base address of a relay that asks the trackers for the real seeder counts, so the checks leave from the relay's network (a VPN, for instance) and not from yours. HolyArrs sends it `POST /scrape` with JSON `{"trackers": ["udp://host:port/announce"], "hashes": ["40 hex"]}` and expects `{"answers": [{"tracker": "...", "counts": {"hash": {"seeders": 0, "leechers": 0, "completed": 0}}}]}`. If the relay fails, the Releases keep the site's numbers; HolyArrs never falls back to asking the trackers itself. Unset, HolyArrs asks the trackers directly over UDP. | none | `http://gluetun:8899` |
+
 ## Values from files
 
 Put `FILE__` in front of any variable to read its value from a file, such as a Docker secret.

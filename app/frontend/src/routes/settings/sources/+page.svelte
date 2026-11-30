@@ -365,7 +365,7 @@
 							{#if s.tags?.length} · <span data-testid="source-tags">{t('settings.sources.tagsList', { tags: s.tags.join(', ') })}</span>{/if}
 						</div>
 					</div>
-					<div class="num">{#if s.summary.calls_24h > 0 && s.summary.avg_ms_24h}<span class="numin" title={t('settings.sources.lastAnswer', { ago: s.summary.last_success ? ago(s.summary.last_success) : t('settings.sources.never'), failed: s.summary.failures_24h, calls: s.summary.calls_24h })}><b>{ms(s.summary.avg_ms_24h)}</b><small>{t('settings.sources.avg')}</small></span>{/if}</div>
+					<div class="num">{#if s.summary.calls_24h > 0 && s.summary.avg_ms_24h}<span class="numin" title={t('settings.sources.lastAnswer', { ago: s.summary.last_success ? ago(s.summary.last_success) : t('settings.sources.never'), failed: s.summary.failures_24h, calls: s.summary.calls_24h })}><b>{ms(s.summary.avg_ms_24h)}</b><small>{t('settings.sources.avg')}</small></span>{/if}<span class="numin" data-testid="source-picked" title={t('settings.sources.pickedTitle', { n: s.summary.grabs_30d ?? 0, pick: s.summary.last_grab ? ago(s.summary.last_grab) : t('settings.sources.never'), result: s.summary.last_result ? ago(s.summary.last_result) : t('settings.sources.never') })}><b>{s.summary.grabs_30d ?? 0}</b><small>{t('settings.sources.picked')}</small></span></div>
 					{#if healthTone(s.health) === 'ok'}<span class="st"><span class="sr-only" data-testid="source-state">{healthWord(s.health)}</span></span>{:else}<span class="st {healthTone(s.health)}"><i></i><span data-testid="source-state">{healthWord(s.health)}</span></span>{/if}
 					<div class="acts">
 						<Button variant="secondary" size="sm" type="button" disabled={testing === s.id} aria-busy={testing === s.id} onclick={() => test(s)}>{t('settings.sources.test')}</Button>
@@ -474,7 +474,7 @@
 	.name { font: 600 15px/1.3 var(--font-ui); letter-spacing: -0.01em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	.sub { margin-top: 3px; color: var(--text-muted); font: 400 13px/1.3 var(--font-ui); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	.facts { margin-top: 2px; color: var(--text-muted); font: 400 12px/1.35 var(--font-ui); }
-	.num { display: flex; justify-content: flex-end; min-width: 72px; }
+	.num { display: flex; justify-content: flex-end; gap: 12px; min-width: 72px; }
 	.numin { display: flex; align-items: baseline; gap: 4px; white-space: nowrap; font-variant-numeric: tabular-nums; }
 	.num b { font: 600 15px/1 var(--font-ui); } .num small { color: var(--text-muted); font: 400 12px/1 var(--font-ui); }
 	.st { display: inline-flex; align-items: center; gap: 6px; color: var(--text-muted); font: 500 12px/1 var(--font-ui); white-space: nowrap; }

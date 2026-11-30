@@ -183,3 +183,16 @@ test('both screens pass the accessibility scan and fit a phone', async ({ browse
 	await noSidewaysScroll(p);
 	await phone.close();
 });
+
+test('a failed download its Downloader no longer has can still be removed (#695)', async () => {
+	// Mark failed in downloaders.spec.ts left Iron Lullaby's 1080p copy failed
+	// and already deleted from qBittorrent.
+	await page.goto('/downloads');
+	const failed = page.locator('[data-testid="dl-table-row"][data-phase="failed"]').filter({ hasText: 'Iron Lullaby' });
+	await expect(failed).toHaveCount(1);
+	await openRow(failed);
+	await pane().getByTestId('dl-panel-remove').click();
+	await page.getByTestId('dl-remove-confirm').click();
+	await expect(page.getByText('Download removed')).toBeVisible();
+	await expect(failed).toHaveCount(0);
+});

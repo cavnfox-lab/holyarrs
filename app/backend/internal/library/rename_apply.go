@@ -196,6 +196,7 @@ func (s *Service) applyRenameLocked(ctx context.Context, plan []RenameStep, jobI
 		// A movie folder Group by genre moved away from, now empty.
 		if top, _, _ := strings.Cut(k[1], "/"); top != k[1] && path.Dir(k[1]) == top {
 			if d := filepath.Join(k[0], top); importer.InsideReal(k[0], d) && isPlainDir(d) {
+				removeIDFiles(d)
 				_ = os.Remove(d) // only when empty
 			}
 		}

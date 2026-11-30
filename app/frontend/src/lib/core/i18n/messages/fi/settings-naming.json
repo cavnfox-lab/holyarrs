@@ -98,5 +98,11 @@
 	"settings.naming.showGroupByLetterHint": "Jokaisen uuden sarjan kansio menee sen alkukirjaimen kansioon, kuten O/The Office (2005).",
 	"settings.naming.unkeepMovies": "Lopeta poistettujen elokuvien etsiminen",
 	"settings.naming.unkeepEpisodes": "Lopeta poistettujen jaksojen etsiminen",
-	"settings.naming.unkeepHint": "Kytkee pois asetuksen ”Pidä ajan tasalla”, kun uusi tarkistus huomaa tiedoston kadonneen levyltä"
+	"settings.naming.unkeepHint": "Kytkee pois asetuksen ”Pidä ajan tasalla”, kun uusi tarkistus huomaa tiedoston kadonneen levyltä",
+	"settings.naming.idFiles": "ID-tiedostot mediapalvelimille",
+	"settings.naming.idFilesHint": "Kirjoittaa jokaisen sarjan ja elokuvan tunnisteet sen kansioon, jotta Plex, Jellyfin ja Emby tunnistavat sen ID:n perusteella. Vanha .plexmatch korvataan, ellei siinä ole riviä # holyarrs: off; NFO:ta, jota HolyArrs ei kirjoittanut, ei koskaan korvata.",
+	"settings.naming.idFilesOff": "Pois",
+	"settings.naming.idFilesPlex": "Plex (.plexmatch)",
+	"settings.naming.idFilesNfo": "Jellyfin, Emby ja Kodi (NFO)",
+	"settings.naming.idFilesBoth": "Molemmat"
 }

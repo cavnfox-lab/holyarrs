@@ -1,5 +1,6 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { alsoPills, arrowPill, memberRow, ownerRow, qualityName, qualityTag } from './quality-row.ts';
+import { alsoPills, arrowPill, manyQualities, memberRow, ownerRow, qualityName, qualityTag } from './quality-row.ts';
 import type { QualityChoice } from './types.ts';
 
 const std: QualityChoice = { id: 'standard', name: '', extra: false, pick_rules_id: 0 };
@@ -47,6 +48,34 @@ describe('the Quality row on a request sheet', () => {
 	it('starts on the preferred line when it can be asked', () => {
 		expect(memberRow([std, uhd], { prefer: '4k' }).selected).toBe('4k');
 		expect(memberRow([std, uhd], { prefer: '4k', has4k: true }).selected).toBe('standard');
+	});
+});
+
+describe('the + on an Explore card for a member', () => {
+	const own: QualityChoice = { id: 'own-hd', name: 'HD', extra: false, pick_rules_id: 3 };
+
+	it('opens the request sheet when the person may pick from more than one quality', () => {
+		expect(manyQualities([std, uhd])).toBe(true);
+		expect(manyQualities([std, own])).toBe(true);
+	});
+
+	it('asks in one tap with one quality or none (4K not allowed for this person, a Kid, or the lines could not be read)', () => {
+		expect(manyQualities([std])).toBe(false);
+		expect(manyQualities([uhd])).toBe(false);
+		expect(manyQualities([])).toBe(false);
+	});
+
+	it('decides as the sheet decides to show its Quality row', () => {
+		for (const lines of [[], [std], [std, uhd], [std, own, uhd]]) expect(manyQualities(lines)).toBe(memberRow(lines).shown);
+	});
+
+	it('reads the lines this person may use for the card kind before it sends anything', () => {
+		const src = readFileSync(new URL('./QuickAsk.svelte', import.meta.url), 'utf8');
+		const at = src.indexOf('export async function askNow(');
+		const fn = src.slice(at, src.indexOf('\n\t}\n', at));
+		expect(fn).toContain('if (manyQualities((await askQualities())[c.kind])) {');
+		expect(fn).toContain("return open(c, 'ask');");
+		expect(fn.indexOf('manyQualities(')).toBeLessThan(fn.indexOf('api.post'));
 	});
 });
 

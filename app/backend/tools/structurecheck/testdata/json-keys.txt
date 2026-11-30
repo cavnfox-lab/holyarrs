@@ -108,6 +108,7 @@ ads
 adult
 advanced
 after
+after_import_per_type
 after_seeding
 age
 ageHours
@@ -179,6 +180,7 @@ anime
 anime_library_folder_id
 anime_pattern
 answered
+answers
 apiKey
 api_compat
 api_key
@@ -345,6 +347,9 @@ cat
 categories
 category
 category_after_import
+category_after_import_movies
+category_after_import_music
+category_after_import_shows
 category_movies
 category_music
 category_shows
@@ -807,6 +812,7 @@ good_enough_points
 good_enough_to
 grab_spacing_seconds
 grabs
+grabs_30d
 grabs_per_window
 grant_types
 grants
@@ -883,6 +889,7 @@ i
 icon
 icon_url
 id
+id_files
 ids
 ignore_picture_tracks
 illegal
@@ -1008,6 +1015,7 @@ last_checked
 last_error
 last_failure
 last_good
+last_grab
 last_history_update
 last_job
 last_job_ended
@@ -1368,6 +1376,7 @@ op
 openSubsonicExtensions
 open_files
 opens
+opens_on
 opensubtitles
 options
 order
@@ -1402,6 +1411,7 @@ overviewTranslations
 own_keys_note
 own_only
 owned
+owned_on
 owned_titles
 owner
 owner_active
@@ -1783,6 +1793,7 @@ season_count
 season_folder_pattern
 season_folders
 season_number
+season_numbers
 season_pack_prefer
 season_pack_upgrade
 season_title
@@ -1877,6 +1888,7 @@ similar
 since
 site
 site_agent
+site_forced
 site_format
 site_hi
 site_id
@@ -2280,6 +2292,7 @@ w
 wait_days
 wait_minutes_torrent
 wait_minutes_usenet
+wait_since
 waiting
 want
 wanted

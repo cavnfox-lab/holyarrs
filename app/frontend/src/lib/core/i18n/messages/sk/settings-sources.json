@@ -95,5 +95,7 @@
 	"settings.sources.multiLanguages": "Čo znamená MULTi",
 	"settings.sources.multiLanguagesHint": "Kódy jazykov, ktoré tu má vydanie MULTi, napr. fr, en. Prázdne ponechá jazyky z názvu.",
 	"settings.sources.noLanguage": "Keď názov neuvádza jazyk",
-	"settings.sources.noLanguageHint": "Kódy jazykov zvuku, ktoré má každé vydanie tu, keď názov žiadny neuvádza, napr. uk. Prázdne číta taký názov ako pôvodný jazyk titulu."
+	"settings.sources.noLanguageHint": "Kódy jazykov zvuku, ktoré má každé vydanie tu, keď názov žiadny neuvádza, napr. uk. Prázdne číta taký názov ako pôvodný jazyk titulu.",
+	"settings.sources.picked": "vybrané",
+	"settings.sources.pickedTitle": "{n} vybraných za posledných 30 dní · posledný výber {pick} · posledný výsledok {result}"
 }

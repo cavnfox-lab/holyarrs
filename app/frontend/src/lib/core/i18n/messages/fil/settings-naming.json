@@ -98,5 +98,11 @@
 	"settings.naming.showGroupByLetterHint": "Ilagay ang folder ng bawat bagong palabas sa folder ng unang titik nito, gaya ng O/The Office (2005).",
 	"settings.naming.unkeepMovies": "Huwag nang hanapin ang mga binurang pelikula",
 	"settings.naming.unkeepEpisodes": "Huwag nang hanapin ang mga binurang episode",
-	"settings.naming.unkeepHint": "Pinapatay ang Panatilihing napapanahon kapag nakita ng muling pag-scan na wala na ang file sa disk"
+	"settings.naming.unkeepHint": "Pinapatay ang Panatilihing napapanahon kapag nakita ng muling pag-scan na wala na ang file sa disk",
+	"settings.naming.idFiles": "Mga ID file para sa media server",
+	"settings.naming.idFilesHint": "Isinusulat ang mga ID ng bawat palabas at pelikula sa folder nito, para mahanap ito ng Plex, Jellyfin at Emby gamit ang ID. Pinapalitan ang lumang .plexmatch maliban kung may linyang # holyarrs: off ito; hindi kailanman pinapalitan ang NFO na hindi isinulat ng HolyArrs.",
+	"settings.naming.idFilesOff": "Naka-off",
+	"settings.naming.idFilesPlex": "Plex (.plexmatch)",
+	"settings.naming.idFilesNfo": "Jellyfin, Emby at Kodi (NFO)",
+	"settings.naming.idFilesBoth": "Pareho"
 }

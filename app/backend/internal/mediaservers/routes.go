@@ -49,6 +49,7 @@ func (h *Handlers) Routes(m *http.ServeMux) {
 	m.HandleFunc("POST /api/v1/media-servers/{id}/test", h.Test)
 	m.HandleFunc("GET /api/v1/media-servers/{id}/libraries", h.libraries)
 	m.HandleFunc("PUT /api/v1/media-servers/{id}/libraries", h.pickLibraries)
+	m.HandleFunc("PUT /api/v1/media-servers/{id}/owned", h.pickOwned)
 	m.HandleFunc("GET /api/v1/settings/watch-history", h.getWatchHistory)
 	m.HandleFunc("PUT /api/v1/settings/watch-history", h.putWatchHistory)
 	m.HandleFunc("GET /api/v1/library/stats/watched", h.watched)

@@ -2425,6 +2425,8 @@
 	"server.migrate.holyarrs-reads-tmdb-lists-and-public-3": "HolyArrs citește doar listele TMDB și listele Trakt publice; această listă rămâne în Sonarr",
 	"server.migrate.holyarrs-reads-trakt-lists-and-watchlists-2": "HolyArrs citește listele și listele de urmărire Trakt; o listă de vizionate sau de colecție rămâne în Sonarr",
 	"server.mediaservers.send-keys-scan-true": "trimite {\"keys\": [\"...\"], \"scan\": true}",
+	"server.mediaservers.only-plex-jellyfin-and-emby-libraries": "doar bibliotecile Plex, Jellyfin și Emby pot conta ca deținute",
+	"server.mediaservers.send-keys": "trimite {\"keys\": [\"...\"]}",
 	"server.plugins.language-packs-are-not-set-up": "pachetele de limbă nu sunt configurate în această versiune",
 	"server.plugins.language-packs-can-t-be-installed": "pachetele de limbă nu pot fi instalate: versiunii îi lipsește cheia de semnare",
 	"server.plugins.no-pack-for-this-language-and": "nu există pachet pentru această limbă și versiune a aplicației",

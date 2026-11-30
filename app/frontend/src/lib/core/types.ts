@@ -179,8 +179,8 @@ export interface EpisodeSlot {
 	reason?: string;
 	file_id?: number;
 	good_enough?: boolean;
-	// Set when the list is asked for with points=1.
-	points?: number;
+	keep_up_to_date?: boolean; // This Version's own choice; absent when it follows the episode and the Version.
+	points?: number; // set when the list is asked for with points=1
 	good_enough_points?: number;
 }
 
@@ -229,7 +229,7 @@ export interface Movie {
 	physical_date?: string;
 }
 
-export interface LookupMovie extends Movie {
+export interface LookupMovie extends Movie, ServerOwned {
 	title_id?: number;
 	never_add: boolean;
 	ask?: AskBrief;
@@ -241,6 +241,7 @@ export interface LookupMovie extends Movie {
 
 export type AskState = 'asked' | 'approved' | 'turned_down' | 'available';
 
+/** owned_on: the media servers holding it in a library counted as owned. */ export type ServerOwned = { owned_on?: string[] };
 export interface AskBrief {
 	id: number;
 	state: AskState;
@@ -263,7 +264,7 @@ export interface AskStep {
 	next_search?: string;
 }
 
-export interface Ask {
+export interface Ask extends ServerOwned {
 	id: number;
 	kind: string;
 	tmdb_id: string;
@@ -747,7 +748,7 @@ export interface SearchView {
 	error?: string;
 }
 
-export interface LookupShow {
+export interface LookupShow extends ServerOwned {
 	source: string;
 	name: string;
 	year?: number;

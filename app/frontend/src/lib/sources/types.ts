@@ -48,6 +48,9 @@ export interface SourceSummary {
 	calls_24h: number;
 	failures_24h: number;
 	avg_ms_24h: number;
+	last_result?: string | null;
+	last_grab?: string | null;
+	grabs_30d?: number;
 }
 
 export interface SourceView {

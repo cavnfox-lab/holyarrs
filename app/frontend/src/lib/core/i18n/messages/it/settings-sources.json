@@ -95,5 +95,7 @@
 	"settings.sources.multiLanguages": "Cosa significa MULTi",
 	"settings.sources.multiLanguagesHint": "Codici delle lingue di una release MULTi qui, come fr, en. Vuoto mantiene le lingue del nome.",
 	"settings.sources.noLanguage": "Quando il nome non indica la lingua",
-	"settings.sources.noLanguageHint": "Codici delle lingue audio che ogni release qui contiene quando il nome non ne indica, come uk. Vuoto legge il nome come lingua originale del titolo."
+	"settings.sources.noLanguageHint": "Codici delle lingue audio che ogni release qui contiene quando il nome non ne indica, come uk. Vuoto legge il nome come lingua originale del titolo.",
+	"settings.sources.picked": "scelte",
+	"settings.sources.pickedTitle": "{n} scelte negli ultimi 30 giorni · ultima scelta {pick} · ultimo risultato {result}"
 }

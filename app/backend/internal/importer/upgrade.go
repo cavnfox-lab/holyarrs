@@ -109,7 +109,7 @@ func checkUpgrade(ctx context.Context, db *sql.DB, sl mediafiles.Slot, ver media
 		why, err := fakes.fakeFileOf(plan[i].SourceFile, false, minutes, u.relName)
 		if err != nil {
 			plan[i].Method, plan[i].TargetPath = "refuse", ""
-			plan[i].Why = append(plan[i].Why, unreadable(err))
+			plan[i].Why = append(plan[i].Why, unreadable(plan[i].SourceFile, err))
 			continue
 		}
 		if why == "" {
@@ -176,7 +176,7 @@ func lieOf(name, relName string, hasOld bool, oldName string, rules mediafiles.P
 	}
 	if hasOld {
 		if step := belowRules(rules, oldName, name, relName); step != "" {
-			return fmt.Sprintf("file is %s, which this Version's Pick rules don't allow, so it can't replace the copy in place"+chooseOtherVersion, plainStep(step))
+			return fmt.Sprintf("file is %s, which this Version's Pick rules don't allow, so it can't replace the copy in place; choose another Version", plainStep(step))
 		}
 	}
 	return ""
@@ -239,7 +239,7 @@ func lossyOverLossless(newPath, relName string, old mediafiles.File, oldPath str
 		return ""
 	}
 	if newKind == "unknown" {
-		return fmt.Sprintf("the format of the file (%s) "+unknownFormatWhy, strings.TrimPrefix(ext, "."))
+		return fmt.Sprintf("the format of the file (%s) could not be read, so it may not replace the lossless copy in place", strings.TrimPrefix(ext, "."))
 	}
 	if newKind == "" {
 		if step, _ := mediafiles.StepOf(relName, rules); !strings.HasPrefix(step, "lossy_") {

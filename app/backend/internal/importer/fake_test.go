@@ -42,12 +42,6 @@ func TestImportRefusesEmptyMovieFile(t *testing.T) {
 		if err := os.WriteFile(filepath.Join(w.dl, "Dune.Part.Two.2024.1080p.WEB.H264-HOLYARRS.mkv"), nil, 0o644); err != nil {
 			t.Fatal(err)
 		}
-		// The Downloader lists it empty too: one it lists with a size is
-		// still being copied (TestEmptyFileStillMovingWaits).
-		if err := execSQL(w.s, `UPDATE downloads SET files_seen = json_array(json_object('name', ?, 'size', 0)) WHERE id = ?`,
-			"Dune.Part.Two.2024.1080p.WEB.H264-HOLYARRS.mkv", w.dlID); err != nil {
-			t.Fatal(err)
-		}
 		if !on {
 			setFake(t, w.s, "refuse_tiny_releases", "false")
 		}

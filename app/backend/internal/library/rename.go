@@ -514,7 +514,8 @@ func (s *Service) ApplyRename(ctx context.Context, plan []RenameStep, jobID int6
 
 // genreMove is where a movie's file goes when Group by genre or Group by
 // first letter is on: its folder moves into that group folder. Only a
-// movie folder at the top that holds nothing but this video and its subtitles moves, so
+// movie folder at the top that holds nothing but this video, its subtitles
+// and HolyArrs' own ID files (written again in the new folder) moves, so
 // no extra is left behind; any other file keeps the name to.
 func genreMove(ns mediafiles.NamingSettings, t mediafiles.Title, v mediafiles.Version, root, from, to string) string {
 	g := mediafiles.MovieGroupFolder(ns, t.Name, firstGenre(t.Genres))
@@ -527,9 +528,11 @@ func genreMove(ns mediafiles.NamingSettings, t mediafiles.Title, v mediafiles.Ve
 	}
 	base := strings.TrimSuffix(path.Base(from), path.Ext(from))
 	for _, e := range ents {
-		if n := e.Name(); n != path.Base(from) && (!e.Type().IsRegular() || !subtitleNames().IsBeside(base, n)) {
-			return to
+		n := e.Name()
+		if n == path.Base(from) || e.Type().IsRegular() && (subtitleNames().IsBeside(base, n) || isOwnIDFile(filepath.Join(root, filepath.FromSlash(v.FolderName), n))) {
+			continue
 		}
+		return to
 	}
 	return path.Join(g, v.FolderName, path.Base(to))
 }

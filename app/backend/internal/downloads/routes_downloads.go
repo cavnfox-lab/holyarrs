@@ -498,12 +498,12 @@ func (a *Web) DownloadsView(w http.ResponseWriter, r *http.Request) {
 		ended := finishedState(d.State)
 		// A finished one may be removed while its Downloader may be changed
 		// and no import is placing its files.
-		row.CanAct = (row.Active || ended && !ReadOnlyFor(n) && row.Phase != "importing") && manage
+		row.CanAct = (row.Active || ended && !ReadOnlyFor(n) && row.Phase != "importing" || d.State == "failed") && manage
 		row.ClientLocked = ReadOnlyFor(n)
 		if n.ID == 0 || n.Removed {
 			// Its Downloader was removed: only HolyArrs' own record can change,
 			// and a finished one can still be removed.
-			row.DownloaderGone = row.Active || ended
+			row.DownloaderGone = row.Active || ended || d.State == "failed"
 			row.CanAct = manage && row.DownloaderGone
 			row.ClientLocked = true
 		}

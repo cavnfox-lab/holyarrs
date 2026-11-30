@@ -98,5 +98,11 @@
 	"settings.naming.showGroupByLetterHint": "ضع مجلد كل مسلسل جديد داخل مجلد بحرفه الأول، مثل O/The Office (2005).",
 	"settings.naming.unkeepMovies": "التوقف عن البحث عن الأفلام المحذوفة",
 	"settings.naming.unkeepEpisodes": "التوقف عن البحث عن الحلقات المحذوفة",
-	"settings.naming.unkeepHint": "يوقف مواكبة الجديد عندما يجد الفحص أن الملف حُذف من القرص"
+	"settings.naming.unkeepHint": "يوقف مواكبة الجديد عندما يجد الفحص أن الملف حُذف من القرص",
+	"settings.naming.idFiles": "ملفات المعرّفات لخوادم الوسائط",
+	"settings.naming.idFilesHint": "يكتب معرّفات كل مسلسل وفيلم داخل مجلده، فيطابقه Plex وJellyfin وEmby حسب المعرّف. يُستبدل ملف .plexmatch القديم ما لم يحتوِ على السطر # holyarrs: off، ولا يُستبدل أبدًا ملف NFO لم يكتبه HolyArrs.",
+	"settings.naming.idFilesOff": "إيقاف",
+	"settings.naming.idFilesPlex": "Plex (.plexmatch)",
+	"settings.naming.idFilesNfo": "Jellyfin وEmby وKodi (NFO)",
+	"settings.naming.idFilesBoth": "كلاهما"
 }

@@ -98,5 +98,11 @@
 	"settings.naming.showGroupByLetterHint": "שים את תיקיית כל סדרה חדשה בתיקייה של האות הראשונה שלה, כמו O/The Office (2005).",
 	"settings.naming.unkeepMovies": "להפסיק לחפש סרטים שנמחקו",
 	"settings.naming.unkeepEpisodes": "להפסיק לחפש פרקים שנמחקו",
-	"settings.naming.unkeepHint": "מכבה את „שמור מעודכן” כשסריקה חוזרת מגלה שהקובץ נעלם מהדיסק"
+	"settings.naming.unkeepHint": "מכבה את „שמור מעודכן” כשסריקה חוזרת מגלה שהקובץ נעלם מהדיסק",
+	"settings.naming.idFiles": "קובצי מזהים לשרתי מדיה",
+	"settings.naming.idFilesHint": "כותב את המזהים של כל סדרה וסרט בתיקייה שלהם, כדי ש-Plex, ‏Jellyfin ו-Emby יתאימו אותם לפי מזהה. קובץ .plexmatch ישן מוחלף אלא אם יש בו את השורה # holyarrs: off‏; קובץ NFO ש-HolyArrs לא כתב לעולם לא מוחלף.",
+	"settings.naming.idFilesOff": "כבוי",
+	"settings.naming.idFilesPlex": "Plex (.plexmatch)",
+	"settings.naming.idFilesNfo": "Jellyfin,‏ Emby ו-Kodi (NFO)",
+	"settings.naming.idFilesBoth": "שניהם"
 }

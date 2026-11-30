@@ -100,9 +100,12 @@ type Handlers struct {
 // ItemView is one discover item with what the Library knows of it.
 type ItemView struct {
 	metadata.DiscoverItem
-	InLibrary bool               `json:"in_library"`
-	TitleID   int64              `json:"title_id,omitempty"`
-	Ask       *requests.AskBrief `json:"ask"`
+	InLibrary bool  `json:"in_library"`
+	TitleID   int64 `json:"title_id,omitempty"`
+	// OwnedOn names the media servers holding the title in a library
+	// counted as owned (HolyArrs need not have the files).
+	OwnedOn []string           `json:"owned_on,omitempty"`
+	Ask     *requests.AskBrief `json:"ask"`
 	// Fresh is the card's one freshness strip (New Episode, Top 10...).
 	Fresh *engine.Fresh `json:"fresh,omitempty"`
 	// TrailerKey is the title's YouTube trailer when HolyArrs already knows

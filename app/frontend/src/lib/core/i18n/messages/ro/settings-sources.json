@@ -95,5 +95,7 @@
 	"settings.sources.multiLanguages": "Ce înseamnă MULTi",
 	"settings.sources.multiLanguagesHint": "Codurile limbilor dintr-o lansare MULTi de aici, de ex. fr, en. Gol păstrează limbile din nume.",
 	"settings.sources.noLanguage": "Când numele nu indică limba",
-	"settings.sources.noLanguageHint": "Coduri ale limbilor audio pe care le are fiecare lansare aici când numele nu indică niciuna, ca uk. Gol citește numele ca limba originală a titlului."
+	"settings.sources.noLanguageHint": "Coduri ale limbilor audio pe care le are fiecare lansare aici când numele nu indică niciuna, ca uk. Gol citește numele ca limba originală a titlului.",
+	"settings.sources.picked": "alese",
+	"settings.sources.pickedTitle": "{n} alese în ultimele 30 de zile · ultima alegere {pick} · ultimul rezultat {result}"
 }

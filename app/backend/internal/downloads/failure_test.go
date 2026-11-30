@@ -257,36 +257,24 @@ func TestReadFinishedFolderAndFile(t *testing.T) {
 	}
 }
 
-// Discard never cuts a refused torrent short: it is only marked for the
-// seeding cleanup. A Usenet job goes at once; nothing goes with the setting off.
+// A rejected Usenet job goes at once with its files; a torrent waits for its
+// seeding goal (TestRefusedTorrentSeedsBeforeRemoval).
 func TestDiscardAfterRejectedImport(t *testing.T) {
 	w, m := setup(t)
 	letChange(t, m)
 	id := grabbed(t, w, m)
-	w.exec(t, "UPDATE downloads SET state = 'finished', progress = 1 WHERE id = ?", id)
-	w.setting(t, SettingRemoveFailed, "false")
-	_ = m.Discard(context.Background(), id)
-	var pending sql.NullInt64
-	_ = w.s.Read().QueryRow("SELECT removal_pending FROM downloads WHERE id = ?", id).Scan(&pending)
-	if len(w.fake.deleted) != 0 || pending.Valid {
-		t.Fatalf("removed %v or marked %v with the setting off", w.fake.deleted, pending)
-	}
-	w.setting(t, SettingRemoveFailed, "true")
-	if err := m.Discard(context.Background(), id); err != nil {
-		t.Fatal(err)
-	}
-	_ = w.s.Read().QueryRow("SELECT removal_pending FROM downloads WHERE id = ?", id).Scan(&pending)
-	if len(w.fake.deleted) != 0 || pending.Int64 != removalAfterSeeding {
-		t.Fatalf("torrent removed %v or not marked (%v)", w.fake.deleted, pending)
-	}
-	w.exec(t, "UPDATE downloads SET removal_pending = NULL WHERE id = ?", id)
 	w.exec(t, "UPDATE downloaders SET protocol = 'usenet'")
-	w.fake.set(hash, map[string]any{"content_path": "/data/downloads/complete/Dune.Part.Two.2024.1080p.WEB.H264-HOLYARRS"})
+	addImport(t, w, id, "rejected", "[]")
 	if err := m.Discard(context.Background(), id); err != nil {
 		t.Fatal(err)
 	}
 	if len(w.fake.deleted) != 1 || w.fake.deleted[0] != hash+"|true" {
-		t.Fatalf("Usenet job deleted %v", w.fake.deleted)
+		t.Fatalf("deleted %v", w.fake.deleted)
+	}
+	w.setting(t, SettingRemoveFailed, "false")
+	_ = m.Discard(context.Background(), id)
+	if len(w.fake.deleted) != 1 {
+		t.Fatal("removed with the setting off")
 	}
 }
 

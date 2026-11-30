@@ -2425,6 +2425,8 @@
 	"server.migrate.holyarrs-reads-tmdb-lists-and-public-3": "يقرأ HolyArrs قوائم TMDB وقوائم Trakt العامة فقط؛ تبقى هذه القائمة في Sonarr",
 	"server.migrate.holyarrs-reads-trakt-lists-and-watchlists-2": "يقرأ HolyArrs قوائم Trakt وقوائم المشاهدة؛ تبقى قائمة المشاهَد أو المجموعة في Sonarr",
 	"server.mediaservers.send-keys-scan-true": "أرسل {\"keys\": [\"...\"], \"scan\": true}",
+	"server.mediaservers.only-plex-jellyfin-and-emby-libraries": "يمكن احتساب مكتبات Plex وJellyfin وEmby فقط كمملوكة",
+	"server.mediaservers.send-keys": "أرسل {\"keys\": [\"...\"]}",
 	"server.plugins.language-packs-are-not-set-up": "حزم اللغة غير مُعدّة في هذا الإصدار",
 	"server.plugins.language-packs-can-t-be-installed": "لا يمكن تثبيت حزم اللغة: هذا الإصدار لا يحتوي على مفتاح التوقيع",
 	"server.plugins.no-pack-for-this-language-and": "لا توجد حزمة لهذه اللغة وإصدار التطبيق",

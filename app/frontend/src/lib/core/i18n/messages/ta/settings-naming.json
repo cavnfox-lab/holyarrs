@@ -98,5 +98,11 @@
 	"settings.naming.showGroupByLetterHint": "ஒவ்வொரு புதிய நிகழ்ச்சியின் கோப்புறையும் அதன் முதல் எழுத்துக் கோப்புறையில் வைக்கப்படும், எ.கா. O/The Office (2005).",
 	"settings.naming.unkeepMovies": "நீக்கிய திரைப்படங்களை இனி தேடாதே",
 	"settings.naming.unkeepEpisodes": "நீக்கிய எபிசோடுகளை இனி தேடாதே",
-	"settings.naming.unkeepHint": "மறு ஸ்கேனில் கோப்பு வட்டில் இல்லை எனக் கண்டால் புதுப்பித்தபடி வை அணைக்கப்படும்"
+	"settings.naming.unkeepHint": "மறு ஸ்கேனில் கோப்பு வட்டில் இல்லை எனக் கண்டால் புதுப்பித்தபடி வை அணைக்கப்படும்",
+	"settings.naming.idFiles": "மீடியா சர்வர்களுக்கான ID கோப்புகள்",
+	"settings.naming.idFilesHint": "ஒவ்வொரு நிகழ்ச்சி மற்றும் திரைப்படத்தின் ID-களையும் அதன் கோப்புறையில் எழுதும்; இதனால் Plex, Jellyfin, Emby ஆகியவை ID மூலம் அதைப் பொருத்தும். பழைய .plexmatch-இல் # holyarrs: off வரி இல்லையெனில் அது மாற்றப்படும்; HolyArrs எழுதாத NFO ஒருபோதும் மாற்றப்படாது.",
+	"settings.naming.idFilesOff": "முடக்கு",
+	"settings.naming.idFilesPlex": "Plex (.plexmatch)",
+	"settings.naming.idFilesNfo": "Jellyfin, Emby மற்றும் Kodi (NFO)",
+	"settings.naming.idFilesBoth": "இரண்டும்"
 }

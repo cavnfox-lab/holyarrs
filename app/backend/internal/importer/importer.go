@@ -45,6 +45,8 @@ type Target struct {
 	Edition     string
 	IDs         map[string]string
 	Naming      *mediafiles.NamingSettings
+	ReleaseName string // the grabbed release's name, when the download is a grab
+	oneVideo    bool   // the download holds a single video (movieName)
 }
 
 func (t Target) fileName(p releasename.Result, source string) string {
@@ -53,10 +55,10 @@ func (t Target) fileName(p releasename.Result, source string) string {
 		ns = *t.Naming
 	}
 	ext := filepath.Ext(source)
-	release := strings.TrimSuffix(filepath.Base(source), ext)
 	if !ns.RenameOnImport {
-		return EditionFileName(mediafiles.CleanWith(ns, release)+strings.ToLower(ext), t.Edition)
+		return EditionFileName(mediafiles.CleanWith(ns, strings.TrimSuffix(filepath.Base(source), ext))+strings.ToLower(ext), t.Edition)
 	}
+	release, p := t.movieName(source, p)
 	facts := mediafiles.FactsFrom(t.TitleName, t.Year, t.IDs, p, release, ext)
 	if facts.FrenchVersion == "" && mediafiles.UsesWord(ns.FilePattern, "french_version") {
 		facts.AddFrenchVersion(FrenchVersionOf(source))
@@ -226,6 +228,8 @@ func Plan(cands []Candidate, t Target) []mediafiles.PlanStep {
 	ref := mediafiles.TitleRef{ID: t.TitleID, Name: t.TitleName, Aliases: t.Aliases, Year: t.Year}
 	var steps []mediafiles.PlanStep
 	var mains []int
+	videos := videoFiles(cands)
+	t.oneVideo = videoFiles(cands) == 1
 	for _, c := range cands {
 		ext := strings.ToLower(filepath.Ext(c.Path))
 		s := mediafiles.PlanStep{SourceFile: c.Path, TargetSlotIDs: []int64{}, Why: []string{}}
@@ -255,6 +259,7 @@ func Plan(cands []Candidate, t Target) []mediafiles.PlanStep {
 					p, m = gp, gm
 				}
 			}
+			m = grabbedMovie(c, p, m, t, ref, videos)
 			s.Confidence = confidence(m.Conf)
 			if m.Title == nil {
 				s.Method, s.Why = "refuse", []string{"does not match the Title: " + m.Detail}
@@ -560,6 +565,9 @@ func place(s mediafiles.PlanStep, ops Ops, resumeFrom time.Time) mediafiles.Plac
 		return r
 	}
 	_, isLink := LinkedFile(s.SourceFile)
+	if res, done := linkStep(s, isLink, r); done {
+		return res
+	}
 	if !sfi.Mode().IsRegular() && !isLink {
 		r.Outcome, r.Error = "refused", "the source is not a plain file (a symlink or something else)"
 		return r
@@ -699,10 +707,10 @@ type Importer struct {
 	Ops        Ops
 	SavePath   string
 	OnRejected func(ctx context.Context, slotID int64)
-	// OnDownloadRejected runs when an automatic import refused the whole
-	// download for good (finalRefusal), so it can leave its Downloader.
-	// OnRejected cannot find the download: the refusal has already cleared
-	// the Slot's active download.
+	// OnDownloadRejected runs when an automatic movie import refused the
+	// whole download (nothing of it was placed), so it can leave its
+	// Downloader. OnRejected cannot find the download: the refusal has
+	// already cleared the Slot's active download.
 	OnDownloadRejected func(ctx context.Context, downloadID int64)
 	OnImported         func(ctx context.Context, downloadID int64)
 	// OnFilesGone runs when a finished download's files were all taken by
@@ -731,16 +739,13 @@ func (im *Importer) publish(topic string, data any) {
 var ErrEpisodeImport = errors.New("placing episodes is turned off; the download stays in the Downloader")
 
 // ErrPackWaiting is returned when every episode a season pack fetched a few
-// at a time waits for is still downloading; the download goes back to
-// downloading.
+// at a time waits for is still downloading; the download goes back to downloading.
 var ErrPackWaiting = errors.New("the season pack's episodes are still downloading; the download goes back to downloading")
 
 // ErrAlbumImport is returned when placing albums is turned off.
 var ErrAlbumImport = errors.New("placing albums is turned off; the download stays in the Downloader")
 
-var canImportAlbums = true
-
-var canImportEpisodes = true
+var canImportAlbums, canImportEpisodes = true, true
 
 // RequeueStranded queues again the downloads whose import never finished.
 func (im *Importer) RequeueStranded(ctx context.Context, enqueue func(ctx context.Context, downloadID int64)) (int, error) {

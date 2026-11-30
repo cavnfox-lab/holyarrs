@@ -80,17 +80,17 @@ func (m *Manager) cleanSeeded(ctx context.Context) {
 	if err != nil || len(found) == 0 {
 		return
 	}
-	// Only after a done import, or one refused for good, with nothing placing
-	// or waiting for a person.
+	// Only after a done import, with nothing placing or waiting for a person.
+	// A torrent Discard marked goes while its refusal is still the last word;
+	// one imported by hand since goes as any imported torrent.
 	var list []domain.Download
 	for _, d := range found {
-		settled := mediafiles.ImportSettled
+		ok, err := mediafiles.ImportSettled(ctx, m.Store.Read(), d.ID, d.SlotIDs)
+		refused[d.ID] = err == nil && !ok && refused[d.ID]
 		if refused[d.ID] {
-			settled = func(ctx context.Context, db *sql.DB, id int64, _ []int64) (bool, error) {
-				return mediafiles.ImportRefusedSettled(ctx, db, id)
-			}
+			ok, err = mediafiles.ImportRefused(ctx, m.Store.Read(), d.ID)
 		}
-		if ok, err := settled(ctx, m.Store.Read(), d.ID, d.SlotIDs); err == nil && ok {
+		if err == nil && ok {
 			list = append(list, d)
 		}
 	}
@@ -227,15 +227,11 @@ func clientError(detail string) bool {
 }
 
 // removeSeeded ends d as cleaned and asks the Downloader to let go of it. A
-// client that does not answer is asked again on a later sync. A download
-// refused for good put nothing in the Library, so its files go with it (as
-// "Remove failed downloads" says), unless a path pair may link the Library
-// to them or keepFilesWhy keeps them.
+// client that does not answer is asked again on a later sync. A refused
+// download placed nothing in the Library, so its files go with it, as
+// Remove failed downloads says, unless keepFilesWhy keeps them.
 func (m *Manager) removeSeeded(ctx context.Context, dr domain.Downloader, e Engine, d domain.Download, j Job, why string, refused bool) {
 	deleteFiles, kept := dr.SeedGoal.DeleteFiles || refused, ""
-	if refused && domain.HasLinkPair(dr.PathMap) {
-		deleteFiles, kept = false, "a path pair may link Library files to them"
-	}
 	if deleteFiles {
 		if kept = m.keepFilesWhy(ctx, e, dr, j); kept != "" {
 			deleteFiles = false

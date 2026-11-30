@@ -98,5 +98,11 @@
 	"settings.naming.showGroupByLetterHint": "Pune dosarul fiecărui serial nou într-un dosar cu prima lui literă, ca O/The Office (2005).",
 	"settings.naming.unkeepMovies": "Nu mai căuta filmele șterse",
 	"settings.naming.unkeepEpisodes": "Nu mai căuta episoadele șterse",
-	"settings.naming.unkeepHint": "Oprește „Menține la zi” când o nouă scanare găsește că fișierul a dispărut de pe disc"
+	"settings.naming.unkeepHint": "Oprește „Menține la zi” când o nouă scanare găsește că fișierul a dispărut de pe disc",
+	"settings.naming.idFiles": "Fișiere de ID pentru servere media",
+	"settings.naming.idFilesHint": "Scrie ID-urile fiecărui serial și film în folderul acestuia, ca Plex, Jellyfin și Emby să-l recunoască după ID. Un .plexmatch vechi este înlocuit, cu excepția cazului în care conține linia # holyarrs: off; un NFO care nu a fost scris de HolyArrs nu este înlocuit niciodată.",
+	"settings.naming.idFilesOff": "Dezactivat",
+	"settings.naming.idFilesPlex": "Plex (.plexmatch)",
+	"settings.naming.idFilesNfo": "Jellyfin, Emby și Kodi (NFO)",
+	"settings.naming.idFilesBoth": "Ambele"
 }

@@ -2425,6 +2425,8 @@
 	"server.migrate.holyarrs-reads-tmdb-lists-and-public-3": "HolyArrs TMDB பட்டியல்களையும் பொது Trakt பட்டியல்களையும் மட்டுமே படிக்கும்; இந்தப் பட்டியல் Sonarr இலேயே இருக்கும்",
 	"server.migrate.holyarrs-reads-trakt-lists-and-watchlists-2": "HolyArrs Trakt பட்டியல்களையும் பார்வைப்பட்டியல்களையும் படிக்கும்; பார்த்த அல்லது சேகரிப்புப் பட்டியல் Sonarr இலேயே இருக்கும்",
 	"server.mediaservers.send-keys-scan-true": "{\"keys\": [\"...\"], \"scan\": true} அனுப்புங்கள்",
+	"server.mediaservers.only-plex-jellyfin-and-emby-libraries": "Plex, Jellyfin, Emby நூலகங்கள் மட்டுமே உங்களுடையதாகக் கணக்கிடப்படும்",
+	"server.mediaservers.send-keys": "{\"keys\": [\"...\"]} அனுப்புங்கள்",
 	"server.plugins.language-packs-are-not-set-up": "இந்தப் பதிப்பில் மொழிப் பொதிகள் அமைக்கப்படவில்லை",
 	"server.plugins.language-packs-can-t-be-installed": "மொழிப் பொதிகளை நிறுவ முடியாது: இந்தப் பதிப்பில் கையொப்ப விசை இல்லை",
 	"server.plugins.no-pack-for-this-language-and": "இந்த மொழிக்கும் செயலிப் பதிப்புக்கும் பொதி இல்லை",

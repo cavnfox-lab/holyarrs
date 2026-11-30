@@ -6,6 +6,47 @@ All notable changes to HolyArrs are listed here. The format follows [Keep a Chan
 ### Added
 - Plugins has a Refresh button that checks for new plugins right away.
 
+## [1.3.12] - 2026-11-30
+### Added
+- Pick which seasons to add when adding a show. ([#994](https://github.com/HolyArrs/HolyArrs/issues/994))
+- Invites can make the new person's Jellyfin or Emby account. ([#502](https://github.com/HolyArrs/HolyArrs/issues/502))
+- Titles you already have on Plex, Jellyfin or Emby show as owned. ([#1067](https://github.com/HolyArrs/HolyArrs/issues/1067))
+- Write .plexmatch and NFO files so media servers match by id. ([#951](https://github.com/HolyArrs/HolyArrs/issues/951))
+- Sources show their picks, last pick and last result. ([#743](https://github.com/HolyArrs/HolyArrs/issues/743))
+- Asking for 4K is a permission the owner grants. ([#1102](https://github.com/HolyArrs/HolyArrs/issues/1102))
+- Downloader paths can be network shares like `\\server\share`. ([#875](https://github.com/HolyArrs/HolyArrs/issues/875))
+### Fixed
+- Files with no HDR in the name get HDR from the file. ([#874](https://github.com/HolyArrs/HolyArrs/issues/874))
+- Failed downloads can be removed, even once the downloader dropped them. ([#695](https://github.com/HolyArrs/HolyArrs/issues/695))
+- Removing a download clears its Review rows. ([#1070](https://github.com/HolyArrs/HolyArrs/issues/1070))
+- A refused torrent seeds before it is removed. ([#1031](https://github.com/HolyArrs/HolyArrs/issues/1031))
+- Imports match a grabbed file with a glued or re-scripted name. ([#1083](https://github.com/HolyArrs/HolyArrs/issues/1083))
+- Existing episode files link by episode name, not position. ([#1029](https://github.com/HolyArrs/HolyArrs/issues/1029))
+- Movie imports read quality from the grabbed release. ([#770](https://github.com/HolyArrs/HolyArrs/issues/770))
+- Explore's + lets members pick a quality. ([#1090](https://github.com/HolyArrs/HolyArrs/issues/1090))
+- An adopted movie below good enough looks for a better copy. ([#1089](https://github.com/HolyArrs/HolyArrs/issues/1089))
+- A bracketed site name in front is not the title. ([#1080](https://github.com/HolyArrs/HolyArrs/issues/1080))
+- Tags and the group in one last bracket keep the source. ([#1095](https://github.com/HolyArrs/HolyArrs/issues/1095))
+- Plugin pages scroll once and are not clipped at the corners. ([#1012](https://github.com/HolyArrs/HolyArrs/issues/1012))
+- The tag box suggests tags in the app's own list. ([#1130](https://github.com/HolyArrs/HolyArrs/issues/1130))
+- A music artist that can't be found is tried again later. ([#1096](https://github.com/HolyArrs/HolyArrs/issues/1096))
+
+## [1.3.11] - 2026-11-29
+### Added
+- Plugins can add subtitle sites, even ones that write subtitles from the audio. ([#327](https://github.com/HolyArrs/HolyArrs/issues/327))
+- Save a movie or episode file to your device. ([#784](https://github.com/HolyArrs/HolyArrs/issues/784))
+- Pick the page HolyArrs opens on: Home, Explore, New & Popular or Library. ([#785](https://github.com/HolyArrs/HolyArrs/issues/785))
+- Set tags on a title from its Library tab or when adding it. ([#1001](https://github.com/HolyArrs/HolyArrs/issues/1001))
+- Want an episode in one Version only, like just the dub. ([#842](https://github.com/HolyArrs/HolyArrs/issues/842))
+- qBittorrent can move imported torrents to one category or one per type. ([#1098](https://github.com/HolyArrs/HolyArrs/issues/1098))
+### Fixed
+- Releases rank by the seeder counts the trackers really see. ([#1059](https://github.com/HolyArrs/HolyArrs/issues/1059))
+- Symlinked downloads import when links are followed. ([#754](https://github.com/HolyArrs/HolyArrs/issues/754))
+- A file replaced in place is read again on rescan. ([#832](https://github.com/HolyArrs/HolyArrs/issues/832))
+### Community plugins
+- [Whisper Subtitles](https://github.com/mandopatriot/whisper-subtitles) by [@mandopatriot](https://github.com/mandopatriot)
+- [Discord](https://github.com/NotCavnfox/holyarrs-discord) by [@NotCavnfox](https://github.com/NotCavnfox)
+
 ## [1.3.10] - 2026-11-29
 ### Added
 - Link an album to its folder by hand, with a preview. ([#898](https://github.com/HolyArrs/HolyArrs/issues/898))
@@ -103,7 +144,7 @@ Thanks to [@Jaylouisw](https://github.com/HolyArrs/HolyArrs/pull/1019), [@wai-la
 - Sync fix only retimes subtitles HolyArrs saved. ([#837](https://github.com/HolyArrs/HolyArrs/issues/837))
 - Who watched what opens when two accounts share a name. ([#734](https://github.com/HolyArrs/HolyArrs/issues/734))
 ### Security
-- Thanks to Andreas Døhl for reporting the signing-key gap fixed in 1.3.2. ([#839](https://github.com/HolyArrs/HolyArrs/pull/839))
+- Thanks to Andreas DÃ¸hl for reporting the signing-key gap fixed in 1.3.2. ([#839](https://github.com/HolyArrs/HolyArrs/pull/839))
 
 ## [1.3.3] - 2026-11-26
 ### Fixed
@@ -320,7 +361,7 @@ Thanks to [@dhruv1220](https://github.com/HolyArrs/HolyArrs/pull/812), [@NotCavn
 - tag-routed folders on two disks stop giving false warnings. ([#504](https://github.com/HolyArrs/HolyArrs/issues/504))
 - Movies and Shows on separate disks no longer warn about hardlinks. ([#664](https://github.com/HolyArrs/HolyArrs/issues/664))
 - iPlayarr and other SABnzbd-like apps pass Test. ([#663](https://github.com/HolyArrs/HolyArrs/issues/663))
-- accented titles like "Pokémon" find results. ([#440](https://github.com/HolyArrs/HolyArrs/issues/440)) ([#509](https://github.com/HolyArrs/HolyArrs/issues/509))
+- accented titles like "PokÃ©mon" find results. ([#440](https://github.com/HolyArrs/HolyArrs/issues/440)) ([#509](https://github.com/HolyArrs/HolyArrs/issues/509))
 - apostrophes in show names no longer break Torznab searches. ([#271](https://github.com/HolyArrs/HolyArrs/issues/271))
 - shows with a non-Latin original name search their other names too. ([#537](https://github.com/HolyArrs/HolyArrs/issues/537))
 - releases with a local title plus the original title match. ([#484](https://github.com/HolyArrs/HolyArrs/issues/484))

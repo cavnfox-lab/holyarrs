@@ -98,5 +98,11 @@
 	"settings.naming.showGroupByLetterHint": "Đặt thư mục của mỗi chương trình mới vào thư mục theo chữ cái đầu, như O/The Office (2005).",
 	"settings.naming.unkeepMovies": "Không tìm lại phim đã xóa",
 	"settings.naming.unkeepEpisodes": "Không tìm lại tập đã xóa",
-	"settings.naming.unkeepHint": "Tắt “Luôn cập nhật” khi lần quét lại thấy tệp đã biến mất khỏi ổ đĩa"
+	"settings.naming.unkeepHint": "Tắt “Luôn cập nhật” khi lần quét lại thấy tệp đã biến mất khỏi ổ đĩa",
+	"settings.naming.idFiles": "Tệp ID cho máy chủ phương tiện",
+	"settings.naming.idFilesHint": "Ghi ID của từng phim bộ và phim lẻ vào thư mục của nó, để Plex, Jellyfin và Emby khớp theo ID. .plexmatch cũ sẽ bị thay thế trừ khi có dòng # holyarrs: off; NFO không do HolyArrs ghi sẽ không bao giờ bị thay thế.",
+	"settings.naming.idFilesOff": "Tắt",
+	"settings.naming.idFilesPlex": "Plex (.plexmatch)",
+	"settings.naming.idFilesNfo": "Jellyfin, Emby và Kodi (NFO)",
+	"settings.naming.idFilesBoth": "Cả hai"
 }

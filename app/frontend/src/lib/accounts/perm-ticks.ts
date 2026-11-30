@@ -3,7 +3,7 @@ import type { Perm } from '../core/session.svelte.ts';
 /**
  * Ticks or unticks one permission and keeps the ones that need each other together:
  * 4K requests approved without waiting needs both Request 4K and Requests approved
- * without waiting, so ticking it ticks those, and unticking either unticks it (#1102).
+ * without waiting, so ticking it ticks those, and unticking either unticks it.
  */
 export function tickPerm(list: readonly Perm[], p: Perm, on: boolean): Perm[] {
 	let next = on ? [...new Set([...list, p])] : list.filter((x) => x !== p);

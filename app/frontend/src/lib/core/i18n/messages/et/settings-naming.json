@@ -98,5 +98,11 @@
 	"settings.naming.showGroupByLetterHint": "Iga uue sarja kaust läheb tema esitähe kausta, näiteks O/The Office (2005).",
 	"settings.naming.unkeepMovies": "Ära otsi kustutatud filme",
 	"settings.naming.unkeepEpisodes": "Ära otsi kustutatud osasid",
-	"settings.naming.unkeepHint": "Lülitab „Hoia ajakohasena“ välja, kui uus skannimine leiab, et fail on kettalt kadunud"
+	"settings.naming.unkeepHint": "Lülitab „Hoia ajakohasena“ välja, kui uus skannimine leiab, et fail on kettalt kadunud",
+	"settings.naming.idFiles": "ID-failid meediaserveritele",
+	"settings.naming.idFilesHint": "Kirjutab iga sarja ja filmi ID-d selle kausta, et Plex, Jellyfin ja Emby leiaksid selle ID järgi. Vana .plexmatch asendatakse, kui selles pole rida # holyarrs: off; NFO-d, mida HolyArrs ei kirjutanud, ei asendata kunagi.",
+	"settings.naming.idFilesOff": "Väljas",
+	"settings.naming.idFilesPlex": "Plex (.plexmatch)",
+	"settings.naming.idFilesNfo": "Jellyfin, Emby ja Kodi (NFO)",
+	"settings.naming.idFilesBoth": "Mõlemad"
 }

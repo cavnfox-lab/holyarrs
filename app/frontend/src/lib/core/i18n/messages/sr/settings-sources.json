@@ -95,5 +95,7 @@
 	"settings.sources.multiLanguages": "Šta znači MULTi",
 	"settings.sources.multiLanguagesHint": "Kodovi jezika koje ovde nosi MULTi izdanje, npr. fr, en. Prazno zadržava jezike iz naziva.",
 	"settings.sources.noLanguage": "Kada naziv ne navodi jezik",
-	"settings.sources.noLanguageHint": "Kodovi audio jezika koje ima svako izdanje ovde kada naziv ne navodi nijedan, npr. uk. Prazno čita takav naziv kao izvorni jezik naslova."
+	"settings.sources.noLanguageHint": "Kodovi audio jezika koje ima svako izdanje ovde kada naziv ne navodi nijedan, npr. uk. Prazno čita takav naziv kao izvorni jezik naslova.",
+	"settings.sources.picked": "изабрано",
+	"settings.sources.pickedTitle": "{n} изабрано у последњих 30 дана · последњи избор {pick} · последњи резултат {result}"
 }

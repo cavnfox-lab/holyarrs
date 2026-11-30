@@ -98,5 +98,11 @@
 	"settings.naming.showGroupByLetterHint": "پوشهٔ هر سریال جدید در پوشه‌ای به نام حرف اولش قرار می‌گیرد، مانند O/The Office (2005).",
 	"settings.naming.unkeepMovies": "دیگر دنبال فیلم‌های حذف‌شده نگرد",
 	"settings.naming.unkeepEpisodes": "دیگر دنبال قسمت‌های حذف‌شده نگرد",
-	"settings.naming.unkeepHint": "وقتی بررسی دوباره ببیند فایل از دیسک رفته، «به‌روز نگه داشتن» را خاموش می‌کند"
+	"settings.naming.unkeepHint": "وقتی بررسی دوباره ببیند فایل از دیسک رفته، «به‌روز نگه داشتن» را خاموش می‌کند",
+	"settings.naming.idFiles": "فایل‌های شناسه برای سرورهای رسانه",
+	"settings.naming.idFilesHint": "شناسه‌های هر سریال و فیلم را در پوشه‌اش می‌نویسد تا Plex و Jellyfin و Emby آن را با شناسه تطبیق دهند. فایل قدیمی .plexmatch جایگزین می‌شود مگر اینکه خط # holyarrs: off را داشته باشد؛ فایل NFO که HolyArrs ننوشته باشد هرگز جایگزین نمی‌شود.",
+	"settings.naming.idFilesOff": "خاموش",
+	"settings.naming.idFilesPlex": "Plex (.plexmatch)",
+	"settings.naming.idFilesNfo": "Jellyfin و Emby و Kodi (NFO)",
+	"settings.naming.idFilesBoth": "هر دو"
 }

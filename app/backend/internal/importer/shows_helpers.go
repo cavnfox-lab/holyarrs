@@ -104,14 +104,19 @@ func reopenPack(ctx context.Context, s *database.Store, id int64) error {
 // run of words from the grabbed release's title (not its group or tags) or one
 // of the show's names, which a group takes for an arc ("[Judas] Beerus -
 // S01E05"), or their initials, which it takes for the whole show ("[Judas]
-// DBS - S01E05"). It is the show's own short name, not another show's.
+// DBS - S01E05"), or its words glued together ("housedragon"). It is the
+// show's own short name, not another show's.
 func shortNameOf(title string, t ShowTarget) bool {
-	w := mediafiles.FoldWords(title)
+	return grabShortName(title, t.ReleaseName, releasename.Hints{Show: true}, append([]string{t.Show.Name}, t.Show.Aliases...))
+}
+
+// grabShortName is shortNameOf with the Title's names and the grabbed
+// release's name given apart.
+func grabShortName(title, release string, h releasename.Hints, names []string) bool {
+	w, names := grabWords(title, release, h, names)
 	if len(w) == 0 {
 		return false
 	}
-	rel := releasename.Parse(t.ReleaseName, releasename.Hints{Show: true}).Title.Value
-	names := append([]string{rel, t.Show.Name}, t.Show.Aliases...)
 	for _, n := range names {
 		nw := mediafiles.FoldWords(n)
 		for i := 0; i+len(w) <= len(nw); i++ {
@@ -119,7 +124,7 @@ func shortNameOf(title string, t ShowTarget) bool {
 				return true
 			}
 		}
-		if len(w) == 1 && len(w[0]) > 1 && initialsOf(nw, w[0]) {
+		if len(w) == 1 && len(w[0]) > 1 && (initialsOf(nw, w[0]) || gluedOf(nw, w[0])) {
 			return true
 		}
 	}

@@ -98,5 +98,11 @@
 	"settings.naming.showGroupByLetterHint": "প্রতিটি নতুন শোর ফোল্ডার তার প্রথম অক্ষরের ফোল্ডারে রাখুন, যেমন O/The Office (2005)।",
 	"settings.naming.unkeepMovies": "মুছে ফেলা মুভি আর খুঁজবে না",
 	"settings.naming.unkeepEpisodes": "মুছে ফেলা পর্ব আর খুঁজবে না",
-	"settings.naming.unkeepHint": "পুনরায় স্ক্যানে ফাইলটি ডিস্কে না পেলে আপ-টু-ডেট রাখুন বন্ধ হয়"
+	"settings.naming.unkeepHint": "পুনরায় স্ক্যানে ফাইলটি ডিস্কে না পেলে আপ-টু-ডেট রাখুন বন্ধ হয়",
+	"settings.naming.idFiles": "মিডিয়া সার্ভারের জন্য ID ফাইল",
+	"settings.naming.idFilesHint": "প্রতিটি শো ও মুভির ID তার ফোল্ডারে লেখে, যাতে Plex, Jellyfin ও Emby ID দিয়ে সেটি মিলিয়ে নিতে পারে। পুরনো .plexmatch বদলে দেওয়া হয়, তবে তাতে # holyarrs: off লাইনটি থাকলে নয়; HolyArrs যে NFO লেখেনি তা কখনও বদলানো হয় না।",
+	"settings.naming.idFilesOff": "বন্ধ",
+	"settings.naming.idFilesPlex": "Plex (.plexmatch)",
+	"settings.naming.idFilesNfo": "Jellyfin, Emby ও Kodi (NFO)",
+	"settings.naming.idFilesBoth": "দুটোই"
 }

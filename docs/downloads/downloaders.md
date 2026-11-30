@@ -113,6 +113,14 @@ HolyArrs files its downloads under this category and only follows that category.
 | aria2 | A folder, not a label: aria2's download folder plus the category. Two apps that use the same folder name share those downloads |
 | NZBGet | Sent as the download category |
 
+### Category after import
+
+For qBittorrent, choose **Leave categories unchanged**, **Single category**, or **Separate categories by type** under **Category after import**. Existing single-category settings keep their behavior.
+
+When enabled, select a destination from the connected client's categories. Movie, show, and music destinations can differ; an empty destination leaves that type in its current category. New connections and clients whose category list cannot be read use text entry. A destination must differ from the main download categories.
+
+HolyArrs moves a torrent once its import is complete. This needs **HolyArrs can change this Downloader** on; an incomplete season pack waits until all its files are imported.
+
 ### Priority and tags
 
 **Priority** runs 1 to 50. The lowest number is used first, and equal numbers take turns. With **Tags**, only titles that share a tag use this Downloader. Untagged titles use untagged Downloaders.
@@ -134,6 +142,8 @@ Off means new downloads still go there, but HolyArrs never pauses, changes or re
 ### Remove after seeding
 
 Torrent Downloaders only, and off by default. When it is on, HolyArrs removes a torrent it sent once the import is done and seeding is over. Seeding is over when the torrent app stops seeding it on its own. With qBittorrent and rTorrent you can also set a ratio goal or a seeding time goal; whichever comes first counts. An unknown ratio or seeding time never counts.
+
+A torrent whose import was refused goes the same way once seeding is over, with its files, when **Remove failed downloads** is on. It is never removed before then, so a private tracker does not count it against you.
 
 **Also delete its files** deletes the downloaded files too. HolyArrs keeps them when your Library folder is inside the download (or the download is inside your Library), when the download is a whole save folder, or when another torrent in the same app uses the same files. Every removal shows in History.
 
@@ -246,7 +256,7 @@ HolyArrs treats these like **Mark failed**:
 - The Downloader gives up (missing parts, failed repair). Its reason is shown.
 - The download holds programs such as `.exe`, `.bat`, `.scr` or `.lnk`, including `movie.mkv.exe`.
 - The download looks fake: a password note, only archives with no video or audio, or a web shortcut with no media beside it. Torrent file lists are read as soon as they arrive, so a fake fails before it downloads.
-- The import refuses the files for good: they look fake, do not match the Release name, or are no better than the copy in place. The Release is turned down and the title searched again. A Usenet job is removed at once; a torrent keeps seeding and goes, with its files, under **Remove after seeding**. A file that may suit another Version or is still arriving, a Release you picked by hand, and a download that already placed files keep their download. After three refused downloads in a day for the same movie, episode or track, HolyArrs stops searching again on its own until you search.
+- The files do not match the Release name. The import is refused and the download removed: a Usenet job at once, a torrent under **Remove after seeding** once seeding is over. A download that already placed files in your Library stays.
 - No progress for the give-up time. Waiting its turn, paused in the Downloader, and repairing or unpacking at 100% do not count.
 - The download was removed outside HolyArrs. It is replaced with the next Release.
 

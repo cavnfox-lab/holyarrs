@@ -48,7 +48,7 @@ type epSlot struct {
 	// sl is nil when the episode has no Slot in this Version.
 	sl  *mediafiles.Slot
 	cur *mediafiles.Current
-	// kept means the episode, its season, the Version and the show are all kept up to date.
+	// kept means the show is kept up to date and the Slot is wanted (mediafiles.SlotKept).
 	kept bool
 	// soon means aired, or airing within a day, when season packs may be taken.
 	soon bool
@@ -169,9 +169,10 @@ func (s *Searcher) loadShow(ctx context.Context, ti mediafiles.Title, ver mediaf
 	if err != nil {
 		return set, err
 	}
-	partKept := map[int64]bool{}
+	partKept, partLive := map[int64]bool{}, map[int64]bool{}
 	for _, p := range parts {
 		partKept[p.ID] = p.KeepUpToDate && p.DroppedAt == nil
+		partLive[p.ID] = p.DroppedAt == nil
 	}
 	its, err := mediafiles.EpisodesOfTitle(ctx, db, ti.ID)
 	if err != nil {
@@ -208,7 +209,11 @@ func (s *Searcher) loadShow(ctx context.Context, ti mediafiles.Title, ver mediaf
 			e.runtime = *it.Runtime
 		}
 		e.soon = it.AirDate != nil && !it.AirDate.After(soon)
-		e.kept = it.KeepUpToDate && ver.KeepUpToDate && ti.KeepUpToDate && (it.PartID == nil || partKept[*it.PartID])
+		itemKept := it.KeepUpToDate && (it.PartID == nil || partKept[*it.PartID])
+		e.kept = ti.KeepUpToDate && itemKept && ver.KeepUpToDate
+		if e.sl != nil {
+			e.kept = ti.KeepUpToDate && (it.PartID == nil || partLive[*it.PartID]) && mediafiles.SlotKept(*e.sl, itemKept, ver.KeepUpToDate)
+		}
 		if e.sl != nil {
 			e.cur = currentOf(ctx, db, ti, *e.sl, set.pr)
 		}
@@ -330,7 +335,7 @@ func (s *Searcher) judgeShow(ctx context.Context, set showSet, all []found, hand
 	vs := make([]mediafiles.Verdict, len(all))
 	for i, f := range all {
 		p := parseItem(f.item, releasename.Hints{Size: f.item.Size, Show: true, MultiLanguages: f.src.MultiLanguages, NoLanguage: f.src.NoLanguageLanguages})
-		rels[i] = mediafiles.ReleaseFacts{Name: f.item.Title, Parse: p, Size: f.item.Size, Protocol: f.item.Protocol, Seeders: f.item.Seeders,
+		rels[i] = mediafiles.ReleaseFacts{Name: f.item.Title, Parse: p, Size: f.item.Size, Protocol: f.item.Protocol, Seeders: f.item.Seeders, ClaimedSeeders: f.item.ClaimedSeeders,
 			PublishedAt: f.item.Published, InfoHash: f.item.InfoHash, SourcePriority: f.src.Priority, Dangerous: bad.has(listingHash(f.item.InfoHash, f.item.Link), f.item.Title)}
 		m := mediafiles.MatchRelease(p, []mediafiles.TitleRef{tref})
 		byID := m.Title == nil && (f.byID || set.sameID(f.item))

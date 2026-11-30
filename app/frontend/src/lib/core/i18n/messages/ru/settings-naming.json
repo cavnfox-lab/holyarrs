@@ -98,5 +98,11 @@
 	"settings.naming.showGroupByLetterHint": "Папка каждого нового сериала кладётся в папку его первой буквы, например O/The Office (2005).",
 	"settings.naming.unkeepMovies": "Не искать удалённые фильмы",
 	"settings.naming.unkeepEpisodes": "Не искать удалённые серии",
-	"settings.naming.unkeepHint": "Выключает «Держать актуальным», когда повторная проверка видит, что файла больше нет на диске"
+	"settings.naming.unkeepHint": "Выключает «Держать актуальным», когда повторная проверка видит, что файла больше нет на диске",
+	"settings.naming.idFiles": "Файлы ID для медиасерверов",
+	"settings.naming.idFilesHint": "Записывает ID каждого сериала и фильма в его папку, чтобы Plex, Jellyfin и Emby находили его по ID. Старый .plexmatch заменяется, если в нём нет строки # holyarrs: off; NFO, который HolyArrs не создавал, не заменяется никогда.",
+	"settings.naming.idFilesOff": "Выкл.",
+	"settings.naming.idFilesPlex": "Plex (.plexmatch)",
+	"settings.naming.idFilesNfo": "Jellyfin, Emby и Kodi (NFO)",
+	"settings.naming.idFilesBoth": "Оба"
 }

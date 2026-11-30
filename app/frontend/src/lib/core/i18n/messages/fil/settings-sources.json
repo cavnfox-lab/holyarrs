@@ -95,5 +95,7 @@
 	"settings.sources.multiLanguages": "Ano ang ibig sabihin ng MULTi",
 	"settings.sources.multiLanguagesHint": "Mga code ng wika na dala rito ng MULTi release, gaya ng fr, en. Kapag walang laman, ang mga wika sa pangalan ang mananatili.",
 	"settings.sources.noLanguage": "Kapag walang wika sa pangalan",
-	"settings.sources.noLanguageHint": "Mga code ng wika ng audio na dala ng bawat release dito kapag walang wika sa pangalan, gaya ng uk. Kapag walang laman, binabasa ang pangalan bilang orihinal na wika ng title."
+	"settings.sources.noLanguageHint": "Mga code ng wika ng audio na dala ng bawat release dito kapag walang wika sa pangalan, gaya ng uk. Kapag walang laman, binabasa ang pangalan bilang orihinal na wika ng title.",
+	"settings.sources.picked": "napili",
+	"settings.sources.pickedTitle": "{n} napili sa nakaraang 30 araw · huling pinili {pick} · huling resulta {result}"
 }

@@ -71,9 +71,9 @@ func (m *Manager) doneKeepWhy(ctx context.Context, dr domain.Downloader, d domai
 // to delete that may only go once the Downloader says where they are.
 const removalCheckLater = 2
 
-// removalAfterSeeding is the removal_pending value of a finished torrent whose
-// import was refused for good: the seeding cleanup removes it, with its
-// files, once seeding is done, and the removal retries leave it alone.
+// removalAfterSeeding is the removal_pending value of a finished torrent
+// whose import was refused: Remove after seeding takes it, with its files,
+// once seeding is done, and the removal retries leave it alone.
 const removalAfterSeeding = 3
 
 // laterKeepWhy runs the keep check for a removal queued with

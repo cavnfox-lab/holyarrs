@@ -32,6 +32,11 @@ func sourceNotPresent(root string, cands []Candidate, file string) bool {
 	}
 	for _, c := range cands {
 		if c.Path == file {
+			// A link to nothing is here; the drive it points into is not.
+			// That is said on its own (deadLinkWhy), never waited out.
+			if DeadLink(file) {
+				return false
+			}
 			_, err := os.Stat(file)
 			return errors.Is(err, fs.ErrNotExist)
 		}
@@ -41,13 +46,11 @@ func sourceNotPresent(root string, cands []Candidate, file string) bool {
 
 // copyInProgress compares a present file with its expected size before
 // inspecting or placing it, so a partial sync is neither imported nor called a fake.
-// An empty file counts too: a move on completion or a network share's cached
-// size shows a file at 0 bytes before its data arrives.
 func copyInProgress(cands []Candidate, file string) bool {
 	for _, c := range cands {
 		if c.Path == file && c.Size > 0 {
 			fi, err := os.Stat(file)
-			return err == nil && fi.Mode().IsRegular() && fi.Size() < c.Size
+			return err == nil && fi.Mode().IsRegular() && fi.Size() > 0 && fi.Size() < c.Size
 		}
 	}
 	return false

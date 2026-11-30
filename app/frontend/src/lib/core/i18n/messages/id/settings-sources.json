@@ -95,5 +95,7 @@
 	"settings.sources.multiLanguages": "Arti MULTi",
 	"settings.sources.multiLanguagesHint": "Kode bahasa yang dibawa rilis MULTi di sini, misalnya fr, en. Kosong mempertahankan bahasa dari nama.",
 	"settings.sources.noLanguage": "Saat nama tidak menyebut bahasa",
-	"settings.sources.noLanguageHint": "Kode bahasa audio yang dimiliki setiap rilis di sini saat namanya tidak menyebut bahasa, seperti uk. Kosong membaca nama itu sebagai bahasa asli judul."
+	"settings.sources.noLanguageHint": "Kode bahasa audio yang dimiliki setiap rilis di sini saat namanya tidak menyebut bahasa, seperti uk. Kosong membaca nama itu sebagai bahasa asli judul.",
+	"settings.sources.picked": "dipilih",
+	"settings.sources.pickedTitle": "{n} dipilih dalam 30 hari terakhir · pilihan terakhir {pick} · hasil terakhir {result}"
 }

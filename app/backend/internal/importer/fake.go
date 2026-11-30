@@ -24,11 +24,6 @@ type fakeRules struct {
 // claimedShare is the divisor for the smallest size a file may have compared with what its name claims.
 const claimedShare = 10
 
-// emptyFileWhy is the refusal of a file with nothing in it. A file the
-// Downloader lists with a size is taken as still copying instead
-// (copyInProgress), and this refusal alone never lets the download go.
-const emptyFileWhy = "the file is empty; likely a fake"
-
 var oldContainer = map[string]bool{".wmv": true, ".asf": true}
 
 func (im *Importer) refuseFakes(ctx context.Context, db *sql.DB) fakeRules {
@@ -64,7 +59,7 @@ func (fr fakeRules) fakeFileOf(path string, music bool, minutes int, relName str
 	}
 	size := fi.Size()
 	if size == 0 {
-		return emptyFileWhy, nil
+		return "the file is empty; likely a fake", nil
 	}
 	ext := strings.ToLower(filepath.Ext(path))
 	if music {
@@ -119,9 +114,14 @@ func (fr fakeRules) claimMismatch(claimed int64, cands []Candidate) string {
 	return fmt.Sprintf("the Release said %s but holds %s of video or audio; likely a fake", sizeText(claimed), sizeText(held))
 }
 
-func unreadable(err error) string {
+// unreadable is why a file that could not be read is refused. A link whose
+// target is not there says so: the file is in the download folder, the drive
+// it points into is not mounted.
+func unreadable(file string, err error) string {
 	why := unreadCheckWhy
-	if os.IsNotExist(err) {
+	if os.IsNotExist(err) && DeadLink(file) {
+		why = deadLinkWhy
+	} else if os.IsNotExist(err) {
 		why = notInFolderWhy
 	} else if os.IsPermission(err) {
 		why = noReadCheckWhy

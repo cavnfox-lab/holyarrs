@@ -98,5 +98,11 @@
 	"settings.naming.showGroupByLetterHint": "Фасцикла сваке нове серије иде у фасциклу њеног првог слова, нпр. O/The Office (2005).",
 	"settings.naming.unkeepMovies": "Престани да тражиш обрисане филмове",
 	"settings.naming.unkeepEpisodes": "Престани да тражиш обрисане епизоде",
-	"settings.naming.unkeepHint": "Искључује „Одржавај ажурним” када поновно скенирање утврди да датотеке више нема на диску"
+	"settings.naming.unkeepHint": "Искључује „Одржавај ажурним” када поновно скенирање утврди да датотеке више нема на диску",
+	"settings.naming.idFiles": "ID datoteke za medijske servere",
+	"settings.naming.idFilesHint": "Upisuje ID-jeve svake serije i filma u njegov folder, pa ih Plex, Jellyfin i Emby prepoznaju po ID-ju. Stari .plexmatch se zamenjuje osim ako ima red # holyarrs: off; NFO koji HolyArrs nije napisao nikada se ne zamenjuje.",
+	"settings.naming.idFilesOff": "Isključeno",
+	"settings.naming.idFilesPlex": "Plex (.plexmatch)",
+	"settings.naming.idFilesNfo": "Jellyfin, Emby i Kodi (NFO)",
+	"settings.naming.idFilesBoth": "Oba"
 }

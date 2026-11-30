@@ -95,5 +95,7 @@
 	"settings.sources.multiLanguages": "Què vol dir MULTi",
 	"settings.sources.multiLanguagesHint": "Codis dels idiomes que porta aquí un llançament MULTi, com fr, en. Buit manté els idiomes del nom.",
 	"settings.sources.noLanguage": "Quan el nom no indica idioma",
-	"settings.sources.noLanguageHint": "Codis dels idiomes d'àudio que porta cada llançament aquí quan el nom no n'indica cap, com uk. Buit llegeix el nom com l'idioma original del títol."
+	"settings.sources.noLanguageHint": "Codis dels idiomes d'àudio que porta cada llançament aquí quan el nom no n'indica cap, com uk. Buit llegeix el nom com l'idioma original del títol.",
+	"settings.sources.picked": "triats",
+	"settings.sources.pickedTitle": "{n} triats els últims 30 dies · última tria {pick} · últim resultat {result}"
 }

@@ -95,5 +95,7 @@
 	"settings.sources.multiLanguages": "Mitä MULTi tarkoittaa",
 	"settings.sources.multiLanguagesHint": "Kielikoodit, jotka MULTi-julkaisussa täällä on, esim. fr, en. Tyhjä pitää nimen kielet.",
 	"settings.sources.noLanguage": "Kun nimessä ei ole kieltä",
-	"settings.sources.noLanguageHint": "Äänikielten koodit, jotka jokaisessa julkaisussa täällä on, kun nimessä ei ole kieltä, esim. uk. Tyhjä lukee nimen nimikkeen alkuperäiskieleksi."
+	"settings.sources.noLanguageHint": "Äänikielten koodit, jotka jokaisessa julkaisussa täällä on, kun nimessä ei ole kieltä, esim. uk. Tyhjä lukee nimen nimikkeen alkuperäiskieleksi.",
+	"settings.sources.picked": "valittu",
+	"settings.sources.pickedTitle": "{n} valittu viimeisen 30 päivän aikana · viimeksi valittu {pick} · viimeisin tulos {result}"
 }

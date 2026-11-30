@@ -98,5 +98,11 @@
 	"settings.naming.showGroupByLetterHint": "새 프로그램 폴더를 첫 글자 폴더에 넣습니다(예: O/The Office (2005)).",
 	"settings.naming.unkeepMovies": "삭제한 영화는 더 찾지 않기",
 	"settings.naming.unkeepEpisodes": "삭제한 에피소드는 더 찾지 않기",
-	"settings.naming.unkeepHint": "다시 검사했을 때 파일이 디스크에서 사라졌으면 '최신 상태 유지'를 끕니다"
+	"settings.naming.unkeepHint": "다시 검사했을 때 파일이 디스크에서 사라졌으면 '최신 상태 유지'를 끕니다",
+	"settings.naming.idFiles": "미디어 서버용 ID 파일",
+	"settings.naming.idFilesHint": "각 시리즈와 영화의 ID를 해당 폴더에 기록해 Plex, Jellyfin, Emby가 ID로 찾도록 합니다. 오래된 .plexmatch는 # holyarrs: off 줄이 없으면 교체되며, HolyArrs가 작성하지 않은 NFO는 절대 교체되지 않습니다.",
+	"settings.naming.idFilesOff": "끔",
+	"settings.naming.idFilesPlex": "Plex (.plexmatch)",
+	"settings.naming.idFilesNfo": "Jellyfin, Emby, Kodi (NFO)",
+	"settings.naming.idFilesBoth": "둘 다"
 }

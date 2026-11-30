@@ -98,5 +98,11 @@
 	"settings.naming.showGroupByLetterHint": "Katra jaunā seriāla mape tiek ielikta tā pirmā burta mapē, piemēram, O/The Office (2005).",
 	"settings.naming.unkeepMovies": "Vairs nemeklēt dzēstās filmas",
 	"settings.naming.unkeepEpisodes": "Vairs nemeklēt dzēstās sērijas",
-	"settings.naming.unkeepHint": "Izslēdz “Uzturēt aktuālu”, kad atkārtota pārbaude atrod, ka fails no diska ir pazudis"
+	"settings.naming.unkeepHint": "Izslēdz “Uzturēt aktuālu”, kad atkārtota pārbaude atrod, ka fails no diska ir pazudis",
+	"settings.naming.idFiles": "ID faili multivides serveriem",
+	"settings.naming.idFilesHint": "Ieraksta katra seriāla un filmas ID tās mapē, lai Plex, Jellyfin un Emby tos atpazītu pēc ID. Vecs .plexmatch tiek aizstāts, ja tajā nav rindas # holyarrs: off; NFO, ko HolyArrs nav rakstījis, nekad netiek aizstāts.",
+	"settings.naming.idFilesOff": "Izslēgts",
+	"settings.naming.idFilesPlex": "Plex (.plexmatch)",
+	"settings.naming.idFilesNfo": "Jellyfin, Emby un Kodi (NFO)",
+	"settings.naming.idFilesBoth": "Abi"
 }

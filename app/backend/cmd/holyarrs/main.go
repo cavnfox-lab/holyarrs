@@ -337,7 +337,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	}
 	// Safe mode holds every part's work already; it says nothing about Sources.
 	sourcesOn := func() bool { return c.SafeMode || pc.On(parts.Sources) }
-	sr := &sources.Searcher{Store: s, Live: hub, Secrets: vault, Queue: q, PackReady: dm.PackReady, HasDownloader: dm.HasDownloader, SettleGone: dm.SettleGone, SourcesOn: sourcesOn, SendWait: 20 * time.Second, OnChosen: func(ctx context.Context, slotID, releaseID int64) {
+	sr := &sources.Searcher{Store: s, Live: hub, Secrets: vault, Queue: q, LinkHash: downloads.LinkHash, PackReady: dm.PackReady, HasDownloader: dm.HasDownloader, SettleGone: dm.SettleGone, SourcesOn: sourcesOn, SendWait: 20 * time.Second, OnChosen: func(ctx context.Context, slotID, releaseID int64) {
 		enqueue(ctx, downloads.KindGrab, domain.Subject{Type: "slot", ID: slotID}, map[string]any{"release_id": releaseID}, downloads.GrabKey(slotID, releaseID))
 	}}
 	// A rejected Import turned its Release down: remove the Download from
@@ -453,9 +453,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 		}
 		return m.AltNames(name)
 	}
-	lib.Artists = artistMD
-	lib.DownloadRunning = downloads.RunningTx
-	lib.UnlinkDownloads = downloads.UnlinkTitleTx
+	lib.Artists, lib.DownloadRunning, lib.UnlinkDownloads = artistMD, downloads.RunningTx, downloads.UnlinkTitleTx
 	lib.Register(q)
 	// Once per install: grey stand-ins stored before they were refused are
 	// removed, so the picture run below fetches the real ones.
@@ -553,11 +551,13 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	if o.kinds != nil {
 		o.kinds(q.Kinds())
 	}
+	var pluginEvents atomic.Pointer[plugins.Engine] // set once the plugins start below; their sites are wired before any Job runs
+	wireSourcePlugins(phooks.Broker, pluginEvents.Load, s.Read())
 	if err := q.Start(ctx); err != nil {
 		return err
 	}
 	defer q.Stop()
-	for p, label := range map[jobs.Pool]string{jobs.PoolCore: "Core workers", jobs.PoolIO: "Search and download workers", jobs.PoolHeavy: "Import and scan workers", jobs.PoolMigrate: "Import from other apps worker", jobs.PoolTranslate: "Subtitle translation worker"} {
+	for p, label := range map[jobs.Pool]string{jobs.PoolCore: "Core workers", jobs.PoolIO: "Search and download workers", jobs.PoolHeavy: "Import and scan workers", jobs.PoolMigrate: "Import from other apps worker", jobs.PoolTranslate: "Subtitle translation worker", jobs.PoolMake: "Subtitle plugin worker"} {
 		if pools[p] == 0 {
 			reg.Set(jobs.StageKey("jobs_"+string(p)), "stage", label, jobs.Off, notStarted)
 			continue
@@ -624,7 +624,6 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	}
 	sender := &alerts.Sender{Store: s, Vault: vault, Lang: func(ctx context.Context) string { return accounts.OwnerLanguage(ctx, s.Read()) },
 		Pictures: hosted.Service.Base() + "/v1/img"}
-	var pluginEvents atomic.Pointer[plugins.Engine] // set once the plugins start below
 	sender.Tap = func(m alerts.Message) { tellPlugins(pluginEvents.Load(), m) }
 	sender.Watch(ctx)
 	sender.WatchPlugins(ctx, func(ev string, id int64, p alerts.Payload) {
@@ -640,6 +639,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	reg.AlsoWait(he.Wait)
 	if !c.SafeMode {
 		media.Watch(ctx)
+		lib.WatchIDFiles()
 	}
 	optional(jobs.Loop{Name: "pack_watched", Label: "Season packs watched check", Every: 15 * time.Minute, Run: func(ctx context.Context) error {
 		ids, err := downloads.PackTitles(ctx, s.Read())
@@ -648,10 +648,10 @@ func serve(ctx context.Context, c config, o runOpts) error {
 		}
 		return media.AdvancePacks(ctx, ids, dm.Advance)
 	}})
-	// People removed on the server are turned off; history only while it is on.
-	optional(jobs.Loop{Name: "watch_history", Label: "Watch history read", Every: 30 * time.Minute, Run: media.CheckPeopleAndHistory})
-	optional(jobs.Loop{Name: "plex_labels", Label: "Plex labels", Every: 15 * time.Minute, Run: media.LabelPass})        // only while the owner keeps it on
-	optional(jobs.Loop{Name: "default_tracks", Label: "Default tracks", Every: 15 * time.Minute, Run: media.TracksPass}) // only while the owner keeps it on
+	optional(jobs.Loop{Name: "watch_history", Label: "Watch history read", Every: 30 * time.Minute, Run: media.CheckPeopleAndHistory}) // removed people; history only while it is on
+	optional(jobs.Loop{Name: "owned_titles", Label: "Owned titles read", Every: 30 * time.Minute, Run: media.ReadOwned})               // only libraries counted as owned
+	optional(jobs.Loop{Name: "plex_labels", Label: "Plex labels", Every: 15 * time.Minute, Run: media.LabelPass})                      // only while the owner keeps it on
+	optional(jobs.Loop{Name: "default_tracks", Label: "Default tracks", Every: 15 * time.Minute, Run: media.TracksPass})               // only while the owner keeps it on
 	defer sender.Wait()
 	requestsSvc := &requests.Service{Store: s, Library: lib, Metadata: md, Alerts: sender, Live: hub, AnimeMap: hosted.Service.AnimeMap}
 	readyCheck.Store(requestsSvc)
@@ -699,7 +699,6 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	// safe mode, where one can still be started by hand).
 	pe := startPlugins(ctx, c, key, version, phooks, sender)
 	pluginEvents.Store(pe)
-	wireBotCheck(phooks.Broker, pe.ReachHosts)
 	defer pe.StopAll()
 	langs := newLanguages(c, pe, func() bool { return accounts.HasOwner(ctx, s.Read()) })
 	a := buildHandlers(services{Plugins: pe, PluginHooks: phooks, Languages: langs, Bridges: bridges, Packages: pkgs, Library: lib, Lists: ol, Store: s, Queue: q, Live: hub, Metadata: md, Version: version, Auth: au, Backups: bm, Restart: restart,

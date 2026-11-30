@@ -20,7 +20,7 @@ import (
 // person's HolyArrs name and password become the server account's. Every
 // call uses the server's kept API key.
 //
-// The calls follow the servers' own admin API, as Wizarr uses it:
+// The calls follow the servers' own admin API:
 // POST /Users/New, then (Emby) POST /Users/{id}/Password, then the policy
 // read from GET /Users/{id}, changed and sent back to POST /Users/{id}/Policy.
 // A step that fails deletes the half-made account, so a failed join never

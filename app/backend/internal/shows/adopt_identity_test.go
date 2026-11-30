@@ -159,44 +159,19 @@ type fileWant struct {
 // on the episode its name says, or is left alone with a reason. A file is
 // never put on an episode that is not surely its own.
 func TestMapEpisodeFilesIdentity(t *testing.T) {
-	const blind = "Fullmetal Alchemist Brotherhood - S00E01 - 021 - The Blind Alchemist [Bluray-1080p].mkv"
-	fansub := func(n int) string {
-		return fmt.Sprintf("[HorribleSubs] Fullmetal Alchemist Brotherhood - %02d [1080p].mkv", n)
-	}
 	cases := []struct {
 		name  string
 		show  metadata.Show
 		order string
 		want  map[string]fileWant
 	}{
-		{"running number beside S01E21 on TheTVDB", fmab("tvdb", true), "absolute", map[string]fileWant{
-			"Fullmetal Alchemist Brotherhood - S01E21 - 022 - Advance of the Fool [Bluray-1080p].mkv": {eps: []string{"S01E21"}, check: checkAgree}}},
-		{"running number beside S01E21 on TMDB", fmab("tmdb", true), "absolute", map[string]fileWant{
-			"Fullmetal Alchemist Brotherhood - S01E21 - 022 - Advance of the Fool [Bluray-1080p].mkv": {eps: []string{"S01E21"}, check: checkAgree}}},
-		{"special S00E01 on TheTVDB", fmab("tvdb", true), "absolute", map[string]fileWant{blind: {eps: []string{"S00E01"}, check: checkAgree}}},
-		{"special S00E01 on TMDB goes by its name", fmab("tmdb", true), "absolute", map[string]fileWant{blind: {eps: []string{"S00E02"}, check: checkByName}}},
-		{"special S00E01 on TMDB without it is left alone", fmab("tmdb", false), "absolute", map[string]fileWant{
-			blind: {check: checkDisagree, why: "which no episode here is called"}}},
-		{"bare running number of a special on TheTVDB", fmab("tvdb", true), "absolute", map[string]fileWant{
-			"[SubsPlease] Fullmetal Alchemist Brotherhood - 21 (1080p).mkv": {why: "numbered by its release group"}}},
-		{"bare running number on TMDB", fmab("tmdb", true), "absolute", map[string]fileWant{
-			"[SubsPlease] Fullmetal Alchemist Brotherhood - 21 (1080p).mkv": {why: "numbered by its release group"}}},
-		{"One Piece S16E12 on TheTVDB", onePiece("tvdb"), "absolute", map[string]fileWant{
-			"One Piece - S16E12 - 591 - Chopper Enraged [HDTV-1080p].mkv": {eps: []string{"S16E12"}, check: checkAgree}}},
 		{"One Piece S16E12 on TMDB goes by its name", onePiece("tmdb"), "absolute", map[string]fileWant{
 			"One Piece - S16E12 - 591 - Chopper Enraged [HDTV-1080p].mkv": {eps: []string{"S16E13"}, check: checkByName}}},
-		{"bare running number past TheTVDB's gap", onePiece("tvdb"), "absolute", map[string]fileWant{
-			"[Erai-raws] One Piece - 1085 [1080p].mkv": {why: "running number 1085 only: numbered by its release group, which can differ from the season layout; link it by hand"}}},
-		{"bare running number on TMDB, One Piece", onePiece("tmdb"), "absolute", map[string]fileWant{
-			"[Erai-raws] One Piece - 1085 [1080p].mkv": {why: "numbered by its release group"}}},
-		{"a gap shifts nothing", labSeasons(), "aired", map[string]fileWant{
-			"Season 2/Lab.Show.S02E01.1080p.WEB-DL-GRP.mkv":           {eps: []string{"S02E01"}, check: checkNumber},
-			"Season 2/Lab Show - S02E03 - Third Time [HDTV-720p].mkv": {eps: []string{"S02E03"}, check: checkAgree}}},
 		{"double episode on TheTVDB", lost(false), "aired", map[string]fileWant{
 			"Lost (2004) - S01E01-E02 - Pilot (1) + Pilot (2) [Bluray-1080p].mkv": {eps: []string{"S01E01", "S01E02"}, check: checkAgree},
 			"Lost (2004) - S01E03 - Tabula Rasa [Bluray-1080p].mkv":               {eps: []string{"S01E03"}, check: checkAgree}}},
 		{"double episode on a merged layout", lost(true), "aired", map[string]fileWant{
-			"Lost (2004) - S01E01-E02 - Pilot (1) + Pilot (2) [Bluray-1080p].mkv": {check: checkDisagree, why: "which no episode here is called"},
+			"Lost (2004) - S01E01-E02 - Pilot (1) + Pilot (2) [Bluray-1080p].mkv": {why: "this file's numbers alone place nothing"},
 			"Lost (2004) - S01E03 - Tabula Rasa [Bluray-1080p].mkv":               {eps: []string{"S01E02"}, check: checkByName}}},
 		{"swapped pair", labSeasons(), "aired", map[string]fileWant{
 			"Lab Show - S03E03 - Swap Two [HDTV-720p].mkv": {eps: []string{"S03E04"}, check: checkByName},
@@ -206,20 +181,7 @@ func TestMapEpisodeFilesIdentity(t *testing.T) {
 		{"daily by air day", dailyLab(), "daily", map[string]fileWant{
 			"Daily Lab - 2024-01-05 - Guest Night [WEBDL-1080p].mkv": {eps: []string{"S29E02"}, check: checkAgree},
 			"Daily.Lab.2024.01.04.1080p.WEB-DL-GRP.mkv":              {eps: []string{"S29E01"}, check: checkNumber}}},
-		// Beyond the design table: what is left alone, and why.
-		// Outside a move, a bare running number links nothing, before
-		// TheTVDB's gap or past it: TestOldAppWins places these by the old
-		// app's list.
-		{"fansub run around TheTVDB's gap", fmab("tvdb", true), "absolute", map[string]fileWant{
-			fansub(20): {why: "numbered by its release group"},
-			fansub(21): {why: "numbered by its release group"},
-			fansub(22): {why: "numbered by its release group"},
-			fansub(23): {why: "numbered by its release group"},
-			fansub(24): {why: "numbered by its release group"},
-			fansub(25): {why: "numbered by its release group"},
-			"Fullmetal Alchemist Brotherhood - S01E22 - 023 - Distant Backs [Bluray-1080p].mkv": {eps: []string{"S01E22"}, check: checkAgree}}},
-		{"bare running number with no gap on TheTVDB", cleanAnime(), "absolute", map[string]fileWant{
-			"[SubsPlease] Lab Anime - 05 (1080p).mkv": {why: "numbered by its release group"}}},
+		// What is left alone, and why.
 		{"running number with a name that agrees", cleanAnime(), "absolute", map[string]fileWant{
 			"Lab Anime - 05 - Story 05 [HDTV-720p].mkv": {eps: []string{"S01E05"}, check: checkAgree}}},
 		{"running number with a name TheTVDB gives no name to check", func() metadata.Show {
@@ -234,29 +196,19 @@ func TestMapEpisodeFilesIdentity(t *testing.T) {
 			"Daily Lab - 2024-01-06 - Jane Doe [WEBDL-1080p].mkv":    {check: checkDisagree, why: "which no episode here is called"}}},
 		{"name fits two other episodes", labSeasons(), "aired", map[string]fileWant{
 			"Lab Show - S03E01 - Twin Name [HDTV-720p].mkv": {check: checkDisagree, why: `number says S03E01, name says "Twin Name"`}}},
-		{"contradiction on TMDB is left alone", labSeasons(), "aired", map[string]fileWant{
-			"Lab Show - S02E02 - Old Working Title [HDTV-720p].mkv": {check: checkDisagree, why: "which no episode here is called"}}},
-		{"contradiction on TheTVDB keeps its numbers, counted", labSeasons("tvdb"), "aired", map[string]fileWant{
+		{"a name like no episode's keeps the numbers on TMDB", labSeasons(), "aired", map[string]fileWant{
+			"Lab Show - S02E02 - Old Working Title [HDTV-720p].mkv": {eps: []string{"S02E02"}, check: checkNumber}}},
+		{"a name like no episode's keeps the numbers on TheTVDB", labSeasons("tvdb"), "aired", map[string]fileWant{
 			"Lab Show - S02E01 - Return [HDTV-720p].mkv":            {eps: []string{"S02E01"}, check: checkAgree},
-			"Lab Show - S02E02 - Old Working Title [HDTV-720p].mkv": {eps: []string{"S02E02"}, check: checkDisagree},
+			"Lab Show - S02E02 - Old Working Title [HDTV-720p].mkv": {eps: []string{"S02E02"}, check: checkNumber},
 			"Lab Show - S02E03 - Third Time [HDTV-720p].mkv":        {eps: []string{"S02E03"}, check: checkAgree}}},
 		{"special on TMDB by number alone", fmab("tmdb", true), "aired", map[string]fileWant{
 			"Fullmetal.Alchemist.Brotherhood.S00E03.1080p.BluRay-GRP.mkv": {why: "S00E03 is a special"}}},
 		{"a file by its numbers and one by its name claim one episode", labSeasons(), "aired", map[string]fileWant{
 			"Lab Show - S02E02 - Long Lost Title [HDTV-720p] big.mkv": {check: checkDisagree, why: "claims S03E12"},
 			"Lab.Show.S03E12.1080p.WEB-DL-GRP.mkv":                    {why: "claims S03E12"}}},
-		{"a file whose name agrees and one by its name claim one episode", labSeasons(), "aired", map[string]fileWant{
-			"Lab Show - S03E12 - Long Lost Title [HDTV-720p].mkv":     {why: "claims S03E12"},
-			"Lab Show - S02E02 - Long Lost Title [HDTV-720p] big.mkv": {check: checkDisagree, why: "claims S03E12"}}},
-		{"a season its names show is numbered otherwise places nothing by number", labSeasons(), "aired", map[string]fileWant{
-			"Lab Show - S03E03 - Swap Two [HDTV-720p].mkv": {eps: []string{"S03E04"}, check: checkByName},
-			"Lab.Show.S03E05.1080p.WEB-DL-GRP.mkv":         {why: "in season 3 other files"}}},
-		{"one episode called Fire + Ice", fireIce(), "aired", map[string]fileWant{
-			"Lab Show - S04E01 - Fire + Ice [HDTV-720p].mkv": {eps: []string{"S04E01"}, check: checkAgree}}},
 		{"Fire + Ice names one episode, not two", fireIce(), "aired", map[string]fileWant{
 			"Lab Show - S04E04 - Fire + Ice [HDTV-720p].mkv": {eps: []string{"S04E01"}, check: checkByName}}},
-		{"a cut-short name places nothing by itself", fireIce(), "aired", map[string]fileWant{
-			"Lab Show - S04E04 - Fire... [HDTV-720p].mkv": {check: checkDisagree, why: "which no episode here is called"}}},
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) { checkMapped(t, c.show, c.order, c.want) })

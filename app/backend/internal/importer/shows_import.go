@@ -274,7 +274,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 		why, err := fakes.fakeFileOf(plan[i].SourceFile, music, max(minutes, 0), relName)
 		if err != nil {
 			plan[i].Method, plan[i].TargetPath = "refuse", ""
-			plan[i].Why = append(plan[i].Why, unreadable(err))
+			plan[i].Why = append(plan[i].Why, unreadable(plan[i].SourceFile, err))
 			continue
 		}
 		if why == "" {
@@ -545,7 +545,9 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 	if gone {
 		markGone(imp.Result)
 	}
-	kept := func(ss *showSlot) bool { return ver.KeepUpToDate && ss.it.KeepUpToDate && ti.KeepUpToDate }
+	kept := func(ss *showSlot) bool {
+		return ti.KeepUpToDate && mediafiles.SlotKept(ss.sl, ss.it.KeepUpToDate, ver.KeepUpToDate)
+	}
 	placed, failed := 0, 0
 	for _, r := range imp.Result {
 		switch r.Outcome {
@@ -564,8 +566,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 				continue
 			}
 			for _, f := range fs {
-				// A copy that kept some of its episodes stays in place
-				// and holds just those.
+				// A copy that kept some of its episodes stays in place and holds just those.
 				if !wholePlaced(f) {
 					rest := notIn(f.SlotIDs, placedSlot)
 					if _, err := tx.Exec("UPDATE files SET slot_ids = ?, updated_at = ?, updated_by = ? WHERE id = ?",
@@ -787,9 +788,11 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 	if imp.State == "done" && !dryRun && im.OnImported != nil {
 		im.OnImported(ctx, d.ID)
 	}
-	// Only a run that refused the whole download, with nothing of it still
-	// downloading, decides about the download (keepWhy).
-	im.afterShowRefusal(ctx, d, dr.Name, ti.ID, imp.State == "rejected" && len(waiting) == 0, len(bad) > 0, slots, lookAgain, by)
+	if im.OnRejected != nil {
+		for _, id := range lookAgain {
+			im.OnRejected(ctx, id)
+		}
+	}
 	if gone && im.OnFilesGone != nil {
 		im.OnFilesGone(ctx, ti.ID)
 	}

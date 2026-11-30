@@ -98,5 +98,11 @@
 	"settings.naming.showGroupByLetterHint": "Minden új sorozat mappája a kezdőbetűje mappájába kerül, például O/The Office (2005).",
 	"settings.naming.unkeepMovies": "Ne keresse tovább a törölt filmeket",
 	"settings.naming.unkeepEpisodes": "Ne keresse tovább a törölt epizódokat",
-	"settings.naming.unkeepHint": "Kikapcsolja a(z) „Naprakészen tartás” beállítást, ha egy újbóli átnézés szerint a fájl eltűnt a lemezről"
+	"settings.naming.unkeepHint": "Kikapcsolja a(z) „Naprakészen tartás” beállítást, ha egy újbóli átnézés szerint a fájl eltűnt a lemezről",
+	"settings.naming.idFiles": "ID-fájlok médiaszerverekhez",
+	"settings.naming.idFilesHint": "Beírja minden sorozat és film azonosítóit a mappájába, így a Plex, a Jellyfin és az Emby azonosító alapján párosítja őket. A régi .plexmatch fájlt lecseréli, kivéve ha tartalmazza a # holyarrs: off sort; a nem a HolyArrs által írt NFO-t soha nem cseréli le.",
+	"settings.naming.idFilesOff": "Ki",
+	"settings.naming.idFilesPlex": "Plex (.plexmatch)",
+	"settings.naming.idFilesNfo": "Jellyfin, Emby és Kodi (NFO)",
+	"settings.naming.idFilesBoth": "Mindkettő"
 }

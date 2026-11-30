@@ -227,7 +227,7 @@ func (s *services) fill() {
 		if s.Live != nil {
 			pub = s.Live // a nil hub must stay a nil Publisher
 		}
-		s.Search = &sources.Searcher{Store: s.Store, Live: pub, Secrets: s.Secrets, Queue: q,
+		s.Search = &sources.Searcher{Store: s.Store, Live: pub, Secrets: s.Secrets, Queue: q, LinkHash: downloads.LinkHash,
 			OnChosen: func(ctx context.Context, slotID, releaseID int64) {
 				if q == nil {
 					return

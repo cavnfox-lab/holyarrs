@@ -122,6 +122,7 @@ func (s *Service) Register(q *jobs.Queue) {
 	q.Handle(KindRescan, s.handleRescan)
 	q.Handle(KindRescanTitle, s.handleRescanTitle)
 	q.Handle(KindRecheckPickRules, s.handleRecheckPickRules)
+	q.Handle(KindWriteIDFiles, s.handleWriteIDFiles)
 }
 
 func (s *Service) Publish(topic string, v any) {

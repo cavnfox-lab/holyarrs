@@ -2425,6 +2425,8 @@
 	"server.migrate.holyarrs-reads-tmdb-lists-and-public-3": "HolyArrs सिर्फ़ TMDB सूचियां और सार्वजनिक Trakt सूचियां पढ़ता है; यह सूची Sonarr में ही रहती है",
 	"server.migrate.holyarrs-reads-trakt-lists-and-watchlists-2": "HolyArrs Trakt सूचियां और वॉचलिस्ट पढ़ता है; देखी हुई या कलेक्शन सूची Sonarr में ही रहती है",
 	"server.mediaservers.send-keys-scan-true": "भेजें {\"keys\": [\"...\"], \"scan\": true}",
+	"server.mediaservers.only-plex-jellyfin-and-emby-libraries": "केवल Plex, Jellyfin और Emby लाइब्रेरी ही अपनी मानी जा सकती हैं",
+	"server.mediaservers.send-keys": "भेजें {\"keys\": [\"...\"]}",
 	"server.plugins.language-packs-are-not-set-up": "इस बिल्ड में भाषा पैक सेट नहीं हैं",
 	"server.plugins.language-packs-can-t-be-installed": "भाषा पैक इंस्टॉल नहीं हो सकते: इस बिल्ड में हस्ताक्षर कुंजी नहीं है",
 	"server.plugins.no-pack-for-this-language-and": "इस भाषा और ऐप संस्करण के लिए कोई पैक नहीं है",

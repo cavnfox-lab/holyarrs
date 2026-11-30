@@ -26,10 +26,10 @@ func TestPlanShowAdoptCountsAgreements(t *testing.T) {
 		t.Fatal(err)
 	}
 	c := byFolder(p)["Lab Show (2025)"]
-	if c.Status != "matched" || c.Episodes != 3 || c.Unknown != 1 || c.Agree != 1 || c.Disagree != 2 {
+	if c.Status != "matched" || c.Episodes != 3 || c.Unknown != 1 || c.Agree != 1 || c.Disagree != 1 {
 		t.Fatalf("status %s, %d episodes, %d unknown, %d agree, %d disagree (%s)", c.Status, c.Episodes, c.Unknown, c.Agree, c.Disagree, c.Why)
 	}
-	if !strings.Contains(c.Why, "episode names agree in 1 files and disagree in 2") {
+	if !strings.Contains(c.Why, "episode names agree in 1 files and disagree in 1") {
 		t.Errorf("why %q", c.Why)
 	}
 	checks := map[string]string{}
@@ -40,7 +40,7 @@ func TestPlanShowAdoptCountsAgreements(t *testing.T) {
 		"Lab Show - S01E01 - Pilot [WEBDL-1080p].mkv":    "agree S01E01",
 		"Lab Show - S01E02 - Return [WEBDL-1080p].mkv":   "by_name S02E01",
 		"Lab.Show.S02E02.1080p.WEB-DL-GRP.mkv":           "number S02E02",
-		"Lab Show - S00E01 - Wrong Name [HDTV-720p].mkv": "disagree ",
+		"Lab Show - S00E01 - Wrong Name [HDTV-720p].mkv": " ",
 	}
 	for k, v := range want {
 		if checks[k] != v {
@@ -51,7 +51,7 @@ func TestPlanShowAdoptCountsAgreements(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, k := range []string{`"agree":1`, `"disagree":2`, `"unknown":1`, `"episodes":3`, `"check":"by_name"`, `"files":[`, `"status":"matched"`} {
+	for _, k := range []string{`"agree":1`, `"disagree":1`, `"unknown":1`, `"episodes":3`, `"check":"by_name"`, `"files":[`, `"status":"matched"`} {
 		if !strings.Contains(string(b), k) {
 			t.Errorf("plan JSON lacks %s: %s", k, b)
 		}

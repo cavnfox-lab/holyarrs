@@ -2,6 +2,7 @@ package library
 
 import (
 	"errors"
+	"log"
 	"net/http"
 	"strconv"
 
@@ -363,12 +364,21 @@ func (h *OrganiseHandlers) putFileRules(w http.ResponseWriter, r *http.Request) 
 		webserver.Internal(w, "library", err)
 		return
 	}
-	if !webserver.Decode(w, r, &fr, `send any of {"holding_days","min_free_mb","skip_free_space_check","unkeep_deleted_movies","unkeep_deleted_episodes"}`) {
+	was := fr.IDFiles
+	if !webserver.Decode(w, r, &fr, `send any of {"holding_days","min_free_mb","skip_free_space_check","unkeep_deleted_movies","unkeep_deleted_episodes","id_files"}`) {
 		return
 	}
-	if err := importer.SaveFileRules(r.Context(), h.Store, fr, webserver.ActorOr(r, database.Actor{Kind: "user", ID: 1})); err != nil {
+	by := webserver.ActorOr(r, database.Actor{Kind: "user", ID: 1})
+	if err := importer.SaveFileRules(r.Context(), h.Store, fr, by); err != nil {
 		webserver.Fail(w, http.StatusBadRequest, err.Error())
 		return
+	}
+	// Asking for other ID files writes them for every title now, not only
+	// as each one next changes.
+	if fr.IDFiles != was && fr.IDFiles != IDFilesOff && h.Lib != nil {
+		if _, err := h.Lib.QueueIDFiles(r.Context(), 0, by); err != nil {
+			log.Printf("library: queue id files: %v", err)
+		}
 	}
 	webserver.WriteJSON(w, http.StatusOK, fr)
 }

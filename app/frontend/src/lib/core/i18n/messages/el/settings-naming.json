@@ -98,5 +98,11 @@
 	"settings.naming.showGroupByLetterHint": "Βάζει τον φάκελο κάθε νέας σειράς σε φάκελο με το πρώτο της γράμμα, όπως O/The Office (2005).",
 	"settings.naming.unkeepMovies": "Διακοπή αναζήτησης διαγραμμένων ταινιών",
 	"settings.naming.unkeepEpisodes": "Διακοπή αναζήτησης διαγραμμένων επεισοδίων",
-	"settings.naming.unkeepHint": "Απενεργοποιεί το «Να μένει ενημερωμένο» όταν ένας νέος έλεγχος βρει ότι το αρχείο λείπει από τον δίσκο"
+	"settings.naming.unkeepHint": "Απενεργοποιεί το «Να μένει ενημερωμένο» όταν ένας νέος έλεγχος βρει ότι το αρχείο λείπει από τον δίσκο",
+	"settings.naming.idFiles": "Αρχεία ID για διακομιστές πολυμέσων",
+	"settings.naming.idFilesHint": "Γράφει τα ID κάθε σειράς και ταινίας στον φάκελό της, ώστε τα Plex, Jellyfin και Emby να την αναγνωρίζουν με ID. Ένα παλιό .plexmatch αντικαθίσταται, εκτός αν έχει τη γραμμή # holyarrs: off· ένα NFO που δεν έγραψε το HolyArrs δεν αντικαθίσταται ποτέ.",
+	"settings.naming.idFilesOff": "Ανενεργό",
+	"settings.naming.idFilesPlex": "Plex (.plexmatch)",
+	"settings.naming.idFilesNfo": "Jellyfin, Emby και Kodi (NFO)",
+	"settings.naming.idFilesBoth": "Και τα δύο"
 }

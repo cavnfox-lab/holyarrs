@@ -98,5 +98,11 @@
 	"settings.naming.showGroupByLetterHint": "Složka každého nového seriálu půjde do složky s jeho prvním písmenem, třeba O/The Office (2005).",
 	"settings.naming.unkeepMovies": "Nehledat smazané filmy",
 	"settings.naming.unkeepEpisodes": "Nehledat smazané díly",
-	"settings.naming.unkeepHint": "Vypne „Udržovat aktuální“, když nová kontrola zjistí, že soubor na disku chybí"
+	"settings.naming.unkeepHint": "Vypne „Udržovat aktuální“, když nová kontrola zjistí, že soubor na disku chybí",
+	"settings.naming.idFiles": "Soubory s ID pro mediální servery",
+	"settings.naming.idFilesHint": "Zapíše ID každého seriálu a filmu do jeho složky, aby si ho Plex, Jellyfin a Emby spárovaly podle ID. Starý .plexmatch se nahradí, pokud neobsahuje řádek # holyarrs: off; NFO, které HolyArrs nezapsal, se nikdy nenahradí.",
+	"settings.naming.idFilesOff": "Vypnuto",
+	"settings.naming.idFilesPlex": "Plex (.plexmatch)",
+	"settings.naming.idFilesNfo": "Jellyfin, Emby a Kodi (NFO)",
+	"settings.naming.idFilesBoth": "Obojí"
 }

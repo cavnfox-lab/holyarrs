@@ -6,13 +6,13 @@ import (
 	"testing"
 )
 
-// 0163 gives ask_four_k to everyone who could ask before, so nobody loses
-// 4K on upgrade (#1102). People who could not ask, and open invite links,
+// 0167 gives ask_four_k to everyone who could ask before, so nobody loses
+// 4K on upgrade. People who could not ask, and open invite links,
 // are left as they were.
 func TestAskFourKGivenToEveryoneWhoCouldAsk(t *testing.T) {
 	dir := t.TempDir()
 	ctx := context.Background()
-	old, err := Open(dir, Options{MainMigrations: upTo(t, 162)})
+	old, err := Open(dir, Options{MainMigrations: upTo(t, 166)})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -34,7 +34,7 @@ func TestAskFourKGivenToEveryoneWhoCouldAsk(t *testing.T) {
 	}
 	_ = old.Close()
 
-	s, err := Open(dir, Options{MainMigrations: upTo(t, 163)})
+	s, err := Open(dir, Options{MainMigrations: upTo(t, 167)})
 	if err != nil {
 		t.Fatal(err)
 	}

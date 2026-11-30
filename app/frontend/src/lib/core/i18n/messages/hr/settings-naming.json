@@ -98,5 +98,11 @@
 	"settings.naming.showGroupByLetterHint": "Mapa svake nove serije ide u mapu njezina prvog slova, npr. O/The Office (2005).",
 	"settings.naming.unkeepMovies": "Prestani tražiti obrisane filmove",
 	"settings.naming.unkeepEpisodes": "Prestani tražiti obrisane epizode",
-	"settings.naming.unkeepHint": "Isključuje „Drži ažurnim” kad ponovno skeniranje utvrdi da datoteke više nema na disku"
+	"settings.naming.unkeepHint": "Isključuje „Drži ažurnim” kad ponovno skeniranje utvrdi da datoteke više nema na disku",
+	"settings.naming.idFiles": "ID datoteke za medijske poslužitelje",
+	"settings.naming.idFilesHint": "Upisuje ID-ove svake serije i filma u njegovu mapu, pa ih Plex, Jellyfin i Emby prepoznaju po ID-u. Stari .plexmatch se zamjenjuje osim ako ima redak # holyarrs: off; NFO koji HolyArrs nije napisao nikad se ne zamjenjuje.",
+	"settings.naming.idFilesOff": "Isključeno",
+	"settings.naming.idFilesPlex": "Plex (.plexmatch)",
+	"settings.naming.idFilesNfo": "Jellyfin, Emby i Kodi (NFO)",
+	"settings.naming.idFilesBoth": "Oboje"
 }

@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"io/fs"
+	"log"
 	"os"
 	"path"
 	"path/filepath"
@@ -70,19 +71,14 @@ func (m *Manager) MarkFailed(ctx context.Context, downloadID int64, by domain.Ac
 	return nil
 }
 
-// refusedReason is the reason a download gets when its import was refused
-// for good and Discard removed it.
-const refusedReason = "removed after its import was refused"
-
-// Discard lets go of a download whose import was refused for good, only when
-// the remove-failed setting is on; the importer already turned its Release
-// down and searched again. A Usenet job goes at once with its files, as
-// Remove takes it (the row leaves the list as cleaned, and a Downloader that
-// does not answer is asked again later). A torrent is never cut short: it is
-// marked for the seeding cleanup, which removes it with its files under the
-// Downloader's after-import rule, seeding goal and open-pack hold, as it would
-// an imported one. History says what happened to the download.
+// Discard removes a rejected download and its files from the client, only when the remove-failed setting is on. A download the client no longer has counts as done.
+// It never acts once an import of it placed files or was cut short placing them (mediafiles.ImportRefused).
+// A torrent is not cut short before its seeding goal, which would count against the person on a private
+// tracker: it is marked for Remove after seeding, which removes it with its files once seeding is done.
 func (m *Manager) Discard(ctx context.Context, downloadID int64) error {
+	if !m.settings(ctx).removeFailed {
+		return nil
+	}
 	var d domain.Download
 	if err := database.Get(ctx, m.Store.Read(), "downloads", downloadID, &d); err != nil {
 		return err
@@ -91,27 +87,25 @@ func (m *Manager) Discard(ctx context.Context, downloadID int64) error {
 	if err := database.Get(ctx, m.Store.Read(), "downloaders", d.DownloaderID, &dr); err != nil {
 		return err
 	}
-	// The importer never asks for one that placed files; this holds whoever asks.
-	placed, err := mediafiles.ImportPlacedAny(ctx, m.Store.Read(), d.ID)
-	switch {
-	case !m.settings(ctx).removeFailed:
-		m.event(ctx, &d, "download_kept", "Kept in "+dr.Name+": Remove failed downloads is off")
-	case err != nil:
+	if ok, err := mediafiles.ImportRefused(ctx, m.Store.Read(), d.ID); err != nil || !ok {
 		return err
-	case placed:
-		m.event(ctx, &d, "download_kept", "Kept in "+dr.Name+": some of its files are already in the Library")
-	case readOnlyFor(dr):
-		m.event(ctx, &d, "download_kept", "Kept in "+dr.Name+": HolyArrs may only read this Downloader")
-	case dr.Protocol == "usenet":
-		_, err := m.removeAs(ctx, downloadID, RemoveChoice{DeleteFiles: true}, domain.System, refusedReason)
-		return err
-	default:
+	}
+	if dr.Protocol == "torrent" {
 		return m.seedThenRemove(ctx, dr, d)
 	}
+	e, err := m.engine(ctx, dr)
+	if err != nil {
+		return err
+	}
+	if err := e.Remove(ctx, d.ExternalID, true); err != nil && !errors.Is(err, ErrNotFound) {
+		m.event(ctx, &d, "download_not_removed", fmt.Sprintf("Could not remove the rejected download from %s: %v", dr.Name, firstLine(err.Error())))
+		return err
+	}
+	m.event(ctx, &d, "download_removed", "Removed the rejected download from "+dr.Name)
 	return nil
 }
 
-// seedThenRemove marks a torrent refused for good for the seeding cleanup.
+// seedThenRemove marks a rejected torrent for Remove after seeding and says so in History.
 func (m *Manager) seedThenRemove(ctx context.Context, dr domain.Downloader, d domain.Download) error {
 	var marked bool
 	if err := m.Store.Write(ctx, func(tx *sql.Tx) (err error) {
@@ -122,9 +116,9 @@ func (m *Manager) seedThenRemove(ctx context.Context, dr domain.Downloader, d do
 	}
 	said := "Kept in " + dr.Name + " to finish seeding; it is removed with its files once seeding is done"
 	if dr.AfterImport != "remove" {
-		said = "Kept in " + dr.Name + " to seed: this Downloader keeps downloads after seeding, so remove it by hand when you like"
+		said = "Kept in " + dr.Name + " to seed: this Downloader keeps torrents after seeding, so remove it by hand when you like"
 	}
-	m.event(ctx, &d, "download_kept", said)
+	m.event(ctx, &d, "download_changed", said)
 	return nil
 }
 
@@ -137,15 +131,6 @@ func (m *Manager) Remove(ctx context.Context, downloadID int64, c RemoveChoice, 
 
 // RemoveSaid is Remove that also returns the Downloader's refusal in words, or "".
 func (m *Manager) RemoveSaid(ctx context.Context, downloadID int64, c RemoveChoice, by domain.Actor, who string) (string, error) {
-	reason := "removed"
-	if who != "" {
-		reason += " by " + who
-	}
-	return m.removeAs(ctx, downloadID, c, by, reason)
-}
-
-// removeAs is RemoveSaid with the reason the row and History get.
-func (m *Manager) removeAs(ctx context.Context, downloadID int64, c RemoveChoice, by domain.Actor, reason string) (string, error) {
 	var d domain.Download
 	if err := database.Get(ctx, m.Store.Read(), "downloads", downloadID, &d); err != nil {
 		return "", err
@@ -158,9 +143,15 @@ func (m *Manager) removeAs(ctx context.Context, downloadID int64, c RemoveChoice
 	}
 	// A finished download on a Downloader HolyArrs may change goes too: the
 	// person stops its seeding or clears it, and the Library copy stays.
-	removable := func(state string) bool { return isActive(state) || finishedState(state) }
+	// A failed one goes too, so a job the Downloader or another tool already
+	// dropped does not stay on the list for good. Only HolyArrs' own
+	// record changes then when HolyArrs may not change that Downloader.
+	removable := func(state string) bool { return isActive(state) || finishedState(state) || state == "failed" }
 	if !removable(d.State) {
 		return "", ErrNotActive
+	}
+	if d.State == "failed" && readOnlyFor(dr) {
+		gone = true
 	}
 	kept, later := "", false
 	if finishedState(d.State) && !gone {
@@ -173,14 +164,23 @@ func (m *Manager) removeAs(ctx context.Context, downloadID int64, c RemoveChoice
 			}
 		}
 	}
+	reason := "removed"
+	if who != "" {
+		reason += " by " + who
+	}
 	next := d
 	next.State, next.StateReason, next.Speed, next.UpSpeed, next.Seeds, next.Peers, next.ETA = "cleaned", &reason, 0, 0, 0, 0, nil
 	cleanNow := m.now()
 	next.CleanedAt = &cleanNow
+	if d.State == "failed" && d.StateReason != nil && strings.HasPrefix(*d.StateReason, "dangerous files") {
+		// Its Release stays blocked: the dangerous-files check reads this reason.
+		next.StateReason = d.StateReason
+	}
 	search := c.TurnDown && c.SearchAgain
-	var moved []int64
+	var moved, freed []int64
 	rest := map[int64]mediafiles.SlotState{}
 	err = m.Store.Write(ctx, func(tx *sql.Tx) error {
+		moved, freed = nil, nil
 		// Read the state again inside the write so an earlier sync that ended the download wins.
 		var cur string
 		if err := tx.QueryRow("SELECT state FROM downloads WHERE id = ?", d.ID).Scan(&cur); err != nil {
@@ -216,7 +216,24 @@ func (m *Manager) removeAs(ctx context.Context, downloadID int64, c RemoveChoice
 			if err := tx.QueryRow("SELECT state, active_download_id, file_id FROM slots WHERE id = ?", sid).Scan(&state, &active, &file); err != nil {
 				continue
 			}
-			if !active.Valid || active.Int64 != d.ID || (state != string(mediafiles.SlotDownloading) && state != string(mediafiles.SlotStalled)) {
+			if !active.Valid || active.Int64 != d.ID {
+				continue
+			}
+			if state == string(mediafiles.SlotNeedsADecision) {
+				// An import waiting in Review goes with its download (#1070).
+				to, err := releaseDecisionTx(tx, sid, reason, by)
+				if err != nil {
+					return err
+				}
+				rest[sid] = to
+				if search && to != mediafiles.SlotInLibrary {
+					moved = append(moved, sid)
+				} else {
+					freed = append(freed, sid)
+				}
+				continue
+			}
+			if state != string(mediafiles.SlotDownloading) && state != string(mediafiles.SlotStalled) {
 				continue
 			}
 			if err := mediafiles.MoveSlotTx(tx, sid, mediafiles.SlotFailed, reason, by); err != nil {
@@ -258,9 +275,16 @@ func (m *Manager) removeAs(ctx context.Context, downloadID int64, c RemoveChoice
 	if !gone && !later {
 		note = m.removeFromClient(ctx, dr, d.ID, &next, c.DeleteFiles)
 	}
+	for _, sid := range freed {
+		m.publish("slot", map[string]any{"id": sid, "state": rest[sid], "reason": reason})
+	}
 	for _, sid := range moved {
 		if search {
-			m.publish("slot", map[string]any{"id": sid, "state": mediafiles.SlotFailed, "reason": reason})
+			st, ok := rest[sid]
+			if !ok {
+				st = mediafiles.SlotFailed
+			}
+			m.publish("slot", map[string]any{"id": sid, "state": st, "reason": reason})
 			if m.OnFailed != nil {
 				m.OnFailed(ctx, sid)
 			}
@@ -538,14 +562,32 @@ func readFinishedIn(ctx context.Context, j Job, pm []domain.PathMap, saveRoot st
 	switch {
 	case err == nil && fi.Mode().IsRegular():
 		return save, []File{{Name: base, Size: fi.Size(), Progress: 1}}
+	case err == nil && fi.Mode()&os.ModeSymlink != 0:
+		// A job that is one link to a file counts as that file when links are
+		// followed (HOLYARRS_FOLLOW_LINKS or a link pair).
+		if size, ok := linkSize(local); ok {
+			return save, []File{{Name: base, Size: size, Progress: 1}}
+		}
 	case err == nil && fi.IsDir():
 		var out []File
 		_ = filepath.WalkDir(local, func(p string, d fs.DirEntry, err error) error {
 			if len(out) >= walkMaxFiles || ctx.Err() != nil {
 				return fs.SkipAll
 			}
-			// Symlinks are skipped so the walk cannot leave the roots.
-			if err != nil || d.Type()&fs.ModeSymlink != 0 {
+			if err != nil {
+				return nil
+			}
+			// Symlinks are never walked into, so the walk cannot leave the
+			// roots. With links followed, a link to a file is listed: a
+			// streaming drive's finished folder holds only links into its
+			// mount. The importer checks the link's own folder is inside the
+			// download, never its target.
+			if d.Type()&fs.ModeSymlink != 0 {
+				size, ok := linkSize(p)
+				rel, err := filepath.Rel(local, p)
+				if ok && err == nil {
+					out = append(out, File{Name: base + "/" + filepath.ToSlash(rel), Size: size, Progress: 1})
+				}
 				return nil
 			}
 			if d.IsDir() {
@@ -572,6 +614,22 @@ func readFinishedIn(ctx context.Context, j Job, pm []domain.PathMap, saveRoot st
 		return save, []File{{Name: base, Size: j.Size, Progress: 1}}
 	}
 	return j.SavePath, nil
+}
+
+// linkSize is the size a followed link in a finished download counts as: its
+// target's. A link to a video or music file that is not there (the streaming
+// drive is not mounted) is listed too, with size 0, and logged, so the import
+// stops with that reason rather than "no file matched". ok is false for a
+// link that is not followed, or that leads to anything but a file.
+func linkSize(p string) (int64, bool) {
+	if fi, ok := importer.LinkedFile(p); ok {
+		return fi.Size(), true
+	}
+	if importer.DeadLink(p) && importer.IsMedia(filepath.Ext(p)) {
+		log.Printf("downloads: %s is a link to a file that is not there", p)
+		return 0, true
+	}
+	return 0, false
 }
 
 // underAny reports whether p is inside any of the roots. Comparing relative paths avoids the prefix trap where /data2 would match /data.
@@ -613,7 +671,7 @@ func (m *Manager) retryRemovals(ctx context.Context) {
 		external       string
 		pending        int64
 	}
-	// A torrent marked to go after seeding is the seeding cleanup's.
+	// A torrent marked to go after seeding is Remove after seeding's to remove.
 	rows, err := m.Store.Read().QueryContext(ctx, "SELECT id, downloader_id, external_id, removal_pending FROM downloads WHERE removal_pending IS NOT NULL AND removal_pending != ? ORDER BY id",
 		removalAfterSeeding)
 	if err != nil {

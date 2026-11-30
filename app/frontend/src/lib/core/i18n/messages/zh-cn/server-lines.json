@@ -2425,6 +2425,8 @@
 	"server.migrate.holyarrs-reads-tmdb-lists-and-public-3": "HolyArrs 只读取 TMDB 列表和公开的 Trakt 列表；这个列表仍留在 Sonarr",
 	"server.migrate.holyarrs-reads-trakt-lists-and-watchlists-2": "HolyArrs 读取 Trakt 列表和待看清单；已观看或收藏的列表仍留在 Sonarr",
 	"server.mediaservers.send-keys-scan-true": "请发送 {\"keys\": [\"...\"], \"scan\": true}",
+	"server.mediaservers.only-plex-jellyfin-and-emby-libraries": "只有 Plex、Jellyfin 和 Emby 的媒体库可以计为已拥有",
+	"server.mediaservers.send-keys": "请发送 {\"keys\": [\"...\"]}",
 	"server.plugins.language-packs-are-not-set-up": "此版本未设置语言包",
 	"server.plugins.language-packs-can-t-be-installed": "无法安装语言包：此版本没有签名密钥",
 	"server.plugins.no-pack-for-this-language-and": "没有适用于此语言和应用版本的语言包",

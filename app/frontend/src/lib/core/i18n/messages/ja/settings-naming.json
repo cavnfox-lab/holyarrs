@@ -98,5 +98,11 @@
 	"settings.naming.showGroupByLetterHint": "新しい番組のフォルダーを頭文字のフォルダーに入れます（例: O/The Office (2005)）。",
 	"settings.naming.unkeepMovies": "削除した映画は探さない",
 	"settings.naming.unkeepEpisodes": "削除したエピソードは探さない",
-	"settings.naming.unkeepHint": "再スキャンでファイルがディスクから消えていると「最新に保つ」をオフにします"
+	"settings.naming.unkeepHint": "再スキャンでファイルがディスクから消えていると「最新に保つ」をオフにします",
+	"settings.naming.idFiles": "メディアサーバー用の ID ファイル",
+	"settings.naming.idFilesHint": "各番組と映画の ID をそのフォルダに書き込み、Plex、Jellyfin、Emby が ID で照合できるようにします。古い .plexmatch は、# holyarrs: off の行がない限り置き換えられます。HolyArrs が書いていない NFO は置き換えられません。",
+	"settings.naming.idFilesOff": "オフ",
+	"settings.naming.idFilesPlex": "Plex (.plexmatch)",
+	"settings.naming.idFilesNfo": "Jellyfin、Emby、Kodi (NFO)",
+	"settings.naming.idFilesBoth": "両方"
 }

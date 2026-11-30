@@ -451,7 +451,7 @@
 		return to(`/search?q=${encodeURIComponent(c.name)}${kind}`);
 	}
 
-	// Ask is one tap (no sheet); Add opens its sheet (folder and Pick rules).
+	// Ask is one tap (no sheet) unless the person may pick a quality; Add opens its sheet (folder and Pick rules).
 	const quick = (c: ExploreCard, act: 'add' | 'ask') => void (act === 'ask' ? flow?.askNow(c) : flow?.open(c, act));
 
 	/** Movies and shows draw wide title cards; artists keep their square cards. */

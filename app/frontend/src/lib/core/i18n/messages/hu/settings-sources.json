@@ -95,5 +95,7 @@
 	"settings.sources.multiLanguages": "Mit jelent a MULTi",
 	"settings.sources.multiLanguagesHint": "Az itteni MULTi kiadások nyelvkódjai, pl. fr, en. Üresen a névben szereplő nyelvek maradnak.",
 	"settings.sources.noLanguage": "Ha a név nem jelöl nyelvet",
-	"settings.sources.noLanguageHint": "Hangsávnyelvek kódjai, amelyek minden kiadásban megvannak itt, ha a név nem jelöl nyelvet, pl. uk. Üresen az ilyen név a cím eredeti nyelvének számít."
+	"settings.sources.noLanguageHint": "Hangsávnyelvek kódjai, amelyek minden kiadásban megvannak itt, ha a név nem jelöl nyelvet, pl. uk. Üresen az ilyen név a cím eredeti nyelvének számít.",
+	"settings.sources.picked": "kiválasztva",
+	"settings.sources.pickedTitle": "{n} kiválasztva az elmúlt 30 napban · utolsó választás {pick} · utolsó találat {result}"
 }

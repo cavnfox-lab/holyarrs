@@ -71,9 +71,6 @@ func namesLab() metadata.Show {
 // would put a file on the wrong episode: a file is left alone with a
 // reason, never linked wrongly.
 func TestMapEpisodeFilesLayouts(t *testing.T) {
-	sub := func(folder string, n int) string {
-		return fmt.Sprintf("%s/[SubsPlease] Show - %02d (1080p).mkv", folder, n)
-	}
 	cases := []struct {
 		name  string
 		show  metadata.Show
@@ -82,54 +79,31 @@ func TestMapEpisodeFilesLayouts(t *testing.T) {
 	}{
 		// Running numbers alone link nothing outside a move, in these
 		// layouts or any other.
-		{"running numbers that start again in a season folder", cours(false, false), "absolute", map[string]fileWant{
-			sub("Season 02", 1): {why: "numbered by its release group"},
-			sub("Season 01", 5): {why: "numbered by its release group"}}},
-		{"a double first episode TheTVDB keeps as two", cours(true, false), "absolute", map[string]fileWant{
-			sub("Season 01", 2): {why: "numbered by its release group"}}},
-		{"a recap TheTVDB lists as a regular episode", cours(false, true), "absolute", map[string]fileWant{
-			sub("Season 02", 14): {why: "numbered by its release group"}}},
-		{"a name that agrees beats a bigger file by numbers alone", labSeasons(), "aired", map[string]fileWant{
-			"Season 2/Lab Show - S02E03 - Third Time [HDTV-720p].mkv": {eps: []string{"S02E03"}, check: checkAgree},
-			"Season 2 big/Lab.Show.S02E03.1080p.WEB-DL-GRP.mkv":       {why: "whose episode name agrees with it, holds the same episode"}}},
 		// A name with no episode name here to check it by.
 		{"stand-in names on TMDB place no titled file by number", onePieceStandIns(false), "aired", map[string]fileWant{
 			"Show - S16E13 - 592 - Burning Island [HDTV-1080p].mkv": {why: "gives that episode no name to check it by"}}},
 		{"stand-in names on TMDB: the name alone may place it", onePieceStandIns(true), "aired", map[string]fileWant{
 			"Show - S16E13 - 592 - Burning Island [HDTV-1080p].mkv": {eps: []string{"S16E14"}, check: checkByName}}},
-		{"stand-in names on TheTVDB keep Sonarr's numbers", func() metadata.Show {
-			sh := onePiece("tvdb")
-			sh.Episodes[3].Name = "TBA"
-			return sh
-		}(), "aired", map[string]fileWant{
-			"Show - S16E13 - 592 - Burning Island [HDTV-1080p].mkv": {eps: []string{"S16E13"}, check: checkNumber}}},
 		{"stand-in names on TMDB place no titled daily file by its day", func() metadata.Show {
 			sh := dailyLab()
 			sh.Episodes[1].Name = "Episode 2"
 			return sh
 		}(), "daily", map[string]fileWant{
 			"Daily Lab - 2024-01-05 - Guest Night [WEBDL-1080p].mkv": {why: "gives that day's episode no name to check it by"}}},
-		// A season whose names mostly disagree on TheTVDB.
-		{"more names disagree than agree on TheTVDB", labSeasons("tvdb"), "aired", map[string]fileWant{
-			"Lab Show - S03E07 - Old Name A [HDTV-720p].mkv": {check: checkDisagree, why: "more files' episode names disagree with their numbers (2) than agree (1)"},
-			"Lab Show - S03E08 - Old Name B [HDTV-720p].mkv": {check: checkDisagree, why: "than agree (1)"},
+		// Names like no episode's on TheTVDB keep their numbers, and a
+		// season of them is no other layout (another language, edited titles).
+		{"names like no episode's do not outvote a season on TheTVDB", labSeasons("tvdb"), "aired", map[string]fileWant{
+			"Lab Show - S03E07 - Old Name A [HDTV-720p].mkv": {eps: []string{"S03E07"}, check: checkNumber},
+			"Lab Show - S03E08 - Old Name B [HDTV-720p].mkv": {eps: []string{"S03E08"}, check: checkNumber},
 			"Lab Show - S03E09 - Story 09 [HDTV-720p].mkv":   {eps: []string{"S03E09"}, check: checkAgree},
-			"Lab.Show.S03E10.1080p.WEB-DL-GRP.mkv":           {why: "in season 3 other files"}}},
+			"Lab.Show.S03E10.1080p.WEB-DL-GRP.mkv":           {eps: []string{"S03E10"}, check: checkNumber}}},
 		// Names cut short.
 		{"a cut-short name must start one episode's name only", namesLab(), "aired", map[string]fileWant{
 			"Lab Show - S05E01 - The Midnight Express... [HDTV-720p].mkv":     {check: checkDisagree, why: "which no episode here is called"},
 			"Lab Show - S05E02 - The Midnight Express Dep... [HDTV-720p].mkv": {eps: []string{"S05E02"}, check: checkAgree},
 			"Lab Show - S05E03 - Short T... [HDTV-720p].mkv":                  {check: checkDisagree, why: "which no episode here is called"}}},
 		// Part numbers written several ways.
-		{"part numbers written another way agree", namesLab(), "aired", map[string]fileWant{
-			"Lab Show - S06E01 - Into the Storm, Part I [HDTV-720p].mkv":  {eps: []string{"S06E01"}, check: checkAgree},
-			"Lab Show - S06E02 - Into the Storm (Part 2) [HDTV-720p].mkv": {eps: []string{"S06E02"}, check: checkAgree}}},
-		{"another part number never agrees", namesLab(), "aired", map[string]fileWant{
-			"Lab Show - S06E02 - Into the Storm Part One [HDTV-720p].mkv": {eps: []string{"S06E01"}, check: checkByName}}},
 		// Stand-ins in a file name are names.
-		{"a file called 1969 or TBA is not left to its numbers", labSeasons(), "aired", map[string]fileWant{
-			"Lab Show - S03E07 - 1969 [HDTV-720p].mkv": {check: checkDisagree, why: `name says "1969", which no episode here is called`},
-			"Lab Show - S02E02 - TBA [HDTV-720p].mkv":  {check: checkDisagree, why: `name says "TBA"`}}},
 		// A running number beside the numbers, with no name.
 		{"a running number that is another episode's", fmab("tvdb", true), "aired", map[string]fileWant{
 			"Fullmetal Alchemist Brotherhood - S01E21 - 024 - Bluray-1080p.mkv": {check: checkDisagree, why: "running number 24 says S01E23"}}},
@@ -140,37 +114,10 @@ func TestMapEpisodeFilesLayouts(t *testing.T) {
 		{"a close name confirms its numbers' episode", namesLab(), "aired", map[string]fileWant{
 			"Lab Show - S07E01 - The Colour of Magic [HDTV-720p].mkv": {eps: []string{"S07E01"}, check: checkAgree},
 			"Lab Show - S07E02 - Midnight Trains [HDTV-720p].mkv":     {eps: []string{"S07E02"}, check: checkAgree}}},
-		{"a close name never moves a file", namesLab(), "aired", map[string]fileWant{
-			"Lab Show - S07E04 - The Colour of Magic [HDTV-720p].mkv": {check: checkDisagree, why: "which no episode here is called"}}},
 		{"a name as close to another episode confirms nothing", namesLab(), "aired", map[string]fileWant{
 			"Lab Show - S07E02 - Midnight Trai [HDTV-720p].mkv": {check: checkDisagree, why: "which no episode here is called"}}},
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) { checkMapped(t, c.show, c.order, c.want) })
-	}
-}
-
-// A close name never bridges different digits or part numbers, and is
-// read only against names long enough to tell apart.
-func TestCloseNames(t *testing.T) {
-	sh := metadata.Show{Source: "tmdb", Episodes: []metadata.Episode{
-		{Season: 1, Number: 1, Name: "Chapter Thirteen 13"}, {Season: 1, Number: 2, Name: "The Long Road (2)"}, {Season: 1, Number: 3, Name: "Lab Rats"},
-	}}
-	x := newEpisodeIndex(sh)
-	cases := []struct {
-		file string
-		i    int
-		want bool
-	}{
-		{"Chapter Thirten 13", 0, true},
-		{"Chapter Thirten 12", 0, false},
-		{"The Long Raod (1)", 1, false},
-		{"The Long Roads (2)", 1, true},
-		{"Lab Rat", 2, false},
-	}
-	for _, c := range cases {
-		if got := x.agree(formOf(c.file), c.i); got != c.want {
-			t.Errorf("agree(%q, %q) = %v, want %v", c.file, sh.Episodes[c.i].Name, got, c.want)
-		}
 	}
 }

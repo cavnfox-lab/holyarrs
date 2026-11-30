@@ -20,7 +20,7 @@ const (
 	PermAsk Perm = "ask" // ask for titles
 	// PermAskFourK: they may ask for 4K copies. New members start without
 	// it; the owner grants it per person, on an invite or in the New people
-	// defaults (#1102).
+	// defaults.
 	PermAskFourK    Perm = "ask_four_k"
 	PermAutoApprove Perm = "auto_approve" // their asks are approved without waiting
 	// PermAutoApproveFourK: their 4K asks are approved without waiting too
@@ -29,6 +29,9 @@ const (
 	PermApprove          Perm = "approve"        // approve or turn down other people's asks
 	PermManageLibrary    Perm = "manage_library" // add, edit, search and download titles
 	PermSettings         Perm = "settings"       // change settings
+	// PermSaveFiles: save a Library file to their own device. Nobody but the
+	// owner has it until the owner gives it, and a Kid never does.
+	PermSaveFiles Perm = "save_files"
 )
 
 // Needs a route can declare besides the permissions above.
@@ -45,7 +48,7 @@ const (
 )
 
 // AllPerms lists the permissions in the order screens show them.
-var AllPerms = []Perm{PermAsk, PermAskFourK, PermAutoApprove, PermAutoApproveFourK, PermApprove, PermManageLibrary, PermSettings}
+var AllPerms = []Perm{PermAsk, PermAskFourK, PermAutoApprove, PermAutoApproveFourK, PermApprove, PermManageLibrary, PermSettings, PermSaveFiles}
 
 // Authenticator turns a request into its Caller. Accounts implements it, so
 // no module has to import accounts to ask who is calling.
@@ -75,6 +78,8 @@ func (c Caller) Has(p Perm) bool {
 		return c.Role == RoleAdmin
 	case p == NeedOwner:
 		return false
+	case p == PermSaveFiles && c.MaxRating != "":
+		return false // a Kid never takes files out
 	}
 	return slices.Contains(c.Perms, p)
 }

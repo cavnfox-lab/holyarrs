@@ -95,5 +95,7 @@
 	"settings.sources.multiLanguages": "Τι σημαίνει το MULTi",
 	"settings.sources.multiLanguagesHint": "Κωδικοί γλωσσών που έχει εδώ μια κυκλοφορία MULTi, π.χ. fr, en. Κενό κρατά τις γλώσσες του ονόματος.",
 	"settings.sources.noLanguage": "Όταν το όνομα δεν δείχνει γλώσσα",
-	"settings.sources.noLanguageHint": "Κωδικοί γλωσσών ήχου που έχει κάθε κυκλοφορία εδώ όταν το όνομα δεν δείχνει καμία, π.χ. uk. Κενό διαβάζει το όνομα ως την αρχική γλώσσα του τίτλου."
+	"settings.sources.noLanguageHint": "Κωδικοί γλωσσών ήχου που έχει κάθε κυκλοφορία εδώ όταν το όνομα δεν δείχνει καμία, π.χ. uk. Κενό διαβάζει το όνομα ως την αρχική γλώσσα του τίτλου.",
+	"settings.sources.picked": "επιλεγμένα",
+	"settings.sources.pickedTitle": "{n} επιλεγμένα τις τελευταίες 30 ημέρες · τελευταία επιλογή {pick} · τελευταίο αποτέλεσμα {result}"
 }

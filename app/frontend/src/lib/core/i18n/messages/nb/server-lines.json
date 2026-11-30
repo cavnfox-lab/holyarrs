@@ -2425,6 +2425,8 @@
 	"server.migrate.holyarrs-reads-tmdb-lists-and-public-3": "HolyArrs leser bare TMDB-lister og offentlige Trakt-lister. Denne listen blir i Sonarr",
 	"server.migrate.holyarrs-reads-trakt-lists-and-watchlists-2": "HolyArrs leser Trakt-lister og ønskelister. En sett- eller samlingsliste blir i Sonarr",
 	"server.mediaservers.send-keys-scan-true": "send {\"keys\": [\"...\"], \"scan\": true}",
+	"server.mediaservers.only-plex-jellyfin-and-emby-libraries": "bare biblioteker i Plex, Jellyfin og Emby kan telle som eide",
+	"server.mediaservers.send-keys": "send {\"keys\": [\"...\"]}",
 	"server.plugins.language-packs-are-not-set-up": "språkpakker er ikke satt opp i denne versjonen",
 	"server.plugins.language-packs-can-t-be-installed": "språkpakker kan ikke installeres: denne versjonen mangler signeringsnøkkelen",
 	"server.plugins.no-pack-for-this-language-and": "ingen pakke for dette språket og denne appversjonen",

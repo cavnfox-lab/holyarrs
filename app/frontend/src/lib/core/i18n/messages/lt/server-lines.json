@@ -2425,6 +2425,8 @@
 	"server.migrate.holyarrs-reads-tmdb-lists-and-public-3": "HolyArrs skaito tik TMDB sąrašus ir viešus Trakt sąrašus; šis sąrašas lieka Sonarr",
 	"server.migrate.holyarrs-reads-trakt-lists-and-watchlists-2": "HolyArrs skaito Trakt sąrašus ir stebėjimo sąrašus; žiūrėtų ar kolekcijos sąrašas lieka Sonarr",
 	"server.mediaservers.send-keys-scan-true": "siųskite {\"keys\": [\"...\"], \"scan\": true}",
+	"server.mediaservers.only-plex-jellyfin-and-emby-libraries": "turimomis gali būti laikomos tik Plex, Jellyfin ir Emby bibliotekos",
+	"server.mediaservers.send-keys": "siųskite {\"keys\": [\"...\"]}",
 	"server.plugins.language-packs-are-not-set-up": "kalbų paketai šioje versijoje nenustatyti",
 	"server.plugins.language-packs-can-t-be-installed": "kalbų paketų įdiegti negalima: šioje versijoje nėra pasirašymo rakto",
 	"server.plugins.no-pack-for-this-language-and": "šiai kalbai ir programos versijai paketo nėra",

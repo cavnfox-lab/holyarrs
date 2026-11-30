@@ -337,6 +337,24 @@ func (x *episodeIndex) byAirDay(found []mediafiles.EpisodeRef, day string, names
 	return fileMatch{check: checkDisagree, why: fmt.Sprintf("%s, name says %q, which no episode here is called; place it by hand", says, names.text)}
 }
 
+// near says a file's episode name looks like some episode's name without
+// being it: cut short, read loosely, or one edit in five from it. Such a
+// name may be that episode's, so it speaks against the numbers; a name like
+// no episode's (another language, an edited title) says nothing about them.
+func (x *episodeIndex) near(names fileNames) bool {
+	for _, f := range slices.Concat(names.forCount(1), []nameForm{names.whole}) {
+		if f.cut {
+			return true
+		}
+		for _, e := range x.names {
+			if e.plain != "" && (f.agrees(e) || similarity(f.plain, e.plain) >= closeAt) {
+				return true
+			}
+		}
+	}
+	return false
+}
+
 type verdict int
 
 const (
@@ -416,6 +434,10 @@ func (x *episodeIndex) settle(sets [][]int, names fileNames, abs []int, k int, t
 			return fileMatch{idx: byName, check: checkByName}
 		case many:
 			return fileMatch{check: checkDisagree, why: fmt.Sprintf("%s, name says %q, and more than one episode has that name; place it by hand", says, names.text)}
+		case len(sets) > 0 && trusted && !x.near(names):
+			// The name is no episode's (another language, an edited title):
+			// only another episode's name speaks against the numbers.
+			return fileMatch{idx: sets[0], check: checkNumber}
 		case len(sets) > 0 && x.tvdb && trusted:
 			return fileMatch{idx: sets[0], check: checkDisagree}
 		case len(sets) > 0:

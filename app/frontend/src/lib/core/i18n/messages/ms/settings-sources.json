@@ -95,5 +95,7 @@
 	"settings.sources.multiLanguages": "Maksud MULTi",
 	"settings.sources.multiLanguagesHint": "Kod bahasa yang dibawa keluaran MULTi di sini, contohnya fr, en. Kosong mengekalkan bahasa dalam nama.",
 	"settings.sources.noLanguage": "Apabila nama tidak menyebut bahasa",
-	"settings.sources.noLanguageHint": "Kod bahasa audio yang ada pada setiap keluaran di sini apabila namanya tidak menyebut bahasa, seperti uk. Kosong membaca nama itu sebagai bahasa asal tajuk."
+	"settings.sources.noLanguageHint": "Kod bahasa audio yang ada pada setiap keluaran di sini apabila namanya tidak menyebut bahasa, seperti uk. Kosong membaca nama itu sebagai bahasa asal tajuk.",
+	"settings.sources.picked": "dipilih",
+	"settings.sources.pickedTitle": "{n} dipilih dalam 30 hari lepas · pilihan terakhir {pick} · hasil terakhir {result}"
 }

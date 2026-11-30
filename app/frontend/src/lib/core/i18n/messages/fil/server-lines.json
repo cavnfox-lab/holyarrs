@@ -2425,6 +2425,8 @@
 	"server.migrate.holyarrs-reads-tmdb-lists-and-public-3": "Mga listahan ng TMDB at pampublikong listahan ng Trakt lang ang binabasa ng HolyArrs; mananatili sa Sonarr ang listahang ito",
 	"server.migrate.holyarrs-reads-trakt-lists-and-watchlists-2": "Binabasa ng HolyArrs ang mga listahan at watchlist ng Trakt; mananatili sa Sonarr ang listahan ng napanood o koleksyon",
 	"server.mediaservers.send-keys-scan-true": "ipadala ang {\"keys\": [\"...\"], \"scan\": true}",
+	"server.mediaservers.only-plex-jellyfin-and-emby-libraries": "mga library lang ng Plex, Jellyfin at Emby ang maibibilang na pag-aari",
+	"server.mediaservers.send-keys": "ipadala ang {\"keys\": [\"...\"]}",
 	"server.plugins.language-packs-are-not-set-up": "hindi naka-set up ang mga language pack sa build na ito",
 	"server.plugins.language-packs-can-t-be-installed": "hindi ma-install ang mga language pack: walang signing key ang build na ito",
 	"server.plugins.no-pack-for-this-language-and": "walang pack para sa wikang ito at bersyon ng app",

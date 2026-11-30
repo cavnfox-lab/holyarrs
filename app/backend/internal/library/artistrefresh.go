@@ -65,9 +65,12 @@ func (s *Service) RefreshArtist(ctx context.Context, titleID int64, by domain.Ac
 	if errors.Is(err, metadata.ErrArtistNotFound) {
 		out.Dropped = true
 		first := t.DroppedAt == nil
+		// "Not found": no details were fetched, so the fetch time is left
+		// as it was (same as RefreshTitle, #1013). An artist never fetched
+		// stays "never fetched" and is asked again on the next run.
 		err := s.Store.Write(ctx, func(tx *sql.Tx) error {
-			_, err := tx.Exec("UPDATE titles SET dropped_at = COALESCE(dropped_at, ?), refreshed_at = ?, updated_at = ?, updated_by = ? WHERE id = ?",
-				database.FormatTime(now), database.FormatTime(now), database.FormatTime(now), ActorText(by), titleID)
+			_, err := tx.Exec("UPDATE titles SET dropped_at = COALESCE(dropped_at, ?), updated_at = ?, updated_by = ? WHERE id = ?",
+				database.FormatTime(now), database.FormatTime(now), ActorText(by), titleID)
 			return err
 		})
 		if err == nil && first {

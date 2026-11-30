@@ -133,7 +133,7 @@ func removeTurnedDownTx(tx *sql.Tx, id int64, by domain.Actor) (int, error) {
 
 	res, err = tx.Exec(`UPDATE releases SET state = CASE WHEN json_extract(verdict, '$.outcome') = 'refused' AND EXISTS (SELECT 1 FROM json_each(verdict, '$.reasons') rr
 				WHERE json_extract(rr.value, '$.effect') = 'fail' AND NOT (json_extract(rr.value, '$.step') = 'hard' AND json_extract(rr.value, '$.rule') = 'turned_down'))
-				OR EXISTS (SELECT 1 FROM downloads dd WHERE dd.release_id = releases.id AND dd.state = 'failed' AND dd.state_reason LIKE 'dangerous files%')
+				OR EXISTS (SELECT 1 FROM downloads dd WHERE dd.release_id = releases.id AND dd.state IN ('failed', 'cleaned') AND dd.state_reason LIKE 'dangerous files%')
 				THEN 'refused' ELSE 'passed_over' END,
 			verdict = json_set(COALESCE(verdict, '{}'), '$.taken_off_turned_down', json('true')),
 			updated_at = ?, updated_by = ? WHERE `+where+used, append([]any{database.FormatTime(time.Now()), actorText(by)}, args...)...)
@@ -179,7 +179,7 @@ func sourceName(ctx context.Context, q database.Querier, id int64) string {
 // dangerousDownloadOf says whether a Download of the Release failed for dangerous files.
 func dangerousDownloadOf(ctx context.Context, q database.Querier, releaseID int64) bool {
 	var n int
-	_ = q.QueryRowContext(ctx, "SELECT count(*) FROM downloads WHERE release_id = ? AND state = 'failed' AND state_reason LIKE 'dangerous files%'", releaseID).Scan(&n)
+	_ = q.QueryRowContext(ctx, "SELECT count(*) FROM downloads WHERE release_id = ? AND state IN ('failed', 'cleaned') AND state_reason LIKE 'dangerous files%'", releaseID).Scan(&n)
 	return n > 0
 }
 
@@ -189,7 +189,7 @@ type dangerousPair struct{ hash, name string }
 // dangerousDownloads lists every Download that failed for dangerous files.
 func dangerousDownloads(ctx context.Context, db *sql.DB) ([]dangerousPair, error) {
 	rows, err := db.QueryContext(ctx, `SELECT lower(d.external_id), COALESCE(r.name, '') FROM downloads d LEFT JOIN releases r ON r.id = d.release_id
-		WHERE d.state = 'failed' AND d.state_reason LIKE 'dangerous files%'`)
+		WHERE d.state IN ('failed', 'cleaned') AND d.state_reason LIKE 'dangerous files%'`)
 	if err != nil {
 		return nil, err
 	}

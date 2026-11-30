@@ -98,5 +98,11 @@
 	"settings.naming.showGroupByLetterHint": "Pon la carpeta de cada serie nueva dentro de una carpeta con su primera letra, como O/The Office (2005).",
 	"settings.naming.unkeepMovies": "Dejar de buscar películas borradas",
 	"settings.naming.unkeepEpisodes": "Dejar de buscar episodios borrados",
-	"settings.naming.unkeepHint": "Desactiva «Mantener al día» cuando una revisión ve que el archivo ya no está en el disco"
+	"settings.naming.unkeepHint": "Desactiva «Mantener al día» cuando una revisión ve que el archivo ya no está en el disco",
+	"settings.naming.idFiles": "Archivos de ID para servidores multimedia",
+	"settings.naming.idFilesHint": "Escribe los ID de cada serie y película en su carpeta, para que Plex, Jellyfin y Emby la identifiquen por ID. Un .plexmatch antiguo se reemplaza salvo que tenga la línea # holyarrs: off; un NFO que HolyArrs no escribió nunca se reemplaza.",
+	"settings.naming.idFilesOff": "Desactivado",
+	"settings.naming.idFilesPlex": "Plex (.plexmatch)",
+	"settings.naming.idFilesNfo": "Jellyfin, Emby y Kodi (NFO)",
+	"settings.naming.idFilesBoth": "Ambos"
 }

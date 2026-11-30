@@ -230,6 +230,7 @@ func (s *Service) handleMove(ctx context.Context, r *jobs.Run) error {
 		if p.FromDir != p.fromRoot {
 			// A show's season folders and an artist's album folders are
 			// left empty too; the old folder goes only when nothing is in it.
+			removeIDFiles(p.FromDir) // written again in the new folder
 			removeEmptyTree(p.FromDir)
 		}
 	}

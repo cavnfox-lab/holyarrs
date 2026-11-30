@@ -154,11 +154,12 @@ var tableOwner = map[string]string{
 	"subtitle_wishes":      "subtitles",
 
 	// mediaservers
-	"media_servers":     "mediaservers",
-	"watch_state":       "mediaservers",
-	"media_labels":      "mediaservers",
-	"media_tracks":      "mediaservers",
-	"trakt_watch_state": "mediaservers",
+	"media_servers":      "mediaservers",
+	"watch_state":        "mediaservers",
+	"media_labels":       "mediaservers",
+	"media_tracks":       "mediaservers",
+	"trakt_watch_state":  "mediaservers",
+	"media_server_owned": "mediaservers",
 
 	// alerts
 	"alerts": "alerts",

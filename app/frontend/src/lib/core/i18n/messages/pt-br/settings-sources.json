@@ -95,5 +95,7 @@
 	"settings.sources.multiLanguages": "O que MULTi significa",
 	"settings.sources.multiLanguagesHint": "Códigos dos idiomas de um lançamento MULTi aqui, como fr, en. Vazio mantém os idiomas do nome.",
 	"settings.sources.noLanguage": "Quando o nome não indica idioma",
-	"settings.sources.noLanguageHint": "Códigos dos idiomas de áudio que cada lançamento aqui traz quando o nome não indica nenhum, como uk. Vazio lê esse nome como o idioma original do título."
+	"settings.sources.noLanguageHint": "Códigos dos idiomas de áudio que cada lançamento aqui traz quando o nome não indica nenhum, como uk. Vazio lê esse nome como o idioma original do título.",
+	"settings.sources.picked": "escolhidos",
+	"settings.sources.pickedTitle": "{n} escolhidos nos últimos 30 dias · última escolha {pick} · último resultado {result}"
 }

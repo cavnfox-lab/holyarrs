@@ -95,5 +95,7 @@
 	"settings.sources.multiLanguages": "MULTi মানে কী",
 	"settings.sources.multiLanguagesHint": "এখানে MULTi রিলিজে থাকা ভাষার কোড, যেমন fr, en। খালি রাখলে নামে লেখা ভাষাই থাকে।",
 	"settings.sources.noLanguage": "নামে ভাষা না থাকলে",
-	"settings.sources.noLanguageHint": "নামে কোনো ভাষা না থাকলে এখানে প্রতিটি রিলিজে থাকা অডিও ভাষার কোড, যেমন uk। খালি রাখলে এমন নামকে টাইটেলের মূল ভাষা ধরা হয়।"
+	"settings.sources.noLanguageHint": "নামে কোনো ভাষা না থাকলে এখানে প্রতিটি রিলিজে থাকা অডিও ভাষার কোড, যেমন uk। খালি রাখলে এমন নামকে টাইটেলের মূল ভাষা ধরা হয়।",
+	"settings.sources.picked": "বাছাই",
+	"settings.sources.pickedTitle": "গত 30 দিনে {n} বাছাই · শেষ বাছাই {pick} · শেষ ফলাফল {result}"
 }

@@ -95,5 +95,7 @@
 	"settings.sources.multiLanguages": "Wat MULTi betekent",
 	"settings.sources.multiLanguagesHint": "Taalcodes die een MULTi-release hier bevat, bijv. fr, en. Leeg houdt de talen uit de naam.",
 	"settings.sources.noLanguage": "Als de naam geen taal noemt",
-	"settings.sources.noLanguageHint": "Codes van de audiotalen die elke release hier heeft als de naam er geen noemt, zoals uk. Leeg leest zo'n naam als de originele taal van de titel."
+	"settings.sources.noLanguageHint": "Codes van de audiotalen die elke release hier heeft als de naam er geen noemt, zoals uk. Leeg leest zo'n naam als de originele taal van de titel.",
+	"settings.sources.picked": "gekozen",
+	"settings.sources.pickedTitle": "{n} gekozen in de laatste 30 dagen · laatst gekozen {pick} · laatste resultaat {result}"
 }

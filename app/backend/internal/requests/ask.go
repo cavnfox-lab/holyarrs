@@ -15,6 +15,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/alerts"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediaservers"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
@@ -34,12 +35,15 @@ var (
 )
 
 // InLibraryError says the movie (or the asked-for seasons of a show) is
-// already in the Library.
+// already in the Library, or on a media server whose library counts as
+// owned (Server).
 type InLibraryError struct {
 	TitleID int64
 	Ready   bool // a file is there (for a show: every aired episode asked for)
 	Show    bool
 	Music   bool // an artist (every track of the albums asked for)
+	// Server names the media server that already has it (TitleID may be 0).
+	Server string
 }
 
 // Error says in plain words what is already in the Library.
@@ -47,6 +51,12 @@ func (e *InLibraryError) Error() string {
 	what := "this movie is"
 	if e.Show {
 		what = "this show (the seasons you asked for) is"
+	}
+	if e.Server != "" {
+		if e.Show {
+			what = "this show is"
+		}
+		return what + " already on " + e.Server + ", ready to watch"
 	}
 	if e.Music {
 		what = "this artist (the albums you asked for) is"
@@ -532,6 +542,14 @@ func (s *Service) ask(ctx context.Context, p Person, tmdbID string, q QualityLin
 			var n int
 			_ = db.QueryRowContext(ctx, askSQL2, tid, vid).Scan(&n)
 			return Result{}, &InLibraryError{TitleID: tid, Ready: n > 0}
+		}
+	}
+	if !fourK {
+		// A library counted as owned has it, though HolyArrs has no file.
+		if on, err := mediaservers.OwnedOn(ctx, db, "movie", map[string]string{"tmdb": tmdbID}); err != nil {
+			return Result{}, err
+		} else if len(on) > 0 {
+			return Result{}, &InLibraryError{Ready: true, Server: on[0]}
 		}
 	}
 	if never, err := library.OnNeverAdd(ctx, db, tmdbID); err != nil {

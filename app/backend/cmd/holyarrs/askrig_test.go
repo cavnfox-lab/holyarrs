@@ -86,7 +86,7 @@ func newAskRig(t *testing.T) *askRig {
 	r.owner.csrf, _ = read(r.owner.call("POST", "/api/v1/auth/setup", `{"name":"luis","password":"a long test passphrase"}`, 201))
 	join := func(name string) *signedIn {
 		// The rig's members may ask for 4K, as every member could before
-		// Request 4K became its own permission (#1102).
+		// Request 4K became its own permission.
 		_, link := read(r.owner.call("POST", "/api/v1/users/invites", `{"perms":["ask","ask_four_k"]}`, 201))
 		b := browser()
 		b.csrf, _ = read(b.call("POST", "/api/v1/auth/invites/"+strings.TrimPrefix(link, "/invite/"), `{"name":"`+name+`","password":"a long test passphrase"}`, 201))

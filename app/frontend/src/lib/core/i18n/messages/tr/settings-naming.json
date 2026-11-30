@@ -98,5 +98,11 @@
 	"settings.naming.showGroupByLetterHint": "Her yeni dizinin klasörünü ilk harfinin klasörüne koyar, örneğin O/The Office (2005).",
 	"settings.naming.unkeepMovies": "Silinen filmleri artık arama",
 	"settings.naming.unkeepEpisodes": "Silinen bölümleri artık arama",
-	"settings.naming.unkeepHint": "Yeniden tarama dosyanın diskten gittiğini görünce “Güncel tut” ayarını kapatır"
+	"settings.naming.unkeepHint": "Yeniden tarama dosyanın diskten gittiğini görünce “Güncel tut” ayarını kapatır",
+	"settings.naming.idFiles": "Medya sunucuları için ID dosyaları",
+	"settings.naming.idFilesHint": "Her dizi ve filmin ID'lerini klasörüne yazar; böylece Plex, Jellyfin ve Emby onu ID ile eşleştirir. Eski bir .plexmatch, # holyarrs: off satırını içermiyorsa değiştirilir; HolyArrs'ın yazmadığı bir NFO asla değiştirilmez.",
+	"settings.naming.idFilesOff": "Kapalı",
+	"settings.naming.idFilesPlex": "Plex (.plexmatch)",
+	"settings.naming.idFilesNfo": "Jellyfin, Emby ve Kodi (NFO)",
+	"settings.naming.idFilesBoth": "İkisi de"
 }

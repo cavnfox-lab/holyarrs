@@ -95,5 +95,7 @@
 	"settings.sources.multiLanguages": "MULTi 的意思",
 	"settings.sources.multiLanguagesHint": "這裡 MULTi 發行包含的語言代碼，例如 fr, en。留空則只用名稱裡寫的語言。",
 	"settings.sources.noLanguage": "名稱未標明語言時",
-	"settings.sources.noLanguageHint": "名稱未標明語言時，這裡每個發佈都帶有的音軌語言代碼，如 uk。留空則把這樣的名稱視為作品原語言。"
+	"settings.sources.noLanguageHint": "名稱未標明語言時，這裡每個發佈都帶有的音軌語言代碼，如 uk。留空則把這樣的名稱視為作品原語言。",
+	"settings.sources.picked": "已選",
+	"settings.sources.pickedTitle": "過去 30 天已選 {n} · 最近選中 {pick} · 最近結果 {result}"
 }

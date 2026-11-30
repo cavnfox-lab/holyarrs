@@ -2425,6 +2425,8 @@
 	"server.migrate.holyarrs-reads-tmdb-lists-and-public-3": "HolyArrs는 TMDB 목록과 공개 Trakt 목록만 읽습니다. 이 목록은 Sonarr에 남습니다",
 	"server.migrate.holyarrs-reads-trakt-lists-and-watchlists-2": "HolyArrs는 Trakt 목록과 관심 목록을 읽습니다. 시청 기록이나 컬렉션 목록은 Sonarr에 남습니다",
 	"server.mediaservers.send-keys-scan-true": "{\"keys\": [\"...\"], \"scan\": true}를 보내세요",
+	"server.mediaservers.only-plex-jellyfin-and-emby-libraries": "Plex, Jellyfin, Emby 라이브러리만 보유로 계산할 수 있습니다",
+	"server.mediaservers.send-keys": "{\"keys\": [\"...\"]}를 보내세요",
 	"server.plugins.language-packs-are-not-set-up": "이 빌드에는 언어 팩이 설정되어 있지 않습니다",
 	"server.plugins.language-packs-can-t-be-installed": "언어 팩을 설치할 수 없습니다: 이 빌드에 서명 키가 없습니다",
 	"server.plugins.no-pack-for-this-language-and": "이 언어와 앱 버전에 맞는 팩이 없습니다",

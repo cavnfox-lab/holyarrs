@@ -95,5 +95,7 @@
 	"settings.sources.multiLanguages": "Hvad MULTi betyder",
 	"settings.sources.multiLanguagesHint": "Sprogkoder en MULTi-udgivelse her har, fx fr, en. Tom beholder sprogene i navnet.",
 	"settings.sources.noLanguage": "Når navnet ikke angiver sprog",
-	"settings.sources.noLanguageHint": "Koder for lydsprog, som hver udgivelse her har, når navnet ikke angiver noget, fx uk. Tom læser sådan et navn som titlens originalsprog."
+	"settings.sources.noLanguageHint": "Koder for lydsprog, som hver udgivelse her har, når navnet ikke angiver noget, fx uk. Tom læser sådan et navn som titlens originalsprog.",
+	"settings.sources.picked": "valgt",
+	"settings.sources.pickedTitle": "{n} valgt de sidste 30 dage · sidste valg {pick} · sidste resultat {result}"
 }

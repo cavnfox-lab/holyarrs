@@ -95,5 +95,7 @@
 	"settings.sources.multiLanguages": "MULTi の意味",
 	"settings.sources.multiLanguagesHint": "ここで MULTi のリリースに含まれる言語コード（例: fr, en）。空欄なら名前にある言語のままです。",
 	"settings.sources.noLanguage": "名前に言語がないとき",
-	"settings.sources.noLanguageHint": "名前に言語がないとき、ここのすべてのリリースに含まれる音声言語のコード（例: uk）。空欄ならその名前をタイトルの元の言語とみなします。"
+	"settings.sources.noLanguageHint": "名前に言語がないとき、ここのすべてのリリースに含まれる音声言語のコード（例: uk）。空欄ならその名前をタイトルの元の言語とみなします。",
+	"settings.sources.picked": "選定",
+	"settings.sources.pickedTitle": "過去30日の選定 {n} · 最後の選定 {pick} · 最後の結果 {result}"
 }

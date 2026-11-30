@@ -66,7 +66,11 @@ func (h *AskHandlers) askError(w http.ResponseWriter, err error) {
 	var le *LimitError
 	switch {
 	case errors.As(err, &in):
-		webserver.WriteJSON(w, http.StatusConflict, map[string]any{"error": err.Error(), "title_id": in.TitleID, "ready": in.Ready})
+		body := map[string]any{"error": err.Error(), "title_id": in.TitleID, "ready": in.Ready}
+		if in.Server != "" {
+			body["server"] = in.Server // owned there; HolyArrs may have no file
+		}
+		webserver.WriteJSON(w, http.StatusConflict, body)
 	case errors.As(err, &le):
 		secs := int(time.Until(le.RetryAt).Seconds()) + 1
 		w.Header().Set("Retry-After", strconv.Itoa(max(secs, 1)))

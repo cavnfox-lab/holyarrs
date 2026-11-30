@@ -46,6 +46,10 @@ type Searcher struct {
 	// FreeSpace reads free bytes on a Library disk for the upgrade floor
 	// (nil means importer.FreeSpace; -1 unknown).
 	FreeSpace func(dir string) int64
+	// Scrape asks trackers for the real seeder count of torrents before they are judged. Nil means a real UDP scrape.
+	Scrape ScrapeFunc
+	// LinkHash reads a torrent link and says its info hash and whether it is private. It lets the seeder check learn the hash of a listing that gave none (sources cannot import the code that reads torrent links, so main sets it). Nil: such listings are not checked.
+	LinkHash func(ctx context.Context, link string, src domain.Source) (hash string, private bool, err error)
 
 	mu         sync.Mutex
 	clients    map[int64]*Client
@@ -406,6 +410,7 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 			return errors.New(reason)
 		}
 		all = dedupe(all)
+		s.realSeeders(ctx, all)
 		dropped, droppedBy = q.drops.total()
 		if dropped > 0 {
 			s.addEvent(ctx, by, &jobID, ti.ID, slotID, EventSearchDone, droppedLine(dropped, droppedBy),

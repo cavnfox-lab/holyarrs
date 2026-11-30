@@ -31,7 +31,7 @@ const (
 
 // All patterns are compiled once, at start.
 var (
-	reSitePrefix = regexp.MustCompile(`(?i)^\[?(?:www\.)[^\s\]]+\]?\s*-\s*`)
+	reSitePrefix = regexp.MustCompile(`(?i)^(?:[\[(]\s*)?(www\.)?([-a-z0-9]{1,256})\.(?:[a-z]{2,6}\.[a-z]{2,6}|xn--[a-z0-9-]{4,}|[a-z]{2,})\b(?:\s*[\])]|[ -]{2,})[ -]*`)
 	reLangCount  = regexp.MustCompile(`^\d+[xX]([A-Za-z]+)$`)
 	reSeparators = regexp.MustCompile(`[\s._()\[\]]+`)
 	reLastBrack  = regexp.MustCompile(`\[([^\[\]]+)\]\s*$`)
@@ -233,8 +233,8 @@ func Parse(name string, h Hints) Result {
 	flags := map[string]bool{}
 	s := strings.TrimSpace(name)
 
-	if loc := reSitePrefix.FindStringIndex(s); loc != nil {
-		s = s[loc[1]:]
+	if n := sitePrefixLen(s); n > 0 {
+		s = s[n:]
 		flags["site_prefix"] = true
 	}
 
@@ -320,7 +320,20 @@ func Parse(name string, h Hints) Result {
 	if leadGroup != "" {
 		r.Group = sure(leadGroup)
 	} else if i := strings.LastIndexByte(s, '-'); i > 0 && i < len(s)-1 && s[i-1] != ' ' && s[i+1] != ' ' {
-		after := reSeparators.Split(strings.Trim(s[i+1:], " ._"), -1)
+		tail := s[i+1:]
+		// "[DV.WEB-GROUP]": tags and the group in one last bracket. The
+		// closing bracket is not a word after the group.
+		// Only when a quality tag joins the group ("WEB-GROUP"), not a
+		// language or a plain word ("Multi-Subs", "Cut-Edition").
+		if m := reLastBrack.FindStringSubmatchIndex(s); m != nil && m[2] < i && strings.ContainsAny(s[m[2]:i], " .") {
+			w := s[m[2]:i]
+			w = w[strings.LastIndexAny(w, " ._")+1:]
+			lw := strings.ToLower(w)
+			if _, lang := langWords[lw]; isTag(w) && !lang && lw != "multi" && lw != "dual" {
+				tail = s[i+1 : m[3]]
+			}
+		}
+		after := reSeparators.Split(strings.Trim(tail, " ._"), -1)
 		before := s[:i]
 		if j := strings.LastIndexAny(before, " ._()[]"); j >= 0 {
 			before = before[j+1:]
@@ -477,6 +490,19 @@ func Parse(name string, h Hints) Result {
 	}
 	slices.Sort(r.Flags)
 	return r
+}
+
+// sitePrefixLen is the length of a site's name in front of a Release name
+// ("[ Torrent911.io ] ", "(site.org) ", "www.site.org - "), or 0. Without
+// a bracket the domain needs "www.", so a dotted title before " - "
+// ("Dr.Dre - 2001", "Mr.Robot - S01E01") stays. "[Naruto-Kun.Hu]" is an
+// anime group, not a site.
+func sitePrefixLen(s string) int {
+	m := reSitePrefix.FindStringSubmatchIndex(s)
+	if m == nil || s[0] != '[' && s[0] != '(' && m[2] < 0 || strings.EqualFold(s[m[4]:m[5]], "naruto-kun") {
+		return 0
+	}
+	return m[1]
 }
 
 func sure[T any](v T) Field[T] { return Field[T]{v, Sure} }
@@ -763,22 +789,4 @@ func readTags(r *Result, tags []string, flags map[string]bool, h Hints) {
 	set("internal", "internal")
 	set("hybrid", "hybrid")
 	_ = h
-}
-
-// allLangWords reports whether every "-" or "+" part of s is a language
-// word, so "[Hindi-English]" at the end reads as languages too.
-func allLangWords(s string) bool {
-	parts := strings.FieldsFunc(s, func(r rune) bool { return r == '-' || r == '+' })
-	for _, p := range parts {
-		if !isLangWord(p) {
-			return false
-		}
-	}
-	return len(parts) > 0
-}
-
-// subTag says t is a joined subtitle tag such as "swesub" or "nlsubs", so
-// "HUN.SWESUB" still reads Hungarian.
-func subTag(t string) bool {
-	return len(t) > 4 && (strings.HasSuffix(t, "sub") || strings.HasSuffix(t, "subs"))
 }

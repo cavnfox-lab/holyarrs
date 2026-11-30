@@ -95,5 +95,7 @@
 	"settings.sources.multiLanguages": "Ką reiškia MULTi",
 	"settings.sources.multiLanguagesHint": "Kalbų kodai, kuriuos čia turi MULTi leidimas, pvz., fr, en. Tuščia palieka pavadinimo kalbas.",
 	"settings.sources.noLanguage": "Kai pavadinime nėra kalbos",
-	"settings.sources.noLanguageHint": "Garso kalbų kodai, kuriuos turi kiekvienas leidimas čia, kai pavadinime nėra kalbos, pvz., uk. Tuščia skaito tokį pavadinimą kaip kūrinio originalo kalbą."
+	"settings.sources.noLanguageHint": "Garso kalbų kodai, kuriuos turi kiekvienas leidimas čia, kai pavadinime nėra kalbos, pvz., uk. Tuščia skaito tokį pavadinimą kaip kūrinio originalo kalbą.",
+	"settings.sources.picked": "pasirinkta",
+	"settings.sources.pickedTitle": "{n} pasirinkta per paskutines 30 dienų · paskutinis pasirinkimas {pick} · paskutinis rezultatas {result}"
 }

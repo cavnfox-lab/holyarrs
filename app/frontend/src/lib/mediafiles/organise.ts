@@ -260,6 +260,8 @@ export interface FileRules {
 	skip_free_space_check: boolean;
 	unkeep_deleted_movies: boolean;
 	unkeep_deleted_episodes: boolean;
+	/** Which ID files each show and movie folder gets, so a media server matches it by id. */
+	id_files: 'off' | 'plex' | 'nfo' | 'both';
 }
 
 export interface DeleteScope {

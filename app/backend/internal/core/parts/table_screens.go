@@ -103,10 +103,12 @@ var loopOwners = map[string]Owner{
 	"jobs_heavy":       Core,
 	"jobs_migrate":     Core,
 	"jobs_translate":   Core,
+	"jobs_make":        Core,
 	"stranded_imports": Media,
 	"watch_folders":    Media,
 	"pack_watched":     Media,
 	"watch_history":    Media,
+	"owned_titles":     Media,
 	"plex_labels":      Media,
 	"default_tracks":   Media,
 	"gates":            movies,
@@ -145,6 +147,7 @@ var jobOwners = map[string]Owner{
 	"refresh_title":       ByTitle,
 	"scan_title":          ByTitle,
 	"rescan_title":        ByTitle,
+	"write_id_files":      ByTitle,
 	"move_title":          ByTitle,
 	"scan_library_folder": ByTitle,
 	"adopt_library":       ByTitle,
@@ -163,6 +166,7 @@ var jobOwners = map[string]Owner{
 	"subtitle_clean":   subtitles,
 
 	"subtitle_translate": subtitles,
+	"subtitle_make":      subtitles,
 
 	// Requests.
 	"sync_plex_watchlists": wishlist,

@@ -95,5 +95,7 @@
 	"settings.sources.multiLanguages": "Что значит MULTi",
 	"settings.sources.multiLanguagesHint": "Коды языков в релизе MULTi здесь, например fr, en. Пусто — остаются языки из названия.",
 	"settings.sources.noLanguage": "Когда название не указывает язык",
-	"settings.sources.noLanguageHint": "Коды языков аудио, которые есть в каждом релизе здесь, если название их не указывает, например uk. Пусто считает такое название языком оригинала."
+	"settings.sources.noLanguageHint": "Коды языков аудио, которые есть в каждом релизе здесь, если название их не указывает, например uk. Пусто считает такое название языком оригинала.",
+	"settings.sources.picked": "выбрано",
+	"settings.sources.pickedTitle": "{n} выбрано за последние 30 дней · последний выбор {pick} · последний результат {result}"
 }

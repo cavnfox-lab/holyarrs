@@ -95,5 +95,7 @@
 	"settings.sources.multiLanguages": "Hvað MULTi þýðir",
 	"settings.sources.multiLanguagesHint": "Tungumálakóðar sem MULTi útgáfa hér ber, t.d. fr, en. Autt heldur tungumálunum úr nafninu.",
 	"settings.sources.noLanguage": "Þegar nafnið sýnir ekkert tungumál",
-	"settings.sources.noLanguageHint": "Kóðar hljóðtungumála sem hver útgáfa hér hefur þegar nafnið sýnir ekkert, t.d. uk. Autt les slíkt nafn sem upprunalegt tungumál titilsins."
+	"settings.sources.noLanguageHint": "Kóðar hljóðtungumála sem hver útgáfa hér hefur þegar nafnið sýnir ekkert, t.d. uk. Autt les slíkt nafn sem upprunalegt tungumál titilsins.",
+	"settings.sources.picked": "valið",
+	"settings.sources.pickedTitle": "{n} valið síðustu 30 daga · síðasta val {pick} · síðasta niðurstaða {result}"
 }

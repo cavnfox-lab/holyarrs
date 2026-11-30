@@ -95,5 +95,7 @@
 	"settings.sources.multiLanguages": "What MULTi means",
 	"settings.sources.multiLanguagesHint": "Language codes a MULTi release here carries, like fr, en. Empty keeps the languages the name shows.",
 	"settings.sources.noLanguage": "When a name shows no language",
-	"settings.sources.noLanguageHint": "Audio language codes every release here carries when its name shows none, like uk. Empty reads such a name as the title's original language."
+	"settings.sources.noLanguageHint": "Audio language codes every release here carries when its name shows none, like uk. Empty reads such a name as the title's original language.",
+	"settings.sources.picked": "picked",
+	"settings.sources.pickedTitle": "{n} picked in the last 30 days · last pick {pick} · last result {result}"
 }

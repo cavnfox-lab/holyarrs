@@ -5,8 +5,8 @@ import (
 	"testing"
 )
 
-// Seerr's REQUEST_4K, or both its movie and TV halves, become ask_four_k
-// (#1102); one half alone is reported, not widened to both kinds.
+// Seerr's REQUEST_4K, or both its movie and TV halves, become ask_four_k;
+// one half alone is reported, not widened to both kinds.
 func TestPlanMapsSeerrRequestFourK(t *testing.T) {
 	s := &Snapshot{Kind: Seerr, Users: []User{
 		{SourceID: 2, Name: "Both", Permissions: []string{"REQUEST", "REQUEST_4K_MOVIE", "REQUEST_4K_TV"}},

@@ -9,7 +9,7 @@ describe('role presets', () => {
 	it('maps each preset onto permissions', () => {
 		expect(presetPerms('admin', all)).toEqual(all);
 		expect(presetPerms('manager', all)).toEqual(['ask', 'ask_four_k', 'auto_approve', 'approve', 'manage_library']);
-		// A member starts without 4K (#1102); Admin and Manager can ask for it.
+		// A member starts without 4K; Admin and Manager can ask for it.
 		expect(presetPerms('member', all)).toEqual(['ask']);
 	});
 	it('makes Kid a real choice: asks only, PG by default', () => {

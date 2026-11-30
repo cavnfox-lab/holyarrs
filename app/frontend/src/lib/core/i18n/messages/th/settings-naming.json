@@ -98,5 +98,11 @@
 	"settings.naming.showGroupByLetterHint": "วางโฟลเดอร์ของแต่ละรายการใหม่ไว้ในโฟลเดอร์ตัวอักษรแรก เช่น O/The Office (2005)",
 	"settings.naming.unkeepMovies": "เลิกหาภาพยนตร์ที่ลบแล้ว",
 	"settings.naming.unkeepEpisodes": "เลิกหาตอนที่ลบแล้ว",
-	"settings.naming.unkeepHint": "ปิด \"อัปเดตให้ทันสมัย\" เมื่อการสแกนใหม่พบว่าไฟล์หายไปจากดิสก์"
+	"settings.naming.unkeepHint": "ปิด \"อัปเดตให้ทันสมัย\" เมื่อการสแกนใหม่พบว่าไฟล์หายไปจากดิสก์",
+	"settings.naming.idFiles": "ไฟล์ ID สำหรับมีเดียเซิร์ฟเวอร์",
+	"settings.naming.idFilesHint": "เขียน ID ของซีรีส์และภาพยนตร์แต่ละเรื่องลงในโฟลเดอร์ของเรื่องนั้น เพื่อให้ Plex, Jellyfin และ Emby จับคู่ด้วย ID ได้ ไฟล์ .plexmatch เก่าจะถูกแทนที่ ยกเว้นมีบรรทัด # holyarrs: off และจะไม่แทนที่ NFO ที่ HolyArrs ไม่ได้เขียน",
+	"settings.naming.idFilesOff": "ปิด",
+	"settings.naming.idFilesPlex": "Plex (.plexmatch)",
+	"settings.naming.idFilesNfo": "Jellyfin, Emby และ Kodi (NFO)",
+	"settings.naming.idFilesBoth": "ทั้งสองแบบ"
 }

@@ -12,6 +12,7 @@ import (
 var RouteScopes = map[string]string{
 	"GET /api/v1/plugin-hooks/botcheck":                          webserver.ScopeAdmin,
 	"GET /api/v1/plugin-hooks/metadata":                          webserver.ScopeAdmin,
+	"GET /api/v1/plugin-hooks/subtitles":                         webserver.ScopeAdmin,
 	"GET /api/v1/plugins/{id}/activity":                          webserver.ScopeAdmin,
 	"GET /api/v1/plugins/{id}/remote/status":                     webserver.ScopeAdmin,
 	"GET /api/v1/my/plugin-links":                                webserver.ScopeAdmin,
@@ -239,6 +240,8 @@ func routeScopeOK(who webserver.Caller, pattern string) bool {
 func init() {
 	for _, r := range []string{
 		"GET /api/v1/titles/{id}/copies",
+		// Saving a file reads it; the person still needs save_files.
+		"GET /api/v1/titles/{id}/files/{fid}/save",
 		"GET /api/v1/plugin-widgets",
 		"GET /api/v1/plugin-page-files/{token}/{path...}",
 		"GET /api/v1/plugin-stream/{token}",

@@ -302,3 +302,13 @@ func (x *episodeIndex) signals(o library.OldEpisode, name nameForm, c int) int {
 	}
 	return n
 }
+
+// oldAppOverrules is oldAppWins for a show added with its files, or none
+// when the old app numbers the show's seasons differently.
+func oldAppOverrules(files []library.AdoptEpisodeFile, sh metadata.Show, old *library.OldShow, seasonsDiffer bool) []string {
+	if seasonsDiffer {
+		return nil
+	}
+	out, _ := oldAppWins(files, sh, old)
+	return out
+}

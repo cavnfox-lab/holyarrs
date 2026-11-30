@@ -319,6 +319,7 @@ func (s *Searcher) HandleSeason(ctx context.Context, r *jobs.Run) error {
 		return errors.New(reason)
 	}
 	all := dedupe(found)
+	s.realSeeders(ctx, all)
 	rels, vs, err := s.judgeShow(ctx, set, all, hand, skipGate, s.showRules(ctx))
 	if err != nil {
 		return err

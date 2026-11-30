@@ -9,7 +9,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
 )
 
-// Without the ask_four_k permission (#1102) the 4K line is not offered and
+// Without the ask_four_k permission the 4K line is not offered and
 // every way of asking for 4K is refused; plain asks still work.
 func TestNoFourKPermissionHidesAndRefusesFourK(t *testing.T) {
 	r := newRig(t)

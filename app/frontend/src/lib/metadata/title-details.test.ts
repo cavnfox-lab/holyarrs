@@ -153,3 +153,11 @@ describe('title details', () => {
 		expect(fourKOffer({ kind: 'show', titleId: 7, ask: mine })).toBeNull();
 	});
 });
+
+describe('owned on a media server', () => {
+	it('reads the servers that hold the title, and none when the list is empty', () => {
+		expect(fromMetadata('movie', '603', { title: 'The Matrix', owned_on: ['Debrid Plex', 7] }).ownedOn).toEqual(['Debrid Plex']);
+		expect(fromMetadata('movie', '603', { title: 'The Matrix', owned_on: [] }).ownedOn).toBeUndefined();
+		expect(fromMetadata('movie', '603', { title: 'The Matrix' }).ownedOn).toBeUndefined();
+	});
+});

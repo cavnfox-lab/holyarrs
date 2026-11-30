@@ -723,3 +723,6 @@ func searchedSlot(ctx context.Context, db *sql.DB, rel domain.Release) int64 {
 	}
 	return job.Subject.ID
 }
+
+// MagnetHash is the lower-case hex info hash a magnet link names, or "".
+func MagnetHash(link string) string { return listingHash("", link) }

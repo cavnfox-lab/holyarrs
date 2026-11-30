@@ -95,5 +95,7 @@
 	"settings.sources.multiLanguages": "Ko nozīmē MULTi",
 	"settings.sources.multiLanguagesHint": "Valodu kodi, kas šeit ir MULTi laidienā, piem., fr, en. Tukšs atstāj nosaukuma valodas.",
 	"settings.sources.noLanguage": "Ja nosaukumā nav valodas",
-	"settings.sources.noLanguageHint": "Audio valodu kodi, kas ir katram izdevumam šeit, ja nosaukumā nav valodas, piem., uk. Tukšs nolasa šādu nosaukumu kā nosaukuma oriģinālvalodu."
+	"settings.sources.noLanguageHint": "Audio valodu kodi, kas ir katram izdevumam šeit, ja nosaukumā nav valodas, piem., uk. Tukšs nolasa šādu nosaukumu kā nosaukuma oriģinālvalodu.",
+	"settings.sources.picked": "izvēlēti",
+	"settings.sources.pickedTitle": "{n} izvēlēti pēdējās 30 dienās · pēdējā izvēle {pick} · pēdējais rezultāts {result}"
 }

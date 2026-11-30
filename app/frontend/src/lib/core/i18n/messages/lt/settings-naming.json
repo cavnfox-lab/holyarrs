@@ -98,5 +98,11 @@
 	"settings.naming.showGroupByLetterHint": "Kiekvieno naujo serialo aplankas dedamas į jo pirmosios raidės aplanką, pvz., O/The Office (2005).",
 	"settings.naming.unkeepMovies": "Nebeieškoti ištrintų filmų",
 	"settings.naming.unkeepEpisodes": "Nebeieškoti ištrintų serijų",
-	"settings.naming.unkeepHint": "Išjungia „Laikyti naujausią“, kai pakartotinis patikrinimas randa, kad failo diske nebėra"
+	"settings.naming.unkeepHint": "Išjungia „Laikyti naujausią“, kai pakartotinis patikrinimas randa, kad failo diske nebėra",
+	"settings.naming.idFiles": "ID failai medijos serveriams",
+	"settings.naming.idFilesHint": "Įrašo kiekvieno serialo ir filmo ID į jo aplanką, kad Plex, Jellyfin ir Emby atpažintų pagal ID. Senas .plexmatch pakeičiamas, nebent jame yra eilutė # holyarrs: off; NFO, kurio nesukūrė HolyArrs, niekada nepakeičiamas.",
+	"settings.naming.idFilesOff": "Išjungta",
+	"settings.naming.idFilesPlex": "Plex (.plexmatch)",
+	"settings.naming.idFilesNfo": "Jellyfin, Emby ir Kodi (NFO)",
+	"settings.naming.idFilesBoth": "Abu"
 }

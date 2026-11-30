@@ -95,5 +95,7 @@
 	"settings.sources.multiLanguages": "MULTi का मतलब",
 	"settings.sources.multiLanguagesHint": "यहाँ MULTi रिलीज़ में आने वाली भाषाओं के कोड, जैसे fr, en। खाली रखने पर नाम में दी भाषाएँ ही रहती हैं।",
 	"settings.sources.noLanguage": "जब नाम में भाषा न हो",
-	"settings.sources.noLanguageHint": "ऑडियो भाषा कोड जो यहाँ हर रिलीज़ में होते हैं जब नाम में कोई भाषा न हो, जैसे uk. खाली रखने पर ऐसा नाम टाइटल की मूल भाषा माना जाता है।"
+	"settings.sources.noLanguageHint": "ऑडियो भाषा कोड जो यहाँ हर रिलीज़ में होते हैं जब नाम में कोई भाषा न हो, जैसे uk. खाली रखने पर ऐसा नाम टाइटल की मूल भाषा माना जाता है।",
+	"settings.sources.picked": "चुने गए",
+	"settings.sources.pickedTitle": "पिछले 30 दिनों में {n} चुने गए · आख़िरी चुनाव {pick} · आख़िरी नतीजा {result}"
 }

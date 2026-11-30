@@ -98,5 +98,11 @@
 	"settings.naming.showGroupByLetterHint": "Setur möppu hverrar nýrrar þáttaraðar í möppu fyrsta stafs hennar, t.d. O/The Office (2005).",
 	"settings.naming.unkeepMovies": "Hætta að leita að eyddum kvikmyndum",
 	"settings.naming.unkeepEpisodes": "Hætta að leita að eyddum þáttum",
-	"settings.naming.unkeepHint": "Slekkur á „Halda uppfærðu“ þegar ný skönnun sér að skráin er horfin af disknum"
+	"settings.naming.unkeepHint": "Slekkur á „Halda uppfærðu“ þegar ný skönnun sér að skráin er horfin af disknum",
+	"settings.naming.idFiles": "Auðkennisskrár fyrir margmiðlunarþjóna",
+	"settings.naming.idFilesHint": "Skrifar auðkenni hverrar þáttaraðar og kvikmyndar í möppuna hennar, svo Plex, Jellyfin og Emby þekki hana á auðkenni. Gömul .plexmatch skrá er leyst af hólmi nema hún innihaldi línuna # holyarrs: off; NFO sem HolyArrs skrifaði ekki er aldrei skipt út.",
+	"settings.naming.idFilesOff": "Slökkt",
+	"settings.naming.idFilesPlex": "Plex (.plexmatch)",
+	"settings.naming.idFilesNfo": "Jellyfin, Emby og Kodi (NFO)",
+	"settings.naming.idFilesBoth": "Bæði"
 }

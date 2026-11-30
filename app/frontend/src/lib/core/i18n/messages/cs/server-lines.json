@@ -2425,6 +2425,8 @@
 	"server.migrate.holyarrs-reads-tmdb-lists-and-public-3": "HolyArrs čte jen seznamy TMDB a veřejné seznamy Trakt; tento seznam zůstává v Sonarr",
 	"server.migrate.holyarrs-reads-trakt-lists-and-watchlists-2": "HolyArrs čte seznamy a watchlisty Trakt; seznam zhlédnutých nebo sbírka zůstává v Sonarr",
 	"server.mediaservers.send-keys-scan-true": "pošlete {\"keys\": [\"...\"], \"scan\": true}",
+	"server.mediaservers.only-plex-jellyfin-and-emby-libraries": "jako vlastněné se mohou počítat jen knihovny Plex, Jellyfin a Emby",
+	"server.mediaservers.send-keys": "pošlete {\"keys\": [\"...\"]}",
 	"server.plugins.language-packs-are-not-set-up": "jazykové balíčky nejsou v tomto sestavení nastavené",
 	"server.plugins.language-packs-can-t-be-installed": "jazykové balíčky nelze nainstalovat: tomuto sestavení chybí podpisový klíč",
 	"server.plugins.no-pack-for-this-language-and": "pro tento jazyk a verzi aplikace neexistuje balíček",
