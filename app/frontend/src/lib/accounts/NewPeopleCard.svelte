@@ -18,6 +18,7 @@
 	import { session } from '#lib/core/session.svelte.ts';
 	import { toasts } from '#lib/core/toasts.svelte.ts';
 	import { outsideWay } from '#lib/ui/sensitive.ts';
+	import { tickPerm } from './perm-ticks.ts';
 
 	// people is what the server holds; onsaved gets the saved list, onapplied runs after members were changed.
 	let { people, permWord, isOwner, onsaved, onapplied }: { people: NewPeople; permWord: Record<Perm, string>; isOwner: boolean; onsaved: (next: NewPeople) => void; onapplied: () => void } = $props();
@@ -37,12 +38,9 @@
 		const way = outsideWay(session.s);
 		return way ? t('ui.confirm.outsideAgain', { method: way }) : t('settings.signIn.signInToChange');
 	}
-	// 4K approval needs approval: ticking 4K ticks approval, unticking approval unticks 4K.
+	// 4K approval needs approval and Request 4K: tickPerm keeps them together.
 	function tick(p: Perm, on: boolean) {
-		let next = on ? [...new Set([...draft, p])] : draft.filter((x) => x !== p);
-		if (p === 'auto_approve' && !on) next = next.filter((x) => x !== 'auto_approve_four_k');
-		if (p === 'auto_approve_four_k' && on) next = [...new Set([...next, 'auto_approve' as Perm])];
-		draft = next;
+		draft = tickPerm(draft, p, on);
 		note = '';
 	}
 	async function save() {

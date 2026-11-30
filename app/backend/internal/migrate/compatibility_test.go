@@ -34,7 +34,8 @@ func TestCompatibilityPlanKeepsLeastPrivilegeStableIdentityAndPerKindLimits(t *t
 	}
 	p := BuildPlan([]Input{{ID: 9, Snap: seerr}}, Choices{})
 	ana := item(t, p, GroupPeople, "person:seerr:plex:plex-9")
-	if !slices.Equal(ana.Person.Perms, []string{"ask"}) {
+	// REQUEST_4K becomes ask_four_k (#1102); nothing else is widened.
+	if !slices.Equal(ana.Person.Perms, []string{"ask", "ask_four_k"}) {
 		t.Fatalf("Ana permissions widened or lost: %+v", ana.Person.Perms)
 	}
 	if ana.Person.MoviesPerWeek == nil || *ana.Person.MoviesPerWeek != 3 || ana.Person.ShowsPerWeek != nil {

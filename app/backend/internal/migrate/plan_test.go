@@ -360,7 +360,7 @@ func TestPlanMapsEachGroup(t *testing.T) {
 		t.Fatalf("owner %+v", o)
 	}
 	ana := item(t, p, GroupPeople, "person:seerr:2").Person
-	if ana.Role != "member" || !slices.Equal(ana.Perms, []string{"ask"}) || ana.MoviesPerWeek != nil || ana.ShowsPerWeek != nil {
+	if ana.Role != "member" || !slices.Equal(ana.Perms, []string{"ask", "ask_four_k"}) || ana.MoviesPerWeek != nil || ana.ShowsPerWeek != nil {
 		t.Fatalf("ana %+v", ana)
 	}
 	for _, from := range []string{"seerr users[1].movie_quota", "seerr users[1].show_quota"} {
@@ -368,7 +368,7 @@ func TestPlanMapsEachGroup(t *testing.T) {
 			t.Fatalf("quota window loss not reported: %s", from)
 		}
 	}
-	if n, ok := notMoved(p, "seerr users[1].permissions"); !ok || !strings.Contains(n.What, "REQUEST_4K") {
+	if n, ok := notMoved(p, "seerr users[1].permissions"); !ok || strings.Contains(n.What, "REQUEST_4K") || !strings.Contains(n.What, "CREATE_ISSUES") {
 		t.Fatalf("perms %+v", n)
 	}
 	// Requests: names from the read titles, attributed to the people.

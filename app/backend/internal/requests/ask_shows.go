@@ -83,6 +83,9 @@ func fits(o domain.Ask, want []int, wantEps []domain.AskEpisodes, futureOnly boo
 func (s *Service) askShow(ctx context.Context, p Person, id string, seasons []int, asked []domain.AskEpisodes, futureOnly bool, q QualityLine, retried bool) (Result, error) {
 	db := s.Store.Read()
 	fourK := q.ID == QualityFourK
+	if fourK && p.NoFourK {
+		return Result{}, ErrQualityNotOffered
+	}
 	defs, err := library.ReadShowDefaults(ctx, db)
 	if err != nil {
 		return Result{}, err

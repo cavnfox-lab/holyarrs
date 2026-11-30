@@ -13,7 +13,7 @@
 	import LoadError from '#lib/ui/LoadError.svelte';
 	import Sheet from '#lib/ui/Sheet.svelte';
 	import MoreOptions from '#lib/ui/MoreOptions.svelte';
-	import { choosePreset, presetOf, presetOptions, type Mix, Sessions, UserMediaLink, DeletePersonAsk, focusAfterAsk, InviteLinks, NewPeopleCard, type NewPeople, type Invite, kidLabel, ratingChoices } from '#lib/accounts/index.ts';
+	import { choosePreset, presetOf, presetOptions, tickPerm, type Mix, Sessions, UserMediaLink, DeletePersonAsk, focusAfterAsk, InviteLinks, NewPeopleCard, type NewPeople, type Invite, kidLabel, ratingChoices } from '#lib/accounts/index.ts';
 	import type { AskSettings, LimitKind, PersonLimit, PersonQualities, QualityLine } from '#lib/requests/index.ts';
 	import { QualityPicker, kindAsks } from '#lib/requests/index.ts';
 	import { onMount } from 'svelte';
@@ -47,6 +47,7 @@
 
 	const permWord = $derived<Record<Perm, string>>({
 		ask: t('settings.users.permAsk'),
+		ask_four_k: t('settings.users.permAsk4k'),
 		auto_approve: t('settings.users.permAuto'),
 		auto_approve_four_k: t('settings.users.permAuto4k'),
 		approve: t('settings.users.permApprove'),
@@ -54,11 +55,11 @@
 		settings: t('settings.users.permSettings')
 	});
 	const defaults: Record<'admin' | 'member', Perm[]> = {
-		admin: ['ask', 'auto_approve', 'approve', 'manage_library'],
+		admin: ['ask', 'ask_four_k', 'auto_approve', 'approve', 'manage_library'],
 		member: ['ask']
 	};
 	// What new people start with, set in the New people card; the invite form opens with it.
-	let newPeople = $state<NewPeople>({ perms: [...defaults.member], options: ['ask', 'auto_approve', 'auto_approve_four_k'], to_change: 0 });
+	let newPeople = $state<NewPeople>({ perms: [...defaults.member], options: ['ask', 'ask_four_k', 'auto_approve', 'auto_approve_four_k'], to_change: 0 });
 	const memberDefaults = $derived(newPeople.perms.filter((p) => session.can(p)));
 	const roleWord = $derived<Record<string, string>>({ owner: t('settings.users.owner'), admin: t('settings.users.admin'), member: t('settings.users.member') });
 	const providerWord: Record<string, string> = { plex: 'Plex', jellyfin: 'Jellyfin', emby: 'Emby' };
@@ -98,7 +99,7 @@
 
 	let users = $state<User[]>([]);
 	let invites = $state<Invite[]>([]);
-	let allPerms = $state<Perm[]>(['ask', 'auto_approve', 'auto_approve_four_k', 'approve', 'manage_library', 'settings']);
+	let allPerms = $state<Perm[]>(['ask', 'ask_four_k', 'auto_approve', 'auto_approve_four_k', 'approve', 'manage_library', 'settings']);
 	let loaded = $state(false);
 	let error = $state('');
 	let hasData = $state(false);
@@ -218,7 +219,7 @@
 	}
 
 	function toggle(list: Perm[], p: Perm, on: boolean): Perm[] {
-		return on ? [...new Set([...list, p])] : list.filter((x) => x !== p);
+		return tickPerm(list, p, on);
 	}
 
 	function savedNewPeople(next: NewPeople) {

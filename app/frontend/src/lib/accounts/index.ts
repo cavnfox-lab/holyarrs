@@ -51,6 +51,7 @@ export { closePlexWindow, openPlexWindow, sendToPlex } from './plex-window.ts';
 export { choosePreset, presetOf } from './presets.ts';
 export { presetPerms } from './presets.ts';
 export { presetOptions, presetsFor } from './presets.ts';
+export { tickPerm } from './perm-ticks.ts';
 export { profile } from './profile.svelte.ts';
 export { providerTiles } from './signin-art.ts';
 export { ratingChoices } from './kid.ts';

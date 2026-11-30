@@ -35853,7 +35853,7 @@
     },
     "/api/v1/users/new-people": {
       "put": {
-        "description": "Owner only. The request permissions every new member starts with: people who sign in with Plex, Jellyfin, Emby, single sign-on or a trusted proxy, people imported from a media server, and invites that pick none. Kids stay ask-only. Only ask, auto_approve and auto_approve_four_k are accepted.",
+        "description": "Owner only. The request permissions every new member starts with: people who sign in with Plex, Jellyfin, Emby, single sign-on or a trusted proxy, people imported from a media server, and invites that pick none. Kids stay ask-only. Only ask, ask_four_k, auto_approve and auto_approve_four_k are accepted; auto_approve_four_k needs auto_approve and ask_four_k.",
         "operationId": "setNewPeoplePerms",
         "requestBody": {
           "content": {

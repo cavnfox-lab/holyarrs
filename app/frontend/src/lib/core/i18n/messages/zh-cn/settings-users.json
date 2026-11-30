@@ -1,5 +1,6 @@
 {
 	"settings.users.permAsk": "请求条目",
+	"settings.users.permAsk4k": "请求 4K",
 	"settings.users.permAuto": "请求无需等待即获批准",
 	"settings.users.permApprove": "批准或拒绝请求",
 	"settings.users.permLibrary": "管理媒体库",

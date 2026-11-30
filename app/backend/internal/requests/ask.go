@@ -179,6 +179,10 @@ type Person struct {
 	// AutoApproveFourK lets their 4K asks be approved straight away too
 	// (with AutoApprove); without it a 4K ask waits for staff.
 	AutoApproveFourK bool
+	// NoFourK: they may not ask for 4K (no ask_four_k permission). The 4K
+	// line is not offered to them and a 4K ask is refused. Kept as a "no"
+	// so a Person with nothing set (the owner, tests) may still ask.
+	NoFourK bool
 	// Owner marks the owner, whose asks also follow the owner switch in
 	// the Request settings.
 	Owner   bool
@@ -482,6 +486,9 @@ func openAskConflict(err error) bool {
 func (s *Service) ask(ctx context.Context, p Person, tmdbID string, q QualityLine, retried bool) (Result, error) {
 	db := s.Store.Read()
 	fourK := q.ID == QualityFourK
+	if fourK && p.NoFourK {
+		return Result{}, ErrQualityNotOffered
+	}
 	tmdbID = strings.TrimSpace(tmdbID)
 	if p.MaxRating != "" {
 		// Checked first, so a Kid neither joins an open ask nor learns that

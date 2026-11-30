@@ -1,5 +1,6 @@
 {
 	"settings.users.permAsk": "作品をリクエスト",
+	"settings.users.permAsk4k": "4Kをリクエスト",
 	"settings.users.permAuto": "待たずに承認されるリクエスト",
 	"settings.users.permApprove": "リクエストを承認または不採用にする",
 	"settings.users.permLibrary": "ライブラリを運用する",

@@ -1,5 +1,6 @@
 {
   "settings.users.permAsk": "Žiadať tituly",
+	"settings.users.permAsk4k": "Žiadať 4K",
   "settings.users.permAuto": "Žiadosti schválené bez čakania",
   "settings.users.permApprove": "Schvaľovať alebo zamietať žiadosti",
   "settings.users.permLibrary": "Spravovať Knižnicu",

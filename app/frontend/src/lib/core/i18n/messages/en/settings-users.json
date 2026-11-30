@@ -1,5 +1,6 @@
 {
 	"settings.users.permAsk": "Request titles",
+	"settings.users.permAsk4k": "Request 4K",
 	"settings.users.permAuto": "Requests approved without waiting",
 	"settings.users.permApprove": "Approve or turn down requests",
 	"settings.users.permLibrary": "Run the Library",

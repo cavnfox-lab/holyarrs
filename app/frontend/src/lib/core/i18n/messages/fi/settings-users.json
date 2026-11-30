@@ -1,5 +1,6 @@
 {
 	"settings.users.permAsk": "Pyytää nimikkeitä",
+	"settings.users.permAsk4k": "Pyytää 4K:ta",
 	"settings.users.permAuto": "Pyynnöt hyväksytään odottamatta",
 	"settings.users.permApprove": "Hyväksyä tai hylätä pyyntöjä",
 	"settings.users.permLibrary": "Hallita kirjastoa",

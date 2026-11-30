@@ -43,21 +43,21 @@ func startWith(t *testing.T, f *fixture, own person, list string) {
 	}
 }
 
-const autoList = `["ask","auto_approve","auto_approve_four_k"]`
+const autoList = `["ask","ask_four_k","auto_approve","auto_approve_four_k"]`
 
 // route: GET /api/v1/users
 // route: PUT /api/v1/users/new-people
 // The list starts as today's behaviour (ask only), the owner changes it, and
-// only the three request permissions a member may hold are accepted.
+// only the four request permissions a member may hold are accepted.
 func TestNewPeopleListAndValidation(t *testing.T) {
 	f := gated(t, Options{})
 	own := ownerOf(t, f)
 	got := newPeopleOf(t, f, own)
-	if strings.Join(got.Perms, ",") != "ask" || strings.Join(got.Options, ",") != "ask,auto_approve,auto_approve_four_k" {
+	if strings.Join(got.Perms, ",") != "ask" || strings.Join(got.Options, ",") != "ask,ask_four_k,auto_approve,auto_approve_four_k" {
 		t.Fatalf("default list %+v", got)
 	}
-	startWith(t, f, own, `["auto_approve_four_k","auto_approve","ask","ask"]`)
-	if got := newPeopleOf(t, f, own); strings.Join(got.Perms, ",") != "ask,auto_approve,auto_approve_four_k" {
+	startWith(t, f, own, `["auto_approve_four_k","auto_approve","ask_four_k","ask","ask"]`)
+	if got := newPeopleOf(t, f, own); strings.Join(got.Perms, ",") != "ask,ask_four_k,auto_approve,auto_approve_four_k" {
 		t.Fatalf("saved list is stored in screen order without repeats: %+v", got)
 	}
 	startWith(t, f, own, `[]`)
@@ -70,7 +70,8 @@ func TestNewPeopleListAndValidation(t *testing.T) {
 		"library power":           `{"perms":["manage_library"]}`,
 		"settings power":          `{"perms":["settings"]}`,
 		"unknown":                 `{"perms":["ask","fly"]}`,
-		"4K without auto-approve": `{"perms":["ask","auto_approve_four_k"]}`,
+		"4K without auto-approve": `{"perms":["ask","ask_four_k","auto_approve_four_k"]}`,
+		"auto 4K without 4K":      `{"perms":["ask","auto_approve","auto_approve_four_k"]}`,
 		"no list":                 `{}`,
 		"not json":                `nope`,
 	} {
@@ -263,7 +264,7 @@ func TestNewPeopleApplyToCurrentMembers(t *testing.T) {
 	f := gated(t, Options{})
 	own := ownerOf(t, f)
 	join(t, f, invite(t, f, own, `{}`), "plain")
-	join(t, f, invite(t, f, own, `{"perms":["ask","auto_approve","auto_approve_four_k"]}`), "already")
+	join(t, f, invite(t, f, own, `{"perms":["ask","ask_four_k","auto_approve","auto_approve_four_k"]}`), "already")
 	join(t, f, invite(t, f, own, `{"perms":["ask","manage_library","approve"]}`), "helper")
 	join(t, f, invite(t, f, own, `{"role":"admin"}`), "boss")
 	join(t, f, invite(t, f, own, `{"max_rating":"PG"}`), "child")
@@ -286,7 +287,7 @@ func TestNewPeopleApplyToCurrentMembers(t *testing.T) {
 	for name, want := range map[string]string{
 		"plain":   autoList,
 		"already": autoList,
-		"helper":  `["manage_library","approve","ask","auto_approve","auto_approve_four_k"]`,
+		"helper":  `["manage_library","approve","ask","ask_four_k","auto_approve","auto_approve_four_k"]`,
 		"off":     autoList,
 		"child":   `["ask"]`,
 		"boss":    adminBefore,

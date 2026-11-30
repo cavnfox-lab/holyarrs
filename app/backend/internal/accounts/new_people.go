@@ -26,7 +26,7 @@ const (
 // newPeopleOptions are the permissions the list may hold, in screen order:
 // the request permissions. Approving, the Library and settings are powers
 // the owner gives person by person, never to everyone who joins.
-var newPeopleOptions = []webserver.Perm{webserver.PermAsk, webserver.PermAutoApprove, webserver.PermAutoApproveFourK}
+var newPeopleOptions = []webserver.Perm{webserver.PermAsk, webserver.PermAskFourK, webserver.PermAutoApprove, webserver.PermAutoApproveFourK}
 
 // newPeoplePerms is what a new member starts with: the saved list, or
 // today's default (ask only) when none was saved.
@@ -49,7 +49,8 @@ func onlyOptions(in []webserver.Perm) []webserver.Perm {
 }
 
 // readNewPeoplePerms checks a list sent to be saved: only request
-// permissions, and 4K approval only together with approval.
+// permissions, and 4K approval only together with approval and with asking
+// for 4K.
 func readNewPeoplePerms(raw []string) ([]webserver.Perm, error) {
 	in, err := readPerms(raw)
 	if err != nil {
@@ -62,6 +63,9 @@ func readNewPeoplePerms(raw []string) ([]webserver.Perm, error) {
 	}
 	if slices.Contains(in, webserver.PermAutoApproveFourK) && !slices.Contains(in, webserver.PermAutoApprove) {
 		return nil, errors.New("4K requests approved without waiting also needs requests approved without waiting")
+	}
+	if slices.Contains(in, webserver.PermAutoApproveFourK) && !slices.Contains(in, webserver.PermAskFourK) {
+		return nil, errors.New("4K requests approved without waiting also needs requesting 4K")
 	}
 	return onlyOptions(in), nil
 }
