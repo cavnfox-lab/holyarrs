@@ -290,5 +290,7 @@
 	"home.joined.track": "ஒவ்வொன்றையும் {requests} இல் பின்தொடருங்கள்.",
 	"home.joined.noLimit": "வாராந்திர வரம்பு இல்லை.",
 	"home.joined.gotIt": "புரிந்தது",
-	"home.joined.explore": "{explore} திற"
+	"home.joined.explore": "{explore} திற",
+	"home.joined.watch": "{server} இல் பாருங்கள்: {account} ஆக உள்நுழையவும்.",
+	"home.joined.open": "{server} ஐத் திற"
 }

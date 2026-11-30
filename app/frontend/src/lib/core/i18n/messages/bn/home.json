@@ -290,5 +290,7 @@
 	"home.joined.track": "প্রতিটি {requests}-এ দেখুন।",
 	"home.joined.noLimit": "কোনো সাপ্তাহিক সীমা নেই।",
 	"home.joined.gotIt": "বুঝেছি",
-	"home.joined.explore": "{explore} খুলুন"
+	"home.joined.explore": "{explore} খুলুন",
+	"home.joined.watch": "{server}-এ দেখুন: {account} হিসেবে সাইন ইন করুন।",
+	"home.joined.open": "{server} খুলুন"
 }

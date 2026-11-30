@@ -290,5 +290,7 @@
 	"home.joined.track": "Пратите сваки у {requests}.",
 	"home.joined.noLimit": "Нема недељног ограничења.",
 	"home.joined.gotIt": "Разумем",
-	"home.joined.explore": "Отвори {explore}"
+	"home.joined.explore": "Отвори {explore}",
+	"home.joined.watch": "Гледај на {server}: пријави се као {account}.",
+	"home.joined.open": "Отвори {server}"
 }

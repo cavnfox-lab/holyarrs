@@ -290,5 +290,7 @@
 	"home.joined.track": "Følg hver enkelt i {requests}.",
 	"home.joined.noLimit": "Ingen ugegrænse.",
 	"home.joined.gotIt": "Forstået",
-	"home.joined.explore": "Åbn {explore}"
+	"home.joined.explore": "Åbn {explore}",
+	"home.joined.watch": "Se på {server}: log ind som {account}.",
+	"home.joined.open": "Åbn {server}"
 }

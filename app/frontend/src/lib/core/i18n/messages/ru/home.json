@@ -290,5 +290,7 @@
 	"home.joined.track": "Следите за каждым в разделе {requests}.",
 	"home.joined.noLimit": "Без недельного лимита.",
 	"home.joined.gotIt": "Понятно",
-	"home.joined.explore": "Открыть {explore}"
+	"home.joined.explore": "Открыть {explore}",
+	"home.joined.watch": "Смотри на {server}: входи как {account}.",
+	"home.joined.open": "Открыть {server}"
 }

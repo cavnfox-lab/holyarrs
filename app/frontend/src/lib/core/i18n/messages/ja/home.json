@@ -290,5 +290,7 @@
 	"home.joined.track": "それぞれの状況は {requests} で確認できます。",
 	"home.joined.noLimit": "週ごとの上限はありません。",
 	"home.joined.gotIt": "OK",
-	"home.joined.explore": "{explore} を開く"
+	"home.joined.explore": "{explore} を開く",
+	"home.joined.watch": "{server} で見る：{account} としてサインインしてください。",
+	"home.joined.open": "{server} を開く"
 }

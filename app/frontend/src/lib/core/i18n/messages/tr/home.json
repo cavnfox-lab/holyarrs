@@ -290,5 +290,7 @@
 	"home.joined.track": "Her birini {requests} içinde takip et.",
 	"home.joined.noLimit": "Haftalık sınır yok.",
 	"home.joined.gotIt": "Anladım",
-	"home.joined.explore": "{explore} aç"
+	"home.joined.explore": "{explore} aç",
+	"home.joined.watch": "{server} üzerinde izle: {account} olarak oturum aç.",
+	"home.joined.open": "{server} aç"
 }

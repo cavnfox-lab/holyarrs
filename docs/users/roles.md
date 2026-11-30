@@ -45,9 +45,9 @@ The owner can have a member link make each person's account on a connected Jelly
 4. Untick any libraries the account should not see. With all of them ticked, the account also sees libraries you add later.
 5. Make the link.
 
-Whoever joins with a name and password gets an account on that server with the same name and password, linked to their HolyArrs account so their watched marks show. If that server is also the one people sign in with, **Sign in with Jellyfin** (or Emby) works for them too. When the server has a web address set, the last step offers a button to open it.
+Whoever joins with a name and password gets an account on that server with the same name and password, linked to their HolyArrs account so their watched marks show. If that server is also the one people sign in with, **Sign in with Jellyfin** (or Emby) works for them too. When the server has a web address set, their welcome card on the home page offers a button to open it.
 
-If the server already has an account with that name, the person is asked to pick another, and nothing is made. If the server cannot be reached, nothing is made either and the link stays open. People who join with an existing Plex, Jellyfin or Emby account instead get no new account.
+If the server already has an account with that name, the person is asked to pick another, and nothing is made. If the server cannot be reached, nothing is made either and the link stays open. People who join with an existing Plex, Jellyfin or Emby account instead get no new account. Deleting someone in HolyArrs leaves their account on the server; remove it there yourself.
 
 For a child with an age limit, see [Kid accounts](kids.md).
 

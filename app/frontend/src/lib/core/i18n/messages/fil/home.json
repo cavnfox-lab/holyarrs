@@ -290,5 +290,7 @@
 	"home.joined.track": "Sundan ang bawat isa sa {requests}.",
 	"home.joined.noLimit": "Walang lingguhang limit.",
 	"home.joined.gotIt": "Sige",
-	"home.joined.explore": "Buksan ang {explore}"
+	"home.joined.explore": "Buksan ang {explore}",
+	"home.joined.watch": "Manood sa {server}: mag-sign in bilang {account}.",
+	"home.joined.open": "Buksan ang {server}"
 }

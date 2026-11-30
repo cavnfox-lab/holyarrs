@@ -123,9 +123,14 @@ func (a *Auth) myMediaLinks(w http.ResponseWriter, r *http.Request) {
 		serverError(w, "media link", err)
 		return
 	}
-	servers := []mediaServerView{}
+	// web_url is the address people open to watch, so the home page can offer it.
+	type serverView struct {
+		mediaServerView
+		WebURL string `json:"web_url,omitempty"`
+	}
+	servers := []serverView{}
 	for _, m := range ms {
-		servers = append(servers, mediaServerView{m.ID, m.Name, m.Kind})
+		servers = append(servers, serverView{mediaServerView{m.ID, m.Name, m.Kind}, m.WebURL})
 	}
 	links, err := mediaLinksOf(r.Context(), a.s.Read(), who.UserID)
 	if err != nil {

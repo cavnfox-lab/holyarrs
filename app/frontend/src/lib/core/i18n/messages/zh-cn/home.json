@@ -290,5 +290,7 @@
 	"home.joined.track": "在{requests}中查看每一项。",
 	"home.joined.noLimit": "没有每周上限。",
 	"home.joined.gotIt": "知道了",
-	"home.joined.explore": "打开{explore}"
+	"home.joined.explore": "打开{explore}",
+	"home.joined.watch": "在 {server} 上观看：以 {account} 登录。",
+	"home.joined.open": "打开 {server}"
 }
