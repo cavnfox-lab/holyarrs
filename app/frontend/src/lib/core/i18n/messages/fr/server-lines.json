@@ -2472,5 +2472,8 @@
 	"server.migrate.its-folder-belongs-to-another-movie": "son dossier {dir} appartient à un autre film de la Bibliothèque",
 	"server.library.emptied-from-in-the-holding-folder": "{removed} vidé(s) de {name} dans le dossier de rétention de {label}",
 	"server.plugins.couldn-t-reach-the-plugin-site": "Impossible de joindre le site des plugins",
-	"server.library.files-of-linked-to-the-album": "{name} : {linked} fichiers de {folder} liés à l'album à la main"
+	"server.library.files-of-linked-to-the-album": "{name} : {linked} fichiers de {folder} liés à l'album à la main",
+	"server.accounts.did-not-make-your-account-try": "{name} n’a pas créé votre compte ; réessayez dans un instant ou demandez à la personne qui a envoyé le lien",
+	"server.accounts.that-name-is-taken-on-pick": "ce nom est déjà pris sur {name} ; choisissez-en un autre",
+	"server.accounts.the-media-server-this-invite-makes": "le serveur multimédia sur lequel cette invitation crée un compte n’est plus connecté ; demandez à la personne qui a envoyé le lien"
 }

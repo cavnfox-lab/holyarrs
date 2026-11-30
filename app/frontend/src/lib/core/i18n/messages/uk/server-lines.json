@@ -2472,5 +2472,8 @@
 	"server.migrate.its-folder-belongs-to-another-movie": "його тека {dir} належить іншому фільму в Бібліотеці",
 	"server.library.emptied-from-in-the-holding-folder": "Очищено {removed} з {name} у теці очікування: {label}",
 	"server.plugins.couldn-t-reach-the-plugin-site": "Не вдалося зв'язатися із сайтом плагінів",
-	"server.library.files-of-linked-to-the-album": "{name}: файли з {folder} вручну прив'язано до альбому: {linked}"
+	"server.library.files-of-linked-to-the-album": "{name}: файли з {folder} вручну прив'язано до альбому: {linked}",
+	"server.accounts.did-not-make-your-account-try": "{name} не створив твій обліковий запис; спробуй ще раз трохи згодом або запитай того, хто надіслав посилання",
+	"server.accounts.that-name-is-taken-on-pick": "це ім’я вже зайняте на {name}; вибери інше",
+	"server.accounts.the-media-server-this-invite-makes": "медіасервер, на якому це запрошення створює обліковий запис, більше не під’єднано; запитай того, хто надіслав посилання"
 }

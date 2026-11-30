@@ -2472,5 +2472,8 @@
 	"server.migrate.its-folder-belongs-to-another-movie": "フォルダー {dir} はライブラリ内の別の映画のものです",
 	"server.library.emptied-from-in-the-holding-folder": "{label} の保留フォルダー内の {name} から {removed} を空にしました",
 	"server.plugins.couldn-t-reach-the-plugin-site": "プラグインサイトに接続できませんでした",
-	"server.library.files-of-linked-to-the-album": "{name}: {folder} の {linked} ファイルを手動でアルバムにリンクしました"
+	"server.library.files-of-linked-to-the-album": "{name}: {folder} の {linked} ファイルを手動でアルバムにリンクしました",
+	"server.accounts.did-not-make-your-account-try": "{name} でアカウントを作成できませんでした。少し待ってからもう一度試すか、リンクを送った人に確認してください",
+	"server.accounts.that-name-is-taken-on-pick": "その名前は {name} ですでに使われています。別の名前を選んでください",
+	"server.accounts.the-media-server-this-invite-makes": "この招待がアカウントを作成するメディアサーバーは接続されていません。リンクを送った人に確認してください"
 }

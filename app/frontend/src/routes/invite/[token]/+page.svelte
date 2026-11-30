@@ -17,7 +17,11 @@
 	const tiles = $derived(inviteTiles(session.s.ways as Way[]));
 	const wayWord = { jellyfin: 'Jellyfin', emby: 'Emby' } as const;
 
-	let invite = $state<{ role: string; max_rating?: string } | null>(null);
+	// media: the Jellyfin or Emby account a name-and-password join also makes (#502), and where to watch.
+	type InviteInfo = { role: string; max_rating?: string; media?: { kind: string; name: string; web_url: string } };
+	let invite = $state<InviteInfo | null>(null);
+	// Joined, and an account was made on a server with an address to open: say so before going home.
+	let madeOn = $state<{ name: string; web_url: string } | null>(null);
 	let gone = $state('');
 	let name = $state('');
 	let pw = $state('');
@@ -47,7 +51,7 @@
 		// /auth/state gives both the shortest password and the ways that are on.
 		void session.loadWays();
 		try {
-			invite = await api.get<{ role: string; max_rating?: string }>(`/auth/invites/${encodeURIComponent(linkPart)}`);
+			invite = await api.get<InviteInfo>(`/auth/invites/${encodeURIComponent(linkPart)}`);
 		} catch (e) {
 			// A gone link (404 or 410) asks for a new one; anything else is worth a retry.
 			gone = e instanceof ApiError && (e.status === 404 || e.status === 410) ? 'gone' : message(e) || t('accounts.invite.openFailed');
@@ -85,7 +89,8 @@
 		busy = true;
 		try {
 			await session.acceptInvite(linkPart, name.trim(), pw);
-			await goto(to('/'), { replace: true });
+			if (invite?.media?.web_url) madeOn = { name: invite.media.name, web_url: invite.media.web_url };
+			else await goto(to('/'), { replace: true });
 		} catch (err) {
 			error = message(err);
 		} finally {
@@ -197,8 +202,12 @@
 				<button class="link" type="button" onclick={cancelPlex}>{t('accounts.signin.cancel')}</button>
 			</div>
 		{:else}
-			<h1 class="title">{t('accounts.invite.join')}</h1>
-			{#if gone}
+			<h1 class="title">{madeOn ? t('accounts.invite.mediaReadyTitle') : t('accounts.invite.join')}</h1>
+			{#if madeOn}
+				<p class="lead" data-testid="invite-media-ready">{t('accounts.invite.mediaReady', { server: madeOn.name })}</p>
+				<Button variant="primary" size="lg" full href={madeOn.web_url} target="_blank" rel="noopener noreferrer">{t('accounts.invite.mediaOpen', { server: madeOn.name })}</Button>
+				<button class="link" type="button" onclick={() => goto(to('/'), { replace: true })}>{t('accounts.invite.goHome')}</button>
+			{:else if gone}
 				<p class="form-error" role="alert">{gone === 'gone' ? t('accounts.invite.gone') : gone}</p>
 				<p class="back"><a href={to(`/login`)}>{t('accounts.invite.goSignIn')}</a></p>
 			{:else if signedInAs}
@@ -262,6 +271,7 @@
 						<label for="pwAgain">{t('accounts.invite.confirm')}</label>
 						<input id="pwAgain" class="input" type={showPw ? 'text' : 'password'} bind:value={pwAgain} autocomplete="new-password" required />
 					</div>
+					{#if invite.media}<p class="lead" data-testid="invite-media-note">{t('accounts.invite.mediaNote', { server: invite.media.name })}</p>{/if}
 					{@render problem()}
 					<div class="submit"><Button variant="primary" size="lg" full type="submit" {busy}>{t('accounts.invite.joinSignIn')}</Button></div>
 				</form>

@@ -2472,5 +2472,8 @@
 	"server.migrate.its-folder-belongs-to-another-movie": "његова фасцикла {dir} припада другом филму у Библиотеци",
 	"server.library.emptied-from-in-the-holding-folder": "Испражњено {removed} из {name} у фасцикли за задржавање у {label}",
 	"server.plugins.couldn-t-reach-the-plugin-site": "Сајт са додацима није доступан",
-	"server.library.files-of-linked-to-the-album": "{name}: датотеке из {folder} ручно повезане са албумом: {linked}"
+	"server.library.files-of-linked-to-the-album": "{name}: датотеке из {folder} ручно повезане са албумом: {linked}",
+	"server.accounts.did-not-make-your-account-try": "{name} није направио твој налог; покушај поново за тренутак или питај онога ко је послао везу",
+	"server.accounts.that-name-is-taken-on-pick": "то име је заузето на {name}; изабери друго",
+	"server.accounts.the-media-server-this-invite-makes": "медијски сервер на коме ова позивница прави налог више није повезан; питај онога ко је послао везу"
 }

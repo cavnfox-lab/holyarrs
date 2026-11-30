@@ -2472,5 +2472,8 @@
 	"server.migrate.its-folder-belongs-to-another-movie": "sen kansio {dir} kuuluu toiselle Kirjaston elokuvalle",
 	"server.library.emptied-from-in-the-holding-folder": "Tyhjennetty {removed} kohteesta {name} kansion {label} säilytyskansiossa",
 	"server.plugins.couldn-t-reach-the-plugin-site": "Laajennussivustoon ei saatu yhteyttä",
-	"server.library.files-of-linked-to-the-album": "{name}: {linked} tiedostoa kansiosta {folder} linkitetty albumiin käsin"
+	"server.library.files-of-linked-to-the-album": "{name}: {linked} tiedostoa kansiosta {folder} linkitetty albumiin käsin",
+	"server.accounts.did-not-make-your-account-try": "{name} ei luonut tiliäsi; yritä hetken päästä uudelleen tai kysy linkin lähettäjältä",
+	"server.accounts.that-name-is-taken-on-pick": "nimi on jo käytössä palvelimella {name}; valitse toinen",
+	"server.accounts.the-media-server-this-invite-makes": "mediapalvelin, jolle tämä kutsu luo tilin, ei ole enää yhdistetty; kysy linkin lähettäjältä"
 }

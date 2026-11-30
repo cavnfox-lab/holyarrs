@@ -2472,5 +2472,8 @@
 	"server.migrate.its-folder-belongs-to-another-movie": "இதன் கோப்புறை {dir} நூலகத்தில் உள்ள வேறொரு திரைப்படத்துக்குச் சொந்தமானது",
 	"server.library.emptied-from-in-the-holding-folder": "{label} இன் ஒதுக்கீட்டுக் கோப்புறையில் {name} இலிருந்து {removed} காலி செய்யப்பட்டது",
 	"server.plugins.couldn-t-reach-the-plugin-site": "செருகுநிரல் தளத்தை அடைய முடியவில்லை",
-	"server.library.files-of-linked-to-the-album": "{name}: {folder} இன் {linked} கோப்புகள் கையால் ஆல்பத்துடன் இணைக்கப்பட்டன"
+	"server.library.files-of-linked-to-the-album": "{name}: {folder} இன் {linked} கோப்புகள் கையால் ஆல்பத்துடன் இணைக்கப்பட்டன",
+	"server.accounts.did-not-make-your-account-try": "{name} உங்கள் கணக்கை உருவாக்கவில்லை; சிறிது நேரத்தில் மீண்டும் முயலவும் அல்லது இணைப்பை அனுப்பியவரிடம் கேட்கவும்",
+	"server.accounts.that-name-is-taken-on-pick": "இந்தப் பெயர் {name} இல் ஏற்கனவே உள்ளது; வேறு ஒன்றைத் தேர்வு செய்யவும்",
+	"server.accounts.the-media-server-this-invite-makes": "இந்த அழைப்பு கணக்கை உருவாக்கும் மீடியா சர்வர் இனி இணைக்கப்படவில்லை; இணைப்பை அனுப்பியவரிடம் கேட்கவும்"
 }

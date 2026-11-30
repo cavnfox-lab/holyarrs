@@ -2472,5 +2472,8 @@
 	"server.migrate.its-folder-belongs-to-another-movie": "de map {dir} hoort bij een andere film in de Bibliotheek",
 	"server.library.emptied-from-in-the-holding-folder": "{removed} geleegd uit {name} in de map voor vastgehouden bestanden van {label}",
 	"server.plugins.couldn-t-reach-the-plugin-site": "Kan de pluginsite niet bereiken",
-	"server.library.files-of-linked-to-the-album": "{name}: {linked} bestanden uit {folder} met de hand aan het album gekoppeld"
+	"server.library.files-of-linked-to-the-album": "{name}: {linked} bestanden uit {folder} met de hand aan het album gekoppeld",
+	"server.accounts.did-not-make-your-account-try": "{name} heeft je account niet aangemaakt; probeer het zo opnieuw of vraag het aan wie je de link stuurde",
+	"server.accounts.that-name-is-taken-on-pick": "die naam is al in gebruik op {name}; kies een andere",
+	"server.accounts.the-media-server-this-invite-makes": "de mediaserver waarop deze uitnodiging een account aanmaakt is niet meer verbonden; vraag het aan wie je de link stuurde"
 }

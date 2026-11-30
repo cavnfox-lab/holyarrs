@@ -2472,5 +2472,8 @@
 	"server.migrate.its-folder-belongs-to-another-movie": "폴더 {dir}은(는) 라이브러리의 다른 영화에 속해 있습니다",
 	"server.library.emptied-from-in-the-holding-folder": "{label}의 보관 폴더에 있는 {name}에서 {removed}을(를) 비웠습니다",
 	"server.plugins.couldn-t-reach-the-plugin-site": "플러그인 사이트에 연결할 수 없습니다",
-	"server.library.files-of-linked-to-the-album": "{name}: {folder}의 파일 {linked}개를 앨범에 직접 연결했습니다"
+	"server.library.files-of-linked-to-the-album": "{name}: {folder}의 파일 {linked}개를 앨범에 직접 연결했습니다",
+	"server.accounts.did-not-make-your-account-try": "{name}에서 계정을 만들지 못했습니다. 잠시 후 다시 시도하거나 링크를 보낸 사람에게 문의하세요",
+	"server.accounts.that-name-is-taken-on-pick": "이 이름은 {name}에서 이미 사용 중입니다. 다른 이름을 고르세요",
+	"server.accounts.the-media-server-this-invite-makes": "이 초대가 계정을 만드는 미디어 서버가 더 이상 연결되어 있지 않습니다. 링크를 보낸 사람에게 문의하세요"
 }

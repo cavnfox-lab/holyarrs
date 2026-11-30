@@ -2472,5 +2472,8 @@
 	"server.migrate.its-folder-belongs-to-another-movie": "foldernya {dir} milik film lain di Pustaka",
 	"server.library.emptied-from-in-the-holding-folder": "{removed} dikosongkan dari {name} di folder penampungan {label}",
 	"server.plugins.couldn-t-reach-the-plugin-site": "Tidak dapat menjangkau situs plugin",
-	"server.library.files-of-linked-to-the-album": "{name}: {linked} file dari {folder} ditautkan ke album secara manual"
+	"server.library.files-of-linked-to-the-album": "{name}: {linked} file dari {folder} ditautkan ke album secara manual",
+	"server.accounts.did-not-make-your-account-try": "{name} tidak membuat akun Anda; coba lagi sebentar lagi atau tanyakan kepada pengirim tautan",
+	"server.accounts.that-name-is-taken-on-pick": "nama itu sudah dipakai di {name}; pilih yang lain",
+	"server.accounts.the-media-server-this-invite-makes": "server media tempat undangan ini membuat akun sudah tidak terhubung; tanyakan kepada pengirim tautan"
 }

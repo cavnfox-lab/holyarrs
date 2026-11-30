@@ -116,6 +116,23 @@
 	let link = $state('');
 	// Whether the link just made takes one person only, for the line above it.
 	let linkOnce = $state(true);
+	// The Jellyfin or Emby servers a link can make each person's account on (#502), owner only; 0 makes none.
+	interface MediaChoice {
+		id: number;
+		name: string;
+		kind: string;
+		libraries: { id: string; name: string }[];
+		error?: string;
+	}
+	let mediaChoices = $state<MediaChoice[]>([]);
+	let mediaServer = $state(0);
+	let mediaLibs = $state<string[]>([]);
+	const mediaPick = $derived(mediaChoices.find((m) => m.id === mediaServer));
+	function pickMedia(id: number) {
+		mediaServer = id;
+		// A new pick starts with every library ticked.
+		mediaLibs = (mediaChoices.find((m) => m.id === id)?.libraries ?? []).map((l) => l.id);
+	}
 	// Only the owner may make a link with no end date or no limit; an admin's member links are counted and end.
 	const standing = $derived(role === 'member' && session.can('owner'));
 
@@ -155,6 +172,9 @@
 			}
 			invites = i.invites;
 			loadLimits();
+			if (isOwner) {
+				api.get<{ servers: MediaChoice[] }>('/users/invite-media').then((m) => (mediaChoices = m.servers), () => (mediaChoices = []));
+			}
 			hasData = true;
 			error = '';
 		} catch (e) {
@@ -234,7 +254,13 @@
 		e.preventDefault();
 		making = true;
 		try {
-			const r = await api.post<{ path: string; max_uses: number }>('/users/invites', { role, perms, note: note.trim(), days, max_uses: uses, max_rating: maxRating, rating_country: 'US' });
+			const media: Record<string, unknown> = {};
+			if (role === 'member' && mediaPick) {
+				media.media_server = mediaPick.id;
+				// Every library ticked sends none, so libraries added to the server later are seen too.
+				if (mediaLibs.length < mediaPick.libraries.length) media.media_libraries = [...mediaLibs];
+			}
+			const r = await api.post<{ path: string; max_uses: number }>('/users/invites', { role, perms, note: note.trim(), days, max_uses: uses, max_rating: maxRating, rating_country: 'US', ...media });
 			link = location.origin + to(r.path);
 			linkOnce = r.max_uses === 1;
 			note = '';
@@ -684,9 +710,30 @@
 					<Field id="inv-uses" label={t('settings.users.uses')} hint={standing ? t('settings.users.zeroNoLimit') : undefined}>
 						<input id="inv-uses" class="input" type="number" min={standing ? 0 : 1} max="1000" bind:value={uses} aria-describedby={standing ? 'inv-uses-hint' : undefined} style="max-width: 120px" />
 					</Field>
+					{#if isOwner && mediaChoices.length}
+						<Field id="inv-media" label={t('settings.users.mediaAccount')} hint={mediaPick ? t('settings.users.mediaAccountHint', { server: mediaPick.name }) : undefined}>
+							<select id="inv-media" class="input" data-testid="invite-media" value={mediaServer} onchange={(e) => pickMedia(Number(e.currentTarget.value))} aria-describedby={mediaPick ? 'inv-media-hint' : undefined}>
+								<option value={0}>{t('settings.users.mediaNone')}</option>
+								{#each mediaChoices as m (m.id)}
+									<option value={m.id} disabled={!!m.error}>{m.name}</option>
+								{/each}
+							</select>
+						</Field>
+						{#if mediaPick}
+							<fieldset class="field">
+								<legend class="label">{t('settings.users.mediaLibraries')}</legend>
+								{#each mediaPick.libraries as l (l.id)}
+									<label class="checkline"
+										><input type="checkbox" checked={mediaLibs.includes(l.id)} onchange={(e) => (mediaLibs = e.currentTarget.checked ? [...mediaLibs, l.id] : mediaLibs.filter((x) => x !== l.id))} />
+										{l.name}</label
+									>
+								{/each}
+							</fieldset>
+						{/if}
+					{/if}
 				</MoreOptions>
 			{/if}
-			<Button icon="plus" variant="primary" type="submit" disabled={making} aria-busy={making}>{t('settings.users.makeInvite')}</Button>
+			<Button icon="plus" variant="primary" type="submit" disabled={making || (role === 'member' && !!mediaPick && mediaLibs.length === 0)} aria-busy={making}>{t('settings.users.makeInvite')}</Button>
 		</form>
 	</div>
 </Sheet>

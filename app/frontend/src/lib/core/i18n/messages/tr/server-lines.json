@@ -2472,5 +2472,8 @@
 	"server.migrate.its-folder-belongs-to-another-movie": "klasörü {dir}, Kitaplıktaki başka bir filme ait",
 	"server.library.emptied-from-in-the-holding-folder": "{removed}, {label} bekletme klasöründeki {name} içinden boşaltıldı",
 	"server.plugins.couldn-t-reach-the-plugin-site": "Eklenti sitesine ulaşılamadı",
-	"server.library.files-of-linked-to-the-album": "{name}: {folder} içindeki {linked} dosya albüme elle bağlandı"
+	"server.library.files-of-linked-to-the-album": "{name}: {folder} içindeki {linked} dosya albüme elle bağlandı",
+	"server.accounts.did-not-make-your-account-try": "{name} hesabını oluşturmadı; biraz sonra yeniden dene veya bağlantıyı gönderene sor",
+	"server.accounts.that-name-is-taken-on-pick": "bu ad {name} üzerinde alınmış; başka bir ad seç",
+	"server.accounts.the-media-server-this-invite-makes": "bu davetin hesap oluşturduğu medya sunucusu artık bağlı değil; bağlantıyı gönderene sor"
 }

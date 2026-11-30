@@ -598,6 +598,7 @@ var RoutePerms = map[string]webserver.Perm{
 	"POST /api/v1/users/{id}/sso/unlink": webserver.NeedOwner,
 	// Linking someone to their account on a connected Jellyfin or Emby server.
 	"GET /api/v1/users/media-accounts":            webserver.NeedOwner,
+	"GET /api/v1/users/invite-media":              webserver.NeedOwner,
 	"PUT /api/v1/users/{id}/media-link":           webserver.NeedOwner,
 	"DELETE /api/v1/users/{id}/media-link/{kind}": webserver.NeedOwner,
 	// Setting up outside sign-in: link the owner's Plex, test an address, import people.

@@ -1048,6 +1048,7 @@ length_min
 length_ms
 level
 lib
+libraries
 library
 library_folder_id
 library_folders
@@ -1135,7 +1136,9 @@ me
 media
 mediaInfo
 mediaServerType
+media_libraries
 media_server
+media_server_name
 media_type
 mediatype
 meets_version

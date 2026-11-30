@@ -35,6 +35,20 @@ Take the link back with **Revoke** when you no longer want it used. It stops wor
 Anyone who has a shared link can make an account until you revoke it. Share it only where you trust everyone who can see it.
 :::
 
+### Make their Jellyfin or Emby account too
+
+The owner can have a member link make each person's account on a connected Jellyfin or Emby server, so they can watch straight away.
+
+1. Connect the server under **Settings > Media servers** with an API key, and switch it on.
+2. Start a **Member** invite and open **More options**.
+3. Under **Make a media server account**, pick the server.
+4. Untick any libraries the account should not see. With all of them ticked, the account also sees libraries you add later.
+5. Make the link.
+
+Whoever joins with a name and password gets an account on that server with the same name and password, linked to their HolyArrs account so their watched marks show. If that server is also the one people sign in with, **Sign in with Jellyfin** (or Emby) works for them too. When the server has a web address set, the last step offers a button to open it.
+
+If the server already has an account with that name, the person is asked to pick another, and nothing is made. If the server cannot be reached, nothing is made either and the link stays open. People who join with an existing Plex, Jellyfin or Emby account instead get no new account.
+
 For a child with an age limit, see [Kid accounts](kids.md).
 
 ## Roles and permissions

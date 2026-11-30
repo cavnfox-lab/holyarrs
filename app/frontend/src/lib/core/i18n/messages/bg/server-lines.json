@@ -2472,5 +2472,8 @@
 	"server.migrate.its-folder-belongs-to-another-movie": "папката му {dir} принадлежи на друг филм в Библиотеката",
 	"server.library.emptied-from-in-the-holding-folder": "Изпразнени {removed} от {name} в папката за задържане на {label}",
 	"server.plugins.couldn-t-reach-the-plugin-site": "Сайтът с добавки не е достъпен",
-	"server.library.files-of-linked-to-the-album": "{name}: {linked} файла от {folder} свързани ръчно с албума"
+	"server.library.files-of-linked-to-the-album": "{name}: {linked} файла от {folder} свързани ръчно с албума",
+	"server.accounts.did-not-make-your-account-try": "{name} не създаде акаунта ти; опитай отново след малко или попитай този, който изпрати връзката",
+	"server.accounts.that-name-is-taken-on-pick": "това име е заето в {name}; избери друго",
+	"server.accounts.the-media-server-this-invite-makes": "медийният сървър, на който тази покана създава акаунт, вече не е свързан; попитай този, който изпрати връзката"
 }

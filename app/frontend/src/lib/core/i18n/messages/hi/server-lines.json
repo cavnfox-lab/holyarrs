@@ -2472,5 +2472,8 @@
 	"server.migrate.its-folder-belongs-to-another-movie": "इसका फ़ोल्डर {dir} लाइब्रेरी की किसी दूसरी मूवी का है",
 	"server.library.emptied-from-in-the-holding-folder": "{label} के होल्डिंग फ़ोल्डर में {name} से {removed} खाली किए गए",
 	"server.plugins.couldn-t-reach-the-plugin-site": "प्लगइन साइट तक नहीं पहुँच सके",
-	"server.library.files-of-linked-to-the-album": "{name}: {folder} की {linked} फ़ाइलें हाथ से एल्बम से जोड़ी गईं"
+	"server.library.files-of-linked-to-the-album": "{name}: {folder} की {linked} फ़ाइलें हाथ से एल्बम से जोड़ी गईं",
+	"server.accounts.did-not-make-your-account-try": "{name} ने आपका अकाउंट नहीं बनाया; थोड़ी देर में फिर कोशिश करें या लिंक भेजने वाले से पूछें",
+	"server.accounts.that-name-is-taken-on-pick": "यह नाम {name} पर पहले से लिया गया है; कोई दूसरा चुनें",
+	"server.accounts.the-media-server-this-invite-makes": "जिस मीडिया सर्वर पर यह इनवाइट अकाउंट बनाता है, वह अब जुड़ा नहीं है; लिंक भेजने वाले से पूछें"
 }

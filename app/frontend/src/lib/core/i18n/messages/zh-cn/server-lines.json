@@ -2472,5 +2472,8 @@
 	"server.migrate.its-folder-belongs-to-another-movie": "它的文件夹 {dir} 属于资料库中的另一部电影",
 	"server.library.emptied-from-in-the-holding-folder": "已从 {label} 的暂存文件夹中的 {name} 清空 {removed}",
 	"server.plugins.couldn-t-reach-the-plugin-site": "无法连接插件网站",
-	"server.library.files-of-linked-to-the-album": "{name}：已手动将 {folder} 中的 {linked} 个文件关联到专辑"
+	"server.library.files-of-linked-to-the-album": "{name}：已手动将 {folder} 中的 {linked} 个文件关联到专辑",
+	"server.accounts.did-not-make-your-account-try": "{name} 未能创建你的账号；请稍后重试，或询问发送链接的人",
+	"server.accounts.that-name-is-taken-on-pick": "该名称在 {name} 上已被使用；请换一个",
+	"server.accounts.the-media-server-this-invite-makes": "此邀请用于创建账号的媒体服务器已不再连接；请询问发送链接的人"
 }

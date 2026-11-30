@@ -35695,6 +35695,31 @@
         "x-holyarrs-scope": "admin"
       }
     },
+    "/api/v1/users/invite-media": {
+      "get": {
+        "description": "Owner only: the connected Jellyfin and Emby servers an invite can make accounts on, each with the libraries a new account can be given (id and name). A server that did not answer carries error and no libraries.",
+        "operationId": "inviteMediaServers",
+        "responses": {
+          "200": {
+            "description": "The servers and their libraries."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Only the owner."
+          }
+        },
+        "summary": "Servers an invite can make accounts on",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "owner",
+        "x-holyarrs-scope": "admin"
+      }
+    },
     "/api/v1/users/invites": {
       "get": {
         "description": "Open and used invites, newest first, each with the age-rating limit the new person gets.",
@@ -35720,7 +35745,7 @@
         "x-holyarrs-scope": "admin"
       },
       "post": {
-        "description": "Answers the invite link once; it ends after its days (1 to 30). max_rating is a Kid's age-rating limit: one value from G, PG, PG-13, R, NC-17 or TV-Y, TV-Y7, TV-G, TV-PG, TV-14, TV-MA, or empty for no limit. rating_country is US (only US ratings are known for now). The person who joins gets the invite's limit. Only member invites can carry a limit; an unknown rating, a country other than US, or a limit on an admin invite answers 400. A person with a limit may hold only the ask and auto_approve permissions; any other permission with a limit answers 400 \"A Kid account can only ask for titles.\"",
+        "description": "Answers the invite link once; it ends after its days (1 to 30). max_rating is a Kid's age-rating limit: one value from G, PG, PG-13, R, NC-17 or TV-Y, TV-Y7, TV-G, TV-PG, TV-14, TV-MA, or empty for no limit. rating_country is US (only US ratings are known for now). The person who joins gets the invite's limit. Only member invites can carry a limit; an unknown rating, a country other than US, or a limit on an admin invite answers 400. A person with a limit may hold only the ask and auto_approve permissions; any other permission with a limit answers 400 \"A Kid account can only ask for titles.\" media_server (owner only) makes each person who joins with a name and password an account with the same name and password on that Jellyfin or Emby server, linked to them; media_libraries lists the library ids from GET /api/v1/users/invite-media it may see, or is left out for every library.",
         "operationId": "makeInvite",
         "requestBody": {
           "content": {
@@ -35732,6 +35757,15 @@
                   },
                   "max_rating": {
                     "type": "string"
+                  },
+                  "media_libraries": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "media_server": {
+                    "type": "integer"
                   },
                   "note": {
                     "type": "string"

@@ -2472,5 +2472,8 @@
 	"server.migrate.its-folder-belongs-to-another-movie": "jego folder {dir} należy do innego filmu w Bibliotece",
 	"server.library.emptied-from-in-the-holding-folder": "Opróżniono {removed} z {name} w folderze przechowywania: {label}",
 	"server.plugins.couldn-t-reach-the-plugin-site": "Nie udało się połączyć ze stroną wtyczek",
-	"server.library.files-of-linked-to-the-album": "{name}: pliki z {folder} połączone z albumem ręcznie: {linked}"
+	"server.library.files-of-linked-to-the-album": "{name}: pliki z {folder} połączone z albumem ręcznie: {linked}",
+	"server.accounts.did-not-make-your-account-try": "{name} nie utworzył Twojego konta; spróbuj ponownie za chwilę lub zapytaj osobę, która wysłała link",
+	"server.accounts.that-name-is-taken-on-pick": "ta nazwa jest zajęta na {name}; wybierz inną",
+	"server.accounts.the-media-server-this-invite-makes": "serwer multimediów, na którym to zaproszenie tworzy konto, nie jest już połączony; zapytaj osobę, która wysłała link"
 }

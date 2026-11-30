@@ -2472,5 +2472,8 @@
 	"server.migrate.its-folder-belongs-to-another-movie": "его папка {dir} принадлежит другому фильму в Библиотеке",
 	"server.library.emptied-from-in-the-holding-folder": "Очищено {removed} из {name} в папке отложенных в {label}",
 	"server.plugins.couldn-t-reach-the-plugin-site": "Не удалось связаться с сайтом плагинов",
-	"server.library.files-of-linked-to-the-album": "{name}: файлы из {folder} вручную привязаны к альбому: {linked}"
+	"server.library.files-of-linked-to-the-album": "{name}: файлы из {folder} вручную привязаны к альбому: {linked}",
+	"server.accounts.did-not-make-your-account-try": "{name} не создал твою учётную запись; попробуй ещё раз чуть позже или спроси того, кто прислал ссылку",
+	"server.accounts.that-name-is-taken-on-pick": "это имя уже занято на {name}; выбери другое",
+	"server.accounts.the-media-server-this-invite-makes": "медиасервер, на котором это приглашение создаёт учётную запись, больше не подключён; спроси того, кто прислал ссылку"
 }

@@ -2472,5 +2472,8 @@
 	"server.migrate.its-folder-belongs-to-another-movie": "la seva carpeta {dir} pertany a una altra pel·lícula de la Biblioteca",
 	"server.library.emptied-from-in-the-holding-folder": "S'han buidat {removed} de {name} a la carpeta de retenció de {label}",
 	"server.plugins.couldn-t-reach-the-plugin-site": "No s'ha pogut accedir al lloc de connectors",
-	"server.library.files-of-linked-to-the-album": "{name}: {linked} fitxers de {folder} enllaçats a l'àlbum a mà"
+	"server.library.files-of-linked-to-the-album": "{name}: {linked} fitxers de {folder} enllaçats a l'àlbum a mà",
+	"server.accounts.did-not-make-your-account-try": "{name} no ha creat el teu compte; torna-ho a provar d’aquí a una estona o pregunta a qui t’ha enviat l’enllaç",
+	"server.accounts.that-name-is-taken-on-pick": "aquest nom ja s’utilitza a {name}; tria’n un altre",
+	"server.accounts.the-media-server-this-invite-makes": "el servidor multimèdia on aquesta invitació crea un compte ja no està connectat; pregunta a qui t’ha enviat l’enllaç"
 }

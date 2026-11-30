@@ -147,6 +147,7 @@ var RouteScopes = map[string]string{
 	"DELETE /api/v1/settings/trakt-signin":            webserver.ScopeAdmin, // the Trakt sign-in
 	"GET /api/v1/users":                               webserver.ScopeAdmin,
 	"GET /api/v1/users/media-accounts":                webserver.ScopeAdmin,
+	"GET /api/v1/users/invite-media":                  webserver.ScopeAdmin,
 	"GET /api/v1/users/invites":                       webserver.ScopeAdmin,
 	"GET /api/v1/hidden":                              webserver.ScopeAdmin, // whose hides they are, per person
 	"GET /api/v1/app/storage":                         webserver.ScopeAdmin,

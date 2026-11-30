@@ -2472,5 +2472,8 @@
 	"server.migrate.its-folder-belongs-to-another-movie": "jeho složka {dir} patří jinému filmu v Knihovně",
 	"server.library.emptied-from-in-the-holding-folder": "Vyprázdněno: {removed} z {name} v odkládací složce {label}",
 	"server.plugins.couldn-t-reach-the-plugin-site": "Web s pluginy není dostupný",
-	"server.library.files-of-linked-to-the-album": "{name}: soubory z {folder} ručně propojené s albem: {linked}"
+	"server.library.files-of-linked-to-the-album": "{name}: soubory z {folder} ručně propojené s albem: {linked}",
+	"server.accounts.did-not-make-your-account-try": "{name} nevytvořil tvůj účet; zkus to za chvíli znovu nebo se zeptej toho, kdo poslal odkaz",
+	"server.accounts.that-name-is-taken-on-pick": "to jméno je na {name} obsazené; vyber jiné",
+	"server.accounts.the-media-server-this-invite-makes": "mediální server, na kterém tato pozvánka vytváří účet, už není připojený; zeptej se toho, kdo poslal odkaz"
 }

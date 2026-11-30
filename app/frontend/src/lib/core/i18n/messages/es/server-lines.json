@@ -2472,5 +2472,8 @@
 	"server.migrate.its-folder-belongs-to-another-movie": "su carpeta {dir} pertenece a otra película de la Biblioteca",
 	"server.library.emptied-from-in-the-holding-folder": "Vaciados {removed} de {name} en la carpeta de espera de {label}",
 	"server.plugins.couldn-t-reach-the-plugin-site": "No se pudo acceder al sitio de plugins",
-	"server.library.files-of-linked-to-the-album": "{name}: {linked} archivos de {folder} vinculados al álbum a mano"
+	"server.library.files-of-linked-to-the-album": "{name}: {linked} archivos de {folder} vinculados al álbum a mano",
+	"server.accounts.did-not-make-your-account-try": "{name} no creó tu cuenta; inténtalo de nuevo en un momento o pregunta a quien te envió el enlace",
+	"server.accounts.that-name-is-taken-on-pick": "ese nombre ya está en uso en {name}; elige otro",
+	"server.accounts.the-media-server-this-invite-makes": "el servidor multimedia en el que esta invitación crea una cuenta ya no está conectado; pregunta a quien te envió el enlace"
 }

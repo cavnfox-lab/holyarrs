@@ -2472,5 +2472,8 @@
 	"server.migrate.its-folder-belongs-to-another-movie": "a mappája ({dir}) egy másik filmhez tartozik a Könyvtárban",
 	"server.library.emptied-from-in-the-holding-folder": "{removed} kiürítve a(z) {name} mappából a(z) {label} megőrzési mappájában",
 	"server.plugins.couldn-t-reach-the-plugin-site": "A bővítményoldal nem érhető el",
-	"server.library.files-of-linked-to-the-album": "{name}: {linked} fájl a(z) {folder} mappából kézzel összekapcsolva az albummal"
+	"server.library.files-of-linked-to-the-album": "{name}: {linked} fájl a(z) {folder} mappából kézzel összekapcsolva az albummal",
+	"server.accounts.did-not-make-your-account-try": "A(z) {name} nem hozta létre a fiókodat; próbáld újra kicsit később, vagy kérdezd meg, aki a linket küldte",
+	"server.accounts.that-name-is-taken-on-pick": "ez a név már foglalt a(z) {name} szerveren; válassz másikat",
+	"server.accounts.the-media-server-this-invite-makes": "a médiaszerver, amelyen ez a meghívó fiókot hoz létre, már nincs csatlakoztatva; kérdezd meg, aki a linket küldte"
 }

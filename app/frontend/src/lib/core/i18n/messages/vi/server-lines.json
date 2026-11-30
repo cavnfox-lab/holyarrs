@@ -2472,5 +2472,8 @@
 	"server.migrate.its-folder-belongs-to-another-movie": "thư mục {dir} của nó thuộc về một phim khác trong Thư viện",
 	"server.library.emptied-from-in-the-holding-folder": "Đã dọn {removed} khỏi {name} trong thư mục lưu giữ của {label}",
 	"server.plugins.couldn-t-reach-the-plugin-site": "Không thể kết nối tới trang plugin",
-	"server.library.files-of-linked-to-the-album": "{name}: {linked} tệp trong {folder} được liên kết thủ công với album"
+	"server.library.files-of-linked-to-the-album": "{name}: {linked} tệp trong {folder} được liên kết thủ công với album",
+	"server.accounts.did-not-make-your-account-try": "{name} chưa tạo tài khoản của bạn; hãy thử lại sau ít phút hoặc hỏi người đã gửi liên kết",
+	"server.accounts.that-name-is-taken-on-pick": "tên này đã được dùng trên {name}; hãy chọn tên khác",
+	"server.accounts.the-media-server-this-invite-makes": "máy chủ media mà lời mời này tạo tài khoản không còn được kết nối; hãy hỏi người đã gửi liên kết"
 }

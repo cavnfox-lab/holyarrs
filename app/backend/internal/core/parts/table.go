@@ -256,6 +256,7 @@ var routeOwners = map[string]Owner{
 	"POST /api/v1/auth/media-link/{server}":           Core,
 	"DELETE /api/v1/auth/media-link/{kind}":           Core,
 	"GET /api/v1/users/media-accounts":                Core,
+	"GET /api/v1/users/invite-media":                  Core,
 	"PUT /api/v1/users/{id}/media-link":               Core,
 	"DELETE /api/v1/users/{id}/media-link/{kind}":     Core,
 	"POST /api/v1/users/{id}/sso/unlink":              Core,

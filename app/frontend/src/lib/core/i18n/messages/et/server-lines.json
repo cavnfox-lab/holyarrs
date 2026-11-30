@@ -2472,5 +2472,8 @@
 	"server.migrate.its-folder-belongs-to-another-movie": "selle kaust {dir} kuulub Kogus teisele filmile",
 	"server.library.emptied-from-in-the-holding-folder": "{removed} tühjendati kaustast {name} kausta {label} ooteruumis",
 	"server.plugins.couldn-t-reach-the-plugin-site": "Pluginate saidiga ei saanud ühendust",
-	"server.library.files-of-linked-to-the-album": "{name}: {linked} faili kaustast {folder} seoti albumiga käsitsi"
+	"server.library.files-of-linked-to-the-album": "{name}: {linked} faili kaustast {folder} seoti albumiga käsitsi",
+	"server.accounts.did-not-make-your-account-try": "{name} ei loonud sinu kontot; proovi hetke pärast uuesti või küsi lingi saatjalt",
+	"server.accounts.that-name-is-taken-on-pick": "see nimi on serveris {name} juba kasutusel; vali teine",
+	"server.accounts.the-media-server-this-invite-makes": "meediaserver, kuhu see kutse konto loob, pole enam ühendatud; küsi lingi saatjalt"
 }

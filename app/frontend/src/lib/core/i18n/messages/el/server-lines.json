@@ -2472,5 +2472,8 @@
 	"server.migrate.its-folder-belongs-to-another-movie": "ο φάκελός του {dir} ανήκει σε άλλη ταινία στη Βιβλιοθήκη",
 	"server.library.emptied-from-in-the-holding-folder": "Αδειάστηκαν {removed} από το «{name}» στον φάκελο αναμονής του {label}",
 	"server.plugins.couldn-t-reach-the-plugin-site": "Δεν ήταν δυνατή η πρόσβαση στον ιστότοπο πρόσθετων",
-	"server.library.files-of-linked-to-the-album": "{name}: {linked} αρχεία του {folder} συνδέθηκαν με το άλμπουμ με το χέρι"
+	"server.library.files-of-linked-to-the-album": "{name}: {linked} αρχεία του {folder} συνδέθηκαν με το άλμπουμ με το χέρι",
+	"server.accounts.did-not-make-your-account-try": "Το {name} δεν δημιούργησε τον λογαριασμό σου· δοκίμασε ξανά σε λίγο ή ρώτα όποιον έστειλε τον σύνδεσμο",
+	"server.accounts.that-name-is-taken-on-pick": "αυτό το όνομα χρησιμοποιείται ήδη στο {name}· διάλεξε άλλο",
+	"server.accounts.the-media-server-this-invite-makes": "ο διακομιστής πολυμέσων όπου αυτή η πρόσκληση δημιουργεί λογαριασμό δεν είναι πια συνδεδεμένος· ρώτα όποιον έστειλε τον σύνδεσμο"
 }

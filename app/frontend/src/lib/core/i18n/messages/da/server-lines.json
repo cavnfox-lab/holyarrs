@@ -2472,5 +2472,8 @@
 	"server.migrate.its-folder-belongs-to-another-movie": "dens mappe {dir} tilhører en anden film i Biblioteket",
 	"server.library.emptied-from-in-the-holding-folder": "Tømte {removed} fra {name} i holdemappen for {label}",
 	"server.plugins.couldn-t-reach-the-plugin-site": "Kunne ikke nå pluginsiden",
-	"server.library.files-of-linked-to-the-album": "{name}: {linked} filer i {folder} tilknyttet albummet manuelt"
+	"server.library.files-of-linked-to-the-album": "{name}: {linked} filer i {folder} tilknyttet albummet manuelt",
+	"server.accounts.did-not-make-your-account-try": "{name} oprettede ikke din konto; prøv igen om lidt, eller spørg den, der sendte linket",
+	"server.accounts.that-name-is-taken-on-pick": "det navn er taget på {name}; vælg et andet",
+	"server.accounts.the-media-server-this-invite-makes": "medieserveren, som denne invitation opretter en konto på, er ikke længere forbundet; spørg den, der sendte linket"
 }

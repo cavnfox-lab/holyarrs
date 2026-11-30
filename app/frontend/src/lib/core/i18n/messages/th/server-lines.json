@@ -2472,5 +2472,8 @@
 	"server.migrate.its-folder-belongs-to-another-movie": "โฟลเดอร์ {dir} เป็นของภาพยนตร์เรื่องอื่นในคลัง",
 	"server.library.emptied-from-in-the-holding-folder": "ล้าง {removed} จาก {name} ในโฟลเดอร์พักไว้ของ {label} แล้ว",
 	"server.plugins.couldn-t-reach-the-plugin-site": "เข้าถึงเว็บไซต์ปลั๊กอินไม่ได้",
-	"server.library.files-of-linked-to-the-album": "{name}: ลิงก์ {linked} ไฟล์จาก {folder} กับอัลบั้มด้วยตนเอง"
+	"server.library.files-of-linked-to-the-album": "{name}: ลิงก์ {linked} ไฟล์จาก {folder} กับอัลบั้มด้วยตนเอง",
+	"server.accounts.did-not-make-your-account-try": "{name} ไม่ได้สร้างบัญชีของคุณ ลองใหม่อีกครั้งในอีกสักครู่ หรือถามผู้ที่ส่งลิงก์",
+	"server.accounts.that-name-is-taken-on-pick": "ชื่อนี้ถูกใช้แล้วบน {name} โปรดเลือกชื่ออื่น",
+	"server.accounts.the-media-server-this-invite-makes": "เซิร์ฟเวอร์สื่อที่คำเชิญนี้สร้างบัญชีไม่ได้เชื่อมต่ออยู่แล้ว โปรดถามผู้ที่ส่งลิงก์"
 }

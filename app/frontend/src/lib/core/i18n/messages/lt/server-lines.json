@@ -2472,5 +2472,8 @@
 	"server.migrate.its-folder-belongs-to-another-movie": "jo aplankas {dir} priklauso kitam Bibliotekos filmui",
 	"server.library.emptied-from-in-the-holding-folder": "Ištuštinta {removed} iš {name} {label} laikymo aplanke",
 	"server.plugins.couldn-t-reach-the-plugin-site": "Nepavyko pasiekti papildinių svetainės",
-	"server.library.files-of-linked-to-the-album": "{name}: {folder} failai rankiniu būdu susieti su albumu: {linked}"
+	"server.library.files-of-linked-to-the-album": "{name}: {folder} failai rankiniu būdu susieti su albumu: {linked}",
+	"server.accounts.did-not-make-your-account-try": "{name} nesukūrė tavo paskyros; bandyk dar kartą po akimirkos arba paklausk nuorodos siuntėjo",
+	"server.accounts.that-name-is-taken-on-pick": "šis vardas serveryje {name} jau užimtas; pasirink kitą",
+	"server.accounts.the-media-server-this-invite-makes": "medijos serveris, kuriame šis kvietimas kuria paskyrą, nebeprijungtas; paklausk nuorodos siuntėjo"
 }

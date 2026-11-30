@@ -2472,5 +2472,8 @@
 	"server.migrate.its-folder-belongs-to-another-movie": "mappan {dir} tilheyrir annarri mynd í Safninu",
 	"server.library.emptied-from-in-the-holding-folder": "Tæmdi {removed} úr {name} í biðmöppu {label}",
 	"server.plugins.couldn-t-reach-the-plugin-site": "Náðist ekki í viðbótavefinn",
-	"server.library.files-of-linked-to-the-album": "{name}: {linked} skrár úr {folder} tengdar plötunni handvirkt"
+	"server.library.files-of-linked-to-the-album": "{name}: {linked} skrár úr {folder} tengdar plötunni handvirkt",
+	"server.accounts.did-not-make-your-account-try": "{name} stofnaði ekki aðganginn þinn; reyndu aftur eftir smá stund eða spurðu þann sem sendi tengilinn",
+	"server.accounts.that-name-is-taken-on-pick": "það nafn er frátekið á {name}; veldu annað",
+	"server.accounts.the-media-server-this-invite-makes": "miðlaraþjónninn sem þetta boð stofnar aðgang á er ekki lengur tengdur; spurðu þann sem sendi tengilinn"
 }

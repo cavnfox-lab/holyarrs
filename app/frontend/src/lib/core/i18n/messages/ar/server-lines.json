@@ -2472,5 +2472,8 @@
 	"server.migrate.its-folder-belongs-to-another-movie": "مجلده {dir} يخص فيلمًا آخر في المكتبة",
 	"server.library.emptied-from-in-the-holding-folder": "أُفرغ {removed} من {name} في مجلد الاحتفاظ لـ {label}",
 	"server.plugins.couldn-t-reach-the-plugin-site": "تعذّر الوصول إلى موقع الإضافات",
-	"server.library.files-of-linked-to-the-album": "{name}: رُبط {linked} من ملفات {folder} بالألبوم يدويًا"
+	"server.library.files-of-linked-to-the-album": "{name}: رُبط {linked} من ملفات {folder} بالألبوم يدويًا",
+	"server.accounts.did-not-make-your-account-try": "لم ينشئ {name} حسابك؛ حاول مرة أخرى بعد قليل أو اسأل من أرسل الرابط",
+	"server.accounts.that-name-is-taken-on-pick": "هذا الاسم مستخدم على {name}؛ اختر اسمًا آخر",
+	"server.accounts.the-media-server-this-invite-makes": "خادم الوسائط الذي تنشئ عليه هذه الدعوة حسابًا لم يعد متصلًا؛ اسأل من أرسل الرابط"
 }

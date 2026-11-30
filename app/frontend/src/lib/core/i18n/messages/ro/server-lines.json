@@ -2472,5 +2472,8 @@
 	"server.migrate.its-folder-belongs-to-another-movie": "folderul său {dir} aparține altui film din Bibliotecă",
 	"server.library.emptied-from-in-the-holding-folder": "{removed} golite din {name} în dosarul de păstrare al {label}",
 	"server.plugins.couldn-t-reach-the-plugin-site": "Site-ul de pluginuri nu a putut fi accesat",
-	"server.library.files-of-linked-to-the-album": "{name}: {linked} fișiere din {folder} legate manual de album"
+	"server.library.files-of-linked-to-the-album": "{name}: {linked} fișiere din {folder} legate manual de album",
+	"server.accounts.did-not-make-your-account-try": "{name} nu ți-a creat contul; încearcă din nou peste puțin timp sau întreabă pe cine ți-a trimis linkul",
+	"server.accounts.that-name-is-taken-on-pick": "numele acesta e deja folosit pe {name}; alege altul",
+	"server.accounts.the-media-server-this-invite-makes": "serverul media pe care această invitație creează un cont nu mai e conectat; întreabă pe cine ți-a trimis linkul"
 }
