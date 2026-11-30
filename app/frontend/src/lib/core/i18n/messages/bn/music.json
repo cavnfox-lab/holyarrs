@@ -439,5 +439,18 @@
 	"music.unmatched.reason.music_has_file": "এর ট্র্যাকের ইতিমধ্যে একটি ফাইল আছে",
 	"music.unmatched.reason.music_duplicate": "একই ট্র্যাকের একটি বড় কপি রাখা হয়েছে",
 	"music.unmatched.reason.music_other_artist": "{name}-এর জন্য ট্যাগ করা, যিনি অন্য লাইব্রেরি ফোল্ডারে আছেন",
-	"music.unmatched.reason.music_not_listed": "এর ট্র্যাক আর অ্যালবামে নেই"
+	"music.unmatched.reason.music_not_listed": "এর ট্র্যাক আর অ্যালবামে নেই",
+	"music.linkAFolder": "ফোল্ডার যুক্ত করুন",
+	"music.linkAFolderFor": "{name}-এ ফোল্ডার যুক্ত করুন",
+	"music.pickTheFolder": "যে ফোল্ডারে এই অ্যালবাম আছে সেটি বাছুন।",
+	"music.noFoldersInside": "শিল্পীর ফোল্ডারে কোনো ফোল্ডার নেই।",
+	"music.linkFolderHint": "{folder}-এর প্রতিটি ফাইল ও তার ট্র্যাক। কিছুই সরানো বা নাম বদলানো হয় না।",
+	"music.noTrack": "কোনো ট্র্যাক নেই",
+	"music.noAudioHere": "এই ফোল্ডারে কোনো গানের ফাইল নেই।",
+	"music.otherFolder": "অন্য ফোল্ডার",
+	"music.link1File": "১টি ফাইল যুক্ত করুন",
+	"music.linkNFiles": "{n}টি ফাইল যুক্ত করুন",
+	"music.linkedCount": "যুক্ত",
+	"music.notMatchedCount": "মেলেনি",
+	"music.linkDone": "হয়ে গেছে"
 }

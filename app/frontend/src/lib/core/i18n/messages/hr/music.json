@@ -439,5 +439,18 @@
 	"music.unmatched.reason.music_has_file": "Njegova pjesma već ima datoteku",
 	"music.unmatched.reason.music_duplicate": "Zadržana je veća kopija iste pjesme",
 	"music.unmatched.reason.music_other_artist": "Označeno za {name}, koji je u drugoj mapi knjižnice",
-	"music.unmatched.reason.music_not_listed": "Njegova pjesma više nije na albumu"
+	"music.unmatched.reason.music_not_listed": "Njegova pjesma više nije na albumu",
+	"music.linkAFolder": "Poveži mapu",
+	"music.linkAFolderFor": "Poveži mapu s {name}",
+	"music.pickTheFolder": "Odaberi mapu s ovim albumom.",
+	"music.noFoldersInside": "Mapa izvođača nema mapa.",
+	"music.linkFolderHint": "Svaka datoteka iz {folder} i njezina pjesma. Ništa se ne premješta ni ne preimenuje.",
+	"music.noTrack": "Nema pjesme",
+	"music.noAudioHere": "Nema glazbenih datoteka u ovoj mapi.",
+	"music.otherFolder": "Druga mapa",
+	"music.link1File": "Poveži 1 datoteku",
+	"music.linkNFiles": "Poveži datoteke: {n}",
+	"music.linkedCount": "povezano",
+	"music.notMatchedCount": "nije upareno",
+	"music.linkDone": "Gotovo"
 }

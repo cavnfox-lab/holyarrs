@@ -439,5 +439,18 @@
 	"music.unmatched.reason.music_has_file": "Het nummer heeft al een bestand",
 	"music.unmatched.reason.music_duplicate": "Een grotere kopie van hetzelfde nummer is bewaard",
 	"music.unmatched.reason.music_other_artist": "Getagd voor {name}, die in een andere bibliotheekmap staat",
-	"music.unmatched.reason.music_not_listed": "Het nummer staat niet meer op het album"
+	"music.unmatched.reason.music_not_listed": "Het nummer staat niet meer op het album",
+	"music.linkAFolder": "Map koppelen",
+	"music.linkAFolderFor": "Map koppelen aan {name}",
+	"music.pickTheFolder": "Kies de map met dit album.",
+	"music.noFoldersInside": "De map van de artiest bevat geen mappen.",
+	"music.linkFolderHint": "Elk bestand in {folder} en het nummer dat het krijgt. Niets wordt verplaatst of hernoemd.",
+	"music.noTrack": "Geen nummer",
+	"music.noAudioHere": "Geen muziekbestanden in deze map.",
+	"music.otherFolder": "Andere map",
+	"music.link1File": "1 bestand koppelen",
+	"music.linkNFiles": "{n} bestanden koppelen",
+	"music.linkedCount": "gekoppeld",
+	"music.notMatchedCount": "niet herkend",
+	"music.linkDone": "Klaar"
 }

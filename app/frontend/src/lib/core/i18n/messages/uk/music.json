@@ -439,5 +439,18 @@
 	"music.unmatched.reason.music_has_file": "Його трек уже має файл",
 	"music.unmatched.reason.music_duplicate": "Збережено більшу копію того самого треку",
 	"music.unmatched.reason.music_other_artist": "Позначено для {name}, який в іншій теці бібліотеки",
-	"music.unmatched.reason.music_not_listed": "Його треку більше немає в альбомі"
+	"music.unmatched.reason.music_not_listed": "Його треку більше немає в альбомі",
+	"music.linkAFolder": "Прив'язати теку",
+	"music.linkAFolderFor": "Прив'язати теку до {name}",
+	"music.pickTheFolder": "Виберіть теку з цим альбомом.",
+	"music.noFoldersInside": "У теці виконавця немає тек.",
+	"music.linkFolderHint": "Кожен файл із {folder} і його трек. Нічого не переміщується й не перейменовується.",
+	"music.noTrack": "Немає треку",
+	"music.noAudioHere": "У цій теці немає музичних файлів.",
+	"music.otherFolder": "Інша тека",
+	"music.link1File": "Прив'язати 1 файл",
+	"music.linkNFiles": "Прив'язати файли: {n}",
+	"music.linkedCount": "прив'язано",
+	"music.notMatchedCount": "не зіставлено",
+	"music.linkDone": "Готово"
 }

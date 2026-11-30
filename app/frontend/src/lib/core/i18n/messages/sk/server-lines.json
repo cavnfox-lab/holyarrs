@@ -2470,5 +2470,7 @@
 	"server.migrate.already-in-the-library-the-quality": "už je v Knižnici; kvalita alebo vydanie {n} súborov bolo aktualizované",
 	"server.migrate.imported-before-2": "importované skôr{title}",
 	"server.migrate.its-folder-belongs-to-another-movie": "jeho priečinok {dir} patrí inému filmu v Knižnici",
-	"server.library.emptied-from-in-the-holding-folder": "Vyprázdnené: {removed} z {name} v priečinku na uchovanie ({label})"
+	"server.library.emptied-from-in-the-holding-folder": "Vyprázdnené: {removed} z {name} v priečinku na uchovanie ({label})",
+	"server.plugins.couldn-t-reach-the-plugin-site": "Stránka s pluginmi nie je dostupná",
+	"server.library.files-of-linked-to-the-album": "{name}: súbory z {folder} ručne prepojené s albumom: {linked}"
 }

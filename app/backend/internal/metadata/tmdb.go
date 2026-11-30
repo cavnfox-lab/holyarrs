@@ -481,6 +481,9 @@ func (t *TMDB) Movie(ctx context.Context, id string) (Movie, error) {
 		if err := json.Unmarshal(b, &m); err != nil {
 			return Movie{}, fmt.Errorf("TMDB: odd answer: %w", err)
 		}
+		if m.Translations != nil {
+			t.keepTexts(ctx, "movie", strconv.FormatInt(n, 10), titleTexts(m.Translations.List))
+		}
 		return m.movieWithCollection(t.images(), true), nil
 	}
 	return Movie{}, ErrNotFound

@@ -2470,5 +2470,7 @@
 	"server.migrate.already-in-the-library-the-quality": "nasa Library na; na-update ang kalidad o release ng {n} file",
 	"server.migrate.imported-before-2": "na-import na dati{title}",
 	"server.migrate.its-folder-belongs-to-another-movie": "ang folder nitong {dir} ay pag-aari ng ibang pelikula sa Library",
-	"server.library.emptied-from-in-the-holding-folder": "Inalis ang {removed} mula sa {name} sa holding folder ng {label}"
+	"server.library.emptied-from-in-the-holding-folder": "Inalis ang {removed} mula sa {name} sa holding folder ng {label}",
+	"server.plugins.couldn-t-reach-the-plugin-site": "Hindi maabot ang site ng plugin",
+	"server.library.files-of-linked-to-the-album": "{name}: {linked} file ng {folder} na manu-manong na-link sa album"
 }

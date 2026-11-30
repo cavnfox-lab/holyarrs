@@ -2470,5 +2470,7 @@
 	"server.migrate.already-in-the-library-the-quality": "sudah ada dalam Pustaka; kualiti atau keluaran {n} fail telah dikemas kini",
 	"server.migrate.imported-before-2": "sudah diimport sebelum ini{title}",
 	"server.migrate.its-folder-belongs-to-another-movie": "foldernya {dir} milik filem lain dalam Pustaka",
-	"server.library.emptied-from-in-the-holding-folder": "{removed} dikosongkan daripada {name} dalam folder penahan {label}"
+	"server.library.emptied-from-in-the-holding-folder": "{removed} dikosongkan daripada {name} dalam folder penahan {label}",
+	"server.plugins.couldn-t-reach-the-plugin-site": "Tidak dapat mencapai laman pemalam",
+	"server.library.files-of-linked-to-the-album": "{name}: {linked} fail daripada {folder} dipautkan kepada album secara manual"
 }

@@ -253,7 +253,10 @@ const kindStep: [RegExp, Omit<RowStep, 'failed'>][] = [
 /** Names a row's newest step; a folded download reads its furthest step. */
 export function rowStep(row: HistoryRow, fallback = ''): RowStep {
 	const kinds = row.events.map((e) => e.Kind);
-	const bad = row.events.find((e) => isProblem(e.Kind) && !fineCheck(e))?.Kind;
+	const imported = row.steps.length ? kinds.indexOf('import_done') : -1;
+	// A successful retry settles earlier download/import failures, which remain in the details.
+	const bad = row.events.find((e, i) => isProblem(e.Kind) && !fineCheck(e) &&
+		(imported < 0 || i < imported || !/^(download_(failed|vanished)|import_(failed|rejected)|file_hold_failed|free_space_low|needs_decision)$/.test(e.Kind)))?.Kind;
 	// Low space and a check's warning stay under the Filter's Failed but never take the fail tone.
 	// A paused subtitle site waits and comes back on its own.
 	if (bad === 'subtitle_site_paused' && row.steps.length === 0) return { label: W('Paused'), icon: 'alert', failed: false };

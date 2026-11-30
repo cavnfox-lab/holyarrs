@@ -2202,7 +2202,7 @@
           "stalled_after_hours": {
             "default": 6,
             "maximum": 168,
-            "minimum": 1,
+            "minimum": 0.1,
             "type": "number"
           },
           "try_next_downloader": {
@@ -26188,6 +26188,23 @@
         "x-holyarrs-scope": "admin"
       }
     },
+    "/api/v1/plugins/refresh": {
+      "post": {
+        "description": "Owner only, never with an API key. Fetches the signed plugin lists and the language list from the plugin list server now instead of at the next 6-hour check; a second press within 30 seconds fetches nothing and answers changed false.",
+        "responses": {
+          "200": {
+            "description": "The plugin list, and whether a newer signed list came"
+          },
+          "502": {
+            "description": "The plugin list server could not be reached or its lists did not check out"
+          }
+        },
+        "summary": "Refresh the plugin lists",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "owner",
+        "x-holyarrs-scope": "admin"
+      }
+    },
     "/api/v1/plugins/{id}": {
       "delete": {
         "description": "Owner only. Lists, plugin files and the blocklist come signed from the plugin list server over https; installs refuse until a signing key is pinned, and plugins run only on Linux.",
@@ -35829,6 +35846,135 @@
           }
         },
         "summary": "Accounts on the connected servers",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "owner",
+        "x-holyarrs-scope": "admin"
+      }
+    },
+    "/api/v1/users/new-people": {
+      "put": {
+        "description": "Owner only. The request permissions every new member starts with: people who sign in with Plex, Jellyfin, Emby, single sign-on or a trusted proxy, people imported from a media server, and invites that pick none. Kids stay ask-only. Only ask, auto_approve and auto_approve_four_k are accepted.",
+        "operationId": "setNewPeoplePerms",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "perms": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "perms"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "options": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    "perms": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    "to_change": {
+                      "type": "integer"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Saved."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "A permission is unknown, not allowed for new people, or 4K is ticked without auto-approve."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Only the owner, with a recent password sign-in."
+          }
+        },
+        "summary": "Choose what new people start with",
+        "tags": [
+          "People"
+        ],
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "owner",
+        "x-holyarrs-scope": "admin"
+      }
+    },
+    "/api/v1/users/new-people/apply": {
+      "post": {
+        "description": "Owner only. Sets the saved list on every member who is not a Kid, leaving the owner, admins, Kids and any other power a member holds alone. Answers how many members changed.",
+        "operationId": "applyNewPeoplePerms",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "changed": {
+                      "type": "integer"
+                    },
+                    "perms": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Done."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Only the owner, with a recent password sign-in."
+          }
+        },
+        "summary": "Apply what new people start with to current members",
+        "tags": [
+          "People"
+        ],
         "x-holyarrs-part": "core",
         "x-holyarrs-permission": "owner",
         "x-holyarrs-scope": "admin"

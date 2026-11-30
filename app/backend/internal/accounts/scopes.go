@@ -54,6 +54,7 @@ var RoutePerms = map[string]webserver.Perm{
 	"GET /api/v1/plugin-hooks/users":                    webserver.NeedOwner, // a plugin token only; the handler refuses people
 	"POST /api/v1/plugin-hooks/stream":                  webserver.NeedOwner, // a plugin token only; the handler refuses people
 	"GET /api/v1/plugin-images/{path...}":               webserver.NeedOwner,
+	"POST /api/v1/plugins/refresh":                      webserver.NeedOwner,
 	"POST /api/v1/plugins/{id}/install":                 webserver.NeedOwner,
 	"POST /api/v1/plugins/{id}/start":                   webserver.NeedOwner,
 	"POST /api/v1/plugins/{id}/stop":                    webserver.NeedOwner,
@@ -582,6 +583,8 @@ var RoutePerms = map[string]webserver.Perm{
 	"POST /api/v1/users/{id}/password":         webserver.NeedUsers,
 	"POST /api/v1/users/{id}/sessions/end-all": webserver.NeedUsers,
 	"DELETE /api/v1/users/{id}/sessions/{sid}": webserver.NeedUsers,
+	"PUT /api/v1/users/new-people":             webserver.NeedOwner,
+	"POST /api/v1/users/new-people/apply":      webserver.NeedOwner,
 	"GET /api/v1/users/invites":                webserver.NeedUsers,
 	"POST /api/v1/users/invites":               webserver.NeedUsers,
 	"DELETE /api/v1/users/invites/{id}":        webserver.NeedUsers,

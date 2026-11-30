@@ -439,5 +439,18 @@
 	"music.unmatched.reason.music_has_file": "Piesa sa are deja un fișier",
 	"music.unmatched.reason.music_duplicate": "S-a păstrat o copie mai mare a aceleiași piese",
 	"music.unmatched.reason.music_other_artist": "Etichetat pentru {name}, care e în alt dosar al bibliotecii",
-	"music.unmatched.reason.music_not_listed": "Piesa sa nu mai este pe album"
+	"music.unmatched.reason.music_not_listed": "Piesa sa nu mai este pe album",
+	"music.linkAFolder": "Leagă un dosar",
+	"music.linkAFolderFor": "Leagă un dosar de {name}",
+	"music.pickTheFolder": "Alege dosarul care conține acest album.",
+	"music.noFoldersInside": "Dosarul artistului nu are dosare în el.",
+	"music.linkFolderHint": "Fiecare fișier din {folder} și piesa lui. Nimic nu este mutat sau redenumit.",
+	"music.noTrack": "Nicio piesă",
+	"music.noAudioHere": "Niciun fișier muzical în acest dosar.",
+	"music.otherFolder": "Alt dosar",
+	"music.link1File": "Leagă 1 fișier",
+	"music.linkNFiles": "Leagă {n} fișiere",
+	"music.linkedCount": "legate",
+	"music.notMatchedCount": "nepotrivite",
+	"music.linkDone": "Gata"
 }

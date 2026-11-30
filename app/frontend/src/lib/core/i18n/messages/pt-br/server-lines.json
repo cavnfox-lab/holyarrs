@@ -2470,5 +2470,7 @@
 	"server.migrate.already-in-the-library-the-quality": "já está na Biblioteca; a qualidade ou a versão de {n} arquivos foi atualizada",
 	"server.migrate.imported-before-2": "importado antes{title}",
 	"server.migrate.its-folder-belongs-to-another-movie": "a pasta {dir} pertence a outro filme na Biblioteca",
-	"server.library.emptied-from-in-the-holding-folder": "{removed} esvaziado(s) de {name} na pasta de retenção de {label}"
+	"server.library.emptied-from-in-the-holding-folder": "{removed} esvaziado(s) de {name} na pasta de retenção de {label}",
+	"server.plugins.couldn-t-reach-the-plugin-site": "Não foi possível acessar o site de plugins",
+	"server.library.files-of-linked-to-the-album": "{name}: {linked} arquivos de {folder} vinculados ao álbum manualmente"
 }

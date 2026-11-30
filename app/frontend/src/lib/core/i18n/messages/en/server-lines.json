@@ -2470,5 +2470,7 @@
 	"server.importer.it-plays-min-but-the-title": "it plays {n} min but the title runs {m} min; check it is the right one",
 	"server.importer.the-file-holds-no-video-track": "the file holds no video track",
 	"server.importer.the-first-audio-track-is-not": "the first audio track is {a}, not the title's {b}",
-	"server.library.emptied-from-in-the-holding-folder": "Emptied {removed} from {name} in the holding folder of {label}"
+	"server.library.emptied-from-in-the-holding-folder": "Emptied {removed} from {name} in the holding folder of {label}",
+	"server.plugins.couldn-t-reach-the-plugin-site": "couldn't reach the plugin site",
+	"server.library.files-of-linked-to-the-album": "{name}: {linked} files of {folder} linked to the album by hand"
 }

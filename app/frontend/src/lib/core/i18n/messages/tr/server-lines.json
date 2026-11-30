@@ -2470,5 +2470,7 @@
 	"server.migrate.already-in-the-library-the-quality": "zaten Kitaplıkta; {n} dosyanın kalitesi veya sürümü güncellendi",
 	"server.migrate.imported-before-2": "daha önce içe aktarıldı{title}",
 	"server.migrate.its-folder-belongs-to-another-movie": "klasörü {dir}, Kitaplıktaki başka bir filme ait",
-	"server.library.emptied-from-in-the-holding-folder": "{removed}, {label} bekletme klasöründeki {name} içinden boşaltıldı"
+	"server.library.emptied-from-in-the-holding-folder": "{removed}, {label} bekletme klasöründeki {name} içinden boşaltıldı",
+	"server.plugins.couldn-t-reach-the-plugin-site": "Eklenti sitesine ulaşılamadı",
+	"server.library.files-of-linked-to-the-album": "{name}: {folder} içindeki {linked} dosya albüme elle bağlandı"
 }

@@ -108,9 +108,12 @@ func (h *TitleHandlers) addTitle(w http.ResponseWriter, r *http.Request) {
 		webserver.Internal(w, "api", err)
 		return
 	}
+	// Live events go to every open page, so they carry the canonical English
+	// view; only this caller's answer is localized.
 	if h.Live {
 		h.PublishTitleView(v)
 	}
+	FillTitleView(r, h.Metadata, &v, t.TrustedTMDB())
 	webserver.WriteJSON(w, http.StatusCreated, map[string]any{"title": v, "job_id": jobID})
 }
 
@@ -124,6 +127,8 @@ func (h *TitleHandlers) getTitle(w http.ResponseWriter, r *http.Request) {
 		webserver.Internal(w, "api", err)
 		return
 	}
+	FillTitleView(r, h.Metadata, &v, t.TrustedTMDB())
+	webserver.CacheHeaders(w, "", false)
 	webserver.WriteJSON(w, http.StatusOK, v)
 }
 
@@ -195,6 +200,7 @@ func (h *TitleHandlers) editTitle(w http.ResponseWriter, r *http.Request) {
 	if !dry && h.Live {
 		h.PublishTitleView(v)
 	}
+	FillTitleView(r, h.Metadata, &v, t.TrustedTMDB())
 	out := map[string]any{"title": v, "changes": res}
 	if regroup {
 		out["rename_suggested"] = renamed
@@ -266,6 +272,7 @@ func (h *TitleHandlers) lookupTitles(w http.ResponseWriter, r *http.Request) {
 			h.Fail(w, err)
 			return
 		}
+		ms = WithYearMovies(r.Context(), h.Metadata.Search, term, year, ms)
 	}
 	out := []LookupView{}
 	db := h.Store.Read()

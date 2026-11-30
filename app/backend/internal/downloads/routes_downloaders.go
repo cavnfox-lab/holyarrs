@@ -659,8 +659,8 @@ func (a *Web) putDownloaderSettings(w http.ResponseWriter, r *http.Request) {
 	if !webserver.Decode(w, r, &in, "body is the Downloader settings") {
 		return
 	}
-	if in.StalledAfterHours < 1 || in.StalledAfterHours > 168 {
-		webserver.Fail(w, http.StatusBadRequest, "stalled_after_hours is 1 to 168")
+	if in.StalledAfterHours < 0.1 || in.StalledAfterHours > 168 {
+		webserver.Fail(w, http.StatusBadRequest, "stalled_after_hours is 0.1 to 168")
 		return
 	}
 	if in.StalledActHours < in.StalledAfterHours || in.StalledActHours > 720 {

@@ -439,5 +439,18 @@
 	"music.unmatched.reason.music_has_file": "Песента му вече има файл",
 	"music.unmatched.reason.music_duplicate": "Запазено е по-голямо копие на същата песен",
 	"music.unmatched.reason.music_other_artist": "Етикетиран за {name}, който е в друга папка на библиотеката",
-	"music.unmatched.reason.music_not_listed": "Песента му вече не е в албума"
+	"music.unmatched.reason.music_not_listed": "Песента му вече не е в албума",
+	"music.linkAFolder": "Свържи папка",
+	"music.linkAFolderFor": "Свържи папка с {name}",
+	"music.pickTheFolder": "Избери папката с този албум.",
+	"music.noFoldersInside": "Папката на изпълнителя няма папки.",
+	"music.linkFolderHint": "Всеки файл от {folder} и неговата песен. Нищо не се мести и не се преименува.",
+	"music.noTrack": "Няма песен",
+	"music.noAudioHere": "Няма музикални файлове в тази папка.",
+	"music.otherFolder": "Друга папка",
+	"music.link1File": "Свържи 1 файл",
+	"music.linkNFiles": "Свържи {n} файла",
+	"music.linkedCount": "свързани",
+	"music.notMatchedCount": "без съвпадение",
+	"music.linkDone": "Готово"
 }

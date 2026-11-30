@@ -438,6 +438,10 @@ func (set albumSet) lines(ss *mediafiles.SlotSet, rel mediafiles.ReleaseFacts, f
 	if len(m.Discs) > 0 && len(covered) < len(set.tracks) {
 		add("disc", "warn", fmt.Sprintf("holds disc %s only (%d of %d tracks)", joinInts(m.Discs), len(covered), len(set.tracks)))
 	}
+	// A Newznab "files" count is not the number of files a usenet release holds (one gave 5 for an album of 14 files), so with no file list the count is not checked.
+	if rel.Protocol == "usenet" && len(rel.Files) == 0 {
+		files = 0
+	}
 	if files > 0 || len(rel.Files) > 0 {
 		files = trackFiles(rel.Files, files, rules.extraFiles)
 	}

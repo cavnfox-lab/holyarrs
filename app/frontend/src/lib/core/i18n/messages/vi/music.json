@@ -439,5 +439,18 @@
 	"music.unmatched.reason.music_has_file": "Bài của nó đã có tệp",
 	"music.unmatched.reason.music_duplicate": "Đã giữ bản sao lớn hơn của cùng bài",
 	"music.unmatched.reason.music_other_artist": "Gắn thẻ cho {name}, người ở trong thư mục thư viện khác",
-	"music.unmatched.reason.music_not_listed": "Bài của nó không còn trong album"
+	"music.unmatched.reason.music_not_listed": "Bài của nó không còn trong album",
+	"music.linkAFolder": "Liên kết thư mục",
+	"music.linkAFolderFor": "Liên kết thư mục với {name}",
+	"music.pickTheFolder": "Chọn thư mục chứa album này.",
+	"music.noFoldersInside": "Thư mục nghệ sĩ không có thư mục con.",
+	"music.linkFolderHint": "Mỗi tệp trong {folder} và bài hát của nó. Không có gì bị di chuyển hay đổi tên.",
+	"music.noTrack": "Không có bài",
+	"music.noAudioHere": "Không có tệp nhạc trong thư mục này.",
+	"music.otherFolder": "Thư mục khác",
+	"music.link1File": "Liên kết 1 tệp",
+	"music.linkNFiles": "Liên kết {n} tệp",
+	"music.linkedCount": "đã liên kết",
+	"music.notMatchedCount": "không khớp",
+	"music.linkDone": "Xong"
 }

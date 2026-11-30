@@ -710,6 +710,12 @@ func PackTitles(ctx context.Context, db *sql.DB) ([]int64, error) {
 // waits for the choice, no Download follows it and no send to a Downloader is
 // pending. Pending sends to a Downloader that was removed are closed first, so
 // their Slots are freed too. Each goes back to wanted with the reason.
+//
+// An album or season pack chosen for several Slots has one grab Job, named
+// after its first Slot; the others are attached from the Release's pick list
+// when it is sent. So a waiting grab Job for the same Release covers every Slot
+// on that list, however long it waits in the queue: freeing them would leave
+// the Download with the first Slot only.
 func (m *Manager) settleLostChoices(ctx context.Context) {
 	now := m.now()
 	if err := m.Store.Write(ctx, func(tx *sql.Tx) error {
@@ -723,7 +729,9 @@ func (m *Manager) settleLostChoices(ctx context.Context) {
 		WHERE s.state = 'chosen' AND s.chosen_release_id IS NOT NULL AND s.updated_at <= ?
 		AND NOT EXISTS (SELECT 1 FROM downloads d WHERE d.id = s.active_download_id AND d.state IN (`+activeStates+`))
 		AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind = 'grab' AND j.state IN ('queued', 'running')
-			AND json_extract(j.subject, '$.id') = s.id AND json_extract(j.params, '$.release_id') = s.chosen_release_id)
+			AND json_extract(j.params, '$.release_id') = s.chosen_release_id
+			AND (json_extract(j.subject, '$.id') = s.id OR EXISTS (SELECT 1 FROM releases r, json_each(r.verdict, '$.pick_slot_ids') p
+				WHERE r.id = s.chosen_release_id AND p.value = s.id)))
 		AND NOT EXISTS (SELECT 1 FROM downloader_attempts a WHERE a.state = 'pending' AND a.release_id = s.chosen_release_id
 			AND EXISTS (SELECT 1 FROM json_each(a.slot_snapshots) x WHERE json_extract(x.value, '$.id') = s.id))
 		AND NOT EXISTS (SELECT 1 FROM downloads d WHERE d.release_id = s.chosen_release_id AND d.state IN (`+activeStates+`)

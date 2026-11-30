@@ -2,6 +2,56 @@
 
 All notable changes to HolyArrs are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+### Added
+- Plugins has a Refresh button that checks for new plugins right away.
+
+## [1.3.10] - 2026-11-29
+### Added
+- Link an album to its folder by hand, with a preview. ([#898](https://github.com/HolyArrs/HolyArrs/issues/898))
+- Plugins pick their folders from your Library folders. ([#1030](https://github.com/HolyArrs/HolyArrs/issues/1030))
+- Settings warns when tags leave titles with no Source to search. ([#1003](https://github.com/HolyArrs/HolyArrs/issues/1003))
+### Fixed
+- Stall times go under an hour; dead grabs no longer block them. ([#1058](https://github.com/HolyArrs/HolyArrs/issues/1058))
+- Library shows titles in your language, like Explore. ([#1044](https://github.com/HolyArrs/HolyArrs/issues/1044))
+- A refused movie download is cleared from its Downloader. ([#1053](https://github.com/HolyArrs/HolyArrs/pull/1053))
+### Thanks
+Thanks to [@Jaylouisw](https://github.com/HolyArrs/HolyArrs/pull/1019), [@wai-lau](https://github.com/HolyArrs/HolyArrs/pull/1057), [@NiftyMule](https://github.com/HolyArrs/HolyArrs/pull/1045), [@NotCavnfox](https://github.com/HolyArrs/HolyArrs/pull/1053), [@alexneo2003](https://github.com/HolyArrs/HolyArrs/pull/1004), [@wlatic](https://github.com/HolyArrs/HolyArrs/pull/879), [@ArBohe](https://github.com/HolyArrs/HolyArrs/issues/898), [@booooza](https://github.com/HolyArrs/HolyArrs/issues/1030) and [@Burner3212](https://github.com/HolyArrs/HolyArrs/issues/1031).
+
+## [1.3.9] - 2026-11-29
+### Fixed
+- Album tracks named with "&" or a shorter title import again. ([#1049](https://github.com/HolyArrs/HolyArrs/issues/1049))
+- Usenet albums are no longer refused for their file count. ([#1046](https://github.com/HolyArrs/HolyArrs/issues/1046))
+- An album grab that waits in the queue keeps all its tracks. ([#1048](https://github.com/HolyArrs/HolyArrs/issues/1048))
+- Sources work again through proxies like Gluetun. ([#718](https://github.com/HolyArrs/HolyArrs/issues/718))
+- A failed metadata lookup no longer counts as refreshed. ([#1013](https://github.com/HolyArrs/HolyArrs/pull/1013))
+- Plugins get their key when the owner allows running without the file lock. ([#746](https://github.com/HolyArrs/HolyArrs/issues/746))
+- A file matched by hand shows its quality right away. ([#1038](https://github.com/HolyArrs/HolyArrs/issues/1038))
+
+## [1.3.8] - 2026-11-29
+### Added
+- Needs a decision alerts open the download they are about. ([#939](https://github.com/HolyArrs/HolyArrs/issues/939))
+### Fixed
+- Imports that worked on a retry show as imported in History. ([#1064](https://github.com/HolyArrs/HolyArrs/issues/1064))
+- Settings no longer stays blank after leaving My account. ([#1032](https://github.com/HolyArrs/HolyArrs/issues/1032))
+- The bell count matches the pinned alerts in the list. ([#909](https://github.com/HolyArrs/HolyArrs/issues/909))
+- Pinned alerts are no longer cut off at the bottom. ([#936](https://github.com/HolyArrs/HolyArrs/issues/936))
+- Kodi picks up new shows and clears removed ones. ([#1024](https://github.com/HolyArrs/HolyArrs/issues/1024))
+- Single-file torrents from rdt-client import again. ([#984](https://github.com/HolyArrs/HolyArrs/issues/984))
+
+## [1.3.7] - 2026-11-29
+### Added
+- The owner picks what new people can do when they join. ([#691](https://github.com/HolyArrs/HolyArrs/issues/691))
+- History shows why a search failed. ([#999](https://github.com/HolyArrs/HolyArrs/issues/999))
+### Fixed
+- Searching a title with its year, like "Strike 2017", finds it. ([#989](https://github.com/HolyArrs/HolyArrs/issues/989))
+- Show files named by the show's letters, like "DBS", import again. ([#950](https://github.com/HolyArrs/HolyArrs/issues/950))
+- Two Downloaders on one qBittorrent no longer share categories. ([#952](https://github.com/HolyArrs/HolyArrs/issues/952))
+- IPTorrents added with a cookie shows sizes again. ([#930](https://github.com/HolyArrs/HolyArrs/pull/930))
+- The Plugins Refresh button fetches the lists right away. ([#1006](https://github.com/HolyArrs/HolyArrs/pull/1006))
+### Community plugins
+- [Discord](https://github.com/NotCavnfox/holyarrs-discord) by [@NotCavnfox](https://github.com/NotCavnfox)
+
 ## [1.3.6] - 2026-11-27
 ### Fixed
 - Plugin lists update again after the signing key change.

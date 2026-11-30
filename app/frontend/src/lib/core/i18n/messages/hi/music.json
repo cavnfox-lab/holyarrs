@@ -439,5 +439,18 @@
 	"music.unmatched.reason.music_has_file": "इसके ट्रैक की पहले से एक फ़ाइल है",
 	"music.unmatched.reason.music_duplicate": "उसी ट्रैक की बड़ी कॉपी रखी गई",
 	"music.unmatched.reason.music_other_artist": "{name} के लिए टैग किया गया, जो दूसरे लाइब्रेरी फ़ोल्डर में है",
-	"music.unmatched.reason.music_not_listed": "इसका ट्रैक अब एल्बम में नहीं है"
+	"music.unmatched.reason.music_not_listed": "इसका ट्रैक अब एल्बम में नहीं है",
+	"music.linkAFolder": "फ़ोल्डर जोड़ें",
+	"music.linkAFolderFor": "{name} से फ़ोल्डर जोड़ें",
+	"music.pickTheFolder": "वह फ़ोल्डर चुनें जिसमें यह एल्बम है।",
+	"music.noFoldersInside": "कलाकार के फ़ोल्डर में कोई फ़ोल्डर नहीं है।",
+	"music.linkFolderHint": "{folder} की हर फ़ाइल और उसका ट्रैक। कुछ भी हटाया या नाम बदला नहीं जाता।",
+	"music.noTrack": "कोई ट्रैक नहीं",
+	"music.noAudioHere": "इस फ़ोल्डर में कोई संगीत फ़ाइल नहीं।",
+	"music.otherFolder": "दूसरा फ़ोल्डर",
+	"music.link1File": "1 फ़ाइल जोड़ें",
+	"music.linkNFiles": "{n} फ़ाइलें जोड़ें",
+	"music.linkedCount": "जुड़ी",
+	"music.notMatchedCount": "मेल नहीं",
+	"music.linkDone": "हो गया"
 }

@@ -2470,5 +2470,7 @@
 	"server.migrate.already-in-the-library-the-quality": "已在资料库中；已更新 {n} 个文件的质量或版本",
 	"server.migrate.imported-before-2": "之前已导入{title}",
 	"server.migrate.its-folder-belongs-to-another-movie": "它的文件夹 {dir} 属于资料库中的另一部电影",
-	"server.library.emptied-from-in-the-holding-folder": "已从 {label} 的暂存文件夹中的 {name} 清空 {removed}"
+	"server.library.emptied-from-in-the-holding-folder": "已从 {label} 的暂存文件夹中的 {name} 清空 {removed}",
+	"server.plugins.couldn-t-reach-the-plugin-site": "无法连接插件网站",
+	"server.library.files-of-linked-to-the-album": "{name}：已手动将 {folder} 中的 {linked} 个文件关联到专辑"
 }

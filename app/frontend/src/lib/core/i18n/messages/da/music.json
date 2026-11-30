@@ -439,5 +439,18 @@
 	"music.unmatched.reason.music_has_file": "Dens nummer har allerede en fil",
 	"music.unmatched.reason.music_duplicate": "En større kopi af samme nummer blev beholdt",
 	"music.unmatched.reason.music_other_artist": "Tagget til {name}, som er i en anden biblioteksmappe",
-	"music.unmatched.reason.music_not_listed": "Dens nummer er ikke længere på albummet"
+	"music.unmatched.reason.music_not_listed": "Dens nummer er ikke længere på albummet",
+	"music.linkAFolder": "Tilknyt en mappe",
+	"music.linkAFolderFor": "Tilknyt en mappe til {name}",
+	"music.pickTheFolder": "Vælg mappen med dette album.",
+	"music.noFoldersInside": "Kunstnerens mappe har ingen mapper.",
+	"music.linkFolderHint": "Hver fil i {folder} og det nummer, den får. Intet flyttes eller omdøbes.",
+	"music.noTrack": "Intet nummer",
+	"music.noAudioHere": "Ingen musikfiler i denne mappe.",
+	"music.otherFolder": "Anden mappe",
+	"music.link1File": "Tilknyt 1 fil",
+	"music.linkNFiles": "Tilknyt {n} filer",
+	"music.linkedCount": "tilknyttet",
+	"music.notMatchedCount": "ikke matchet",
+	"music.linkDone": "Færdig"
 }

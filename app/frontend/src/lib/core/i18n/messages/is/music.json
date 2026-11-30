@@ -439,5 +439,18 @@
 	"music.unmatched.reason.music_has_file": "Lag þess hefur þegar skrá",
 	"music.unmatched.reason.music_duplicate": "Stærra eintak af sama lagi var haldið",
 	"music.unmatched.reason.music_other_artist": "Merkt fyrir {name}, sem er í annarri safnmöppu",
-	"music.unmatched.reason.music_not_listed": "Lag þess er ekki lengur á plötunni"
+	"music.unmatched.reason.music_not_listed": "Lag þess er ekki lengur á plötunni",
+	"music.linkAFolder": "Tengja möppu",
+	"music.linkAFolderFor": "Tengja möppu við {name}",
+	"music.pickTheFolder": "Veldu möppuna sem geymir þessa plötu.",
+	"music.noFoldersInside": "Mappa listamannsins hefur engar möppur.",
+	"music.linkFolderHint": "Hver skrá í {folder} og lagið sem hún fær. Engu er fært eða endurnefnt.",
+	"music.noTrack": "Ekkert lag",
+	"music.noAudioHere": "Engar tónlistarskrár í þessari möppu.",
+	"music.otherFolder": "Önnur mappa",
+	"music.link1File": "Tengja 1 skrá",
+	"music.linkNFiles": "Tengja {n} skrár",
+	"music.linkedCount": "tengdar",
+	"music.notMatchedCount": "ekki pöruð",
+	"music.linkDone": "Lokið"
 }

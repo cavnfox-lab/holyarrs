@@ -2470,5 +2470,7 @@
 	"server.migrate.already-in-the-library-the-quality": "allerede i Biblioteket; kvaliteten eller udgivelsen af {n} filer blev opdateret",
 	"server.migrate.imported-before-2": "importeret før{title}",
 	"server.migrate.its-folder-belongs-to-another-movie": "dens mappe {dir} tilhører en anden film i Biblioteket",
-	"server.library.emptied-from-in-the-holding-folder": "Tømte {removed} fra {name} i holdemappen for {label}"
+	"server.library.emptied-from-in-the-holding-folder": "Tømte {removed} fra {name} i holdemappen for {label}",
+	"server.plugins.couldn-t-reach-the-plugin-site": "Kunne ikke nå pluginsiden",
+	"server.library.files-of-linked-to-the-album": "{name}: {linked} filer i {folder} tilknyttet albummet manuelt"
 }

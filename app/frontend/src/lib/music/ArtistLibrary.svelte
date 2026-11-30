@@ -17,6 +17,7 @@
 	import type { AlbumSummary, EventRecord, LibraryFolder, PickRulesView, TitleView } from '#lib/core/types.ts';
 	import { to } from '#lib/core/paths.ts';
 	import ArtistUnmatched from './ArtistUnmatched.svelte';
+	import AlbumFolderLink from './AlbumFolderLink.svelte';
 
 	// This sits on the artist page's dark panel in both themes, so status text uses the *-on-art colours.
 
@@ -192,6 +193,7 @@
 	}
 
 	let pickOpen = $state(false);
+	let linkAlbum = $state<{ id: number; name: string } | null>(null);
 	let pickScope = $state<{ label: string; query: string; body: Record<string, unknown> } | null>(null);
 	const pick = (s: typeof pickScope) => ((pickScope = s), (pickOpen = true));
 	let deleteOpen = $state(false);
@@ -298,6 +300,7 @@
 									<span class="al-acts">
 										<button type="button" class="al-ico" title={t('music.getTheMissingTracks')} aria-label={t('music.getTheMissingTracks2', { name: a.name })} disabled={!a.missing || busy === `a${a.id}`} onclick={() => search({ album_id: a.id }, `a${a.id}`, t('music.searchingFor', { name: a.name }))}><Icon name="search" size={15} /></button>
 										<button type="button" class="al-ico" title={t('music.chooseARelease')} aria-label={t('music.chooseAReleaseFor', { name: a.name })} onclick={() => pick({ label: a.name, query: `album_id=${a.id}`, body: { album_id: a.id } })}><Icon name="grid" size={15} /></button>
+										<button type="button" class="al-ico" title={t('music.linkAFolder')} aria-label={t('music.linkAFolderFor', { name: a.name })} data-testid="album-link-folder" onclick={() => (linkAlbum = { id: a.id, name: a.name })}><Icon name="folder" size={15} /></button>
 									</span>
 								{/if}
 							</div>
@@ -381,6 +384,7 @@
 	</div>
 
 	{#if manage}
+		{#if linkAlbum}<AlbumFolderLink albumId={linkAlbum.id} name={linkAlbum.name} ondone={load} onclose={() => (linkAlbum = null)} />{/if}
 		<ReleaseSheet bind:open={pickOpen} {titleId} name={ti.name} scope={pickScope} onchosen={load} />
 		<Sheet open={!!moveTo} onclose={() => (moveTo = null)} title={t('music.moveTo', { name: moveTo?.label ?? '' })} description={t('music.itsFilesMoveTo')} size="sm">
 			<p class="al-move-path">{moveTo?.path}</p>

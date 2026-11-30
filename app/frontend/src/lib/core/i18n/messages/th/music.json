@@ -439,5 +439,18 @@
 	"music.unmatched.reason.music_has_file": "แทร็กนั้นมีไฟล์อยู่แล้ว",
 	"music.unmatched.reason.music_duplicate": "เก็บสำเนาที่ใหญ่กว่าของแทร็กเดียวกันไว้",
 	"music.unmatched.reason.music_other_artist": "แท็กไว้สำหรับ {name} ซึ่งอยู่ในโฟลเดอร์คลังอื่น",
-	"music.unmatched.reason.music_not_listed": "แทร็กนั้นไม่อยู่ในอัลบั้มแล้ว"
+	"music.unmatched.reason.music_not_listed": "แทร็กนั้นไม่อยู่ในอัลบั้มแล้ว",
+	"music.linkAFolder": "ลิงก์โฟลเดอร์",
+	"music.linkAFolderFor": "ลิงก์โฟลเดอร์กับ {name}",
+	"music.pickTheFolder": "เลือกโฟลเดอร์ที่มีอัลบั้มนี้",
+	"music.noFoldersInside": "โฟลเดอร์ของศิลปินไม่มีโฟลเดอร์ย่อย",
+	"music.linkFolderHint": "ทุกไฟล์ใน {folder} และแทร็กที่ได้ ไม่มีการย้ายหรือเปลี่ยนชื่อ",
+	"music.noTrack": "ไม่มีแทร็ก",
+	"music.noAudioHere": "ไม่มีไฟล์เพลงในโฟลเดอร์นี้",
+	"music.otherFolder": "โฟลเดอร์อื่น",
+	"music.link1File": "ลิงก์ 1 ไฟล์",
+	"music.linkNFiles": "ลิงก์ {n} ไฟล์",
+	"music.linkedCount": "ลิงก์แล้ว",
+	"music.notMatchedCount": "ไม่ตรงกัน",
+	"music.linkDone": "เสร็จ"
 }

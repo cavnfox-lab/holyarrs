@@ -265,6 +265,7 @@ func (m *Manager) sleep(ctx context.Context, d time.Duration) error {
 // breaker held back never reached the Downloader, so it adds nothing: a short
 // restart must not grow into a long rest.
 func (m *Manager) downloaderFailed(ctx context.Context, d domain.Downloader, cause error) {
+	m.markDown(d.ID)
 	if errors.Is(cause, outbound.ErrSuppressed) {
 		return
 	}

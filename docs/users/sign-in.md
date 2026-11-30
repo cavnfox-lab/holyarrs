@@ -64,7 +64,7 @@ Keep a working owner password. If the provider is down, password sign-in still w
 
 ### Let new people join through single sign-on
 
-Off by default. On, anyone the provider signs in gets an account, so HolyArrs asks you to confirm. Newcomers join as members who can only ask, unless roles from groups say admin. Single sign-on never makes an owner.
+Off by default. On, anyone the provider signs in gets an account, so HolyArrs asks you to confirm. Newcomers join as members with [what new people start with](roles.md#choose-what-new-people-start-with) (only asking, unless you change it), unless roles from groups say admin. Single sign-on never makes an owner.
 
 ### Roles from groups
 
@@ -131,7 +131,7 @@ Set these before start. Both methods are off unless turned on. A bad setup stops
 | `HOLYARRS_OIDC_CLIENT_ID` | Registered client id | none |
 | `HOLYARRS_OIDC_CLIENT_SECRET_FILE` | File holding the client secret, at most 4096 bytes. Leave out for a public client | none |
 | `HOLYARRS_OIDC_REDIRECT_URL` | Exact HTTPS callback: your address, URL base if any, then `/api/v1/auth/oidc/callback` | none |
-| `HOLYARRS_OIDC_ALLOW_JOIN` | New people join as members who can only ask | `false` |
+| `HOLYARRS_OIDC_ALLOW_JOIN` | New people join as members with [what new people start with](roles.md#choose-what-new-people-start-with), only asking unless changed | `false` |
 | `HOLYARRS_OIDC_GROUPS_CLAIM` | Claim that carries the groups, often `groups`. Empty sets roles only in HolyArrs | none |
 | `HOLYARRS_OIDC_GROUP_ROLES` | Group to role, like `admins=admin,family=member`. Each sign-in gives the highest role; people in none are members. Never makes or changes the owner; a missing claim leaves the role alone | none |
 | `HOLYARRS_OIDC_ALLOW_LOCAL_NETWORK` | Allow a provider on your private network | `false` |
@@ -139,7 +139,7 @@ Set these before start. Both methods are off unless turned on. A bad setup stops
 | `HOLYARRS_FORWARD_AUTH_ENABLED` | Turn on trusted proxy sign-in | `false` |
 | `HOLYARRS_FORWARD_AUTH_ISSUER` | Stable HTTPS name for this proxy. A new value counts as a new source | none |
 | `HOLYARRS_FORWARD_AUTH_TRUSTED_PEERS` | Comma-separated proxy addresses or ranges. Required. An all-address range is refused | none |
-| `HOLYARRS_FORWARD_AUTH_ALLOW_JOIN` | New proxy names join as members who can only ask | `false` |
+| `HOLYARRS_FORWARD_AUTH_ALLOW_JOIN` | New proxy names join as members with [what new people start with](roles.md#choose-what-new-people-start-with), only asking unless changed | `false` |
 
 The two `ALLOW_LOCAL_NETWORK` and `ALLOW_LOOPBACK_HTTP` settings also apply to single sign-on set up in Settings.
 
