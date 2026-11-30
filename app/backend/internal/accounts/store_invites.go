@@ -62,7 +62,7 @@ func listInviteViews(ctx context.Context, q conn) ([]InviteView, error) {
 }
 
 // insertInvite stores a new invite under the hash of its token.
-// mediaServer and mediaLibraries are the account it makes (#502): 0 and nil
+// mediaServer and mediaLibraries are the account it makes: 0 and nil
 // for none; nil libraries with a server for every library.
 func insertInvite(ctx context.Context, q conn, hash, now string, createdBy int64, role, perms, note, expires, maxRating, country string, maxUses int, mediaServer int64, mediaLibraries any) error {
 	_, err := q.ExecContext(ctx, `INSERT INTO invites(hash, created_at, created_by, role, perms, note, expires_at, max_rating, rating_country, max_uses, media_server_id, media_libraries)

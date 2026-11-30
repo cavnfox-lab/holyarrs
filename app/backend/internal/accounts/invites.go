@@ -57,7 +57,7 @@ type InviteView struct {
 	// NeverExpires says the link has no end date; ExpiresAt is then far away.
 	NeverExpires bool `json:"never_expires"`
 	// MediaServer is the Jellyfin or Emby server the link makes an account
-	// on (0 for none, #502); MediaServerName names it while it is connected.
+	// on (0 for none); MediaServerName names it while it is connected.
 	MediaServer     int64  `json:"media_server"`
 	MediaServerName string `json:"media_server_name,omitempty"`
 }
@@ -108,7 +108,7 @@ func (a *Auth) makeInvite(w http.ResponseWriter, r *http.Request) {
 		// person, 0 for no limit.
 		MaxUses *int `json:"max_uses"`
 		// MediaServer makes each person's Jellyfin or Emby account on that
-		// server (#502), seeing MediaLibraries (left out: every library).
+		// server, seeing MediaLibraries (left out: every library).
 		MediaServer    int64     `json:"media_server"`
 		MediaLibraries *[]string `json:"media_libraries"`
 	}
@@ -280,7 +280,7 @@ func (a *Auth) lookInvite(w http.ResponseWriter, r *http.Request) {
 	}
 	out := map[string]any{"role": role, "note": note, "max_rating": maxRating, "rating_country": country}
 	// The join page says which account a password join also makes, and where
-	// to watch afterwards (#502).
+	// to watch afterwards.
 	if m, _, found, err := a.inviteMedia(r.Context(), r.PathValue("token")); found && err == nil {
 		out["media"] = map[string]string{"kind": m.Kind, "name": m.Name, "web_url": m.WebURL}
 	}

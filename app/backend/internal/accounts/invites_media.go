@@ -9,7 +9,7 @@ import (
 	"slices"
 )
 
-// Invites that make the new person's Jellyfin or Emby account (#502). The
+// Invites that make the new person's Jellyfin or Emby account. The
 // owner picks a connected server on the invite, and which of its libraries
 // the account may see. Whoever joins through the link with a name and a
 // password gets an account with that same name and password on the server,

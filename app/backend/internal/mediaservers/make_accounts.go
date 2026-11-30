@@ -15,8 +15,8 @@ import (
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 )
 
-// Making a Jellyfin or Emby account for someone who joins through an invite
-// (#502). The owner picks the server and the libraries on the invite; the
+// Making a Jellyfin or Emby account for someone who joins through an invite.
+// The owner picks the server and the libraries on the invite; the
 // person's HolyArrs name and password become the server account's. Every
 // call uses the server's kept API key.
 //

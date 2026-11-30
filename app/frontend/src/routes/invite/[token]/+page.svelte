@@ -17,7 +17,7 @@
 	const tiles = $derived(inviteTiles(session.s.ways as Way[]));
 	const wayWord = { jellyfin: 'Jellyfin', emby: 'Emby' } as const;
 
-	// media: the Jellyfin or Emby account a name-and-password join also makes (#502), and where to watch.
+	// media: the Jellyfin or Emby account a name-and-password join also makes, and where to watch.
 	type InviteInfo = { role: string; max_rating?: string; media?: { kind: string; name: string; web_url: string } };
 	let invite = $state<InviteInfo | null>(null);
 	// Joined, and an account was made on a server with an address to open: say so before going home.

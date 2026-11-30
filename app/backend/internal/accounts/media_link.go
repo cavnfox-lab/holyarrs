@@ -28,7 +28,7 @@ type LinkServer struct {
 	Name string
 	Kind string
 	URL  string
-	// WebURL is the address people open to watch (#401); empty when unset.
+	// WebURL is the address people open to watch; empty when unset.
 	// Unlike URL it is meant to be shown.
 	WebURL string
 }
@@ -53,7 +53,7 @@ type MediaLinks struct {
 	// Forget deletes the saved media servers of one kind (unlink during first-run setup).
 	Forget func(ctx context.Context, kind string) error
 	// Libraries, Make and Unmake let an invite make the new person's account
-	// on a Jellyfin or Emby server (#502): Libraries lists the libraries a
+	// on a Jellyfin or Emby server: Libraries lists the libraries a
 	// new account can be given, Make makes one (nil libraries: every one)
 	// and returns its id there, Unmake deletes one again. Make answers
 	// ErrMediaNameTaken when the server has that name already.
