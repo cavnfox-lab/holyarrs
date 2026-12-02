@@ -307,6 +307,7 @@
 	"plugins.needScope": "مجوز جدید: {scope}",
 	"plugins.needResources": "حافظه، CPU، پردازه یا فایل باز بیشتر از معمول",
 	"plugins.resourcesAsked": "{memory} MiB حافظه، {cpus} CPU، {processes} پردازه و {files} فایل باز می‌خواهد",
+	"plugins.noCaps": "این محدودیت‌ها اعمال نمی‌شوند: این سیستم اجازه نمی‌دهد HolyArrs آن‌ها را تنظیم کند، پس افزونه می‌تواند بیشتر مصرف کند.",
 	"plugins.limitsTitle": "محدودیت‌های این افزونه",
 	"plugins.limitMemory": "حافظه (MiB)",
 	"plugins.limitCpus": "CPU",

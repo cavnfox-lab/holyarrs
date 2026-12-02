@@ -428,6 +428,7 @@
 	"accounts.language.offer": "Χρήση του HolyArrs στα {language};",
 	"accounts.language.offerInstall": "Εγκατάσταση",
 	"accounts.language.offerKeep": "Διατήρηση αγγλικών",
+	"accounts.language.stale": "Το πακέτο {language} είναι για παλαιότερη έκδοση του HolyArrs, γι' αυτό το HolyArrs εμφανίζεται στα αγγλικά. Το νέο δεν έχει κυκλοφορήσει ακόμη.",
 	"accounts.language.failed": "Η γλώσσα σας δεν ήταν δυνατό να ληφθεί, οπότε το HolyArrs εμφανίζεται στα αγγλικά. Θα ξαναδοκιμάσει αυτόματα.",
 	"accounts.language.retry": "Δοκιμάστε ξανά",
 	"accounts.language.dismiss": "Κλείσιμο"

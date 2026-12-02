@@ -449,6 +449,8 @@
 	"discover.titlePage.askFor": "Zatraži {name}",
 	"discover.titlePage.requestedCaption": "Zatraženo",
 	"discover.titlePage.requestToo": "Zatraži i ti",
+	"discover.titlePage.allowAgain": "Ponovno dopusti",
+	"discover.titlePage.allowAgainLabel": "Ponovno dopusti {name}",
 	"discover.titlePage.request": "Zatraži",
 	"discover.titlePage.askedFor4k": "Zatražen je {name} u 4K",
 	"discover.titlePage.askFor4k": "Zatraži {name} u 4K",

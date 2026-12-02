@@ -257,10 +257,12 @@ func (h *TitleHandlers) lookupTitles(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var ms []metadata.Movie
-	low := strings.ToLower(term)
-	byID := strings.HasPrefix(low, "tmdb:") || strings.HasPrefix(low, "imdb:")
-	if byID {
-		m, err := h.Metadata.Movie(r.Context(), low[:5]+strings.TrimSpace(term[5:]))
+	kind, id, byID := mediafiles.IDTerm(term)
+	switch {
+	case byID && kind != "tmdb" && kind != "imdb":
+		// A tvdb or tvmaze id names a show: no movie has it (as Radarr).
+	case byID:
+		m, err := h.Metadata.Movie(r.Context(), kind+":"+id)
 		if err != nil && !errors.Is(err, metadata.ErrNotFound) {
 			h.Fail(w, err)
 			return
@@ -268,7 +270,7 @@ func (h *TitleHandlers) lookupTitles(w http.ResponseWriter, r *http.Request) {
 		if err == nil {
 			ms = []metadata.Movie{m}
 		}
-	} else {
+	default:
 		year, _ := strconv.Atoi(r.URL.Query().Get("year"))
 		var err error
 		if ms, err = h.Metadata.Search(r.Context(), term, year); err != nil {

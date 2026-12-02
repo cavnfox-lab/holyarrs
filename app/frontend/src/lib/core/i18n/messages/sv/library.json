@@ -488,5 +488,13 @@
 	"library.byHand.modeLabel": "Hur filer kommer in i Biblioteket",
 	"library.byHand.modeCopy": "Kopiera eller länka",
 	"library.byHand.modeMove": "Flytta",
-	"library.byHand.wherePlacedMove": "Importen lägger varje fil i titelns mapp i Biblioteket, eller direkt i biblioteksmappen när den mappen har filmer som lösa filer. Originalfilen tas bort när filen i Biblioteket är kontrollerad. Välj Kopiera eller länka medan en torrent fortfarande seedar den."
+	"library.byHand.wherePlacedMove": "Importen lägger varje fil i titelns mapp i Biblioteket, eller direkt i biblioteksmappen när den mappen har filmer som lösa filer. Originalfilen tas bort när filen i Biblioteket är kontrollerad. Välj Kopiera eller länka medan en torrent fortfarande seedar den.",
+	"library.deleted.deleteNow": "Radera nu",
+	"library.deleted.deleteAskOne": "Radera den här filen permanent?",
+	"library.deleted.deleteAskMany": "Radera {n} filer permanent?",
+	"library.deleted.deleteAskBody": "Filerna försvinner från disken nu. Det går inte att ångra.",
+	"library.deleted.deleteYes": "Radera permanent",
+	"library.deleted.deletedOne": "1 fil raderad",
+	"library.deleted.deletedMany": "{n} filer raderade",
+	"library.deleted.deleteFailed": "Det gick inte att radera filerna"
 }

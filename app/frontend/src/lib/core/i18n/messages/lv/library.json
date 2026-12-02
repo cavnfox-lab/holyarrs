@@ -488,5 +488,13 @@
 	"library.byHand.modeLabel": "Kā faili nonāk Bibliotēkā",
 	"library.byHand.modeCopy": "Kopēt vai saistīt",
 	"library.byHand.modeMove": "Pārvietot",
-	"library.byHand.wherePlacedMove": "Imports ieliek katru failu tā nosaukuma mapē Bibliotēkā vai tieši Bibliotēkas mapē, ja tā glabā filmas kā atsevišķus failus. Sākotnējais fails tiek noņemts, kad Bibliotēkas fails ir pārbaudīts. Izvēlieties Kopēt vai saistīt, kamēr torrents to vēl koplieto."
+	"library.byHand.wherePlacedMove": "Imports ieliek katru failu tā nosaukuma mapē Bibliotēkā vai tieši Bibliotēkas mapē, ja tā glabā filmas kā atsevišķus failus. Sākotnējais fails tiek noņemts, kad Bibliotēkas fails ir pārbaudīts. Izvēlieties Kopēt vai saistīt, kamēr torrents to vēl koplieto.",
+	"library.deleted.deleteNow": "Dzēst tūlīt",
+	"library.deleted.deleteAskOne": "Neatgriezeniski dzēst šo failu?",
+	"library.deleted.deleteAskMany": "Neatgriezeniski dzēst {n} failus?",
+	"library.deleted.deleteAskBody": "Faili tūlīt pazudīs no diska. To nevar atcelt.",
+	"library.deleted.deleteYes": "Dzēst neatgriezeniski",
+	"library.deleted.deletedOne": "Izdzēsts 1 fails",
+	"library.deleted.deletedMany": "Izdzēsti faili: {n}",
+	"library.deleted.deleteFailed": "Failus neizdevās izdzēst"
 }

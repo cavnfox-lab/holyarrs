@@ -428,6 +428,7 @@
 	"accounts.language.offer": "HolyArrs {language} dilinde kullanılsın mı?",
 	"accounts.language.offerInstall": "Yükle",
 	"accounts.language.offerKeep": "İngilizce kalsın",
+	"accounts.language.stale": "{language} paketi HolyArrs'ın daha eski bir sürümü için, bu yüzden HolyArrs İngilizce gösteriliyor. Yenisi henüz çıkmadı.",
 	"accounts.language.failed": "Diliniz indirilemedi, bu yüzden HolyArrs İngilizce gösteriliyor. Otomatik olarak yeniden denenecek.",
 	"accounts.language.retry": "Yeniden dene",
 	"accounts.language.dismiss": "Kapat"

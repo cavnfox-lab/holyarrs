@@ -61,7 +61,8 @@ func nameSearches(ti mediafiles.Title, hand bool) int {
 // older movie app does.
 type nameAsk struct {
 	n      int
-	wanted int // how many of the asked names are in the Version's wanted languages
+	script map[string]bool // lower-cased wanted-language names kept in their own script
+	wanted int             // how many of the asked names are in the Version's wanted languages
 	shared func(ctx context.Context, name string) (shared, sameYear bool)
 }
 
@@ -120,6 +121,12 @@ func withWanted(q *Query, wanted []string) {
 	}
 	q.Aliases = append(append([]string{}, wanted...), q.Aliases...)
 	q.other.wanted = min(len(wanted), maxNameSearches)
+	// A wanted-language name is searched in its own script: the sites of
+	// that language release the title under it.
+	q.other.script = map[string]bool{}
+	for _, n := range wanted {
+		q.other.script[strings.ToLower(n)] = true
+	}
 	q.other.n = max(q.other.n, q.other.wanted)
 }
 
@@ -296,14 +303,14 @@ func searchOtherNames(ctx context.Context, c *Client, q Query, items []Item, max
 		for _, n := range q.Aliases {
 			shared, sameYear := q.other.shared(ctx, n)
 			if shared && !sameYear {
-				other[plainName(n)] = true
+				other[searchName(n, q.other.script)] = true
 			}
 			if !sameYear {
 				names = append(names, n)
 			}
 		}
 	}
-	for _, text := range otherNameTexts(q.Title, names, max) {
+	for _, text := range otherNameTextsScript(q.Title, names, max, q.other.script) {
 		if ctx.Err() != nil || !c.hasRoom() {
 			break
 		}
@@ -350,11 +357,18 @@ func (c *Client) hasRoom() bool {
 // leaving out a name that holds all the words of the title or of another name
 // (a word search for the longer one only finds less), up to max.
 func otherNameTexts(title string, aliases []string, max int) []string {
+	return otherNameTextsScript(title, aliases, max, nil)
+}
+
+// otherNameTextsScript is otherNameTexts where the names in script (lower
+// case) keep their own letters in any script instead of being left out.
+func otherNameTextsScript(title string, aliases []string, max int, script map[string]bool) []string {
 	own := strings.Fields(plainName(title))
 	var names []string
 	seen := map[string]bool{}
 	for _, a := range aliases {
-		if t := plainName(a); len(strings.ReplaceAll(t, " ", "")) >= minNameLetters && !seen[t] {
+		t := searchName(a, script)
+		if len(strings.ReplaceAll(t, " ", "")) >= minNameLetters && !seen[t] {
 			seen[t] = true
 			names = append(names, t)
 		}
@@ -405,18 +419,31 @@ func holdsAll(words, want []string) bool {
 // ("L'Auberge", "d'Amélie").
 var letterApostrophe = regexp.MustCompile("(^|[^\\pL\\pN])(\\pL)['’‘`]")
 
+// searchName is plainName, except that a name in script (lower case), a
+// name in a wanted language, keeps letters of its own script: the sites of
+// that language release the title under it, as written.
+func searchName(name string, script map[string]bool) string {
+	if script[strings.ToLower(name)] {
+		return wordName(name, true)
+	}
+	return plainName(name)
+}
+
 // plainName is a name as a word search sends it: lower case, accents and
 // marks gone, a one-letter word before an apostrophe kept apart, and empty
 // when it holds a letter outside plain Latin, which most sites cannot search,
 // or is too long to be a name.
-func plainName(name string) string {
+func plainName(name string) string { return wordName(name, false) }
+
+// wordName is plainName; anyScript keeps letters outside plain Latin.
+func wordName(name string, anyScript bool) string {
 	name = letterApostrophe.ReplaceAllString(name, "$1$2 ")
 	clean := releasename.CleanName(strings.NewReplacer("'", "", "’", "", "‘", "", "`", "", "´", "", "＇", "").Replace(name))
 	if len(clean) > maxNameLen {
 		return ""
 	}
 	for _, r := range clean {
-		if r > unicode.MaxASCII {
+		if !anyScript && r > unicode.MaxASCII {
 			return ""
 		}
 	}

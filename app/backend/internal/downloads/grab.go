@@ -457,6 +457,7 @@ func (m *Manager) Grab(ctx context.Context, slotID, releaseID int64, by domain.A
 		return dl.ID, nil // The caller that committed it owns its notifications.
 	}
 	m.event(ctx, dl, "download_sent", fmt.Sprintf("Sent %s to %s", rel.Name, d.Name))
+	m.pushSeedGoal(ctx, d, *dl)
 	for _, id := range moved {
 		m.publish("slot", map[string]any{"id": id, "state": mediafiles.SlotDownloading})
 	}

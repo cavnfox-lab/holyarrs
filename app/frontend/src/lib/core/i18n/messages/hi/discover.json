@@ -449,6 +449,8 @@
 	"discover.titlePage.askFor": "{name} रिक्वेस्ट करें",
 	"discover.titlePage.requestedCaption": "रिक्वेस्ट किया",
 	"discover.titlePage.requestToo": "आप भी रिक्वेस्ट करें",
+	"discover.titlePage.allowAgain": "फिर से अनुमति दें",
+	"discover.titlePage.allowAgainLabel": "{name} को फिर से अनुमति दें",
 	"discover.titlePage.request": "रिक्वेस्ट",
 	"discover.titlePage.askedFor4k": "{name} को 4K में रिक्वेस्ट किया",
 	"discover.titlePage.askFor4k": "{name} को 4K में रिक्वेस्ट करें",

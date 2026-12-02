@@ -60,7 +60,8 @@ func Parse(names []string) (set Set, ok bool) {
 // overrides pin single routes whose path alone says the wrong thing.
 var overrides = map[string]Group{
 	"GET /api/v1/auth/me":                          See,
-	"POST /api/v1/explore/counts":                  See, // a read sent as POST
+	"GET /api/v1/release-files/{id}":               Control, // reads the .torrent from the Source, like a pick
+	"POST /api/v1/explore/counts":                  See,     // a read sent as POST
 	"POST /api/v1/explore/strip/counts":            See,
 	"POST /api/v1/live/interest":                   See,
 	"POST /api/v1/messages/read":                   See,

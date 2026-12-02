@@ -146,6 +146,8 @@
 	"settings.downloaders.crawlHint": "任一項為 0 都會關閉速度過慢檢查。",
 	"settings.downloaders.categoryAfterImport": "匯入後的分類",
 	"settings.downloaders.categoryAfterImportHint": "種子匯入後，HolyArrs 會把它移到這個分類。留空則保留在主分類中。",
+	"settings.downloaders.categoryAfterReplace": "被取代種子的分類",
+	"settings.downloaders.categoryAfterReplaceHint": "升級取代檔案後，HolyArrs 會把舊種子移到此分類。季包要等所有集數都被取代後才會移動。",
 	"settings.downloaders.afterImportOff": "Leave categories unchanged",
 	"settings.downloaders.afterImportSingle": "Single category",
 	"settings.downloaders.afterImportType": "Separate categories by type",

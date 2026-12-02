@@ -37,6 +37,7 @@ func (h *OrganiseHandlers) Routes(m *http.ServeMux) {
 	m.HandleFunc("POST /api/v1/titles/{id}/rename", h.renameTitle)
 	m.HandleFunc("GET /api/v1/rename", h.previewRename)
 	m.HandleFunc("POST /api/v1/rename", h.renameAll)
+	m.HandleFunc("POST /api/v1/rename/preview", h.previewChosenRename)
 	m.HandleFunc("GET /api/v1/jobs/{id}", h.getJob)
 	m.HandleFunc("GET /api/v1/settings/naming", h.getNaming)
 	m.HandleFunc("PUT /api/v1/settings/naming", h.putNaming)
@@ -54,6 +55,8 @@ func (h *OrganiseHandlers) Routes(m *http.ServeMux) {
 	m.HandleFunc("POST /api/v1/titles/{id}/leftovers/unmatch", h.unmatchLeftovers)
 	m.HandleFunc("PUT /api/v1/titles/{id}/leftovers/{fid}", h.dismissLeftover)
 	m.HandleFunc("POST /api/v1/titles/{id}/rescan", h.rescanTitle)
+	m.HandleFunc("POST /api/v1/titles/{id}/versions/{vid}/relink", h.relinkFolder)
+	m.HandleFunc("GET /api/v1/titles/{id}/versions/{vid}/relink", h.relinkCandidates)
 }
 
 // scanFolder queues the dry-run scan of a Library folder; GET
@@ -218,6 +221,29 @@ func (h *OrganiseHandlers) previewRename(w http.ResponseWriter, r *http.Request)
 	webserver.WriteJSON(w, http.StatusOK, map[string]any{"steps": steps, "plan_hash": hash})
 }
 
+// previewChosenRename is the preview for some Titles. The ids go in the body, so a
+// large selection never hits a proxy's URL limit. Its plan_hash fits a POST /rename
+// with the same title_ids.
+func (h *OrganiseHandlers) previewChosenRename(w http.ResponseWriter, r *http.Request) {
+	var body struct {
+		TitleIDs []int64 `json:"title_ids"`
+	}
+	const want = `send {"title_ids": [<id>, ...]}`
+	if !webserver.Decode(w, r, &body, want) {
+		return
+	}
+	if len(body.TitleIDs) == 0 {
+		webserver.Fail(w, http.StatusBadRequest, want)
+		return
+	}
+	steps, hash, err := PlanRenameHashed(r.Context(), h.Store.Read(), body.TitleIDs)
+	if err != nil {
+		webserver.Internal(w, "api", err)
+		return
+	}
+	webserver.WriteJSON(w, http.StatusOK, map[string]any{"steps": steps, "plan_hash": hash})
+}
+
 func (h *OrganiseHandlers) renameAll(w http.ResponseWriter, r *http.Request) {
 	var body struct {
 		TitleIDs []int64 `json:"title_ids"`
@@ -290,7 +316,8 @@ func musicExamples(ns mediafiles.NamingSettings) map[string]string {
 // episodeExamples names sample episodes by the show patterns: one episode,
 // a multi-episode file, a daily show and an anime running number.
 func episodeExamples(ns mediafiles.NamingSettings) map[string]string {
-	show := mediafiles.NameFacts{Title: "Copper Valley", Year: 2025, TMDB: "1518204", TVDB: "445566", Step: "1080p_web", Group: "HOLYARRS", Audio: "EAC3", Channels: "5.1", VideoCodec: "h264", Ext: ".mkv"}
+	show := mediafiles.NameFacts{Title: "Copper Valley", Year: 2025, TMDB: "1518204", TVDB: "445566", Step: "1080p_web", Group: "HOLYARRS", Audio: "EAC3", Channels: "5.1", VideoCodec: "h264", Ext: ".mkv",
+		Torrent: "Copper.Valley.S01.MULTi.1080p.WEB.EAC3.5.1.h264-HOLYARRS"}
 	folder := mediafiles.ShowFolderIn(ns, show)
 	return map[string]string{
 		"show_folder": folder,
@@ -323,7 +350,11 @@ func (h *OrganiseHandlers) namingExample(w http.ResponseWriter, r *http.Request)
 	if !webserver.Decode(w, r, &ns, `send {"file_pattern","folder_pattern","colon","illegal"}`) {
 		return
 	}
-	if err := ns.Validate(); err != nil {
+	err = ns.Validate()
+	if err == nil {
+		err = ns.CheckMovieFolder()
+	}
+	if err != nil {
 		webserver.Fail(w, http.StatusBadRequest, err.Error())
 		return
 	}
@@ -339,6 +370,10 @@ func (h *OrganiseHandlers) putNaming(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if !webserver.Decode(w, r, &ns, `send {"file_pattern","folder_pattern","colon","illegal","rename_on_import"}`) {
+		return
+	}
+	if err := ns.CheckMovieFolder(); err != nil {
+		webserver.Fail(w, http.StatusBadRequest, err.Error())
 		return
 	}
 	if err := mediafiles.PutNamingSettings(r.Context(), h.Store, ns, webserver.ActorOr(r, database.Actor{Kind: "user", ID: 1})); err != nil {

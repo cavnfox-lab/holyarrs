@@ -488,5 +488,13 @@
 	"library.byHand.modeLabel": "Hvordan filer kommer inn i Biblioteket",
 	"library.byHand.modeCopy": "Kopier eller lenk",
 	"library.byHand.modeMove": "Flytt",
-	"library.byHand.wherePlacedMove": "Importen legger hver fil i tittelens mappe i Biblioteket, eller rett i biblioteksmappen når den mappen har filmer som løse filer. Originalfilen fjernes når filen i Biblioteket er sjekket. Velg Kopier eller lenk mens en torrent fortsatt seeder den."
+	"library.byHand.wherePlacedMove": "Importen legger hver fil i tittelens mappe i Biblioteket, eller rett i biblioteksmappen når den mappen har filmer som løse filer. Originalfilen fjernes når filen i Biblioteket er sjekket. Velg Kopier eller lenk mens en torrent fortsatt seeder den.",
+	"library.deleted.deleteNow": "Slett nå",
+	"library.deleted.deleteAskOne": "Slette denne filen for godt?",
+	"library.deleted.deleteAskMany": "Slette {n} filer for godt?",
+	"library.deleted.deleteAskBody": "Filene forlater disken din nå. Dette kan ikke angres.",
+	"library.deleted.deleteYes": "Slett for godt",
+	"library.deleted.deletedOne": "1 fil slettet",
+	"library.deleted.deletedMany": "{n} filer slettet",
+	"library.deleted.deleteFailed": "Kunne ikke slette filene"
 }

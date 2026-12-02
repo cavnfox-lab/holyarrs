@@ -307,6 +307,7 @@
 	"plugins.needScope": "Ný heimild: {scope}",
 	"plugins.needResources": "Meira minni, örgjörvar, ferli eða opnar skrár en venjulega",
 	"plugins.resourcesAsked": "Biður um {memory} MiB minni, {cpus} örgjörva, {processes} ferli og {files} opnar skrár",
+	"plugins.noCaps": "Þessi mörk gilda ekki: kerfið leyfir HolyArrs ekki að setja þau, svo viðbótin getur notað meira.",
 	"plugins.limitsTitle": "Mörk fyrir þessa viðbót",
 	"plugins.limitMemory": "Minni (MiB)",
 	"plugins.limitCpus": "Örgjörvar",

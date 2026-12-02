@@ -488,5 +488,13 @@
 	"library.byHand.modeLabel": "ফাইল কীভাবে লাইব্রেরিতে যায়",
 	"library.byHand.modeCopy": "কপি বা লিংক",
 	"library.byHand.modeMove": "সরান",
-	"library.byHand.wherePlacedMove": "ইমপোর্ট প্রতিটি ফাইল লাইব্রেরিতে তার টাইটেলের ফোল্ডারে রাখে, বা সেই ফোল্ডার সিনেমা আলাদা ফাইল হিসেবে রাখলে সরাসরি লাইব্রেরি ফোল্ডারে। লাইব্রেরির ফাইল যাচাইয়ের পরে আসল ফাইল মুছে যায়। কোনো টরেন্ট এখনও সিড করলে কপি বা লিংক বাছুন।"
+	"library.byHand.wherePlacedMove": "ইমপোর্ট প্রতিটি ফাইল লাইব্রেরিতে তার টাইটেলের ফোল্ডারে রাখে, বা সেই ফোল্ডার সিনেমা আলাদা ফাইল হিসেবে রাখলে সরাসরি লাইব্রেরি ফোল্ডারে। লাইব্রেরির ফাইল যাচাইয়ের পরে আসল ফাইল মুছে যায়। কোনো টরেন্ট এখনও সিড করলে কপি বা লিংক বাছুন।",
+	"library.deleted.deleteNow": "এখনই মুছুন",
+	"library.deleted.deleteAskOne": "এই ফাইলটি চিরতরে মুছবেন?",
+	"library.deleted.deleteAskMany": "{n}টি ফাইল চিরতরে মুছবেন?",
+	"library.deleted.deleteAskBody": "ফাইলগুলো এখনই আপনার ডিস্ক থেকে চলে যাবে। এটি ফেরানো যাবে না।",
+	"library.deleted.deleteYes": "চিরতরে মুছুন",
+	"library.deleted.deletedOne": "১টি ফাইল মোছা হয়েছে",
+	"library.deleted.deletedMany": "{n}টি ফাইল মোছা হয়েছে",
+	"library.deleted.deleteFailed": "ফাইলগুলো মোছা যায়নি"
 }

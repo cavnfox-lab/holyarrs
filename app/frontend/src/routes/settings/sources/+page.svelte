@@ -21,6 +21,7 @@
 	import { healthTone, healthWord, pausedUntil, SourceCheck, emptyForm, formBody, formFrom, ms, uses, builtInSites, pickSite, sendToChoices, type SourceForm } from '#lib/sources/index.ts';
 	import type { SourceHealth, SourceView } from '#lib/sources/index.ts';
 	import { onMount } from 'svelte';
+	import { live } from '#lib/core/live.svelte.ts';
 	import { to } from '#lib/core/paths.ts';
 	import { api } from '#lib/core/api.ts';
 	import { recheckSettingsStatus } from '#lib/alerts/index.ts';
@@ -64,6 +65,11 @@
 	onMount(() => {
 		load();
 		loadDownloaders();
+		// A Source that pauses or answers again updates its row without a reload.
+		return live.on('source', (d) => {
+			const v = d as { id?: number; health?: SourceHealth };
+			if (v?.id && v.health) sources = sources.map((x) => (x.id === v.id ? { ...x, health: v.health! } : x));
+		});
 	});
 
 	function startAdd() {
@@ -306,6 +312,23 @@
 					</Field>
 				</div>
 			</details>
+			{#if form.protocol === 'torrent' || form.format === 'site'}
+				<details class="more" open={!!(form.seed_ratio || form.seed_hours || form.pack_hours)} data-testid="so-seed-goal">
+					<summary>{t('settings.sources.seedGoal')}</summary>
+					<p class="hint">{t('settings.sources.seedGoalHint')}</p>
+					<div class="two">
+						<Field id="so-seed-ratio" label={t('settings.sources.seedRatio')}>
+							<input id="so-seed-ratio" class="input" type="number" min="0" max="1000" step="0.1" bind:value={form.seed_ratio} data-testid="so-seed-ratio" />
+						</Field>
+						<Field id="so-seed-hours" label={t('settings.sources.seedHours')}>
+							<input id="so-seed-hours" class="input" type="number" min="0" max="8760" step="0.5" bind:value={form.seed_hours} data-testid="so-seed-hours" />
+						</Field>
+						<Field id="so-pack-hours" label={t('settings.sources.packHours')}>
+							<input id="so-pack-hours" class="input" type="number" min="0" max="8760" step="0.5" bind:value={form.pack_hours} data-testid="so-pack-hours" />
+						</Field>
+					</div>
+				</details>
+			{/if}
 			<details class="more" open={!!form.proxy}>
 				<summary>{t('settings.sources.proxy')}</summary>
 				<Field id="so-proxy" label={t('settings.sources.proxyAddress')}>

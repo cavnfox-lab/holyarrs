@@ -272,7 +272,7 @@ func (im *Importer) ScanByHand(ctx context.Context, root string) (ByHandScan, er
 		// is listed as that file (a streaming drive's download folder holds
 		// only links into its mount); any other link is left out.
 		linked, isLink := LinkedFile(p)
-		if d.IsDir() || d.Type()&fs.ModeSymlink != 0 && !isLink {
+		if d.IsDir() || IsAppleDouble(d.Name()) || d.Type()&fs.ModeSymlink != 0 && !isLink {
 			return nil
 		}
 		ext := strings.ToLower(filepath.Ext(p))
@@ -778,6 +778,9 @@ func (im *Importer) recordByHand(ctx context.Context, r *ByHandResult, src, targ
 			GroupKey: "slot:" + strconv.FormatInt(slotID, 10)}
 		if im.Store.AddEvent(ctx, replaced) == nil {
 			im.publish("event", replaced)
+		}
+		if im.OnReplaced != nil {
+			im.OnReplaced(ctx, lf.Path, rec.old.RelativePath)
 		}
 		if rec.held != "" {
 			held := &domain.Event{Actor: by, Kind: domain.EventFileHeld, TitleID: &titleID, Summary: "Moved " + path + " to the holding folder",

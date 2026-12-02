@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/logs"
 )
 
 // claimPage is how many queued Jobs a gated claim reads at a time; it
@@ -597,6 +598,7 @@ func (q *Queue) run(ctx context.Context, j Job) {
 	}()
 
 	r := &Run{Job: j, q: q, prepared: prepared, app: ctx, ctx: runCtx}
+	logs.Verbosef("job %s #%d: started (try %d)", j.Kind, j.ID, j.Attempt)
 	var err error
 	code := "failed"
 	if h == nil {
@@ -612,6 +614,7 @@ func (q *Queue) run(ctx context.Context, j Job) {
 		return // stopping: leave it running, Start recovers it
 	}
 	cancelled := runCtx.Err() != nil && err != nil
+	logs.Verbosef("job %s #%d: finished (ok %t, cancelled %t)", j.Kind, j.ID, err == nil, cancelled)
 	q.finish(j, r.result, err, code, cancelled)
 }
 

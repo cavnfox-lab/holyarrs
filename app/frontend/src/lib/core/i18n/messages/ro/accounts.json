@@ -428,6 +428,7 @@
 	"accounts.language.offer": "Folosești HolyArrs în {language}?",
 	"accounts.language.offerInstall": "Instalează",
 	"accounts.language.offerKeep": "Păstrează engleza",
+	"accounts.language.stale": "Pachetul {language} este pentru o versiune mai veche de HolyArrs, așa că HolyArrs apare în engleză. Cel nou nu a apărut încă.",
 	"accounts.language.failed": "Limba ta nu a putut fi descărcată, așa că HolyArrs apare în engleză. Va încerca din nou automat.",
 	"accounts.language.retry": "Încearcă din nou",
 	"accounts.language.dismiss": "Închide"

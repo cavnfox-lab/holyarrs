@@ -17,6 +17,7 @@ import (
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/logs"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 )
 
@@ -193,6 +194,7 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 		}
 	}
 	for _, st := range plan {
+		logs.Verbosef("import: placing %s as %s (%s)", st.SourceFile, st.TargetPath, st.Method)
 		r := mediafiles.PlaceResult{SourceFile: st.SourceFile, Outcome: "pending", PlacedBy: "none"}
 		if st.Method == "hardlink" {
 			r.Outcome = "placing"
@@ -416,7 +418,7 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 			newName = name
 			f := &mediafiles.File{SlotIDs: step.TargetSlotIDs, VersionID: ver.ID, RelativePath: filepath.ToSlash(rel), Size: size, AddedAt: now,
 				Quality:   mediafiles.Quality{Resolution: p.Resolution.Value, Source: p.Source.Value, Codec: p.Codec.Value, HDR: p.HDR.Value},
-				Languages: InspectedLanguages(up.facts[step.SourceFile]), MediaInfo: map[string]any{"step": mediafiles.StepFor(p)}, ReleaseName: &name, Origin: "imported", PlacedBy: r.PlacedBy,
+				Languages: InspectedLanguages(up.facts[step.SourceFile]), MediaInfo: map[string]any{"step": mediafiles.StepFor(p), "torrent_name": t.ReleaseName}, ReleaseName: &name, Origin: "imported", PlacedBy: r.PlacedBy,
 				FellBack: r.FellBack, Role: "main", State: "present"}
 			if f.Languages == nil {
 				f.Languages = []string{}
@@ -498,6 +500,9 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 		im.upgradeFacts(ctx, e.Data, up.old.ID, fileID)
 		if im.Store.AddEvent(ctx, e) == nil {
 			im.publish("event", e)
+		}
+		if !dryRun && im.OnReplaced != nil {
+			im.OnReplaced(ctx, lf.Path, oldRel)
 		}
 	}
 	im.publish("import", imp)

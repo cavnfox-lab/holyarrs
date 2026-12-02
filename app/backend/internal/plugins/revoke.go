@@ -3,6 +3,7 @@ package plugins
 import (
 	"log"
 	"strings"
+	"sync"
 )
 
 // stopProc ends id's process and its API token at the same moment, so a
@@ -18,6 +19,29 @@ func (e *Engine) stopProc(id string) error {
 		return nil
 	}
 	return p.Stop()
+}
+
+// StopAll ends every running plugin (app shutdown).
+func (e *Engine) StopAll() {
+	if e.init() != nil {
+		return
+	}
+	e.mu.Lock()
+	ids := make([]string, 0, len(e.procs))
+	for id := range e.procs {
+		ids = append(ids, id)
+	}
+	e.mu.Unlock()
+	// In parallel, so each plugin's stop grace time doesn't add up.
+	var wg sync.WaitGroup
+	for _, id := range ids {
+		wg.Add(1)
+		go func(id string) {
+			defer wg.Done()
+			_ = e.stopProc(id)
+		}(id)
+	}
+	wg.Wait()
 }
 
 // revoke ends the token of id's last start, if any.

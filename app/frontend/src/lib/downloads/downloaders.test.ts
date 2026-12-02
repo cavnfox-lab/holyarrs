@@ -333,6 +333,13 @@ describe('category after import and own items only', () => {
 		expect(formBody({ ...emptyForm('sabnzbd'), own_only: true })).not.toHaveProperty('own_only');
 		expect(emptyForm()).toMatchObject({ category_after_import: '', own_only: false });
 	});
+
+	it('sends the category for replaced torrents for qBittorrent only, whatever the after-import choice', () => {
+		const q = { ...emptyForm('qbittorrent'), category_after_replace: ' holyarrs-old ' };
+		expect(formBody(q)).toMatchObject({ category_after_replace: 'holyarrs-old', category_after_import: '' });
+		expect(formBody({ ...emptyForm('transmission'), category_after_replace: 'x' })).not.toHaveProperty('category_after_replace');
+		expect(emptyForm().category_after_replace).toBe('');
+	});
 });
 
 describe('same path pair', () => {

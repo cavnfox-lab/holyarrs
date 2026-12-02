@@ -428,6 +428,7 @@
 	"accounts.language.offer": "Használod a HolyArrst ezen a nyelven: {language}?",
 	"accounts.language.offerInstall": "Telepítés",
 	"accounts.language.offerKeep": "Maradjon angol",
+	"accounts.language.stale": "A(z) {language} csomag a HolyArrs egy régebbi verziójához készült, ezért a HolyArrs angolul jelenik meg. Az újat még nem adták ki.",
 	"accounts.language.failed": "A nyelvedet nem sikerült letölteni, ezért a HolyArrs angolul jelenik meg. Automatikusan újra megpróbálja.",
 	"accounts.language.retry": "Újra",
 	"accounts.language.dismiss": "Bezárás"

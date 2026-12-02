@@ -125,6 +125,7 @@ func EpisodeFile(s NamingSettings, f EpisodeFacts) string {
 	vals["air_date"] = airDate(f.AirDate, s.AirDateStyle)
 	vals["absolute"] = absoluteCode(f.Absolute, s.AbsoluteDigits)
 	vals[keyEpisodes], vals[keyAbsolute] = numbers(f.Episodes), numbers(f.Absolute)
+	vals["release_torrent"] = packEpisode(vals["release_torrent"], f.Season, episodeCode(f.Season, f.Episodes, s.MultiEpisodeStyle))
 	pat = oldEpisodeCode(pat)
 	ext := strings.ToLower(f.Ext)
 	name := capName(renderVals(s, pat, vals), MaxComponent-len(ext))

@@ -428,6 +428,7 @@
 	"accounts.language.offer": "Käytetäänkö HolyArrsia kielellä {language}?",
 	"accounts.language.offerInstall": "Asenna",
 	"accounts.language.offerKeep": "Pidä englanti",
+	"accounts.language.stale": "Kielipaketti {language} on HolyArrsin vanhemmalle versiolle, joten HolyArrs näkyy englanniksi. Uutta ei ole vielä julkaistu.",
 	"accounts.language.failed": "Kieltäsi ei voitu ladata, joten HolyArrs näkyy englanniksi. Se yrittää uudelleen automaattisesti.",
 	"accounts.language.retry": "Yritä uudelleen",
 	"accounts.language.dismiss": "Sulje"

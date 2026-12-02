@@ -48,6 +48,7 @@
   "CategoryAfterImportMovies": "",
   "CategoryAfterImportShows": "",
   "CategoryAfterImportMusic": "",
+  "CategoryAfterReplace": "",
   "OwnOnly": false,
   "CategoriesImported": null
 }

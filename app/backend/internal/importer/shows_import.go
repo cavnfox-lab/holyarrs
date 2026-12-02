@@ -14,6 +14,7 @@ import (
 	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/logs"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
@@ -353,6 +354,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 		}
 	}
 	for _, st := range plan {
+		logs.Verbosef("import: placing %s as %s (%s)", st.SourceFile, st.TargetPath, st.Method)
 		r := mediafiles.PlaceResult{SourceFile: st.SourceFile, Outcome: "pending", PlacedBy: "none"}
 		if st.Method == "hardlink" {
 			r.Outcome = "placing"
@@ -613,7 +615,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 			}
 			f := &mediafiles.File{SlotIDs: step.TargetSlotIDs, VersionID: ver.ID, RelativePath: filepath.ToSlash(rel), Size: size, AddedAt: now,
 				Quality:   mediafiles.Quality{Resolution: p.Resolution.Value, Source: p.Source.Value, Codec: p.Codec.Value, HDR: p.HDR.Value},
-				Languages: p.Languages, MediaInfo: map[string]any{"step": mediafiles.StepFor(p)}, ReleaseName: &name, Origin: "imported", PlacedBy: r.PlacedBy,
+				Languages: p.Languages, MediaInfo: map[string]any{"step": mediafiles.StepFor(p), "torrent_name": t.ReleaseName}, ReleaseName: &name, Origin: "imported", PlacedBy: r.PlacedBy,
 				FellBack: r.FellBack, Role: "main", State: "present"}
 			for k, value := range inspected[step.SourceFile] {
 				f.MediaInfo[k] = value
@@ -740,21 +742,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 	}
 	titleID, dlID := ti.ID, d.ID
 	group := "download:" + strconv.FormatInt(d.ID, 10)
-	for _, id := range d.SlotIDs {
-		ss := slots[id]
-		if ss.live && ss.to != "" {
-			im.publish("slot", map[string]any{"id": id, "state": ss.to, "reason": ss.reason})
-		}
-		if ss.outcome == "lied" || ss.outcome == "missing" {
-			slotID := id
-			e := &domain.Event{Actor: by, Kind: "import_rejected", TitleID: &titleID, SlotID: &slotID, DownloadID: &dlID,
-				Summary: "Import rejected for " + refLabel(ss.it) + ": " + ss.reason,
-				Data:    map[string]any{"import_id": imp.ID, "release_id": d.ReleaseID, "reason": ss.reason}, GroupKey: "slot:" + strconv.FormatInt(id, 10)}
-			if im.Store.AddEvent(ctx, e) == nil {
-				im.publish("event", e)
-			}
-		}
-	}
+	im.publishSlotOutcomes(ctx, d, slots, imp.ID, titleID, by)
 	summary, placedIDs := showImportSummary(imp.State, placed, unpackWhy, d.SlotIDs, slots)
 	e := &domain.Event{Actor: by, Kind: "import_" + imp.State, TitleID: &titleID, SlotID: &firstSlot, DownloadID: &dlID, Summary: summary,
 		Data: map[string]any{"import_id": imp.ID, "result": imp.Result, "from": imp.FromPath, "paths": planPaths(imp.Plan), "slot_ids": d.SlotIDs,
@@ -778,6 +766,9 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 		if im.Store.AddEvent(ctx, e) == nil {
 			im.publish("event", e)
 		}
+		if !dryRun && im.OnReplaced != nil {
+			im.OnReplaced(ctx, lf.Path, oldRels[oldID])
+		}
 	}
 	im.publish("import", imp)
 	if len(waiting) > 0 {
@@ -787,6 +778,13 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 	}
 	if imp.State == "done" && !dryRun && im.OnImported != nil {
 		im.OnImported(ctx, d.ID)
+	}
+	// Nothing of the download was placed and every slot refused it: it may
+	// leave its Downloader (a placed file or a pack still arriving keeps it).
+	// Only a refusal on quality counts: an episode the download did not seem
+	// to hold may be there under an odd name, for an import by hand.
+	if imp.State == "rejected" && !dryRun && len(waiting) == 0 && !anyMissing(d.SlotIDs, slots) && im.OnDownloadRejected != nil {
+		im.OnDownloadRejected(ctx, d.ID)
 	}
 	if im.OnRejected != nil {
 		for _, id := range lookAgain {

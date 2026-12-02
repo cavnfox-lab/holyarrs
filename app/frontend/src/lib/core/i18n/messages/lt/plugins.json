@@ -307,6 +307,7 @@
 	"plugins.needScope": "Naujas leidimas: {scope}",
 	"plugins.needResources": "Daugiau atminties, CPU, procesų ar atvirų failų nei įprasta",
 	"plugins.resourcesAsked": "Prašo {memory} MiB atminties, {cpus} CPU, {processes} procesų ir {files} atvirų failų",
+	"plugins.noCaps": "Šie apribojimai negalioja: ši sistema neleidžia HolyArrs jų nustatyti, todėl įskiepis gali naudoti daugiau.",
 	"plugins.limitsTitle": "Šio papildinio ribos",
 	"plugins.limitMemory": "Atmintis (MiB)",
 	"plugins.limitCpus": "CPU",

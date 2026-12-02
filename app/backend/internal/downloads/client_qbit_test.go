@@ -125,7 +125,7 @@ func (f *fakeQbit) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		add := map[string]string{"urls": r.PostForm.Get("urls"), "category": r.PostForm.Get("category"), "savepath": r.PostForm.Get("savepath"),
-			"stopped": r.PostForm.Get("stopped"), "paused": r.PostForm.Get("paused")}
+			"stopped": r.PostForm.Get("stopped"), "paused": r.PostForm.Get("paused"), "stopCondition": r.PostForm.Get("stopCondition")}
 		if r.ParseMultipartForm(1<<20) == nil {
 			add["category"], add["savepath"] = r.FormValue("category"), r.FormValue("savepath")
 			add["stopped"], add["paused"] = r.FormValue("stopped"), r.FormValue("paused")

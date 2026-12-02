@@ -488,5 +488,13 @@
 	"library.byHand.modeLabel": "Hvernig skrár fara í Safnið",
 	"library.byHand.modeCopy": "Afrita eða tengja",
 	"library.byHand.modeMove": "Færa",
-	"library.byHand.wherePlacedMove": "Innflutningur setur hverja skrá í möppu titilsins í Safninu, eða beint í safnmöppuna þegar hún geymir kvikmyndir sem lausar skrár. Upprunalega skráin er fjarlægð þegar skráin í Safninu hefur verið athuguð. Veldu Afrita eða tengja meðan torrent deilir henni enn."
+	"library.byHand.wherePlacedMove": "Innflutningur setur hverja skrá í möppu titilsins í Safninu, eða beint í safnmöppuna þegar hún geymir kvikmyndir sem lausar skrár. Upprunalega skráin er fjarlægð þegar skráin í Safninu hefur verið athuguð. Veldu Afrita eða tengja meðan torrent deilir henni enn.",
+	"library.deleted.deleteNow": "Eyða núna",
+	"library.deleted.deleteAskOne": "Eyða þessari skrá fyrir fullt og allt?",
+	"library.deleted.deleteAskMany": "Eyða {n} skrám fyrir fullt og allt?",
+	"library.deleted.deleteAskBody": "Skrárnar hverfa af disknum núna. Ekki er hægt að afturkalla það.",
+	"library.deleted.deleteYes": "Eyða fyrir fullt og allt",
+	"library.deleted.deletedOne": "1 skrá eytt",
+	"library.deleted.deletedMany": "{n} skrám eytt",
+	"library.deleted.deleteFailed": "Ekki tókst að eyða skránum"
 }

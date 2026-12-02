@@ -307,6 +307,7 @@
 	"plugins.needScope": "Nowe uprawnienie: {scope}",
 	"plugins.needResources": "Więcej pamięci, procesorów, procesów lub otwartych plików niż zwykle",
 	"plugins.resourcesAsked": "Prosi o {memory} MiB pamięci, {cpus} CPU, {processes} procesów i {files} otwartych plików",
+	"plugins.noCaps": "Te limity nie działają: ten system nie pozwala HolyArrs ich ustawić, więc wtyczka może zużyć więcej.",
 	"plugins.limitsTitle": "Limity tej wtyczki",
 	"plugins.limitMemory": "Pamięć (MiB)",
 	"plugins.limitCpus": "Procesory",

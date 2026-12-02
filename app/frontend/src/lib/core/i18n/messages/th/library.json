@@ -488,5 +488,13 @@
 	"library.byHand.modeLabel": "ไฟล์เข้าคลังอย่างไร",
 	"library.byHand.modeCopy": "คัดลอกหรือลิงก์",
 	"library.byHand.modeMove": "ย้าย",
-	"library.byHand.wherePlacedMove": "การนำเข้าจะวางแต่ละไฟล์ไว้ในโฟลเดอร์ของเรื่องนั้นในคลัง หรือวางตรงในโฟลเดอร์คลังเมื่อโฟลเดอร์นั้นเก็บภาพยนตร์เป็นไฟล์เดี่ยว ไฟล์ต้นฉบับจะถูกลบเมื่อตรวจไฟล์ในคลังแล้ว เลือกคัดลอกหรือลิงก์หากทอร์เรนต์ยังแชร์ไฟล์นั้นอยู่"
+	"library.byHand.wherePlacedMove": "การนำเข้าจะวางแต่ละไฟล์ไว้ในโฟลเดอร์ของเรื่องนั้นในคลัง หรือวางตรงในโฟลเดอร์คลังเมื่อโฟลเดอร์นั้นเก็บภาพยนตร์เป็นไฟล์เดี่ยว ไฟล์ต้นฉบับจะถูกลบเมื่อตรวจไฟล์ในคลังแล้ว เลือกคัดลอกหรือลิงก์หากทอร์เรนต์ยังแชร์ไฟล์นั้นอยู่",
+	"library.deleted.deleteNow": "ลบทันที",
+	"library.deleted.deleteAskOne": "ลบไฟล์นี้อย่างถาวรหรือไม่",
+	"library.deleted.deleteAskMany": "ลบ {n} ไฟล์อย่างถาวรหรือไม่",
+	"library.deleted.deleteAskBody": "ไฟล์จะหายไปจากดิสก์ของคุณทันที ย้อนกลับไม่ได้",
+	"library.deleted.deleteYes": "ลบถาวร",
+	"library.deleted.deletedOne": "ลบ 1 ไฟล์แล้ว",
+	"library.deleted.deletedMany": "ลบ {n} ไฟล์แล้ว",
+	"library.deleted.deleteFailed": "ลบไฟล์ไม่ได้"
 }

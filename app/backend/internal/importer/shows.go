@@ -54,6 +54,7 @@ func (t ShowTarget) episodePath(p releasename.Result, source string, eps []Episo
 		eps = NamedEpisodes(eps)
 	}
 	f := EpisodeFactsFor(t.Show.Name, t.Show.Year, t.IDs, t.Order, p, release, ext, eps)
+	f.Torrent = t.ReleaseName
 	if ns.RenameOnImport && f.FrenchVersion == "" && (mediafiles.UsesWord(ns.EpisodePattern, "french_version") ||
 		mediafiles.UsesWord(ns.DailyPattern, "french_version") || mediafiles.UsesWord(ns.AnimePattern, "french_version")) {
 		f.AddFrenchVersion(FrenchVersionOf(source))

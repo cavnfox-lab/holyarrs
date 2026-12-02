@@ -307,6 +307,7 @@
 	"plugins.needScope": "Nova permissão: {scope}",
 	"plugins.needResources": "Mais memória, CPUs, processos ou ficheiros abertos do que o normal",
 	"plugins.resourcesAsked": "Pede {memory} MiB de memória, {cpus} CPUs, {processes} processos e {files} ficheiros abertos",
+	"plugins.noCaps": "Estes limites não estão em vigor: este sistema não deixa o HolyArrs defini-los, por isso o plugin pode usar mais.",
 	"plugins.limitsTitle": "Limites deste plugin",
 	"plugins.limitMemory": "Memória (MiB)",
 	"plugins.limitCpus": "CPUs",

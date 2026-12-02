@@ -4579,6 +4579,10 @@
             "description": "Shows: the episodes it holds or was picked for (S01E02, S01E01, S01E02, or S01 (10 episodes)).",
             "type": "string"
           },
+          "files": {
+            "description": "Torrents: how many files the Source says it holds.",
+            "type": "integer"
+          },
           "found_by": {
             "enum": [
               "feed",
@@ -5749,6 +5753,29 @@
                 "minimum": 0,
                 "type": "integer"
               },
+              "seed_goal": {
+                "description": "Torrents only: when a torrent from this Source has seeded enough. Missing keeps the stored goal; an empty object clears it. Without one, the Downloader's goal applies.",
+                "nullable": true,
+                "properties": {
+                  "minutes": {
+                    "maximum": 525600,
+                    "minimum": 1,
+                    "type": "integer"
+                  },
+                  "pack_minutes": {
+                    "description": "Whole seasons and discographies; missing uses minutes.",
+                    "maximum": 525600,
+                    "minimum": 1,
+                    "type": "integer"
+                  },
+                  "ratio": {
+                    "exclusiveMinimum": 0,
+                    "maximum": 1000,
+                    "type": "number"
+                  }
+                },
+                "type": "object"
+              },
               "timeout_ms": {
                 "minimum": 0,
                 "type": "integer"
@@ -5985,6 +6012,29 @@
               "searches_per_window": {
                 "minimum": 0,
                 "type": "integer"
+              },
+              "seed_goal": {
+                "description": "Torrents only: when a torrent from this Source has seeded enough. Missing keeps the stored goal; an empty object clears it. Without one, the Downloader's goal applies.",
+                "nullable": true,
+                "properties": {
+                  "minutes": {
+                    "maximum": 525600,
+                    "minimum": 1,
+                    "type": "integer"
+                  },
+                  "pack_minutes": {
+                    "description": "Whole seasons and discographies; missing uses minutes.",
+                    "maximum": 525600,
+                    "minimum": 1,
+                    "type": "integer"
+                  },
+                  "ratio": {
+                    "exclusiveMinimum": 0,
+                    "maximum": 1000,
+                    "type": "number"
+                  }
+                },
+                "type": "object"
               },
               "timeout_ms": {
                 "minimum": 0,
@@ -18648,6 +18698,70 @@
         "x-holyarrs-scope": "write"
       }
     },
+    "/api/v1/holding/delete": {
+      "post": {
+        "description": "Removes the chosen deleted files from the holding folders for good, before their days are up. Owner only; it cannot be undone. A file that is no longer held, or a protected copy, stays and says why.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "ids": {
+                    "items": {
+                      "format": "int64",
+                      "type": "integer"
+                    },
+                    "type": "array"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "results": {
+                      "items": {
+                        "properties": {
+                          "id": {
+                            "format": "int64",
+                            "type": "integer"
+                          },
+                          "path": {
+                            "type": "string"
+                          },
+                          "result": {
+                            "description": "deleted, or why it stayed.",
+                            "type": "string"
+                          }
+                        },
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Done."
+          }
+        },
+        "summary": "Delete held files now",
+        "tags": [
+          "Organise"
+        ],
+        "x-holyarrs-part": "media",
+        "x-holyarrs-permission": "owner",
+        "x-holyarrs-scope": "admin"
+      }
+    },
     "/api/v1/holding/restore": {
       "post": {
         "description": "Moves held files back to where they were. A taken place is never overwritten. A deleted title comes back to the Library with its file, and a rescan is queued.",
@@ -25520,7 +25634,7 @@
         "x-holyarrs-scope": "read"
       },
       "post": {
-        "description": "Makes new Pick rules (never ready-made). Checks: name 1 to 200 characters and not taken by other Pick rules (any case); kinds one to three of movie, show, music, with music alone; steps from the ladder of those kinds, each once, at least one allowed; good_enough_at an allowed step; known traits with points from -10000 to 10000; safety traits (sample, executable, password_protected, disc_image) only in never; size limits keyed by * or a listed step with 0 <= min <= max <= 2^50; protocol prefer torrent, usenet or either and waits from 0 to 10080 minutes; known languages; order and proper_policy.mode known; proper_policy.max_age_days from 0 to 36500.",
+        "description": "Makes new Pick rules (never ready-made). Checks: name 1 to 200 characters and not taken by other Pick rules (any case); kinds one to three of movie, show, music, with music alone; steps from the ladder of those kinds, each once, at least one allowed; good_enough_at an allowed step; known traits with points from -10000 to 10000; safety traits (sample, executable, password_protected, disc_image, packed) only in never; size limits keyed by * or a listed step with 0 <= min <= max <= 2^50; protocol prefer torrent, usenet or either and waits from 0 to 10080 minutes; known languages; order and proper_policy.mode known; proper_policy.max_age_days from 0 to 36500.",
         "operationId": "addPickRules",
         "requestBody": {
           "content": {
@@ -25688,7 +25802,7 @@
         "x-holyarrs-scope": "read"
       },
       "put": {
-        "description": "Replaces name, kinds and body and bumps revision. Ready-made rules (preset) keep their name and kinds; their body may change. Rules in use (see in_use) cannot drop a kind something uses or switch between the video and music ladders. Checks: name 1 to 200 characters and not taken by other Pick rules (any case); kinds one to three of movie, show, music, with music alone; steps from the ladder of those kinds, each once, at least one allowed; good_enough_at an allowed step; known traits with points from -10000 to 10000; safety traits (sample, executable, password_protected, disc_image) only in never; size limits keyed by * or a listed step with 0 <= min <= max <= 2^50; protocol prefer torrent, usenet or either and waits from 0 to 10080 minutes; known languages; order and proper_policy.mode known; proper_policy.max_age_days from 0 to 36500.",
+        "description": "Replaces name, kinds and body and bumps revision. Ready-made rules (preset) keep their name and kinds; their body may change. Rules in use (see in_use) cannot drop a kind something uses or switch between the video and music ladders. Checks: name 1 to 200 characters and not taken by other Pick rules (any case); kinds one to three of movie, show, music, with music alone; steps from the ladder of those kinds, each once, at least one allowed; good_enough_at an allowed step; known traits with points from -10000 to 10000; safety traits (sample, executable, password_protected, disc_image, packed) only in never; size limits keyed by * or a listed step with 0 <= min <= max <= 2^50; protocol prefer torrent, usenet or either and waits from 0 to 10080 minutes; known languages; order and proper_policy.mode known; proper_policy.max_age_days from 0 to 36500.",
         "operationId": "editPickRules",
         "parameters": [
           {
@@ -27030,6 +27144,35 @@
         "x-holyarrs-scope": "admin"
       }
     },
+    "/api/v1/release-files/{id}": {
+      "get": {
+        "description": "Reads a torrent release's .torrent from its Source, the way a pick fetches it, and lists its files biggest first: files (at most 500, each path and size), total, or reason when there is no list (usenet, magnet, grab_limit, key_changed, unreadable, not_torrent). Nothing is sent to a Downloader or stored. A Source with a grab limit is never read.",
+        "parameters": [
+          {
+            "description": "The release id.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The files, or the reason there is no list."
+          },
+          "404": {
+            "description": "No such release."
+          }
+        },
+        "summary": "The files inside a torrent release",
+        "x-holyarrs-part": "media",
+        "x-holyarrs-permission": "manage_library",
+        "x-holyarrs-scope": "write"
+      }
+    },
     "/api/v1/releases/check": {
       "post": {
         "description": "Queues a release check: the Sources are asked for the movie (tmdb, name, optional imdb, year, original_language) and every result is judged with pick_rules_id. Nothing is stored and no Slot moves. Checks for the same movie and Pick rules share one Job while it runs.",
@@ -27391,7 +27534,7 @@
         "x-holyarrs-scope": "read"
       },
       "post": {
-        "description": "Queues a rename Job for what the whole-Library preview showed (or for title_ids, with the hash of that preview). The Job plans again and fails with plan_changed, renaming nothing, when the plan differs from the preview: a file added since, other naming settings.",
+        "description": "Queues a rename Job for what the whole-Library preview showed, or for title_ids with the plan_hash of POST /api/v1/rename/preview for the same ids. The Job plans again and fails with plan_changed, renaming nothing, when the plan differs from the preview: a file added since, other naming settings.",
         "operationId": "renameAll",
         "requestBody": {
           "content": {
@@ -27448,6 +27591,63 @@
           }
         },
         "summary": "Rename the Library",
+        "tags": [
+          "Organise"
+        ],
+        "x-holyarrs-part": "media",
+        "x-holyarrs-permission": "manage_library",
+        "x-holyarrs-scope": "write"
+      }
+    },
+    "/api/v1/rename/preview": {
+      "post": {
+        "description": "Every file of the given Titles whose name would change. The ids go in the body, so a large selection fits. Send the same title_ids with this plan_hash to POST /api/v1/rename.",
+        "operationId": "previewChosenRename",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "title_ids": {
+                    "items": {
+                      "format": "int64",
+                      "type": "integer"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "title_ids"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenamePlan"
+                }
+              }
+            },
+            "description": "The plan."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Bad body."
+          }
+        },
+        "summary": "Rename preview for some Titles",
         "tags": [
           "Organise"
         ],
@@ -29206,6 +29406,59 @@
         ],
         "x-holyarrs-part": "music",
         "x-holyarrs-permission": "settings",
+        "x-holyarrs-scope": "write"
+      }
+    },
+    "/api/v1/settings/music/apply": {
+      "post": {
+        "description": "Gives the artists already in the Library (all, or title_ids) the music defaults: new albums, album kinds, extra kinds and Pressing statuses. Albums an artist already includes keep their monitoring and chosen Pressing. With monitor false the albums the new kinds bring in are included but not wanted.",
+        "operationId": "applyMusicSettings",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "monitor": {
+                    "description": "Want the albums the new kinds bring in (default true).",
+                    "type": "boolean"
+                  },
+                  "title_ids": {
+                    "description": "Only these artists; left out, every artist.",
+                    "items": {
+                      "type": "integer"
+                    },
+                    "type": "array"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "artists": {
+                      "description": "How many artists were changed.",
+                      "type": "integer"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Applied; each artist refreshes in the background."
+          }
+        },
+        "summary": "Apply the music settings to the artists in the Library",
+        "tags": [
+          "Settings"
+        ],
+        "x-holyarrs-part": "music",
+        "x-holyarrs-permission": "manage_library",
         "x-holyarrs-scope": "write"
       }
     },
@@ -34739,6 +34992,11 @@
                     "description": "Shows and artists: only this Version.",
                     "format": "int64",
                     "type": "integer"
+                  },
+                  "words": {
+                    "description": "Movies and shows, with choose false: search for these words instead of the name (3 to 120 characters). The words also count as a name of the title for this search only; nothing is saved.",
+                    "maxLength": 120,
+                    "type": "string"
                   }
                 },
                 "type": "object"
@@ -35508,6 +35766,97 @@
           }
         },
         "summary": "Adopt an existing movie copy",
+        "x-holyarrs-part": "title",
+        "x-holyarrs-permission": "manage_library",
+        "x-holyarrs-scope": "write"
+      }
+    },
+    "/api/v1/titles/{id}/versions/{vid}/relink": {
+      "get": {
+        "description": "Folders beside this Version's old one that no other title uses and that hold its missing files under the same names (found), best first; with no missing files, folders whose name holds the title's name. missing is how many files are gone.",
+        "operationId": "getVersionRelinkFolders",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "vid",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The folders to offer and the count of missing files."
+          },
+          "404": {
+            "description": "No such title or Version."
+          }
+        },
+        "summary": "List folders a renamed Version may now be in",
+        "x-holyarrs-part": "title",
+        "x-holyarrs-permission": "manage_library",
+        "x-holyarrs-scope": "read"
+      },
+      "post": {
+        "description": "Points a Version at the folder its title now has inside the same Library folder, after it was renamed outside HolyArrs. File paths follow the new folder and the title is scanned again; nothing on disk moves.",
+        "operationId": "relinkVersionFolder",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "vid",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "folder": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "folder"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The rescan counts."
+          },
+          "400": {
+            "description": "The folder does not exist, leaves the Library folder, or is used by or around another title."
+          },
+          "404": {
+            "description": "No such title or Version."
+          }
+        },
+        "summary": "Point a Version at its renamed folder",
         "x-holyarrs-part": "title",
         "x-holyarrs-permission": "manage_library",
         "x-holyarrs-scope": "write"

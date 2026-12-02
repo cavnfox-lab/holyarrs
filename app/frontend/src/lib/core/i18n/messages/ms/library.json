@@ -488,5 +488,13 @@
 	"library.byHand.modeLabel": "Cara fail masuk ke Pustaka",
 	"library.byHand.modeCopy": "Salin atau paut",
 	"library.byHand.modeMove": "Alih",
-	"library.byHand.wherePlacedMove": "Import meletakkan setiap fail dalam folder tajuknya di Pustaka, atau terus dalam folder Pustaka apabila folder itu menyimpan filem sebagai fail lepas. Fail asal dibuang setelah fail di Pustaka diperiksa. Pilih Salin atau paut selagi torrent masih menyemainya."
+	"library.byHand.wherePlacedMove": "Import meletakkan setiap fail dalam folder tajuknya di Pustaka, atau terus dalam folder Pustaka apabila folder itu menyimpan filem sebagai fail lepas. Fail asal dibuang setelah fail di Pustaka diperiksa. Pilih Salin atau paut selagi torrent masih menyemainya.",
+	"library.deleted.deleteNow": "Padam sekarang",
+	"library.deleted.deleteAskOne": "Padam fail ini selama-lamanya?",
+	"library.deleted.deleteAskMany": "Padam {n} fail selama-lamanya?",
+	"library.deleted.deleteAskBody": "Fail akan meninggalkan cakera anda sekarang. Ini tidak boleh dibuat asal.",
+	"library.deleted.deleteYes": "Padam selama-lamanya",
+	"library.deleted.deletedOne": "1 fail dipadam",
+	"library.deleted.deletedMany": "{n} fail dipadam",
+	"library.deleted.deleteFailed": "Fail tidak dapat dipadam"
 }

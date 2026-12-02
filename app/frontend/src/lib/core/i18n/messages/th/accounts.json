@@ -428,6 +428,7 @@
 	"accounts.language.offer": "ใช้ HolyArrs เป็นภาษา{language}ไหม",
 	"accounts.language.offerInstall": "ติดตั้ง",
 	"accounts.language.offerKeep": "ใช้ภาษาอังกฤษต่อ",
+	"accounts.language.stale": "แพ็ก {language} ใช้กับ HolyArrs เวอร์ชันเก่ากว่า HolyArrs จึงแสดงเป็นภาษาอังกฤษ แพ็กใหม่ยังไม่ออก",
 	"accounts.language.failed": "ดาวน์โหลดภาษาของคุณไม่ได้ HolyArrs จึงแสดงเป็นภาษาอังกฤษ ระบบจะลองใหม่โดยอัตโนมัติ",
 	"accounts.language.retry": "ลองอีกครั้ง",
 	"accounts.language.dismiss": "ปิด"

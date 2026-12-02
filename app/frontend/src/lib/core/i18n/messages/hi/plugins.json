@@ -307,6 +307,7 @@
 	"plugins.needScope": "नई अनुमति: {scope}",
 	"plugins.needResources": "सामान्य से ज़्यादा मेमोरी, CPU, प्रोसेस या खुली फ़ाइलें",
 	"plugins.resourcesAsked": "{memory} MiB मेमोरी, {cpus} CPU, {processes} प्रोसेस और {files} खुली फ़ाइलें माँगता है",
+	"plugins.noCaps": "ये सीमाएँ लागू नहीं हैं: यह सिस्टम HolyArrs को इन्हें सेट नहीं करने देता, इसलिए प्लगइन ज़्यादा इस्तेमाल कर सकता है।",
 	"plugins.limitsTitle": "इस प्लगइन की सीमाएँ",
 	"plugins.limitMemory": "मेमोरी (MiB)",
 	"plugins.limitCpus": "CPU",

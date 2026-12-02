@@ -146,6 +146,8 @@
 	"settings.downloaders.crawlHint": "দুটির যেকোনোটিতে ০ হলে ধীর গতির পরীক্ষা বন্ধ হয়।",
 	"settings.downloaders.categoryAfterImport": "ইমপোর্টের পরে ক্যাটাগরি",
 	"settings.downloaders.categoryAfterImportHint": "টরেন্ট ইমপোর্ট হলে HolyArrs সেটিকে এই ক্যাটাগরিতে সরায়। মূল ক্যাটাগরিতে রাখতে ফাঁকা রাখুন।",
+	"settings.downloaders.categoryAfterReplace": "প্রতিস্থাপিত টরেন্টের বিভাগ",
+	"settings.downloaders.categoryAfterReplaceHint": "আপগ্রেড কোনো ফাইল প্রতিস্থাপন করলে HolyArrs পুরোনো টরেন্টটি এই বিভাগে সরিয়ে দেয়। সিজন প্যাক সরে যখন তার সব পর্ব প্রতিস্থাপিত হয়।",
 	"settings.downloaders.afterImportOff": "Leave categories unchanged",
 	"settings.downloaders.afterImportSingle": "Single category",
 	"settings.downloaders.afterImportType": "Separate categories by type",

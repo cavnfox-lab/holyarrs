@@ -307,6 +307,7 @@
 	"plugins.needScope": "Jauna atļauja: {scope}",
 	"plugins.needResources": "Vairāk atmiņas, CPU, procesu vai atvērtu failu nekā parasti",
 	"plugins.resourcesAsked": "Prasa {memory} MiB atmiņas, {cpus} CPU, {processes} procesus un {files} atvērtus failus",
+	"plugins.noCaps": "Šie ierobežojumi nedarbojas: šī sistēma neļauj HolyArrs tos iestatīt, tāpēc spraudnis var izmantot vairāk.",
 	"plugins.limitsTitle": "Šī spraudņa ierobežojumi",
 	"plugins.limitMemory": "Atmiņa (MiB)",
 	"plugins.limitCpus": "CPU",

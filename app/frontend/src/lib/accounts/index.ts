@@ -73,6 +73,8 @@ export type { Mix, PresetId } from './presets.ts';
 export type { RecentPerson } from './recent-people.ts';
 export type { RecentWay } from './recent-people.ts';
 export type { ThemeChoice } from './theme.svelte.ts';
+export { motionPref, setMotionPref } from './motion-pref.svelte.ts';
+export type { MotionChoice } from './motion-pref.svelte.ts';
 export type { Way } from './signin-art.ts';
 export { createSigninWays } from './signin-ways.svelte.ts';
 export { default as NewPeopleCard } from './NewPeopleCard.svelte';

@@ -307,6 +307,7 @@
 	"plugins.needScope": "Bagong pahintulot: {scope}",
 	"plugins.needResources": "Mas maraming memory, CPU, proseso o bukas na file kaysa karaniwan",
 	"plugins.resourcesAsked": "Humihingi ng {memory} MiB memory, {cpus} CPU, {processes} proseso at {files} bukas na file",
+	"plugins.noCaps": "Hindi umiiral ang mga limitasyong ito: hindi pinapayagan ng system na ito ang HolyArrs na itakda ang mga ito, kaya puwedeng gumamit ng higit pa ang plugin.",
 	"plugins.limitsTitle": "Mga limit para sa plugin na ito",
 	"plugins.limitMemory": "Memory (MiB)",
 	"plugins.limitCpus": "Mga CPU",

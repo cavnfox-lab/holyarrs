@@ -110,6 +110,10 @@ var moreLangWords = map[string]string{
 	"estonian": "et", "serbian": "sr", "croatian": "hr", "slovenian": "sl", "indonesian": "id", "malay": "ms",
 	"albanian": "sq", "afrikaans": "af", "marathi": "mr", "tagalog": "tl", "filipino": "tl", "macedonian": "mk",
 	"bosnian": "bs", "punjabi": "pa", "gujarati": "gu",
+	// The rest of Radarr's list, with its scene words.
+	"romansh": "rm", "romansch": "rm", "rumantsch": "rm", "mongolian": "mn", "khalkha": "mn",
+	"geo": "ka", "kat": "ka", "catalán": "ca", "català": "ca",
+	"jap": "ja", "tel": "te",
 }
 
 // upperLangCodes count only when written in upper case ("CZ", not "cz"), so
@@ -772,6 +776,7 @@ func readTags(r *Result, tags []string, flags map[string]bool, h Hints) {
 	set("hardcoded_subs", "hc", "hardsub", "hardcoded", "korsub")
 	set("sample", "sample")
 	set("password_hint", "passworded", "password")
+	set("packed", "rar", "rar5", "7z")
 	set("extras", "featurette", "featurettes", "extras", "trailer")
 	set("upscaled", "upscaled", "upscale", "aius", "uprez", "upsuhd", "upscaleduhd", "regrade", "regraded", "re-graded",
 		"aienhanced", "aienhance", "aiupscaled", "aiupscale", "ai-enhanced", "ai-enhance", "ai-upscaled", "ai-upscale", "theupscaler")

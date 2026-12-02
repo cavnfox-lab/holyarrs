@@ -488,5 +488,13 @@
 	"library.byHand.modeLabel": "Miten tiedostot tulevat Kirjastoon",
 	"library.byHand.modeCopy": "Kopioi tai linkitä",
 	"library.byHand.modeMove": "Siirrä",
-	"library.byHand.wherePlacedMove": "Tuonti laittaa jokaisen tiedoston nimikkeensä kansioon Kirjastossa, tai suoraan kirjastokansioon, kun se kansio pitää elokuvat irtotiedostoina. Alkuperäinen tiedosto poistetaan, kun Kirjaston tiedosto on tarkistettu. Valitse Kopioi tai linkitä, kun torrent vielä jakaa sitä."
+	"library.byHand.wherePlacedMove": "Tuonti laittaa jokaisen tiedoston nimikkeensä kansioon Kirjastossa, tai suoraan kirjastokansioon, kun se kansio pitää elokuvat irtotiedostoina. Alkuperäinen tiedosto poistetaan, kun Kirjaston tiedosto on tarkistettu. Valitse Kopioi tai linkitä, kun torrent vielä jakaa sitä.",
+	"library.deleted.deleteNow": "Poista nyt",
+	"library.deleted.deleteAskOne": "Poistetaanko tämä tiedosto pysyvästi?",
+	"library.deleted.deleteAskMany": "Poistetaanko {n} tiedostoa pysyvästi?",
+	"library.deleted.deleteAskBody": "Tiedostot poistuvat levyltä heti. Tätä ei voi perua.",
+	"library.deleted.deleteYes": "Poista pysyvästi",
+	"library.deleted.deletedOne": "1 tiedosto poistettu",
+	"library.deleted.deletedMany": "{n} tiedostoa poistettu",
+	"library.deleted.deleteFailed": "Tiedostoja ei voitu poistaa"
 }

@@ -449,6 +449,8 @@
 	"discover.titlePage.askFor": "ขอ {name}",
 	"discover.titlePage.requestedCaption": "ขอแล้ว",
 	"discover.titlePage.requestToo": "ขอด้วย",
+	"discover.titlePage.allowAgain": "อนุญาตอีกครั้ง",
+	"discover.titlePage.allowAgainLabel": "อนุญาต {name} อีกครั้ง",
 	"discover.titlePage.request": "ขอ",
 	"discover.titlePage.askedFor4k": "ขอ {name} แบบ 4K แล้ว",
 	"discover.titlePage.askFor4k": "ขอ {name} แบบ 4K",

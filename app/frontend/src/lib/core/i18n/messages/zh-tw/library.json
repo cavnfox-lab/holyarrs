@@ -488,5 +488,13 @@
 	"library.byHand.modeLabel": "檔案如何進入媒體庫",
 	"library.byHand.modeCopy": "複製或連結",
 	"library.byHand.modeMove": "移動",
-	"library.byHand.wherePlacedMove": "匯入會把每個檔案放進媒體庫中其作品的資料夾，若該資料夾把電影存為單獨檔案，則直接放進媒體庫資料夾。媒體庫中的檔案核對無誤後，原始檔案才會被刪除。如果種子仍在做種，請選「複製或連結」。"
+	"library.byHand.wherePlacedMove": "匯入會把每個檔案放進媒體庫中其作品的資料夾，若該資料夾把電影存為單獨檔案，則直接放進媒體庫資料夾。媒體庫中的檔案核對無誤後，原始檔案才會被刪除。如果種子仍在做種，請選「複製或連結」。",
+	"library.deleted.deleteNow": "立即刪除",
+	"library.deleted.deleteAskOne": "永久刪除此檔案？",
+	"library.deleted.deleteAskMany": "永久刪除 {n} 個檔案？",
+	"library.deleted.deleteAskBody": "檔案將立即從磁碟移除，無法復原。",
+	"library.deleted.deleteYes": "永久刪除",
+	"library.deleted.deletedOne": "已刪除 1 個檔案",
+	"library.deleted.deletedMany": "已刪除 {n} 個檔案",
+	"library.deleted.deleteFailed": "無法刪除這些檔案"
 }

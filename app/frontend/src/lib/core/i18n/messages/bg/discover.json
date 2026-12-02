@@ -449,6 +449,8 @@
 	"discover.titlePage.askFor": "Заявяване на {name}",
 	"discover.titlePage.requestedCaption": "Заявено",
 	"discover.titlePage.requestToo": "Заявяване и от мен",
+	"discover.titlePage.allowAgain": "Разреши отново",
+	"discover.titlePage.allowAgainLabel": "Разреши {name} отново",
 	"discover.titlePage.request": "Заявяване",
 	"discover.titlePage.askedFor4k": "Заявено {name} в 4K",
 	"discover.titlePage.askFor4k": "Заявяване на {name} в 4K",

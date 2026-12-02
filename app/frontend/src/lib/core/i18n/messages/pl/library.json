@@ -488,5 +488,13 @@
 	"library.byHand.modeLabel": "Jak pliki trafiają do Biblioteki",
 	"library.byHand.modeCopy": "Kopiuj lub połącz",
 	"library.byHand.modeMove": "Przenieś",
-	"library.byHand.wherePlacedMove": "Import umieszcza każdy plik w folderze jego tytułu w Bibliotece albo bezpośrednio w folderze Biblioteki, gdy ten folder trzyma filmy jako luźne pliki. Oryginalny plik jest usuwany po sprawdzeniu pliku w Bibliotece. Wybierz Kopiuj lub połącz, dopóki torrent nadal go seeduje."
+	"library.byHand.wherePlacedMove": "Import umieszcza każdy plik w folderze jego tytułu w Bibliotece albo bezpośrednio w folderze Biblioteki, gdy ten folder trzyma filmy jako luźne pliki. Oryginalny plik jest usuwany po sprawdzeniu pliku w Bibliotece. Wybierz Kopiuj lub połącz, dopóki torrent nadal go seeduje.",
+	"library.deleted.deleteNow": "Usuń teraz",
+	"library.deleted.deleteAskOne": "Usunąć ten plik na stałe?",
+	"library.deleted.deleteAskMany": "Usunąć na stałe pliki: {n}?",
+	"library.deleted.deleteAskBody": "Pliki opuszczą dysk od razu. Tego nie można cofnąć.",
+	"library.deleted.deleteYes": "Usuń na stałe",
+	"library.deleted.deletedOne": "Usunięto 1 plik",
+	"library.deleted.deletedMany": "Usunięte pliki: {n}",
+	"library.deleted.deleteFailed": "Nie udało się usunąć plików"
 }

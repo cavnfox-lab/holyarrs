@@ -428,6 +428,7 @@
 	"accounts.language.offer": "Lietot HolyArrs valodā: {language}?",
 	"accounts.language.offerInstall": "Instalēt",
 	"accounts.language.offerKeep": "Paturēt angļu",
+	"accounts.language.stale": "{language} pakotne ir paredzēta vecākai HolyArrs versijai, tāpēc HolyArrs tiek rādīts angliski. Jaunā vēl nav izdota.",
 	"accounts.language.failed": "Jūsu valodu neizdevās lejupielādēt, tāpēc HolyArrs rāda angliski. Tas mēģinās vēlreiz automātiski.",
 	"accounts.language.retry": "Mēģināt vēlreiz",
 	"accounts.language.dismiss": "Aizvērt"

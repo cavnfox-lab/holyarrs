@@ -307,6 +307,7 @@
 	"plugins.needScope": "Izin baru: {scope}",
 	"plugins.needResources": "Memori, CPU, proses, atau file terbuka lebih banyak dari biasanya",
 	"plugins.resourcesAsked": "Meminta {memory} MiB memori, {cpus} CPU, {processes} proses, dan {files} file terbuka",
+	"plugins.noCaps": "Batas ini tidak berlaku: sistem ini tidak mengizinkan HolyArrs mengaturnya, jadi plugin bisa memakai lebih banyak.",
 	"plugins.limitsTitle": "Batas untuk plugin ini",
 	"plugins.limitMemory": "Memori (MiB)",
 	"plugins.limitCpus": "CPU",

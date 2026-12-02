@@ -146,6 +146,8 @@
 	"settings.downloaders.crawlHint": "0 bet kuriame lauke išjungia lėtumo patikrą.",
 	"settings.downloaders.categoryAfterImport": "Kategorija po importo",
 	"settings.downloaders.categoryAfterImportHint": "Kai torentas importuotas, HolyArrs perkelia jį į šią kategoriją. Palikite tuščią, kad liktų pagrindinėje kategorijoje.",
+	"settings.downloaders.categoryAfterReplace": "Pakeistų torrentų kategorija",
+	"settings.downloaders.categoryAfterReplaceHint": "Kai atnaujinimas pakeičia failą, HolyArrs perkelia seną torrentą į šią kategoriją. Sezono paketas perkeliamas, kai pakeičiamos visos jo serijos.",
 	"settings.downloaders.afterImportOff": "Leave categories unchanged",
 	"settings.downloaders.afterImportSingle": "Single category",
 	"settings.downloaders.afterImportType": "Separate categories by type",

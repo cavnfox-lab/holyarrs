@@ -307,6 +307,7 @@
 	"plugins.needScope": "הרשאה חדשה: {scope}",
 	"plugins.needResources": "יותר זיכרון, מעבדים, תהליכים או קבצים פתוחים מהרגיל",
 	"plugins.resourcesAsked": "מבקש {memory} MiB זיכרון, {cpus} מעבדים, {processes} תהליכים ו-{files} קבצים פתוחים",
+	"plugins.noCaps": "המגבלות האלה לא בתוקף: המערכת הזו לא מאפשרת ל-HolyArrs לקבוע אותן, כך שהתוסף עלול להשתמש ביותר.",
 	"plugins.limitsTitle": "מגבלות לתוסף הזה",
 	"plugins.limitMemory": "זיכרון (MiB)",
 	"plugins.limitCpus": "מעבדים",

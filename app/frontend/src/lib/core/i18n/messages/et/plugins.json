@@ -307,6 +307,7 @@
 	"plugins.needScope": "Uus õigus: {scope}",
 	"plugins.needResources": "Tavalisest rohkem mälu, protsessoreid, protsesse või avatud faile",
 	"plugins.resourcesAsked": "Küsib {memory} MiB mälu, {cpus} protsessorit, {processes} protsessi ja {files} avatud faili",
+	"plugins.noCaps": "Need piirangud ei kehti: see süsteem ei luba HolyArrsil neid seada, nii et plugin võib kasutada rohkem.",
 	"plugins.limitsTitle": "Selle plugina piirangud",
 	"plugins.limitMemory": "Mälu (MiB)",
 	"plugins.limitCpus": "Protsessorid",

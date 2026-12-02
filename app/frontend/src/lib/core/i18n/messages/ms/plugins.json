@@ -307,6 +307,7 @@
 	"plugins.needScope": "Kebenaran baharu: {scope}",
 	"plugins.needResources": "Lebih banyak memori, CPU, proses atau fail terbuka daripada biasa",
 	"plugins.resourcesAsked": "Meminta {memory} MiB memori, {cpus} CPU, {processes} proses dan {files} fail terbuka",
+	"plugins.noCaps": "Had ini tidak berkuat kuasa: sistem ini tidak membenarkan HolyArrs menetapkannya, jadi pemalam boleh guna lebih.",
 	"plugins.limitsTitle": "Had untuk plugin ini",
 	"plugins.limitMemory": "Memori (MiB)",
 	"plugins.limitCpus": "CPU",

@@ -3,6 +3,7 @@ import { decisions } from '#lib/downloads/index.ts';
 import { attention, groupAttention, homeFailures, libraryCards, moreLink, n, partCount, shownState, type Attention, type AttentionGroup } from './home.ts';
 import { metadataDownText, metadataOutage } from '#lib/metadata/index.ts';
 import { partOff } from '#lib/mediafiles/index.ts';
+import { session } from '#lib/core/session.svelte.ts';
 import type { Tint } from '#lib/core/settings.ts';
 
 import type { HomeContext } from './home-context.ts';
@@ -15,8 +16,10 @@ export function createHomeAttention(ctx: Pick<HomeContext, 'checks' | 'health' |
 	const partsRead = $derived(ctx.settled && !!ctx.health && !ctx.uncheckedParts);
 	// Sources turned off (downloads added by hand): Home asks for no Source.
 	const noSources = $derived(partOff('sources'));
+	// Hands-off mode: files stay in the Downloader, so Home asks for no Library folder.
+	const handsOff = $derived(session.s.handsOff);
 	const steps = $derived([
-		{ done: ctx.folders.length > 0, text: t('home.chooseALibraryFolder'), detail: t('home.tellHolyarrsWhereFinished'), href: '/settings/library-folders', cta: t('home.chooseAFolder') },
+		...(handsOff ? [] : [{ done: ctx.folders.length > 0, text: t('home.chooseALibraryFolder'), detail: t('home.tellHolyarrsWhereFinished'), href: '/settings/library-folders', cta: t('home.chooseAFolder') }]),
 		...(noSources ? [] : [{ done: srcs.total > 0, text: t('home.addASource'), detail: t('home.connectAPlaceWhere'), href: '/settings/sources', cta: t('home.addASource') }]),
 		{ done: dls.total > 0, text: t('home.addADownloader'), detail: t('home.connectTheAppThat'), href: '/settings/downloaders', cta: t('home.addADownloader') },
 		{ done: false, text: t('home.addYourFirstTitle'), detail: t('home.searchForSomethingNew'), href: '/search', cta: t('home.findATitle') }

@@ -307,6 +307,7 @@
 	"plugins.needScope": "新權限：{scope}",
 	"plugins.needResources": "比平常更多的記憶體、CPU、處理程序或開啟的檔案",
 	"plugins.resourcesAsked": "要求 {memory} MiB 記憶體、{cpus} 個 CPU、{processes} 個處理程序和 {files} 個開啟的檔案",
+	"plugins.noCaps": "這些上限未生效：此系統不允許 HolyArrs 設定它們，因此外掛可能用得更多。",
 	"plugins.limitsTitle": "此外掛程式的限制",
 	"plugins.limitMemory": "記憶體 (MiB)",
 	"plugins.limitCpus": "CPU",

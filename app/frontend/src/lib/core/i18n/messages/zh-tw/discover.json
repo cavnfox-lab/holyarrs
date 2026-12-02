@@ -449,6 +449,8 @@
 	"discover.titlePage.askFor": "請求 {name}",
 	"discover.titlePage.requestedCaption": "已請求",
 	"discover.titlePage.requestToo": "也請求",
+	"discover.titlePage.allowAgain": "重新允許",
+	"discover.titlePage.allowAgainLabel": "重新允許 {name}",
 	"discover.titlePage.request": "請求",
 	"discover.titlePage.askedFor4k": "已請求 4K 版 {name}",
 	"discover.titlePage.askFor4k": "請求 4K 版 {name}",

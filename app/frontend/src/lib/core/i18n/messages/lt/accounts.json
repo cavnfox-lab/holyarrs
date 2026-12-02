@@ -428,6 +428,7 @@
 	"accounts.language.offer": "Naudoti HolyArrs šia kalba: {language}?",
 	"accounts.language.offerInstall": "Įdiegti",
 	"accounts.language.offerKeep": "Palikti anglų",
+	"accounts.language.stale": "{language} paketas skirtas senesnei HolyArrs versijai, todėl HolyArrs rodoma angliškai. Naujo dar nėra.",
 	"accounts.language.failed": "Jūsų kalbos nepavyko atsisiųsti, todėl HolyArrs rodomas angliškai. Bus bandoma dar kartą automatiškai.",
 	"accounts.language.retry": "Bandyti dar kartą",
 	"accounts.language.dismiss": "Uždaryti"

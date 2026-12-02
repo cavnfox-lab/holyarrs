@@ -449,6 +449,8 @@
 	"discover.titlePage.askFor": "Yêu cầu {name}",
 	"discover.titlePage.requestedCaption": "Đã yêu cầu",
 	"discover.titlePage.requestToo": "Yêu cầu cùng",
+	"discover.titlePage.allowAgain": "Cho phép lại",
+	"discover.titlePage.allowAgainLabel": "Cho phép lại {name}",
 	"discover.titlePage.request": "Yêu cầu",
 	"discover.titlePage.askedFor4k": "Đã yêu cầu {name} ở 4K",
 	"discover.titlePage.askFor4k": "Yêu cầu {name} ở 4K",

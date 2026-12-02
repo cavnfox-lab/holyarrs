@@ -192,7 +192,7 @@ func listVideosWhere(lib, folder string, limit int, keep func(rel string) bool) 
 			return nil
 		}
 		linked, isLink := importer.LinkedFile(p)
-		if (e.Type()&fs.ModeSymlink != 0 && !isLink) || (!isLink && !e.Type().IsRegular()) || !videoExt[strings.ToLower(filepath.Ext(p))] || len(out) >= limit {
+		if (e.Type()&fs.ModeSymlink != 0 && !isLink) || (!isLink && !e.Type().IsRegular()) || importer.IsAppleDouble(e.Name()) || !videoExt[strings.ToLower(filepath.Ext(p))] || len(out) >= limit {
 			return nil
 		}
 		base := strings.ToLower(strings.TrimSuffix(e.Name(), filepath.Ext(e.Name())))
@@ -554,16 +554,13 @@ type AdoptChoice struct {
 	// nil: this server's defaults); the move brings them from Radarr.
 	ReleaseGate   string `json:"release_gate,omitempty"`
 	GateDelayDays *int   `json:"gate_delay_days,omitempty"`
-	// SeasonsDiffer leaves every file of a show folder for the person to
-	// place: the old app numbers the show's seasons differently.
+	// SeasonsDiffer: the old app numbers the seasons differently; every file waits for the person.
 	SeasonsDiffer bool `json:"-"`
-	// File names the movie's video in Folder that an old app recorded, by
-	// its path there with forward slashes (RecordedMovieVideo); it becomes
-	// the File instead of the biggest video when it is there. Only the move
-	// from other apps sets it.
-	File string `json:"-"`
-	// Old is what the old app knew of a show folder; only the move sets it.
-	Old *OldShow `json:"-"`
+	// File names the movie's video in Folder an old app recorded, by its path there with forward
+	// slashes (RecordedMovieVideo); it becomes the File instead of the biggest video when there.
+	// Only the move from other apps sets it.
+	File string   `json:"-"`
+	Old  *OldShow `json:"-"` // what the old app knew of a show folder; only the move sets it
 }
 
 // AdoptResult says what happened to one choice.
@@ -572,6 +569,8 @@ type AdoptResult struct {
 	TitleID int64  `json:"title_id,omitempty"`
 	File    string `json:"file,omitempty"`
 	Error   string `json:"error,omitempty"`
+	// Waitable: the metadata server kept the folder out; a later try can bring it in.
+	Waitable bool `json:"-"`
 	// A show folder: the episodes its files filled and the files left alone.
 	Episodes int      `json:"episodes,omitempty"`
 	Unknown  []string `json:"unknown,omitempty"`
@@ -599,6 +598,7 @@ func (s *Service) Adopt(ctx context.Context, folderID int64, choices []AdoptChoi
 	for i, err := range errs {
 		if err != nil {
 			s.adoptFailed(ctx, lf, &out[i], err)
+			out[i].Waitable = out[i].TitleID == 0 && adoptWaitable(err)
 		}
 	}
 	return out, nil

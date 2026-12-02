@@ -146,6 +146,8 @@
 	"settings.downloaders.crawlHint": "0 u kteréhokoli vypne kontrolu pomalého stahování.",
 	"settings.downloaders.categoryAfterImport": "Kategorie po importu",
 	"settings.downloaders.categoryAfterImportHint": "Po importu HolyArrs přesune torrent do této kategorie. Nechte prázdné, aby zůstal v hlavní kategorii.",
+	"settings.downloaders.categoryAfterReplace": "Kategorie pro nahrazené torrenty",
+	"settings.downloaders.categoryAfterReplaceHint": "Když upgrade nahradí soubor, HolyArrs přesune starý torrent do této kategorie. Balík sezóny se přesune, až budou nahrazeny všechny jeho díly.",
 	"settings.downloaders.afterImportOff": "Leave categories unchanged",
 	"settings.downloaders.afterImportSingle": "Single category",
 	"settings.downloaders.afterImportType": "Separate categories by type",

@@ -726,6 +726,30 @@ test('plugins: one file lock choice for the install', async ({ browser }) => {
 	await page.context().close();
 });
 
+// No delegated cgroup (Docker's default read-only /sys/fs/cgroup): the plugin's window says the caps it asks for aren't in force (#1072).
+for (const width of [1280, 390]) {
+	test(`plugins: caps not in force note at ${width}`, async ({ browser }) => {
+		const page = await (await browser.newContext({ viewport: { width, height: 844 } })).newPage();
+		await signIn(page, owner());
+		let noCaps = false;
+		const withCaps = { ...fake, blocklist_stale: false, plugins: fake.plugins.map((p) => (p.id === 'mcp-server' ? { ...p, resources: { memory_mib: 512 } } : p)) };
+		await page.route('**/api/v1/plugins', (route) => route.fulfill({ json: { ...withCaps, no_caps: noCaps } }));
+		for (const on of [false, true]) {
+			noCaps = on;
+			await page.goto('/plugins');
+			await page.getByRole('button', { name: 'Open MCP Server' }).click();
+			const scopes = page.getByTestId('plugin-detail').getByTestId('plugin-scopes');
+			await expect(scopes).toContainText('Asks for 512 MiB of memory');
+			await expect(scopes.getByTestId('plugin-no-caps')).toHaveCount(on ? 1 : 0);
+			if (on) await expect(scopes.getByTestId('plugin-no-caps')).toContainText("These limits aren't in force");
+			await page.getByTestId('plugin-detail').getByTestId('plugin-scopes').scrollIntoViewIfNeeded();
+			await page.screenshot({ path: test.info().outputPath(`caps-${on ? 'off' : 'on'}-${width}.png`) });
+			await page.keyboard.press('Escape');
+		}
+		await page.context().close();
+	});
+}
+
 // Settings > Remote access without Tailscale: one line and a button to Plugins.
 for (const width of [1280, 375]) {
 	test(`plugins: remote access page without Tailscale at ${width}`, async ({ browser }) => {

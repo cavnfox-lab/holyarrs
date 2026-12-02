@@ -351,7 +351,7 @@
 				<summary class="small">{t('settings.naming.wordsEpisodes')}</summary>
 				<dl>
 					{#each Object.entries(words)
-						.filter(([w]) => showWords.includes(w) || ['title', 'title_first', 'year', 'quality', 'audio', 'hdr', 'group', 'release'].includes(w))
+						.filter(([w]) => showWords.includes(w) || ['title', 'title_first', 'year', 'quality', 'audio', 'hdr', 'group', 'release', 'release_torrent'].includes(w))
 						.sort() as [w, about] (w)}
 						<dt>
 							<Button variant="plain" class="mono" type="button" onclick={() => addWord('episode_pattern', w)} aria-label={t('settings.naming.addToEpisode', { word: '{' + w + '}' })}

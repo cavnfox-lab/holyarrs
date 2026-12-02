@@ -488,5 +488,13 @@
 	"library.byHand.modeLabel": "Paano pumapasok ang mga file sa Library",
 	"library.byHand.modeCopy": "Kopyahin o i-link",
 	"library.byHand.modeMove": "Ilipat",
-	"library.byHand.wherePlacedMove": "Inilalagay ng Import ang bawat file sa folder ng title nito sa Library, o diretso sa Library folder kapag hiwa-hiwalay na file ang mga pelikula roon. Inaalis ang orihinal na file kapag na-check na ang file sa Library. Piliin ang Kopyahin o i-link habang sine-seed pa ito ng torrent."
+	"library.byHand.wherePlacedMove": "Inilalagay ng Import ang bawat file sa folder ng title nito sa Library, o diretso sa Library folder kapag hiwa-hiwalay na file ang mga pelikula roon. Inaalis ang orihinal na file kapag na-check na ang file sa Library. Piliin ang Kopyahin o i-link habang sine-seed pa ito ng torrent.",
+	"library.deleted.deleteNow": "Tanggalin na ngayon",
+	"library.deleted.deleteAskOne": "Tanggalin nang tuluyan ang file na ito?",
+	"library.deleted.deleteAskMany": "Tanggalin nang tuluyan ang {n} file?",
+	"library.deleted.deleteAskBody": "Aalis na ang mga file sa disk mo ngayon. Hindi ito mababawi.",
+	"library.deleted.deleteYes": "Tanggalin nang tuluyan",
+	"library.deleted.deletedOne": "1 file ang natanggal",
+	"library.deleted.deletedMany": "{n} file ang natanggal",
+	"library.deleted.deleteFailed": "Hindi natanggal ang mga file"
 }

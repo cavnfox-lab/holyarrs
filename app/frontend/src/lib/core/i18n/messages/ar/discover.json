@@ -449,6 +449,8 @@
 	"discover.titlePage.askFor": "اطلب {name}",
 	"discover.titlePage.requestedCaption": "مطلوب",
 	"discover.titlePage.requestToo": "اطلب أيضًا",
+	"discover.titlePage.allowAgain": "السماح مجددًا",
+	"discover.titlePage.allowAgainLabel": "السماح بـ {name} مجددًا",
 	"discover.titlePage.request": "اطلب",
 	"discover.titlePage.askedFor4k": "طُلب {name} بجودة 4K",
 	"discover.titlePage.askFor4k": "اطلب {name} بجودة 4K",

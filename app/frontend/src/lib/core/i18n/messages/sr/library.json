@@ -488,5 +488,13 @@
 	"library.byHand.modeLabel": "Kako datoteke ulaze u Biblioteku",
 	"library.byHand.modeCopy": "Kopiraj ili poveži",
 	"library.byHand.modeMove": "Premesti",
-	"library.byHand.wherePlacedMove": "Uvoz stavlja svaku datoteku u fasciklu njenog naslova u Biblioteci, ili pravo u fasciklu Biblioteke kada ona drži filmove kao zasebne datoteke. Originalna datoteka se uklanja kada je datoteka u Biblioteci proverena. Izaberite Kopiraj ili poveži dok je torent još deli."
+	"library.byHand.wherePlacedMove": "Uvoz stavlja svaku datoteku u fasciklu njenog naslova u Biblioteci, ili pravo u fasciklu Biblioteke kada ona drži filmove kao zasebne datoteke. Originalna datoteka se uklanja kada je datoteka u Biblioteci proverena. Izaberite Kopiraj ili poveži dok je torent još deli.",
+	"library.deleted.deleteNow": "Obriši odmah",
+	"library.deleted.deleteAskOne": "Trajno obrisati ovaj fajl?",
+	"library.deleted.deleteAskMany": "Trajno obrisati fajlova: {n}?",
+	"library.deleted.deleteAskBody": "Fajlovi odmah nestaju sa diska. Ovo se ne može poništiti.",
+	"library.deleted.deleteYes": "Obriši trajno",
+	"library.deleted.deletedOne": "Obrisan je 1 fajl",
+	"library.deleted.deletedMany": "Obrisano fajlova: {n}",
+	"library.deleted.deleteFailed": "Fajlove nije bilo moguće obrisati"
 }

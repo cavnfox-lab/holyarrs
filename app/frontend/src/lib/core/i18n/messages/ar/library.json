@@ -488,5 +488,13 @@
 	"library.byHand.modeLabel": "كيف تدخل الملفات إلى المكتبة",
 	"library.byHand.modeCopy": "نسخ أو ربط",
 	"library.byHand.modeMove": "نقل",
-	"library.byHand.wherePlacedMove": "يضع الاستيراد كل ملف في مجلد عنوانه في المكتبة، أو مباشرة في مجلد المكتبة عندما يحفظ ذلك المجلد الأفلام كملفات منفصلة. يُحذف الملف الأصلي بعد التحقق من ملف المكتبة. اختر نسخ أو ربط ما دام تورنت ما زال يشاركه."
+	"library.byHand.wherePlacedMove": "يضع الاستيراد كل ملف في مجلد عنوانه في المكتبة، أو مباشرة في مجلد المكتبة عندما يحفظ ذلك المجلد الأفلام كملفات منفصلة. يُحذف الملف الأصلي بعد التحقق من ملف المكتبة. اختر نسخ أو ربط ما دام تورنت ما زال يشاركه.",
+	"library.deleted.deleteNow": "احذف الآن",
+	"library.deleted.deleteAskOne": "حذف هذا الملف نهائيًا؟",
+	"library.deleted.deleteAskMany": "حذف {n} ملفات نهائيًا؟",
+	"library.deleted.deleteAskBody": "ستُزال الملفات من القرص الآن. لا يمكن التراجع عن هذا.",
+	"library.deleted.deleteYes": "حذف نهائيًا",
+	"library.deleted.deletedOne": "تم حذف ملف واحد",
+	"library.deleted.deletedMany": "تم حذف {n} ملفات",
+	"library.deleted.deleteFailed": "تعذّر حذف الملفات"
 }

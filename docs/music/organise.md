@@ -44,7 +44,7 @@ If **Rename files when they are imported** is off, the album folder still follow
 
 ## Rename files
 
-1. Pick what to rename: press **Rename files** on an album or artist page, or open **Library > Rename files** for everything.
+1. Pick what to rename: press **Rename files** on an album or artist page, tick some artists in **Library** after **Select** and press **Rename files** in the bar, or open **Library > Rename files** for everything.
 2. Read the preview. It lists each file's name now and its new name. Skipped files say why.
 3. Press **Rename**.
    You should see the new names on the album page.

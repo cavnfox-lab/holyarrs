@@ -307,6 +307,7 @@
 	"plugins.needScope": "Ny tillatelse: {scope}",
 	"plugins.needResources": "Mer minne, CPU-er, prosesser eller åpne filer enn vanlig",
 	"plugins.resourcesAsked": "Ber om {memory} MiB minne, {cpus} CPU-er, {processes} prosesser og {files} åpne filer",
+	"plugins.noCaps": "Disse grensene gjelder ikke: systemet lar ikke HolyArrs sette dem, så tillegget kan bruke mer.",
 	"plugins.limitsTitle": "Grenser for denne utvidelsen",
 	"plugins.limitMemory": "Minne (MiB)",
 	"plugins.limitCpus": "CPU-er",

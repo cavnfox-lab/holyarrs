@@ -449,6 +449,8 @@
 	"discover.titlePage.askFor": "请求 {name}",
 	"discover.titlePage.requestedCaption": "已请求",
 	"discover.titlePage.requestToo": "也请求",
+	"discover.titlePage.allowAgain": "重新允许",
+	"discover.titlePage.allowAgainLabel": "重新允许 {name}",
 	"discover.titlePage.request": "请求",
 	"discover.titlePage.askedFor4k": "已请求 4K 版 {name}",
 	"discover.titlePage.askFor4k": "请求 4K 版 {name}",

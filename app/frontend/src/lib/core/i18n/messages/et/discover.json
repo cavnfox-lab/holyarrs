@@ -449,6 +449,8 @@
 	"discover.titlePage.askFor": "Taotle: {name}",
 	"discover.titlePage.requestedCaption": "Taotletud",
 	"discover.titlePage.requestToo": "Taotle ka",
+	"discover.titlePage.allowAgain": "Luba uuesti",
+	"discover.titlePage.allowAgainLabel": "Luba {name} uuesti",
 	"discover.titlePage.request": "Taotle",
 	"discover.titlePage.askedFor4k": "Taotlesid {name} 4K-s",
 	"discover.titlePage.askFor4k": "Taotle {name} 4K-s",

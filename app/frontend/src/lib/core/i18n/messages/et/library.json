@@ -488,5 +488,13 @@
 	"library.byHand.modeLabel": "Kuidas failid Kogusse jõuavad",
 	"library.byHand.modeCopy": "Kopeeri või lingi",
 	"library.byHand.modeMove": "Teisalda",
-	"library.byHand.wherePlacedMove": "Import paneb iga faili Kogus tema pealkirja kausta või otse Kogu kausta, kui see kaust hoiab filme eraldi failidena. Algne fail eemaldatakse, kui Kogu fail on kontrollitud. Vali Kopeeri või lingi, kuni torrent seda veel jagab."
+	"library.byHand.wherePlacedMove": "Import paneb iga faili Kogus tema pealkirja kausta või otse Kogu kausta, kui see kaust hoiab filme eraldi failidena. Algne fail eemaldatakse, kui Kogu fail on kontrollitud. Vali Kopeeri või lingi, kuni torrent seda veel jagab.",
+	"library.deleted.deleteNow": "Kustuta kohe",
+	"library.deleted.deleteAskOne": "Kas kustutada see fail jäädavalt?",
+	"library.deleted.deleteAskMany": "Kas kustutada {n} faili jäädavalt?",
+	"library.deleted.deleteAskBody": "Failid kaovad nüüd kettalt. Seda ei saa tagasi võtta.",
+	"library.deleted.deleteYes": "Kustuta jäädavalt",
+	"library.deleted.deletedOne": "1 fail kustutatud",
+	"library.deleted.deletedMany": "{n} faili kustutatud",
+	"library.deleted.deleteFailed": "Faile ei saanud kustutada"
 }

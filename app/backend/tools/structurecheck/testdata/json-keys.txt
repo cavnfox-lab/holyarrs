@@ -350,6 +350,7 @@ category_after_import
 category_after_import_movies
 category_after_import_music
 category_after_import_shows
+category_after_replace
 category_movies
 category_music
 category_shows
@@ -1034,6 +1035,7 @@ last_skip
 last_success
 last_sync
 last_synced_at
+last_took_s
 last_tried_at
 last_updated
 last_used_at
@@ -1094,6 +1096,7 @@ local_recent
 locked
 locked_note
 log
+log_level
 login_expiry
 login_qr
 login_url
@@ -1131,9 +1134,15 @@ matched_by_id
 matchingSubtitles
 max
 max_age_days
+max_inactive_seeding_time
+max_inactive_seeding_time_enabled
 max_rating
+max_ratio
+max_ratio_enabled
 max_rps
 max_s
+max_seeding_time
+max_seeding_time_enabled
 max_uses
 may_ask
 mb
@@ -1314,6 +1323,7 @@ next_run
 next_search
 next_try
 next_try_at
+no_caps
 no_downloader
 no_file_lock
 no_file_lock_asked
@@ -1427,6 +1437,7 @@ pack
 pack_alerts
 pack_digest
 pack_id
+pack_minutes
 pack_slot_ids
 pack_window
 packages
@@ -1811,6 +1822,7 @@ section
 secure_url
 security
 seed
+seed_goal
 seed_name
 seed_weight
 seeder

@@ -34,6 +34,11 @@ var reShowTag = regexp.MustCompile(`(?i)[\[{(]?(tvdb|tmdb|tvmaze|imdb)(?:id)?[-_
 // showFolderName reads "Name (Year)", a bare name or a release-style name
 // from a show folder name.
 func showFolderName(s string) (string, int) {
+	name, year := showFolderNameRaw(s)
+	return library.LeadingArticle(name), year
+}
+
+func showFolderNameRaw(s string) (string, int) {
 	if library.ReFolderYear.MatchString(s) {
 		return library.FolderName(s)
 	}

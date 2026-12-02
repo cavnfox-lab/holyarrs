@@ -449,6 +449,8 @@
 	"discover.titlePage.askFor": "{name} iste",
 	"discover.titlePage.requestedCaption": "İstendi",
 	"discover.titlePage.requestToo": "Sen de iste",
+	"discover.titlePage.allowAgain": "Yeniden izin ver",
+	"discover.titlePage.allowAgainLabel": "{name} için yeniden izin ver",
 	"discover.titlePage.request": "İste",
 	"discover.titlePage.askedFor4k": "{name} 4K olarak istendi",
 	"discover.titlePage.askFor4k": "{name} 4K olarak iste",

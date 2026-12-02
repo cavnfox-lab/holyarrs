@@ -143,6 +143,10 @@ Off means new downloads still go there, but HolyArrs never pauses, changes or re
 
 Torrent Downloaders only, and off by default. When it is on, HolyArrs removes a torrent it sent once the import is done and seeding is over. Seeding is over when the torrent app stops seeding it on its own. With qBittorrent and rTorrent you can also set a ratio goal or a seeding time goal; whichever comes first counts. An unknown ratio or seeding time never counts.
 
+A Source can have its own seeding goal (see [Sources](sources.md)). A torrent from that Source uses the Source's goal instead of the Downloader's, and qBittorrent gets it when HolyArrs sends the torrent.
+
+With no goal on the Source or the Downloader, a stopped qBittorrent torrent counts as seeded only once it reached one of its share limits in qBittorrent (its own, or qBittorrent's for all torrents). A torrent you pause yourself stays.
+
 A torrent whose import was refused goes the same way once seeding is over, with its files, when **Remove failed downloads** is on. It is never removed before then, so a private tracker does not count it against you.
 
 **Also delete its files** deletes the downloaded files too. HolyArrs keeps them when your Library folder is inside the download (or the download is inside your Library), when the download is a whole save folder, or when another torrent in the same app uses the same files. Every removal shows in History.

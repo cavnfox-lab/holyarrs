@@ -316,8 +316,8 @@ func addShowService2(t *testing.T, svc *Service, tmdb *fakeShows, lf mediafiles.
 	return episodes(t, svc.Store, res[0].TitleID)["S01E02"].ItemID
 }
 
-// Leftovers test 3: a title rescan with its folder gone, or most files gone at
-// once, marks nothing missing.
+// Leftovers test 3: a title rescan with its whole folder deleted and no other
+// title to check marks its files missing at once: the drive is plainly there.
 func TestRescanTitleGuards(t *testing.T) {
 	svc, s, tmdb, _ := addShowService(t)
 	ctx := context.Background()
@@ -328,17 +328,13 @@ func TestRescanTitleGuards(t *testing.T) {
 	}
 	writeFile(t, filepath.Join(lf.Path, "keep.txt"), "k")
 	r, err := svc.RescanTitle(ctx, id, domain.System)
-	if err != nil || r.Missing != 0 || r.Unreachable != 1 {
-		t.Fatalf("folder gone %+v %v", r, err)
-	}
-	_ = os.Remove(filepath.Join(lf.Path, "keep.txt"))
-	if r, _ := svc.RescanTitle(ctx, id, domain.System); r.Missing != 0 || r.Unreachable != 1 {
-		t.Fatalf("library folder empty %+v", r)
+	if err != nil || r.Missing == 0 || r.Unreachable != 0 {
+		t.Fatalf("folder deleted %+v %v", r, err)
 	}
 	var missing int
 	_ = s.Read().QueryRow("SELECT count(*) FROM files WHERE state = 'missing'").Scan(&missing)
-	if missing != 0 {
-		t.Fatalf("%d files marked missing", missing)
+	if missing != r.Missing {
+		t.Fatalf("%d files marked missing, rescan said %d", missing, r.Missing)
 	}
 }
 

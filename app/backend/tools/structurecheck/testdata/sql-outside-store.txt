@@ -9,6 +9,7 @@ app/backend/internal/core/jobs/schedule.go
 app/backend/internal/core/parts/control.go
 app/backend/internal/core/secrets/secrets.go
 app/backend/internal/discover/calendar.go
+app/backend/internal/discover/calendar_waiting.go
 app/backend/internal/discover/cardart.go
 app/backend/internal/discover/details.go
 app/backend/internal/discover/explore_genre_routes.go

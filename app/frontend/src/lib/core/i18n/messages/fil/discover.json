@@ -449,6 +449,8 @@
 	"discover.titlePage.askFor": "Humiling ng {name}",
 	"discover.titlePage.requestedCaption": "Hiniling",
 	"discover.titlePage.requestToo": "Humiling din",
+	"discover.titlePage.allowAgain": "Payagan muli",
+	"discover.titlePage.allowAgainLabel": "Payagan muli ang {name}",
 	"discover.titlePage.request": "Humiling",
 	"discover.titlePage.askedFor4k": "Humiling ng {name} sa 4K",
 	"discover.titlePage.askFor4k": "Humiling ng {name} sa 4K",

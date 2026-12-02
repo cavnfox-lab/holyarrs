@@ -488,5 +488,13 @@
 	"library.byHand.modeLabel": "How files go into the Library",
 	"library.byHand.modeCopy": "Copy or link",
 	"library.byHand.modeMove": "Move",
-	"library.byHand.wherePlacedMove": "Import puts each file in its title's folder in the Library, or straight into the Library folder when that folder keeps movies as loose files. The original file is removed once the Library file is checked. Pick Copy or link while a torrent still seeds it."
+	"library.byHand.wherePlacedMove": "Import puts each file in its title's folder in the Library, or straight into the Library folder when that folder keeps movies as loose files. The original file is removed once the Library file is checked. Pick Copy or link while a torrent still seeds it.",
+	"library.deleted.deleteNow": "Delete now",
+	"library.deleted.deleteAskOne": "Delete this file for good?",
+	"library.deleted.deleteAskMany": "Delete {n} files for good?",
+	"library.deleted.deleteAskBody": "The files leave your disk now. This can't be undone.",
+	"library.deleted.deleteYes": "Delete for good",
+	"library.deleted.deletedOne": "1 file deleted",
+	"library.deleted.deletedMany": "{n} files deleted",
+	"library.deleted.deleteFailed": "Couldn't delete the files"
 }

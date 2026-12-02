@@ -146,6 +146,8 @@
 	"settings.downloaders.crawlHint": "0 ในช่องใดช่องหนึ่งจะปิดการตรวจสอบความช้า",
 	"settings.downloaders.categoryAfterImport": "หมวดหลังนำเข้า",
 	"settings.downloaders.categoryAfterImportHint": "เมื่อนำเข้าทอร์เรนต์แล้ว HolyArrs จะย้ายไปยังหมวดนี้ เว้นว่างไว้เพื่อให้อยู่ในหมวดหลัก",
+	"settings.downloaders.categoryAfterReplace": "หมวดหมู่สำหรับทอร์เรนต์ที่ถูกแทนที่",
+	"settings.downloaders.categoryAfterReplaceHint": "เมื่อการอัปเกรดแทนที่ไฟล์ HolyArrs จะย้ายทอร์เรนต์เก่าไปยังหมวดหมู่นี้ แพ็กซีซันจะย้ายเมื่อทุกตอนถูกแทนที่แล้ว",
 	"settings.downloaders.afterImportOff": "Leave categories unchanged",
 	"settings.downloaders.afterImportSingle": "Single category",
 	"settings.downloaders.afterImportType": "Separate categories by type",

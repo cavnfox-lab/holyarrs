@@ -204,7 +204,9 @@ Plugins run only when HolyArrs runs on Linux, which includes the Docker image. E
 
 How the network lock works: a seccomp user-notify filter catches every `connect()`. HolyArrs opens its own socket to the plugin's proxy (or to the app's address, for a plugin handed it), puts it in place of the plugin's socket (`SECCOMP_IOCTL_NOTIF_ADDFD`) and reports success. The address the plugin passed is only read as a hint, so swapping it during the call changes nothing. This needs Linux 5.9 or newer and works in Docker's and Podman's default security profiles, rootless included, with no extra capabilities. Without it, plugins that list websites stay stopped unless the owner turns the network lock off on the Plugins page; UDP and raw sockets stay blocked even then.
 
-The memory, processor and process caps need cgroups v2 on the host. When the plugin stops, everything it started stops too.
+The memory, processor and process caps need cgroups v2 and a cgroup HolyArrs may write to. Docker's default setup mounts `/sys/fs/cgroup` read-only inside the container, so there the caps are not applied: the log says so at startup and each plugin's page shows it under the caps it asks for. Don't mount the host's `/sys/fs/cgroup` read-write to get around this: that hands the container the whole host's cgroup tree. The other locks (files, network, the process group stop) work either way.
+
+Stopping: HolyArrs sends the plugin's process group SIGTERM and waits up to 5 seconds, so it can finish writing its files and exit. Anything still running after that is killed with SIGKILL, along with everything it started. Handle SIGTERM in your plugin.
 
 ## Developer mode
 

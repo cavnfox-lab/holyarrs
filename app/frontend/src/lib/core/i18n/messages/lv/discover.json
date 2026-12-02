@@ -449,6 +449,8 @@
 	"discover.titlePage.askFor": "Pieprasīt: {name}",
 	"discover.titlePage.requestedCaption": "Pieprasīts",
 	"discover.titlePage.requestToo": "Pieprasīt arī",
+	"discover.titlePage.allowAgain": "Atļaut atkal",
+	"discover.titlePage.allowAgainLabel": "Atļaut {name} atkal",
 	"discover.titlePage.request": "Pieprasīt",
 	"discover.titlePage.askedFor4k": "Pieprasīts: {name} 4K kvalitātē",
 	"discover.titlePage.askFor4k": "Pieprasīt {name} 4K kvalitātē",

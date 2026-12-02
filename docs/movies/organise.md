@@ -40,7 +40,7 @@ Movies/
 
 ## Rename files
 
-1. For one movie, open it and press **Rename files**. For every movie, open **Library**, then **Rename files**.
+1. For one movie, open it and press **Rename files**. For some movies, open **Library**, press **Select**, tick them and press **Rename files** in the bar. For every movie, open **Library**, then **Rename files**.
 2. Read the preview: each file's name now and the name it gets.
 3. Press **Rename**.
 

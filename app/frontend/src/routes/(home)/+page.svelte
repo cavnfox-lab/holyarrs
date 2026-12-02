@@ -421,7 +421,7 @@
 					</div>
 					<div class="welcome-acts">
 						<Button variant="primary" href={to(attentionView.nextStep.href)} iconAfter="chevronRight">{attentionView.nextStep.cta}</Button>
-						<Button variant="secondary" href={to('/library/import')}>{t('home.importWhatYouHave')}</Button>
+						{#if !session.s.handsOff || folders.length}<Button variant="secondary" href={to('/library/import')}>{t('home.importWhatYouHave')}</Button>{/if}
 					</div>
 				</div>
 				<div class="segs" aria-hidden="true">{#each attentionView.steps as s, i (i)}<i class:on={s.done}></i>{/each}</div>

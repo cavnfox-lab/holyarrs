@@ -488,5 +488,13 @@
 	"library.byHand.modeLabel": "Wie Dateien in die Bibliothek kommen",
 	"library.byHand.modeCopy": "Kopieren oder verknüpfen",
 	"library.byHand.modeMove": "Verschieben",
-	"library.byHand.wherePlacedMove": "Der Import legt jede Datei in den Ordner ihres Titels in der Bibliothek oder direkt in den Bibliotheksordner, wenn dieser Filme als lose Dateien hält. Die Originaldatei wird entfernt, sobald die Datei in der Bibliothek geprüft ist. Wähle Kopieren oder verknüpfen, solange ein Torrent sie noch seedet."
+	"library.byHand.wherePlacedMove": "Der Import legt jede Datei in den Ordner ihres Titels in der Bibliothek oder direkt in den Bibliotheksordner, wenn dieser Filme als lose Dateien hält. Die Originaldatei wird entfernt, sobald die Datei in der Bibliothek geprüft ist. Wähle Kopieren oder verknüpfen, solange ein Torrent sie noch seedet.",
+	"library.deleted.deleteNow": "Jetzt löschen",
+	"library.deleted.deleteAskOne": "Diese Datei endgültig löschen?",
+	"library.deleted.deleteAskMany": "{n} Dateien endgültig löschen?",
+	"library.deleted.deleteAskBody": "Die Dateien verschwinden jetzt von Ihrer Festplatte. Das lässt sich nicht rückgängig machen.",
+	"library.deleted.deleteYes": "Endgültig löschen",
+	"library.deleted.deletedOne": "1 Datei gelöscht",
+	"library.deleted.deletedMany": "{n} Dateien gelöscht",
+	"library.deleted.deleteFailed": "Die Dateien konnten nicht gelöscht werden"
 }

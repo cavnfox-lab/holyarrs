@@ -110,12 +110,29 @@ func (m *Manager) cleanSeeded(ctx context.Context) {
 		if err != nil {
 			continue
 		}
+		var global *qbitGlobalLimits
+		globalRead := false
 		for _, d := range dls {
 			j, ok := jobs[strings.ToLower(d.ExternalID)]
 			if !ok || packStillOpen(d) {
 				continue
 			}
-			if why := seedingDone(dr, j); why != "" {
+			g := dr.SeedGoal
+			if sg := sourceSeedGoal(ctx, m.Store.Read(), d); sg != nil {
+				g = *sg
+			}
+			// No goal anywhere: a paused qBittorrent torrent is done only
+			// once it hit a share limit, so a pause by hand keeps it.
+			if !hasSeedGoal(dr, g) && dr.Adapter == "qbittorrent" && clientStopped(dr.Adapter, j) {
+				if !globalRead {
+					globalRead = true
+					global = m.globalLimitsOf(ctx, dr)
+				}
+				if met, known := qbitLimitMet(j, global, m.now()); known && !met {
+					continue
+				}
+			}
+			if why := seedingDoneGoal(dr, g, j); why != "" {
 				m.removeSeeded(ctx, dr, e, d, j, why, refused[d.ID])
 			}
 		}
@@ -176,14 +193,23 @@ func packStillOpen(d domain.Download) bool {
 // seedingDone says why seeding of j is done, or "" while it is not. An errored
 // torrent is never done.
 func seedingDone(dr domain.Downloader, j Job) string {
+	return seedingDoneGoal(dr, dr.SeedGoal, j)
+}
+
+// hasSeedGoal says g is a goal dr can check.
+func hasSeedGoal(dr domain.Downloader, g domain.SeedGoal) bool {
+	return seedGoalAdapters[dr.Adapter] && ((g.Ratio != nil && *g.Ratio > 0) || (g.Minutes != nil && *g.Minutes > 0))
+}
+
+// seedingDoneGoal is seedingDone with goal g: the Source's when it has one,
+// else the Downloader's.
+func seedingDoneGoal(dr domain.Downloader, g domain.SeedGoal, j Job) string {
 	if j.State != StateFinished || j.Progress < 1 || clientError(j.Detail) {
 		return ""
 	}
-	g := dr.SeedGoal
 	// With a goal set, a pause (by hand or by a lower client limit) is not
 	// enough: the goal must be met too.
-	hasGoal := seedGoalAdapters[dr.Adapter] && ((g.Ratio != nil && *g.Ratio > 0) || (g.Minutes != nil && *g.Minutes > 0))
-	if !hasGoal && clientStopped(dr.Adapter, j) {
+	if !hasSeedGoal(dr, g) && clientStopped(dr.Adapter, j) {
 		return dr.Name + " stopped seeding it"
 	}
 	if !seedGoalAdapters[dr.Adapter] {

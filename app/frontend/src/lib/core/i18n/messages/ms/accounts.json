@@ -428,6 +428,7 @@
 	"accounts.language.offer": "Gunakan HolyArrs dalam {language}?",
 	"accounts.language.offerInstall": "Pasang",
 	"accounts.language.offerKeep": "Kekalkan bahasa Inggeris",
+	"accounts.language.stale": "Pek {language} adalah untuk versi HolyArrs yang lebih lama, jadi HolyArrs dipaparkan dalam bahasa Inggeris. Pek baharu belum dikeluarkan.",
 	"accounts.language.failed": "Bahasa anda tidak dapat dimuat turun, jadi HolyArrs dipaparkan dalam bahasa Inggeris. Ia akan cuba lagi secara automatik.",
 	"accounts.language.retry": "Cuba lagi",
 	"accounts.language.dismiss": "Tutup"

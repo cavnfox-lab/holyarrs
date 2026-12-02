@@ -113,8 +113,7 @@ func (s *Searcher) ProbeFeed(ctx context.Context, now time.Time) (bool, any, err
 			answer.items, answer.err = cl.feedProbe(probeCtx, cats, func(_ string, took time.Duration, err error) {
 				answer.observed, answer.observedAt, answer.callTook, answer.callErr = true, time.Now().UTC(), took, err
 			})
-			_, failedBefore := src.Extra["failures"]
-			answer.recovery = answer.recovery || failedBefore
+			answer.recovery = answer.recovery || carriesFailure(src)
 			answers[i] = answer
 		}(i, src)
 	}

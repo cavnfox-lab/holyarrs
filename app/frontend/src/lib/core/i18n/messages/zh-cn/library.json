@@ -488,5 +488,13 @@
 	"library.byHand.modeLabel": "文件如何进入媒体库",
 	"library.byHand.modeCopy": "复制或链接",
 	"library.byHand.modeMove": "移动",
-	"library.byHand.wherePlacedMove": "导入会把每个文件放进媒体库中其作品的文件夹，若该文件夹把电影存为单独文件，则直接放进媒体库文件夹。媒体库中的文件核对无误后，原文件才会被删除。如果种子仍在做种，请选“复制或链接”。"
+	"library.byHand.wherePlacedMove": "导入会把每个文件放进媒体库中其作品的文件夹，若该文件夹把电影存为单独文件，则直接放进媒体库文件夹。媒体库中的文件核对无误后，原文件才会被删除。如果种子仍在做种，请选“复制或链接”。",
+	"library.deleted.deleteNow": "立即删除",
+	"library.deleted.deleteAskOne": "永久删除此文件？",
+	"library.deleted.deleteAskMany": "永久删除 {n} 个文件？",
+	"library.deleted.deleteAskBody": "文件将立即从磁盘中移除，无法撤销。",
+	"library.deleted.deleteYes": "永久删除",
+	"library.deleted.deletedOne": "已删除 1 个文件",
+	"library.deleted.deletedMany": "已删除 {n} 个文件",
+	"library.deleted.deleteFailed": "无法删除这些文件"
 }

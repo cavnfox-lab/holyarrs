@@ -488,5 +488,13 @@
 	"library.byHand.modeLabel": "ライブラリへの入れ方",
 	"library.byHand.modeCopy": "コピーまたはリンク",
 	"library.byHand.modeMove": "移動",
-	"library.byHand.wherePlacedMove": "取り込みは各ファイルをライブラリ内のタイトルのフォルダーに、またはそのフォルダーが映画を単体ファイルで持つ場合はライブラリフォルダーに直接置きます。元のファイルはライブラリのファイルを確認したあとで削除されます。トレントがまだ共有中なら「コピーまたはリンク」を選んでください。"
+	"library.byHand.wherePlacedMove": "取り込みは各ファイルをライブラリ内のタイトルのフォルダーに、またはそのフォルダーが映画を単体ファイルで持つ場合はライブラリフォルダーに直接置きます。元のファイルはライブラリのファイルを確認したあとで削除されます。トレントがまだ共有中なら「コピーまたはリンク」を選んでください。",
+	"library.deleted.deleteNow": "今すぐ削除",
+	"library.deleted.deleteAskOne": "このファイルを完全に削除しますか？",
+	"library.deleted.deleteAskMany": "{n} 個のファイルを完全に削除しますか？",
+	"library.deleted.deleteAskBody": "ファイルはすぐにディスクから消えます。元に戻せません。",
+	"library.deleted.deleteYes": "完全に削除",
+	"library.deleted.deletedOne": "1 個のファイルを削除しました",
+	"library.deleted.deletedMany": "{n} 個のファイルを削除しました",
+	"library.deleted.deleteFailed": "ファイルを削除できませんでした"
 }

@@ -307,6 +307,7 @@
 	"plugins.needScope": "إذن جديد: {scope}",
 	"plugins.needResources": "ذاكرة أو معالجات أو عمليات أو ملفات مفتوحة أكثر من المعتاد",
 	"plugins.resourcesAsked": "يطلب {memory} MiB من الذاكرة و{cpus} معالج و{processes} عملية و{files} ملف مفتوح",
+	"plugins.noCaps": "هذه الحدود غير مطبّقة: هذا النظام لا يسمح لـ HolyArrs بضبطها، لذا قد تستخدم الإضافة أكثر.",
 	"plugins.limitsTitle": "حدود هذه الإضافة",
 	"plugins.limitMemory": "الذاكرة (MiB)",
 	"plugins.limitCpus": "المعالجات",

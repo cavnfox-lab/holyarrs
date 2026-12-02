@@ -307,6 +307,7 @@
 	"plugins.needScope": "Új engedély: {scope}",
 	"plugins.needResources": "A szokásosnál több memória, CPU, folyamat vagy megnyitott fájl",
 	"plugins.resourcesAsked": "{memory} MiB memóriát, {cpus} CPU-t, {processes} folyamatot és {files} megnyitott fájlt kér",
+	"plugins.noCaps": "Ezek a korlátok nem érvényesek: ez a rendszer nem engedi, hogy a HolyArrs beállítsa őket, így a bővítmény többet használhat.",
 	"plugins.limitsTitle": "A bővítmény korlátai",
 	"plugins.limitMemory": "Memória (MiB)",
 	"plugins.limitCpus": "CPU-k",

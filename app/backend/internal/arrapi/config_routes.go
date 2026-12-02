@@ -349,6 +349,12 @@ func (h *handler) putNaming(w http.ResponseWriter, r *http.Request) {
 	if s, ok := in["multiEpisodeStyle"].(float64); ok && h.side == "sonarr" && s >= 0 && int(s) < len(multiOurs) && multiOurs[int(s)] != "" {
 		n.MultiEpisodeStyle = multiOurs[int(s)]
 	}
+	if h.side == "radarr" {
+		if err := n.CheckMovieFolder(); err != nil {
+			message(w, http.StatusBadRequest, err.Error())
+			return
+		}
+	}
 	if err := mediafiles.PutNamingSettings(ctx, h.Store, n, actor(r)); err != nil {
 		internalError(w, err)
 		return

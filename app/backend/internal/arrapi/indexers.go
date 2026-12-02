@@ -149,6 +149,7 @@ type push struct {
 	keepKey  bool // the key came back masked, so the stored one stays
 	cats     []int
 	seeders  *int
+	seed     *domain.SourceSeedGoal // torznab only: the indexer's seed goal, nil when none
 	priority int
 	use      domain.SourceUse
 	keep     string // what is kept of it, without the key
@@ -326,6 +327,7 @@ func (h *handler) readPush(w http.ResponseWriter, r *http.Request) (push, bool) 
 			}
 			p.seeders = &n
 		}
+		p.seed = h.seedGoalOf(m)
 	}
 	p.priority = 25
 	if v, ok := valueOf(m, "priority"); ok && v != nil {
@@ -447,6 +449,10 @@ func (h *handler) indexerOf(src domain.Source) map[string]any {
 		case "minimumseeders":
 			if src.MinSeeders != nil {
 				f["value"] = *src.MinSeeders
+			}
+		case "seedcriteria.seedratio", "seedcriteria.seedtime", "seedcriteria.seasonpackseedtime", "seedcriteria.discographyseedtime":
+			if src.Protocol == "torrent" {
+				f["value"] = seedFieldOf(src.Limits.SeedGoal, strings.ToLower(fieldName(f)))
 			}
 		}
 	}
@@ -625,6 +631,9 @@ func (h *handler) extras(old map[string]string, p push, name string) map[string]
 func (p push) input(kind, name string) sources.Input {
 	in := sources.Input{Name: name, Format: p.format, Protocol: p.protocol, URL: p.url, APIKey: p.key, UseFor: &p.use, Kinds: []string{kind},
 		Categories: map[string][]int{kind: p.cats}, MinSeeders: p.seeders, Priority: ptr(p.priority), AllowLocal: ptr(true)}
+	if p.seed != nil {
+		in.Limits = &domain.SourceLimits{SeedGoal: p.seed}
+	}
 	return in
 }
 
@@ -715,7 +724,7 @@ func (h *handler) putIndexer(w http.ResponseWriter, r *http.Request) {
 	}
 	keySame := h.keySame(ctx, src, p)
 	if name == src.Name && p.format == src.Format && p.url == src.URL && slices.Equal(p.cats, sortedInts(src.Categories[kind])) &&
-		(p.seeders == nil || src.MinSeeders != nil && *p.seeders == *src.MinSeeders) && p.priority == src.Priority && p.use == src.UseFor &&
+		(p.seeders == nil || src.MinSeeders != nil && *p.seeders == *src.MinSeeders) && (p.format != "torznab" || sameSeedGoal(p.seed, src.Limits.SeedGoal)) && p.priority == src.Priority && p.use == src.UseFor &&
 		src.AllowLocal && slices.Equal(src.Kinds, []string{kind}) && p.keep == src.Extra[extraBody] && name == src.Extra[extraName] && keySame {
 		writeJSON(w, http.StatusAccepted, h.indexerOf(src))
 		return
@@ -724,6 +733,11 @@ func (h *handler) putIndexer(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	in := p.input(kind, name)
+	if p.format == "torznab" {
+		l := src.Limits
+		l.SeedGoal = p.seedOrEmpty()
+		in.Limits = &l
+	}
 	in.ClearKey = p.key == "" && !p.keepKey
 	// Turning the local network back on after a person turned it off
 	// counts as a move too.

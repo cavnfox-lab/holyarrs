@@ -146,6 +146,8 @@
 	"settings.downloaders.crawlHint": "0 jommassakummassa poistaa hitauden tarkistuksen käytöstä.",
 	"settings.downloaders.categoryAfterImport": "Luokka tuonnin jälkeen",
 	"settings.downloaders.categoryAfterImportHint": "Kun torrent on tuotu, HolyArrs siirtää sen tähän luokkaan. Jätä tyhjäksi, niin se pysyy pääluokassa.",
+	"settings.downloaders.categoryAfterReplace": "Korvattujen torrenttien luokka",
+	"settings.downloaders.categoryAfterReplaceHint": "Kun päivitys korvaa tiedoston, HolyArrs siirtää vanhan torrentin tähän luokkaan. Kauden paketti siirtyy, kun kaikki sen jaksot on korvattu.",
 	"settings.downloaders.afterImportOff": "Leave categories unchanged",
 	"settings.downloaders.afterImportSingle": "Single category",
 	"settings.downloaders.afterImportType": "Separate categories by type",

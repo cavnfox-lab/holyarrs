@@ -307,6 +307,7 @@
 	"plugins.needScope": "Ny tilladelse: {scope}",
 	"plugins.needResources": "Mere hukommelse, CPU'er, processer eller åbne filer end normalt",
 	"plugins.resourcesAsked": "Beder om {memory} MiB hukommelse, {cpus} CPU'er, {processes} processer og {files} åbne filer",
+	"plugins.noCaps": "Disse grænser gælder ikke: systemet lader ikke HolyArrs sætte dem, så pluginnet kan bruge mere.",
 	"plugins.limitsTitle": "Grænser for dette plugin",
 	"plugins.limitMemory": "Hukommelse (MiB)",
 	"plugins.limitCpus": "CPU'er",

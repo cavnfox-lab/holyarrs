@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { reducedMotion } from '#lib/core/motion.ts';
 	import { bareNames, personText, shownPerson } from '#lib/core/plain.ts';
 	import PersonText from '#lib/ui/PersonText.svelte';
 	// The Requests page for approvers. One toolbar like Downloads: the status tabs as a pill group on the left, the Filter button (status and type) on the right. Each card is a small window: a dark card with the title's wide art and a frosted sheet holding who asked and the answers.
@@ -30,7 +31,7 @@
 	let { ctx }: { ctx: BoardCtx } = $props();
 
 	// Reduced motion: Svelte transitions and the cards' reflow run in no time.
-	const reduced = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	const reduced = () => reducedMotion();
 	const ms = (d: number) => (reduced() ? 0 : d);
 	const waiting = (a: Ask) => ctx.approver && a.state === 'asked' && !ctx.isPending(a.id);
 	// A failed ask can still be declined, so the person who asked hears back.

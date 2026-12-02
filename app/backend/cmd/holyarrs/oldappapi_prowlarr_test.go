@@ -189,6 +189,10 @@ func TestOldAppProwlarrFlow(t *testing.T) {
 			if src.MinSeeders == nil || *src.MinSeeders != 2 {
 				t.Errorf("seeders: %v", src.MinSeeders)
 			}
+			// Prowlarr's seed goal is kept on the Source.
+			if g := src.Limits.SeedGoal; g == nil || g.Ratio == nil || *g.Ratio != 1.5 || g.Minutes == nil || *g.Minutes != 120 || g.PackMinutes == nil || *g.PackMinutes != 240 {
+				t.Errorf("seed goal: %+v", g)
+			}
 		}
 		if !slices.Equal(src.Categories[side.kind], wantCats) {
 			t.Errorf("%s categories: %v", side.name, src.Categories)

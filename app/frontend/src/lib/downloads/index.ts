@@ -2,6 +2,7 @@ export type * from './types.ts';
 export { activeDownloads } from './active.svelte.ts';
 export { applyPatch } from './dl-store.ts';
 export { addBlockedGroup } from './pick-rules.ts';
+export { moveTrait } from './pick-rules.ts';
 export { applySize } from './pick-rules.ts';
 export { applyStepSizes } from './pick-rules.ts';
 export { blankBody } from './pick-rules.ts';

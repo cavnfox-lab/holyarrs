@@ -488,5 +488,13 @@
 	"library.byHand.modeLabel": "Cách tệp vào Thư viện",
 	"library.byHand.modeCopy": "Sao chép hoặc liên kết",
 	"library.byHand.modeMove": "Di chuyển",
-	"library.byHand.wherePlacedMove": "Nhập đặt mỗi tệp vào thư mục của tựa trong Thư viện, hoặc thẳng vào thư mục Thư viện khi thư mục đó giữ phim dạng tệp rời. Tệp gốc bị xóa khi tệp trong Thư viện đã được kiểm tra. Chọn Sao chép hoặc liên kết khi torrent vẫn đang seed nó."
+	"library.byHand.wherePlacedMove": "Nhập đặt mỗi tệp vào thư mục của tựa trong Thư viện, hoặc thẳng vào thư mục Thư viện khi thư mục đó giữ phim dạng tệp rời. Tệp gốc bị xóa khi tệp trong Thư viện đã được kiểm tra. Chọn Sao chép hoặc liên kết khi torrent vẫn đang seed nó.",
+	"library.deleted.deleteNow": "Xóa ngay",
+	"library.deleted.deleteAskOne": "Xóa vĩnh viễn tệp này?",
+	"library.deleted.deleteAskMany": "Xóa vĩnh viễn {n} tệp?",
+	"library.deleted.deleteAskBody": "Các tệp sẽ rời khỏi ổ đĩa của bạn ngay. Không thể hoàn tác.",
+	"library.deleted.deleteYes": "Xóa vĩnh viễn",
+	"library.deleted.deletedOne": "Đã xóa 1 tệp",
+	"library.deleted.deletedMany": "Đã xóa {n} tệp",
+	"library.deleted.deleteFailed": "Không thể xóa các tệp"
 }

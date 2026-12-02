@@ -309,11 +309,12 @@
 	async function flipFollow(e: CalendarEntry, on: boolean) {
 		if (flipping !== null) return;
 		flipping = e.title_id;
+		const same = (x: CalendarEntry) => (e.title_id ? x.title_id === e.title_id : !x.title_id && x.tmdb === e.tmdb);
 		try {
-			const now = await setFollow(api, e.title_id, on);
+			const now = await setFollow(api, e.title_id ? e.title_id : { tmdb: e.tmdb ?? '', kind: 'show' }, on);
 			const me = { name: session.s.name, avatar: session.s.avatar };
-			const upd = (x: CalendarEntry) => (x.title_id === e.title_id ? withFollow(x, now, me) : x);
-			const was = entries.some((x) => x.title_id === e.title_id && !!x.following);
+			const upd = (x: CalendarEntry) => (same(x) ? withFollow(x, now, me) : x);
+			const was = entries.some((x) => same(x) && !!x.following);
 			entries = entries.map(upd);
 			scroller.monthDates = scroller.monthDates.map(upd);
 			if (now !== was) myFollows = Math.max(0, myFollows + (now ? 1 : -1));
@@ -529,7 +530,7 @@
 	</div>
 {:else if error && entries.length === 0}
 	<LoadError hasData={false} message={t('discover.calendar.calendarCouldNotBe')} onretry={load} />
-{:else if libraryEmpty}
+{:else if libraryEmpty && entries.length === 0}
 	<EmptyState icon="calendar" title={t('discover.calendar.nothingComingUp')} text={t('discover.calendar.datesForYourMovies')} action={{ label: t('discover.calendar.addMedia'), href: to('/search'), icon: 'search' }} />
 {:else}
 	{#if error}<LoadError hasData message={t('discover.calendar.calendarCouldNotBe')} onretry={load} />{/if}

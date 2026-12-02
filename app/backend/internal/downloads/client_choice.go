@@ -273,7 +273,6 @@ func (m *Manager) downloaderFailed(ctx context.Context, d domain.Downloader, cau
 	if errors.Is(cause, ErrAuth) {
 		state = "auth_failed"
 	}
-	log.Printf("downloaders: %s (%d): %s", d.Name, d.ID, firstLine(cause.Error()))
 	last := firstLine(cause.Error())
 	// A bare timeout or hang-up gets the Test's second look, so health keeps
 	// naming http or https after the next check.
@@ -281,6 +280,10 @@ func (m *Manager) downloaderFailed(ctx context.Context, d domain.Downloader, cau
 		if found := secondLook(cause, d.URL, d.AllowLocal); found != c && found != doctor.Unknown {
 			last = doctor.Line(found)
 		}
+	}
+	// One line when it goes down or the error changes, not one per check.
+	if d.FailCount == 0 || d.State != state || d.LastError != last {
+		log.Printf("downloaders: %s (%d): %s", d.Name, d.ID, last)
 	}
 	now := m.now()
 	_ = m.Store.Write(ctx, func(tx *sql.Tx) error {
@@ -309,6 +312,9 @@ func (m *Manager) downloaderOK(ctx context.Context, d domain.Downloader) {
 	keep := doctor.OfText(d.LastError) == doctor.Category
 	if (d.State == "ok" || d.State == "disabled") && d.FailCount == 0 && d.BackoffUntil == nil && (d.LastError == "" || keep) {
 		return
+	}
+	if d.FailCount > 0 {
+		log.Printf("downloaders: %s (%d): answering again", d.Name, d.ID)
 	}
 	now := m.now()
 	_ = m.Store.Write(ctx, func(tx *sql.Tx) error {

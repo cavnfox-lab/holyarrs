@@ -307,6 +307,7 @@
 	"plugins.needScope": "新权限：{scope}",
 	"plugins.needResources": "比平常更多的内存、CPU、进程或打开的文件",
 	"plugins.resourcesAsked": "请求 {memory} MiB 内存、{cpus} 个 CPU、{processes} 个进程和 {files} 个打开的文件",
+	"plugins.noCaps": "这些上限未生效：此系统不允许 HolyArrs 设置它们，因此插件可能用得更多。",
 	"plugins.limitsTitle": "此插件的限制",
 	"plugins.limitMemory": "内存 (MiB)",
 	"plugins.limitCpus": "CPU",

@@ -18,53 +18,6 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 )
 
-// ShowAddOptions are the choices made when adding a show. Empty values take
-// the show settings: the first show Library folder, its default Pick rules
-// (else Standard), kept up to date.
-type ShowAddOptions struct {
-	LibraryFolderID int64  `json:"library_folder_id"`
-	PickRulesID     int64  `json:"pick_rules_id"`
-	KeepUpToDate    *bool  `json:"keep_up_to_date"`
-	Seasons         string `json:"seasons"`        // all, future, latest, none
-	NewSeasons      string `json:"new_seasons"`    // all, none
-	EpisodeOrder    string `json:"episode_order"`  // aired, daily, absolute
-	Source          string `json:"details_source"` // tmdb, tvmaze, tvdb
-	// SearchOnAdd searches the whole show after the folder scan, the same
-	// search POST /titles/{id}/search starts for a show.
-	SearchOnAdd bool `json:"search_on_add"`
-	// MoreVersions are extra wanted copies (for example 4K) next to the main one.
-	MoreVersions []library.VersionInput `json:"more_versions"`
-	// Tags go onto the show next to its Library folder's tags for new titles.
-	Tags []string `json:"tags"`
-	// MainFourK adds the main copy as the 4K copy, labelled 4K (a 4K ask).
-	MainFourK bool `json:"-"`
-	// WhyAdded records why the show was added (by_hand when empty).
-	WhyAdded string `json:"-"`
-	// ListName is the Outside list that added the show, kept in its History line.
-	ListName string `json:"-"`
-	// Adopt keeps a show folder found on disk as it is, with its files.
-	Adopt *ShowAdoption `json:"-"`
-	// SeasonsDiffer: the old app numbers this show's seasons differently.
-	// The show is not kept up to date, and no file in its folder is ever
-	// put on an episode by the numbers in its name.
-	SeasonsDiffer bool `json:"-"`
-	// SeasonNumbers, when not nil, are exactly the seasons kept up to
-	// date (Seasons is then none): the arr API's per-season choice.
-	SeasonNumbers []int `json:"-"`
-	// FirstSeason keeps only the show's first season up to date: season 1,
-	// else the lowest numbered season after it, else Specials.
-	FirstSeason bool `json:"-"`
-	// Specials, when set, says whether Specials start kept up to date with
-	// the other seasons, in place of the keep_specials default.
-	Specials *bool `json:"-"`
-	// KeepEpisode, when set, narrows the episodes that start kept up to
-	// date: one it says no to starts not kept, in the same write as the add,
-	// so the scan and search after it never see it kept. The arr API uses it
-	// for the old apps' episode choices (the first episode only, recent
-	// episodes).
-	KeepEpisode func(season, episode int, aired *time.Time) bool `json:"-"`
-}
-
 // ShowAlreadyAddedError says the show is already in the Library.
 type ShowAlreadyAddedError struct{ TitleID int64 }
 
@@ -135,6 +88,14 @@ func (s *Service) LookupShow(ctx context.Context, id, source string) (metadata.S
 		}
 	}
 	sh, err := lookupShow(ctx, p, source, ids)
+	if errors.Is(err, metadata.ErrShowNotFound) && found.Source != "" {
+		// The chosen source cannot look a TVDB or IMDb id up itself (the
+		// metadata server's TVMaze reads only its own ids): find the same
+		// show there by name, matched on the ids the other source gave.
+		if m, ok := findByName(ctx, p, source, found); ok {
+			sh, err = m, nil
+		}
+	}
 	if errors.Is(err, metadata.ErrShowNotFound) {
 		switch {
 		case found.Source != "":
@@ -796,4 +757,26 @@ func narrowEpisodesTx(ctx context.Context, tx *sql.Tx, titleID int64, keepEpisod
 		}
 	}
 	return nil
+}
+
+// findByName looks a show up on p by the name of the same show found on
+// another source, and reads it by p's own id. It takes a hit only when the
+// TVDB or IMDb id agrees, never on the name alone.
+func findByName(ctx context.Context, p metadata.ShowProvider, source string, other metadata.Show) (metadata.Show, bool) {
+	if other.Name == "" || (other.IDs["tvdb"] == "" && other.IDs["imdb"] == "") {
+		return metadata.Show{}, false
+	}
+	hits, err := p.SearchShows(ctx, other.Name)
+	if err != nil {
+		return metadata.Show{}, false
+	}
+	for _, h := range hits {
+		if id := h.IDs[source]; id != "" && metadata.SameShow(other, h) {
+			if m, err := p.Show(ctx, source+":"+id); err == nil {
+				return m, true
+			}
+			break
+		}
+	}
+	return metadata.Show{}, false
 }

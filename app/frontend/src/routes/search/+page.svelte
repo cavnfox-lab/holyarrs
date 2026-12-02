@@ -1,6 +1,6 @@
 <script module lang="ts">
 	// Back to Search reuses what was on screen: the answers kept when Search was left, for that history entry and address only (a fresh visit loads anew).
-	import { historyIndex, SearchField, BrowseTile, MusicBrowseSections, MosaicReveal, browseCols, browseHref, BROWSE_ROWS, readCategory, readMood, shownCount, tileHue, SHELF_MIN, live, libraryNote, rankTop, readScope, scopeAddress, searchAddress, type SearchScope, describes, found, plainPath, understood, type PlainAnswer } from '#lib/discover/index.ts';
+	import { historyIndex, SearchField, BrowseTile, MusicBrowseSections, MosaicReveal, browseCols, browseHref, BROWSE_ROWS, readCategory, readMood, shownCount, tileHue, SHELF_MIN, live, libraryNote, isIDTerm, rankTop, readScope, scopeAddress, searchAddress, type SearchScope, describes, found, plainPath, understood, type PlainAnswer } from '#lib/discover/index.ts';
 	let kept: { key: string; data: unknown } | null = null;
 	function entryKey(): string {
 		if (typeof history === 'undefined') return '';
@@ -19,6 +19,7 @@
 	import { createSearchBrowse } from '#lib/discover/index.ts';
 	import { type IconName } from '#lib/ui/Icon.svelte';
 	import Button from '#lib/ui/Button.svelte';
+	import LoadError from '#lib/ui/LoadError.svelte';
 	import SegmentedControl from '#lib/ui/SegmentedControl.svelte';
 	import Shelf from '#lib/ui/Shelf.svelte';
 	import WideCard from '#lib/ui/WideCard.svelte';
@@ -202,7 +203,8 @@
 		stale = total > 0 ? { groups: shownGroups, lib: shownLib } : null;
 		busy = true;
 		const holdMusic = !full && live.on !== false;
-		const want = (scope === 'all' ? order : order.filter((t) => t === scope)).filter((t) => !(holdMusic && t === 'music'));
+		const byID = isIDTerm(q); // an id names a movie or show, never an artist or a person
+		const want = (scope === 'all' ? order : order.filter((t) => t === scope)).filter((t) => !(holdMusic && t === 'music') && !(byID && (t === 'music' || t === 'people')));
 		const next: Record<Card['type'], Card[] | null> = { show: null, movie: null, music: null, people: null };
 		for (const t of order) next[t] = want.includes(t) ? null : [];
 		groups = next;
@@ -413,7 +415,6 @@
 	let askArtist: ReturnType<typeof AskArtistDialog> | undefined = $state();
 	/** The + on a movie or show card asks or adds as on Explore. */
 	let flow: ReturnType<typeof QuickAsk> | undefined = $state();
-
 </script>
 
 <svelte:head><title>{searched ? t('discover.search.searchTitle', { searched }) : t('discover.search.search')} · HolyArrs</title></svelte:head>
@@ -538,6 +539,8 @@
 				</div>
 				{#if browse.catItems === null}
 					<div class="grid-sk" aria-busy="true" aria-label={t('discover.search.loadingTitles')}><SkGrid kind="wide" min="var(--title-item)" count={12} /></div>
+				{:else if browse.catFailed}
+					<LoadError hasData={false} onretry={browse.retryCat} />
 				{:else if browse.catCards.length === 0}
 					<div class="empty"><h2 class="h2">{t('discover.search.nothingHereYet')}</h2><p class="muted">{t('discover.search.noTitlesFitThis')}</p></div>
 				{:else}
@@ -728,10 +731,8 @@
 		{/if}
 	</div>
 </section>
-
 {#if revealing}<MosaicReveal ondone={() => (revealing = false)} />{/if}
 {#if entry.covering}<MosaicReveal exit ondone={entry.left} />{/if}
-
 <AddArtistDialog bind:this={addArtist} folders={artists.folders} rules={artists.rules} defaults={artists.musicDefaults} onadded={artists.artistAdded} />
 <AskArtistDialog bind:this={askArtist} onasked={artists.artistAsked} onrefused={artists.artistRefused} />
 <QuickAsk bind:this={flow} />

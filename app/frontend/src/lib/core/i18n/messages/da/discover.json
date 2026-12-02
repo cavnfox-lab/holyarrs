@@ -449,6 +449,8 @@
 	"discover.titlePage.askFor": "Anmod om {name}",
 	"discover.titlePage.requestedCaption": "Anmodet",
 	"discover.titlePage.requestToo": "Anmod også",
+	"discover.titlePage.allowAgain": "Tillad igen",
+	"discover.titlePage.allowAgainLabel": "Tillad {name} igen",
 	"discover.titlePage.request": "Anmod",
 	"discover.titlePage.askedFor4k": "Anmodet om {name} i 4K",
 	"discover.titlePage.askFor4k": "Anmod om {name} i 4K",

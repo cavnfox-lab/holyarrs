@@ -64,7 +64,7 @@ func (s NamingSettings) Validate() error {
 				return fmt.Errorf("the %s cannot use music words such as {%s}", p.name, w)
 			}
 		}
-		hasName := words["title"] || words["sort_title"] || words["title_year"] || (p.name != "folder pattern" && p.name != "show folder pattern" && words["release"])
+		hasName := words["title"] || words["sort_title"] || words["title_year"] || (p.name != "folder pattern" && p.name != "show folder pattern" && (words["release"] || words["release_torrent"]))
 		switch p.name {
 		case "file pattern", "folder pattern", "show folder pattern":
 			if show {
@@ -86,7 +86,7 @@ func (s NamingSettings) Validate() error {
 			if !hasName {
 				return fmt.Errorf("the %s must hold {title} or {sort_title}", p.name)
 			}
-			if !words[need] && !words["episode"] && !words["release"] {
+			if !words[need] && !words["episode"] && !words["release"] && !words["release_torrent"] {
 				return fmt.Errorf("the %s must hold {%s} or {episode}", p.name, need)
 			}
 		}
@@ -138,4 +138,30 @@ func NamingFromJSON(b []byte) (NamingSettings, error) {
 		s.MusicColon, s.MusicIllegal, s.MusicRenameOnImport = s.Colon, s.Illegal, s.RenameOnImport
 	}
 	return s, nil
+}
+
+// fileOnlyWords fill in from a downloaded file, so a movie folder, named
+// when the movie is added and before any file exists, cannot use them.
+var fileOnlyWords = []string{"quality", "resolution", "source", "audio", "hdr", "edition", "group", "release", "quality_full", "quality_title",
+	"proper", "video_codec", "audio_channels", "bit_depth", "hdr_type", "audio_languages", "three_d", "french_version"}
+
+// CheckMovieFolder says why the movie folder pattern cannot be saved when it
+// holds a word that only a file can fill in. It is checked on save only, so
+// a pattern saved earlier keeps loading.
+func (s NamingSettings) CheckMovieFolder() error {
+	words, err := wordsOf(s.FolderPattern)
+	if err != nil {
+		return nil // Validate reports it
+	}
+	var bad []string
+	for _, w := range fileOnlyWords {
+		if words[w] {
+			bad = append(bad, "{"+w+"}")
+		}
+	}
+	if len(bad) == 0 {
+		return nil
+	}
+	list := strings.Join(bad, " ")
+	return fmt.Errorf("the folder pattern cannot use %s: a movie folder is named when the movie is added, before any file exists. Put %s in the file pattern instead", list, list)
 }

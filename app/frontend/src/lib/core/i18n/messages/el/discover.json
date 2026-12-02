@@ -449,6 +449,8 @@
 	"discover.titlePage.askFor": "Αίτημα για το «{name}»",
 	"discover.titlePage.requestedCaption": "Έχει ζητηθεί",
 	"discover.titlePage.requestToo": "Αίτημα κι εσείς",
+	"discover.titlePage.allowAgain": "Να επιτρέπεται ξανά",
+	"discover.titlePage.allowAgainLabel": "Να επιτρέπεται ξανά το {name}",
 	"discover.titlePage.request": "Αίτημα",
 	"discover.titlePage.askedFor4k": "Ζητήσατε το «{name}» σε 4K",
 	"discover.titlePage.askFor4k": "Αίτημα για το «{name}» σε 4K",

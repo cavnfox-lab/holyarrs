@@ -93,3 +93,25 @@ func (r *run) oldListNote(t *TitlePlan, lib string, skip bool) string {
 	}
 	return note
 }
+
+// oldShowOf is what Sonarr knew of a show folder, so its own list of each
+// file's episodes wins over the names; nil for any other title.
+func oldShowOf(t *TitlePlan) *library.OldShow {
+	if t.Kind != "show" {
+		return nil
+	}
+	return &library.OldShow{EpisodeOrder: t.EpisodeOrder, Episodes: t.OldEpisodes, Seasons: t.OldSeasons}
+}
+
+// adoptedFilesNote names an adopted title's file, and the files Sonarr's
+// own list placed where their names disagree, for the title's line.
+func adoptedFilesNote(res library.AdoptResult) string {
+	d := ""
+	if res.File != "" {
+		d += ", with " + res.File
+	}
+	if n := len(res.Overruled); n > 0 {
+		d += fmt.Sprintf("; %d files placed by Sonarr's own list where their names disagree", n)
+	}
+	return d
+}

@@ -6,7 +6,7 @@
 	let { id, form = $bindable() }: { id: number; form: DownloaderForm } = $props();
 	let afterCategories = $state<string[]>([]);
 	let afterCategoriesListed = $state(false);
-	const afterCategoryClient = $derived(form.after_import_mode !== 'off' ? id : undefined);
+	const afterCategoryClient = $derived(id || undefined);
 	$effect(() => {
 		const id = afterCategoryClient;
 		let active = true;
@@ -63,3 +63,13 @@
 		</Field>
 	{/each}
 {/if}
+<Field id="dl-cat-replaced" label={t('settings.downloaders.categoryAfterReplace')} hint={t('settings.downloaders.categoryAfterReplaceHint')}>
+	{#if afterCategoriesListed}
+		<select id="dl-cat-replaced" class="input" bind:value={form.category_after_replace} aria-describedby="dl-cat-replaced-hint" data-testid="dl-cat-replaced">
+			<option value="">{t('settings.downloaders.afterImportOff')}</option>
+			{#each afterCategoryOptions(form.category_after_replace) as category (category)}<option value={category}>{category}</option>{/each}
+		</select>
+	{:else}
+		<input id="dl-cat-replaced" class="input" bind:value={form.category_after_replace} maxlength="64" aria-describedby="dl-cat-replaced-hint" data-testid="dl-cat-replaced" />
+	{/if}
+</Field>

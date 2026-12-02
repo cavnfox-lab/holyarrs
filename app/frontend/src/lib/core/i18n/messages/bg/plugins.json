@@ -307,6 +307,7 @@
 	"plugins.needScope": "Ново разрешение: {scope}",
 	"plugins.needResources": "Повече памет, процесори, процеси или отворени файлове от обичайното",
 	"plugins.resourcesAsked": "Иска {memory} MiB памет, {cpus} процесора, {processes} процеса и {files} отворени файла",
+	"plugins.noCaps": "Тези ограничения не важат: системата не позволява на HolyArrs да ги зададе, така че плъгинът може да ползва повече.",
 	"plugins.limitsTitle": "Лимити за тази приставка",
 	"plugins.limitMemory": "Памет (MiB)",
 	"plugins.limitCpus": "Процесори",

@@ -488,5 +488,13 @@
 	"library.byHand.modeLabel": "Ako sa súbory dostanú do Knižnice",
 	"library.byHand.modeCopy": "Kopírovať alebo prepojiť",
 	"library.byHand.modeMove": "Presunúť",
-	"library.byHand.wherePlacedMove": "Import dá každý súbor do priečinka jeho titulu v Knižnici, alebo priamo do priečinka Knižnice, keď ten drží filmy ako voľné súbory. Pôvodný súbor sa odstráni, keď je súbor v Knižnici skontrolovaný. Zvoľte Kopírovať alebo prepojiť, kým ho torrent ešte seeduje."
+	"library.byHand.wherePlacedMove": "Import dá každý súbor do priečinka jeho titulu v Knižnici, alebo priamo do priečinka Knižnice, keď ten drží filmy ako voľné súbory. Pôvodný súbor sa odstráni, keď je súbor v Knižnici skontrolovaný. Zvoľte Kopírovať alebo prepojiť, kým ho torrent ešte seeduje.",
+	"library.deleted.deleteNow": "Zmazať hneď",
+	"library.deleted.deleteAskOne": "Zmazať tento súbor navždy?",
+	"library.deleted.deleteAskMany": "Zmazať navždy súbory: {n}?",
+	"library.deleted.deleteAskBody": "Súbory teraz zmiznú z disku. Túto akciu nemožno vrátiť späť.",
+	"library.deleted.deleteYes": "Zmazať navždy",
+	"library.deleted.deletedOne": "Zmazaný 1 súbor",
+	"library.deleted.deletedMany": "Zmazané súbory: {n}",
+	"library.deleted.deleteFailed": "Súbory sa nepodarilo zmazať"
 }

@@ -488,5 +488,13 @@
 	"library.byHand.modeLabel": "איך קבצים נכנסים לספרייה",
 	"library.byHand.modeCopy": "העתקה או קישור",
 	"library.byHand.modeMove": "העברה",
-	"library.byHand.wherePlacedMove": "הייבוא שם כל קובץ בתיקיית הכותר שלו בספרייה, או ישירות בתיקיית הספרייה כשהיא שומרת סרטים כקבצים בודדים. הקובץ המקורי נמחק אחרי שהקובץ בספרייה נבדק. בחרו העתקה או קישור כל עוד טורנט עדיין משתף אותו."
+	"library.byHand.wherePlacedMove": "הייבוא שם כל קובץ בתיקיית הכותר שלו בספרייה, או ישירות בתיקיית הספרייה כשהיא שומרת סרטים כקבצים בודדים. הקובץ המקורי נמחק אחרי שהקובץ בספרייה נבדק. בחרו העתקה או קישור כל עוד טורנט עדיין משתף אותו.",
+	"library.deleted.deleteNow": "מחק עכשיו",
+	"library.deleted.deleteAskOne": "למחוק את הקובץ הזה לצמיתות?",
+	"library.deleted.deleteAskMany": "למחוק {n} קבצים לצמיתות?",
+	"library.deleted.deleteAskBody": "הקבצים יוסרו מהדיסק שלך עכשיו. אי אפשר לבטל זאת.",
+	"library.deleted.deleteYes": "מחק לצמיתות",
+	"library.deleted.deletedOne": "קובץ אחד נמחק",
+	"library.deleted.deletedMany": "{n} קבצים נמחקו",
+	"library.deleted.deleteFailed": "לא ניתן היה למחוק את הקבצים"
 }

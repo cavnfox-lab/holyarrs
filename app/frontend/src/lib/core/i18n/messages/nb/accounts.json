@@ -428,6 +428,7 @@
 	"accounts.language.offer": "Bruke HolyArrs på {language}?",
 	"accounts.language.offerInstall": "Installer",
 	"accounts.language.offerKeep": "Behold engelsk",
+	"accounts.language.stale": "Språkpakken for {language} er for en eldre versjon av HolyArrs, så HolyArrs vises på engelsk. Den nye er ikke ute ennå.",
 	"accounts.language.failed": "Språket ditt kunne ikke lastes ned, så HolyArrs vises på engelsk. Det prøver igjen automatisk.",
 	"accounts.language.retry": "Prøv igjen",
 	"accounts.language.dismiss": "Lukk"

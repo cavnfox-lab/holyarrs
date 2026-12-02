@@ -128,6 +128,8 @@ export interface PluginOverview {
 	no_file_lock_asked?: boolean;
 	/** The system can't keep plugins to the websites they list (network lock); the same choice as the file lock. */
 	no_net_lock?: boolean;
+	/** This system can't apply the memory, process and CPU caps. */
+	no_caps?: boolean;
 	net_lock_reason?: FileLockReason;
 	allow_no_net_lock?: boolean;
 	no_net_lock_asked?: boolean;

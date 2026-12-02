@@ -30,7 +30,7 @@ These files are **left alone**, with the reason: a file that names another show,
 
 Episode files follow the patterns in **Settings > Naming and files > Show names**, see [Show downloads](downloads.md#for-experts).
 
-1. For one show, open it and press **Rename files**. For everything, open **Library** and press **Rename files**.
+1. For one show, open it and press **Rename files**. For some shows, open **Library**, press **Select**, tick them and press **Rename files** in the bar. For everything, open **Library** and press **Rename files**.
 2. Read the preview: each file's name now, the name it gets, and why any file is skipped.
 3. Press **Rename**.
 

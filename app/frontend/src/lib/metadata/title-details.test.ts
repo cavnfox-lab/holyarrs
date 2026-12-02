@@ -96,6 +96,18 @@ describe('title details', () => {
 		expect(d?.show?.name).toBe('Fargo');
 	});
 
+	it('asks the show lookup for TMDB so a TheTVDB default cannot hide the page', async () => {
+		const asked: string[] = [];
+		const get = async <T,>(path: string): Promise<T> => {
+			asked.push(path);
+			if (path.startsWith('/metadata/')) return { name: 'Fargo', genres: [] } as T;
+			return { shows: [{ name: 'Fargo', ids: { tmdb: '60622' }, never_add: false, title_id: 0 }] } as T;
+		};
+		const d = await loadDetails(get, 'show', '60622');
+		expect(asked).toContain('/shows/lookup?term=tmdb%3A60622&source=tmdb');
+		expect(d?.show?.name).toBe('Fargo');
+	});
+
 	it('asks the metadata and the lookup at once and hands the metadata answer over first', async () => {
 		const asked: string[] = [];
 		let answerLookup: (v: unknown) => void = () => {};

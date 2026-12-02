@@ -307,6 +307,7 @@
 	"plugins.needScope": "Novo dopuštenje: {scope}",
 	"plugins.needResources": "Više memorije, CPU-a, procesa ili otvorenih datoteka nego inače",
 	"plugins.resourcesAsked": "Traži {memory} MiB memorije, {cpus} CPU-a, {processes} procesa i {files} otvorenih datoteka",
+	"plugins.noCaps": "Ova ograničenja ne vrijede: ovaj sustav ne dopušta HolyArrsu da ih postavi, pa dodatak može trošiti više.",
 	"plugins.limitsTitle": "Ograničenja ovog dodatka",
 	"plugins.limitMemory": "Memorija (MiB)",
 	"plugins.limitCpus": "CPU-i",

@@ -14,6 +14,7 @@ import (
 	"sync"
 	"time"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/importer"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
@@ -279,7 +280,7 @@ func (s *Service) handleScan(ctx context.Context, r *jobs.Run) error {
 				if err == nil && d.IsDir() && p != dir && NasSystemDir(d.Name()) {
 					return filepath.SkipDir
 				}
-				if err == nil && !d.IsDir() && videoExt[strings.ToLower(filepath.Ext(p))] {
+				if err == nil && !d.IsDir() && !importer.IsAppleDouble(d.Name()) && videoExt[strings.ToLower(filepath.Ext(p))] {
 					rel, _ := filepath.Rel(dir, p)
 					videos = append(videos, filepath.ToSlash(rel))
 				}

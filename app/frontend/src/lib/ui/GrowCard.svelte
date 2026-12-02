@@ -16,7 +16,7 @@
 	import { minimalLook } from '../core/look.svelte.ts';
 	import { autoplayHere, loadUISettings, trailerSources, type TrailerSource } from '../core/trailer/autoplay.svelte.ts';
 	import { fromHandoff, openTheater } from '../core/trailer/theater.svelte.ts';
-	import { THEATER_GROW_MS } from '../core/motion.ts';
+	import { THEATER_GROW_MS, reducedMotion } from '../core/motion.ts';
 
 	// How long the trailer stays faded out so the card can settle first.
 	const HOLD_MS = 1200;
@@ -216,7 +216,7 @@
 		onleave?.();
 	}
 
-	const reduce = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+	const reduce = () => reducedMotion();
 	const focusables = () => (card ? [...card.querySelectorAll<HTMLElement>('a[href]:not([tabindex="-1"]), button:not([disabled])')].filter((e) => e.getClientRects().length > 0) : []);
 
 	// Start box for the grow. A non 16:9 anchor gets a 16:9 box centred on it so the card lines up.

@@ -449,6 +449,8 @@
 	"discover.titlePage.askFor": "Efterfråga {name}",
 	"discover.titlePage.requestedCaption": "Efterfrågad",
 	"discover.titlePage.requestToo": "Efterfråga också",
+	"discover.titlePage.allowAgain": "Tillåt igen",
+	"discover.titlePage.allowAgainLabel": "Tillåt {name} igen",
 	"discover.titlePage.request": "Efterfråga",
 	"discover.titlePage.askedFor4k": "Efterfrågade {name} i 4K",
 	"discover.titlePage.askFor4k": "Efterfråga {name} i 4K",

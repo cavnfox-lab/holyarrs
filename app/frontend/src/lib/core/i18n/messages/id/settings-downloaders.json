@@ -146,6 +146,8 @@
 	"settings.downloaders.crawlHint": "0 pada salah satunya mematikan pemeriksaan lambat.",
 	"settings.downloaders.categoryAfterImport": "Kategori setelah impor",
 	"settings.downloaders.categoryAfterImportHint": "Setelah torrent diimpor, HolyArrs memindahkannya ke kategori ini. Biarkan kosong agar tetap di kategori utama.",
+	"settings.downloaders.categoryAfterReplace": "Kategori untuk torrent yang diganti",
+	"settings.downloaders.categoryAfterReplaceHint": "Saat peningkatan mengganti file, HolyArrs memindahkan torrent lama ke kategori ini. Paket musim dipindahkan setelah semua episodenya diganti.",
 	"settings.downloaders.afterImportOff": "Leave categories unchanged",
 	"settings.downloaders.afterImportSingle": "Single category",
 	"settings.downloaders.afterImportType": "Separate categories by type",

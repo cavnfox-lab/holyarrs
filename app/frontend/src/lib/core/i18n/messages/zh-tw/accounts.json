@@ -428,6 +428,7 @@
 	"accounts.language.offer": "使用{language}版 HolyArrs？",
 	"accounts.language.offerInstall": "安裝",
 	"accounts.language.offerKeep": "保留英文",
+	"accounts.language.stale": "{language} 語言包適用於較舊版本的 HolyArrs，所以 HolyArrs 顯示英文。新的語言包尚未發布。",
 	"accounts.language.failed": "無法下載你的語言，因此 HolyArrs 顯示英文。它會自動重試。",
 	"accounts.language.retry": "重試",
 	"accounts.language.dismiss": "關閉"

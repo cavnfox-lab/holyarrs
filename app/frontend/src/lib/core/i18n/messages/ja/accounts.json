@@ -428,6 +428,7 @@
 	"accounts.language.offer": "HolyArrs を{language}で使いますか？",
 	"accounts.language.offerInstall": "インストール",
 	"accounts.language.offerKeep": "英語のままにする",
+	"accounts.language.stale": "{language} パックは古いバージョンの HolyArrs 用のため、HolyArrs は英語で表示されています。新しいパックはまだ公開されていません。",
 	"accounts.language.failed": "言語をダウンロードできなかったため、HolyArrs は英語で表示されています。自動的に再試行します。",
 	"accounts.language.retry": "再試行",
 	"accounts.language.dismiss": "閉じる"

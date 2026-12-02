@@ -449,6 +449,8 @@
 	"discover.titlePage.askFor": "{name} ஐக் கோரு",
 	"discover.titlePage.requestedCaption": "கோரப்பட்டது",
 	"discover.titlePage.requestToo": "நீங்களும் கோரு",
+	"discover.titlePage.allowAgain": "மீண்டும் அனுமதி",
+	"discover.titlePage.allowAgainLabel": "{name} ஐ மீண்டும் அனுமதி",
 	"discover.titlePage.request": "கோரு",
 	"discover.titlePage.askedFor4k": "{name} 4K இல் கோரப்பட்டது",
 	"discover.titlePage.askFor4k": "{name} ஐ 4K இல் கோரு",

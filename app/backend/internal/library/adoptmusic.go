@@ -151,7 +151,7 @@ func listAudio(lib, folder string, limit int) []AdoptVideo {
 			return nil
 		}
 		linked, isLink := importer.LinkedFile(p)
-		if (e.Type()&fs.ModeSymlink != 0 && !isLink) || (!isLink && !e.Type().IsRegular()) || !importer.IsAudio(filepath.Ext(p)) || len(out) >= limit {
+		if (e.Type()&fs.ModeSymlink != 0 && !isLink) || (!isLink && !e.Type().IsRegular()) || importer.IsAppleDouble(e.Name()) || !importer.IsAudio(filepath.Ext(p)) || len(out) >= limit {
 			return nil
 		}
 		fi, err := e.Info()
@@ -502,7 +502,13 @@ func planMusicAdopt(ctx context.Context, db Reader, artists metadata.ArtistProvi
 			for j, mp := range mps {
 				ps[j] = fromMetadata(mp)
 			}
-			pr := ps[pickPressing(ps, len(d.files), defs.ReleaseStatuses, defs.PressingRule)]
+			pick := pickPressing(ps, len(d.files), defs.ReleaseStatuses, defs.PressingRule)
+			if ns.MusicReadTags {
+				if k := filePressing(ps, albumFilePaths(lf.Path, d.files)); k >= 0 {
+					pick = k
+				}
+			}
+			pr := ps[pick]
 			al.Pressing, al.Tracks = pressingLabel(pr), pr.TrackCount
 			al.Files, al.Matched = mapTrackFiles(lf.Path, d.files, pressingTracks(pr), ns)
 			al.Unknown = len(al.Files) - al.Matched
@@ -678,7 +684,13 @@ func (s *Service) adoptAlbums(ctx context.Context, lf mediafiles.LibraryFolder, 
 		if err != nil {
 			return err
 		}
-		if i := pickPressing(ps, len(d.files), statuses, defs.PressingRule); i >= 0 && !ps[i].Chosen {
+		tagged := false
+		if ns.MusicReadTags {
+			if tagged, err = s.followFilePressing(ctx, r.PartID, ps, albumFilePaths(lf.Path, d.files), by); err != nil {
+				return err
+			}
+		}
+		if i := pickPressing(ps, len(d.files), statuses, defs.PressingRule); !tagged && i >= 0 && !ps[i].Chosen {
 			if _, err := s.SetAlbum(ctx, r.PartID, nil, ps[i].ID, by); err != nil {
 				return err
 			}
@@ -777,18 +789,4 @@ func (s *Service) recordFoundTracks(ctx context.Context, lf mediafiles.LibraryFo
 		known[strings.ToLower(f.Path)] = true
 	}
 	return n, nil
-}
-
-// adoptedFormat is the format word an adopted file's Release name gets: its
-// extension, or for a file that may hold either kind (.m4a, .mka, .mp4)
-// the codec read from its headers, so an ALAC library is known as lossless.
-func adoptedFormat(abs, ext string) string {
-	word := strings.ToUpper(strings.TrimPrefix(ext, "."))
-	switch ext {
-	case ".m4a", ".mka", ".mp4":
-		if info, err := mediafiles.Inspect(abs); err == nil && info.AudioWord() != "" {
-			return info.AudioWord()
-		}
-	}
-	return word
 }

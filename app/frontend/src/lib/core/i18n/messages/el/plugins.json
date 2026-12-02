@@ -307,6 +307,7 @@
 	"plugins.needScope": "Νέα άδεια: {scope}",
 	"plugins.needResources": "Περισσότερη μνήμη, CPU, διεργασίες ή ανοιχτά αρχεία από το συνηθισμένο",
 	"plugins.resourcesAsked": "Ζητά {memory} MiB μνήμης, {cpus} CPU, {processes} διεργασίες και {files} ανοιχτά αρχεία",
+	"plugins.noCaps": "Αυτά τα όρια δεν ισχύουν: το σύστημα δεν επιτρέπει στο HolyArrs να τα ορίσει, οπότε το πρόσθετο μπορεί να χρησιμοποιήσει περισσότερα.",
 	"plugins.limitsTitle": "Όρια για αυτό το πρόσθετο",
 	"plugins.limitMemory": "Μνήμη (MiB)",
 	"plugins.limitCpus": "CPU",

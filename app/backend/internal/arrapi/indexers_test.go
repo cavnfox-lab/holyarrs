@@ -91,6 +91,9 @@ func sourceOf(h *handler, p push) domain.Source {
 	in := p.input(h.sourceKind(), p.name)
 	src := domain.Source{Name: in.Name, Format: in.Format, Protocol: in.Protocol, URL: in.URL, UseFor: *in.UseFor, Kinds: in.Kinds,
 		Categories: in.Categories, MinSeeders: in.MinSeeders, Priority: *in.Priority, AllowLocal: true, Extra: h.extras(nil, p, p.name)}
+	if in.Limits != nil {
+		src.Limits = *in.Limits // the seed goal Prowlarr sent
+	}
 	ref := int64(1)
 	src.SecretRef = &ref
 	src.ID = 9

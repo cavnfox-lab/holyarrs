@@ -449,6 +449,8 @@
 	"discover.titlePage.askFor": "Biðja um {name}",
 	"discover.titlePage.requestedCaption": "Beðið um",
 	"discover.titlePage.requestToo": "Biðja líka",
+	"discover.titlePage.allowAgain": "Leyfa aftur",
+	"discover.titlePage.allowAgainLabel": "Leyfa {name} aftur",
 	"discover.titlePage.request": "Biðja",
 	"discover.titlePage.askedFor4k": "Beðið um {name} í 4K",
 	"discover.titlePage.askFor4k": "Biðja um {name} í 4K",

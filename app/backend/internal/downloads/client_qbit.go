@@ -185,8 +185,9 @@ func (q *Qbittorrent) Add(ctx context.Context, r AddRequest) (string, error) {
 			f.Set("savepath", r.SavePath)
 		}
 		if r.Stopped {
-			f.Set("stopped", "true")
-			f.Set("paused", "true")
+			// A stopped magnet never fetches its file list, so it runs until the list
+			// arrives and qBittorrent (4.5+) stops it then, before any file data.
+			f.Set("stopCondition", "MetadataReceived")
 		}
 		b, err = q.call(ctx, http.MethodPost, "torrents/add", f)
 	}

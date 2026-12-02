@@ -428,6 +428,7 @@
 	"accounts.language.offer": "HolyArrs in het {language} gebruiken?",
 	"accounts.language.offerInstall": "Installeren",
 	"accounts.language.offerKeep": "Engels houden",
+	"accounts.language.stale": "Het pakket voor {language} hoort bij een oudere versie van HolyArrs, dus HolyArrs toont Engels. Het nieuwe is nog niet uit.",
 	"accounts.language.failed": "Je taal kon niet worden gedownload, dus HolyArrs toont Engels. Het probeert het automatisch opnieuw.",
 	"accounts.language.retry": "Opnieuw proberen",
 	"accounts.language.dismiss": "Sluiten"

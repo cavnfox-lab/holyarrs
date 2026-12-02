@@ -449,6 +449,8 @@
 	"discover.titlePage.askFor": "Cere {name}",
 	"discover.titlePage.requestedCaption": "Cerut",
 	"discover.titlePage.requestToo": "Cere și tu",
+	"discover.titlePage.allowAgain": "Permite din nou",
+	"discover.titlePage.allowAgainLabel": "Permite din nou {name}",
 	"discover.titlePage.request": "Cere",
 	"discover.titlePage.askedFor4k": "Ai cerut {name} în 4K",
 	"discover.titlePage.askFor4k": "Cere {name} în 4K",

@@ -7,6 +7,7 @@ import (
 	"encoding/base64"
 	"encoding/json"
 	"errors"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/outbound"
 	"io"
 	"log"
 	"net"
@@ -64,6 +65,7 @@ type oidcRuntime struct {
 	discovering       chan struct{}
 	discoveryErr      error
 	discoveryErrUntil time.Time
+	addressRefused    bool // the last discovery was refused a local-network address (settings Test says so)
 	flows             map[string]oidcTransaction
 	results           map[string]oidcResult
 }
@@ -152,6 +154,10 @@ func (r *oidcRuntime) discoverProvider(done chan struct{}) {
 	discoveryCtx = oidc.ClientContext(discoveryCtx, r.client)
 	provider, err := oidc.NewProvider(discoveryCtx, r.opt.Issuer)
 	if err != nil {
+		logOIDCDiscoveryFailure(time.Now(), err)
+		r.mu.Lock()
+		r.addressRefused = errors.Is(err, outbound.ErrAddressRefused) && !errors.Is(err, outbound.ErrMetadataRefused)
+		r.mu.Unlock()
 		r.finishDiscovery(done, errOIDCProvider, nil, nil)
 		return
 	}
@@ -723,4 +729,12 @@ func (a *Auth) setOIDCCookie(w http.ResponseWriter, o *oidcRuntime, value string
 func oidcPrivate(w http.ResponseWriter) {
 	w.Header().Set("Cache-Control", "no-store")
 	w.Header().Set("Referrer-Policy", "no-referrer")
+}
+
+// refusedLocalAddress reports that the last discovery failed because the
+// issuer resolves to a local-network address the settings do not allow.
+func (r *oidcRuntime) refusedLocalAddress() bool {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	return r.addressRefused
 }

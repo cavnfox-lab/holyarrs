@@ -176,7 +176,8 @@ func sourceName(ctx context.Context, q database.Querier, id int64) string {
 	return name
 }
 
-// dangerousDownloadOf says whether a Download of the Release failed for dangerous files.
+// dangerousDownloadOf says whether a Download of the Release failed for dangerous files,
+// also once it was closed with its removed Downloader.
 func dangerousDownloadOf(ctx context.Context, q database.Querier, releaseID int64) bool {
 	var n int
 	_ = q.QueryRowContext(ctx, "SELECT count(*) FROM downloads WHERE release_id = ? AND state IN ('failed', 'cleaned') AND state_reason LIKE 'dangerous files%'", releaseID).Scan(&n)

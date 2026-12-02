@@ -307,6 +307,7 @@
 	"plugins.needScope": "Nové oprávnění: {scope}",
 	"plugins.needResources": "Více paměti, CPU, procesů nebo otevřených souborů než obvykle",
 	"plugins.resourcesAsked": "Žádá o {memory} MiB paměti, {cpus} CPU, {processes} procesů a {files} otevřených souborů",
+	"plugins.noCaps": "Tyto limity neplatí: tento systém nedovolí HolyArrs je nastavit, takže plugin může využít víc.",
 	"plugins.limitsTitle": "Limity tohoto pluginu",
 	"plugins.limitMemory": "Paměť (MiB)",
 	"plugins.limitCpus": "CPU",

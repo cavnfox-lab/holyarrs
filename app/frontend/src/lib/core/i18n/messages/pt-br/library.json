@@ -488,5 +488,13 @@
 	"library.byHand.modeLabel": "Como os arquivos entram na Biblioteca",
 	"library.byHand.modeCopy": "Copiar ou vincular",
 	"library.byHand.modeMove": "Mover",
-	"library.byHand.wherePlacedMove": "A importação coloca cada arquivo na pasta do seu título na Biblioteca, ou direto na pasta da Biblioteca quando ela guarda filmes como arquivos soltos. O arquivo original é removido depois que o arquivo da Biblioteca é conferido. Escolha Copiar ou vincular enquanto um torrent ainda o compartilha."
+	"library.byHand.wherePlacedMove": "A importação coloca cada arquivo na pasta do seu título na Biblioteca, ou direto na pasta da Biblioteca quando ela guarda filmes como arquivos soltos. O arquivo original é removido depois que o arquivo da Biblioteca é conferido. Escolha Copiar ou vincular enquanto um torrent ainda o compartilha.",
+	"library.deleted.deleteNow": "Excluir agora",
+	"library.deleted.deleteAskOne": "Excluir este arquivo definitivamente?",
+	"library.deleted.deleteAskMany": "Excluir {n} arquivos definitivamente?",
+	"library.deleted.deleteAskBody": "Os arquivos saem do seu disco agora. Isso não pode ser desfeito.",
+	"library.deleted.deleteYes": "Excluir definitivamente",
+	"library.deleted.deletedOne": "1 arquivo excluído",
+	"library.deleted.deletedMany": "{n} arquivos excluídos",
+	"library.deleted.deleteFailed": "Não foi possível excluir os arquivos"
 }

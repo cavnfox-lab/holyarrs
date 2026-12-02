@@ -7,10 +7,11 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 )
 
-// WithYear adds the shows the words without their trailing year find, a
-// show of that year first. Search words often end in the year of the show
-// ("Strike 2017"); a source asked for every word finds no show at all then,
-// and the year belongs in the year, not in the name.
+// WithYear adds the shows the words without their trailing year find, and
+// puts every show of that year first, whichever search found it. Search
+// words often end in the year of the show ("Strike 2017"); a source asked
+// for every word finds no show at all then, and the year belongs in the
+// year, not in the name.
 func WithYear(ctx context.Context, find func(context.Context, string) ([]metadata.Show, error), term string, got []metadata.Show) []metadata.Show {
 	if find == nil {
 		return got
@@ -21,27 +22,19 @@ func WithYear(ctx context.Context, find func(context.Context, string) ([]metadat
 	}
 	more, err := find(ctx, name)
 	if err != nil {
-		return got
+		more = nil
 	}
-	seen := make(map[string]bool, len(got))
-	for _, sh := range got {
-		seen[showKey(sh)] = true
-	}
-	ofYear := []metadata.Show{}
-	rest := []metadata.Show{}
-	for _, sh := range more {
+	seen := make(map[string]bool, len(got)+len(more))
+	all := make([]metadata.Show, 0, len(got)+len(more))
+	for _, sh := range append(append([]metadata.Show{}, got...), more...) {
 		k := showKey(sh)
 		if seen[k] {
 			continue
 		}
 		seen[k] = true
-		if sh.Year == year {
-			ofYear = append(ofYear, sh)
-		} else {
-			rest = append(rest, sh)
-		}
+		all = append(all, sh)
 	}
-	return append(append(got, ofYear...), rest...)
+	return mediafiles.YearFirst(all, year, func(sh metadata.Show) int { return sh.Year })
 }
 
 // showKey is what makes two search rows the same show.

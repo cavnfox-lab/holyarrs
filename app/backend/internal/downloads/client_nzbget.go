@@ -18,6 +18,7 @@ import (
 	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/outbound"
+	"golang.org/x/text/encoding/charmap"
 )
 
 const (
@@ -167,6 +168,9 @@ func (n *NZBGet) Add(ctx context.Context, r AddRequest) (string, error) {
 	}
 	if magnet != "" {
 		return "", errors.New("the Release file is not an NZB document")
+	}
+	if fixed, ok := repairNZB(payload); ok && !validNZB(payload) {
+		payload = fixed
 	}
 	if !validNZB(payload) {
 		return "", errors.New("the Release file is not an NZB document")
@@ -451,6 +455,7 @@ func nzbgetID(r AddRequest, attempt int) string {
 func validNZB(b []byte) bool {
 	d := xml.NewDecoder(bytes.NewReader(b))
 	d.Strict = true
+	d.CharsetReader = func(_ string, r io.Reader) (io.Reader, error) { return charmap.ISO8859_1.NewDecoder().Reader(r), nil }
 	depth, roots := 0, 0
 	for {
 		tok, err := d.Token()

@@ -478,6 +478,10 @@ func (a *Auth) testSSO(w http.ResponseWriter, r *http.Request) {
 	tctx, cancel := context.WithTimeout(r.Context(), 12*time.Second)
 	defer cancel()
 	if err := o.ensureProvider(tctx); err != nil {
+		if o.refusedLocalAddress() {
+			fail(w, http.StatusBadGateway, "this issuer is on your local network; set HOLYARRS_OIDC_ALLOW_LOCAL_NETWORK=true to allow it")
+			return
+		}
 		fail(w, http.StatusBadGateway, "no OpenID Connect provider answered at this issuer")
 		return
 	}

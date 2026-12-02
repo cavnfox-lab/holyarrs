@@ -488,5 +488,13 @@
 	"library.byHand.modeLabel": "Kako datoteke ulaze u Knjižnicu",
 	"library.byHand.modeCopy": "Kopiraj ili poveži",
 	"library.byHand.modeMove": "Premjesti",
-	"library.byHand.wherePlacedMove": "Uvoz stavlja svaku datoteku u mapu njezina naslova u Knjižnici, ili ravno u mapu Knjižnice kad ona drži filmove kao zasebne datoteke. Izvorna datoteka uklanja se kad je datoteka u Knjižnici provjerena. Odaberite Kopiraj ili poveži dok je torrent još dijeli."
+	"library.byHand.wherePlacedMove": "Uvoz stavlja svaku datoteku u mapu njezina naslova u Knjižnici, ili ravno u mapu Knjižnice kad ona drži filmove kao zasebne datoteke. Izvorna datoteka uklanja se kad je datoteka u Knjižnici provjerena. Odaberite Kopiraj ili poveži dok je torrent još dijeli.",
+	"library.deleted.deleteNow": "Izbriši odmah",
+	"library.deleted.deleteAskOne": "Trajno izbrisati ovu datoteku?",
+	"library.deleted.deleteAskMany": "Trajno izbrisati {n} datoteka?",
+	"library.deleted.deleteAskBody": "Datoteke sada napuštaju vaš disk. To se ne može poništiti.",
+	"library.deleted.deleteYes": "Izbriši trajno",
+	"library.deleted.deletedOne": "Izbrisana 1 datoteka",
+	"library.deleted.deletedMany": "Izbrisano datoteka: {n}",
+	"library.deleted.deleteFailed": "Datoteke nije bilo moguće izbrisati"
 }

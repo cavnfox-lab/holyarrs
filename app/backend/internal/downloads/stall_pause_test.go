@@ -99,6 +99,11 @@ func TestStallPausesWhileDownloaderIsDown(t *testing.T) {
 		_, _ = m.SyncOnce(context.Background())
 	}
 	w.fake.refuse = false
+	// The minute health check, not the poll, ends a rest when it answers again.
+	m.Forget(1)
+	if _, err := m.Check(context.Background(), w.downloader(t, 1)); err != nil {
+		t.Fatal(err)
+	}
 	idle()
 	tick(t, w, m, id, 9*time.Minute, idle)
 	if d := w.download(t, id); d.State != "downloading" {

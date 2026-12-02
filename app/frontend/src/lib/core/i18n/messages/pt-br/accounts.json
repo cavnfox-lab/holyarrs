@@ -428,6 +428,7 @@
 	"accounts.language.offer": "Usar o HolyArrs em {language}?",
 	"accounts.language.offerInstall": "Instalar",
 	"accounts.language.offerKeep": "Manter inglês",
+	"accounts.language.stale": "O pacote de {language} é de uma versão mais antiga do HolyArrs, por isso o HolyArrs aparece em inglês. O novo ainda não saiu.",
 	"accounts.language.failed": "Não foi possível baixar seu idioma, então o HolyArrs está em inglês. Ele tentará de novo automaticamente.",
 	"accounts.language.retry": "Tentar de novo",
 	"accounts.language.dismiss": "Dispensar"

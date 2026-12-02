@@ -307,6 +307,7 @@
 	"plugins.needScope": "Новий дозвіл: {scope}",
 	"plugins.needResources": "Більше пам'яті, процесорів, процесів або відкритих файлів, ніж зазвичай",
 	"plugins.resourcesAsked": "Просить {memory} МіБ пам'яті, {cpus} CPU, {processes} процесів і {files} відкритих файлів",
+	"plugins.noCaps": "Ці обмеження не діють: система не дозволяє HolyArrs їх задати, тому плагін може використовувати більше.",
 	"plugins.limitsTitle": "Обмеження цього плагіна",
 	"plugins.limitMemory": "Пам'ять (МіБ)",
 	"plugins.limitCpus": "CPU",

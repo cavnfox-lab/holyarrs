@@ -146,6 +146,8 @@
 	"settings.downloaders.crawlHint": "0 w którymkolwiek wyłącza sprawdzanie wolnego tempa.",
 	"settings.downloaders.categoryAfterImport": "Kategoria po imporcie",
 	"settings.downloaders.categoryAfterImportHint": "Po zaimportowaniu torrenta HolyArrs przenosi go do tej kategorii. Zostaw puste, aby pozostał w głównej kategorii.",
+	"settings.downloaders.categoryAfterReplace": "Kategoria dla zastąpionych torrentów",
+	"settings.downloaders.categoryAfterReplaceHint": "Gdy ulepszenie zastąpi plik, HolyArrs przenosi stary torrent do tej kategorii. Paczka sezonu zostaje przeniesiona, gdy wszystkie jej odcinki zostaną zastąpione.",
 	"settings.downloaders.afterImportOff": "Leave categories unchanged",
 	"settings.downloaders.afterImportSingle": "Single category",
 	"settings.downloaders.afterImportType": "Separate categories by type",

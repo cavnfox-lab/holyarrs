@@ -712,8 +712,21 @@ func (s *Searcher) retryResting(ctx context.Context, srcs []domain.Source) {
 	}
 }
 
-// restingOffFeed is a paused Source the feed check does not read. The feed
-// check only loads paused Sources whose wait is over.
+// restingOffFeed is a Source the feed check does not read that still shows a
+// failure: a paused one (the feed check only loads those whose wait is over)
+// or an enabled one whose last test failed, as when the network was still
+// starting.
 func restingOffFeed(src domain.Source) bool {
-	return src.State == "paused" && !src.UseFor.Feed
+	return !src.UseFor.Feed && (src.State == "paused" || src.State == "enabled" && src.Extra[extraTestFailed] != "")
+}
+
+// carriesFailure says a Source still shows an old failure that one good call
+// clears: a failure count, a block note or a failed test.
+func carriesFailure(src domain.Source) bool {
+	for _, k := range []string{"failures", "block", extraTestFailed} {
+		if _, ok := src.Extra[k]; ok {
+			return true
+		}
+	}
+	return false
 }

@@ -307,6 +307,7 @@
 	"plugins.needScope": "สิทธิ์ใหม่: {scope}",
 	"plugins.needResources": "หน่วยความจำ CPU โปรเซส หรือไฟล์ที่เปิดมากกว่าปกติ",
 	"plugins.resourcesAsked": "ขอหน่วยความจำ {memory} MiB, CPU {cpus} ตัว, {processes} โปรเซส และไฟล์ที่เปิด {files} ไฟล์",
+	"plugins.noCaps": "ขีดจำกัดเหล่านี้ไม่มีผล: ระบบนี้ไม่ให้ HolyArrs ตั้งค่าได้ ปลั๊กอินจึงอาจใช้มากกว่านี้",
 	"plugins.limitsTitle": "ขีดจำกัดของปลั๊กอินนี้",
 	"plugins.limitMemory": "หน่วยความจำ (MiB)",
 	"plugins.limitCpus": "CPU",

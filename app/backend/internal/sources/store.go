@@ -40,6 +40,12 @@ func deleteSourceRowsTx(ctx context.Context, tx *sql.Tx, table string, id int64,
 // change, read fresh in the same write, so a key or proxy edited meanwhile
 // stays and a Source the person turned off stays off. It returns the new
 // failure count, when the pause ends and whether the Source was paused.
+// startedAt is when HolyArrs started; failures within startupGrace of it do
+// not make a Source's wait longer.
+var startedAt = time.Now()
+
+const startupGrace = 15 * time.Minute
+
 func pauseSourceTx(tx *sql.Tx, ctx context.Context, sourceID int64, kind, detail string, wait time.Duration) (n int, until time.Time, paused bool, err error) {
 	var failures sql.NullString
 	err = tx.QueryRowContext(ctx, `SELECT json_extract(extra, '$.failures') FROM sources WHERE id = ? AND state != 'disabled'`, sourceID).Scan(&failures)
@@ -48,6 +54,12 @@ func pauseSourceTx(tx *sql.Tx, ctx context.Context, sourceID int64, kind, detail
 	}
 	n, _ = strconv.Atoi(failures.String)
 	n++
+	if time.Since(startedAt) < startupGrace {
+		// Failures while a VPN or other container is still starting do not
+		// count up, so the Source is tried again a minute after it is up and
+		// the back-off starts from the beginning once the grace is over.
+		n = 1
+	}
 	until = time.Now().UTC().Add(max(wait, Backoff(n)))
 	now := time.Now().UTC()
 	res, err := tx.ExecContext(ctx, `UPDATE sources SET state = 'paused', pause_reason = ?, paused_until = ?,

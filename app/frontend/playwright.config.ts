@@ -77,6 +77,8 @@ export default defineConfig({
 		{ name: 'showorganise', testMatch: '**/shows/show-organise.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['showdownloads'] },
 		// Music: a music folder, Settings > Music, add an artist from Search, its albums, kinds and Pressings, artists in the Library, a member asks for one single from a phone and the owner approves from a phone.
 		{ name: 'music', testMatch: '**/music/music.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
+		// Music defaults for artists already added: Settings > Music applies widened kinds without wanting the new albums, the select bar does it for picked artists, a phone.
+		{ name: 'musicapply', testMatch: '**/music/music-apply-defaults.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['music'] },
 		// Music search: Choose a release on the album page (verdicts, one turned down, FLAC chosen for every track), Home and the Turned down list name Artist – Album, Search now on the artist page, the music settings, a phone.
 		{ name: 'musicsearch', testMatch: '**/music/music-search.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['music', 'downloaders'] },
 		// Music downloads: the Downloads screen names Artist – Album and its tracks, an album is placed track by track, a stuck track waits on Needs a decision, a phone.
@@ -118,6 +120,9 @@ export default defineConfig({
 		{ name: 'kid', testMatch: '**/whole-app/kid.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['desktop'] },
 		{ name: 'invitebars', testMatch: '**/whole-app/invite-bars.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		// Trailers: the trailer pass looks titles up on a fake YouTube; the title hero plays the kept address, an age-restricted trailer gives way to the next, removed ones say so on screen, a title not looked up yet plays in YouTube's player.
+		// Check releases: other Pick rules keep the same window open; desktop and a 390-wide phone.
+		{ name: 'checkreleases', testMatch: '**/discover/check-releases.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
+		{ name: 'checkreleases-phone', testMatch: '**/discover/check-releases.spec.ts', use: { ...devices['Pixel 7'], viewport: { width: 390, height: 844 } }, dependencies: ['setup'] },
 		{ name: 'trailers', testMatch: '**/metadata/trailers.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		// A router or VPN in fake-IP mode: Settings > Metadata names 198.18.x.x and the host to add, at desktop and phone width.
 		{ name: 'fakeip', testMatch: '**/metadata/fake-ip.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },

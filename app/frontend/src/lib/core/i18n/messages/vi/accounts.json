@@ -428,6 +428,7 @@
 	"accounts.language.offer": "Dùng HolyArrs bằng {language}?",
 	"accounts.language.offerInstall": "Cài đặt",
 	"accounts.language.offerKeep": "Giữ tiếng Anh",
+	"accounts.language.stale": "Gói {language} dành cho phiên bản HolyArrs cũ hơn, nên HolyArrs đang hiển thị tiếng Anh. Gói mới chưa phát hành.",
 	"accounts.language.failed": "Không tải được ngôn ngữ của bạn nên HolyArrs đang hiển thị tiếng Anh. Ứng dụng sẽ tự thử lại.",
 	"accounts.language.retry": "Thử lại",
 	"accounts.language.dismiss": "Đóng"

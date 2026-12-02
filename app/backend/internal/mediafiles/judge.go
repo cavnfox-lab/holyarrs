@@ -295,7 +295,7 @@ var leadTags = map[string]bool{"ita": true, "eng": true, "multi": true, "fre": t
 	"rus": true, "pol": true, "sub": true, "subita": true}
 
 // safetyTraits are checked by the safety step, so the never step leaves them out.
-var safetyTraits = map[string]bool{"sample": true, "executable": true, "password_protected": true, "disc_image": true}
+var safetyTraits = map[string]bool{"sample": true, "executable": true, "password_protected": true, "disc_image": true, "packed": true}
 
 // traitMatches says whether a named Trait matches. Points Traits need a sure
 // field (a "likely" web_dl from a bare "WEB" earns nothing).

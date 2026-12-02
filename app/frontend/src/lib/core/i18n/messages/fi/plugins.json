@@ -307,6 +307,7 @@
 	"plugins.needScope": "Uusi käyttöoikeus: {scope}",
 	"plugins.needResources": "Tavallista enemmän muistia, suorittimia, prosesseja tai avoimia tiedostoja",
 	"plugins.resourcesAsked": "Pyytää {memory} MiB muistia, {cpus} suoritinta, {processes} prosessia ja {files} avointa tiedostoa",
+	"plugins.noCaps": "Nämä rajat eivät ole voimassa: järjestelmä ei anna HolyArrsin asettaa niitä, joten laajennus voi käyttää enemmän.",
 	"plugins.limitsTitle": "Tämän lisäosan rajat",
 	"plugins.limitMemory": "Muisti (MiB)",
 	"plugins.limitCpus": "Suorittimet",

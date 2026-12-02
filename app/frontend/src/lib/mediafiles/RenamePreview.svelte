@@ -12,7 +12,7 @@
 	import { toasts } from '../core/toasts.svelte.ts';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 
-	let { titleId, albumId, season, onDone, page = false, changeCount = $bindable(0) }: { titleId?: number; albumId?: number; season?: number; onDone?: () => void; page?: boolean; changeCount?: number } = $props();
+	let { titleId, albumId, season, titleIds, onDone, onCancel, page = false, changeCount = $bindable(0) }: { titleId?: number; titleIds?: number[]; onCancel?: () => void; albumId?: number; season?: number; onDone?: () => void; page?: boolean; changeCount?: number } = $props();
 
 	let art = $state<Map<number, string>>(new Map());
 	let steps = $state<RenameStep[]>([]);
@@ -36,7 +36,7 @@
 	// Fetches the plan; the season filter reads the S01E02 part of the old name.
 	async function load() {
 		try {
-			const p = await api.get<{ steps: RenameStep[]; plan_hash: string }>(titleId === undefined ? '/rename' : `/titles/${titleId}/rename`);
+			const p = titleId === undefined && titleIds?.length ? await api.post<{ steps: RenameStep[]; plan_hash: string }>('/rename/preview', { title_ids: titleIds }) : await api.get<{ steps: RenameStep[]; plan_hash: string }>(titleId === undefined ? '/rename' : `/titles/${titleId}/rename`);
 			steps = albumSteps(p.steps, albumId).filter((s) => season === undefined || Number(/S(\d{1,3})E\d+/i.exec(s.from)?.[1] ?? -1) === season);
 			planHash = p.plan_hash;
 		} catch (e) {
@@ -54,7 +54,7 @@
 		job = null;
 		try {
 			// A single title sends only the files shown; a library rename sends the whole plan.
-			const body = many ? { plan_hash: planHash } : { plan_hash: planHash, file_ids: parts.change.map((s) => s.file_id) };
+			const body = many ? { plan_hash: planHash, ...(titleIds?.length ? { title_ids: titleIds } : {}) } : { plan_hash: planHash, file_ids: parts.change.map((s) => s.file_id) };
 			const r = await api.post<{ job_id: number }>(many ? '/rename' : `/titles/${titleId}/rename`, body);
 			const end = await followJob(
 				(id) => api.get<JobView>(`/jobs/${id}`),
@@ -199,11 +199,14 @@
 			</div>
 		{/if}
 		{#if error}<p class="form-error" role="alert">{error}</p>{/if}
-		{#if parts.change.length}
+		{#if parts.change.length || onCancel}
 			<div class="row go">
-				<Button variant="primary" onclick={apply} busy={applying}>
-					{t(parts.change.length === 1 ? 'mediafiles.rename.buttonOne' : 'mediafiles.rename.buttonMany', { n: parts.change.length })}
-				</Button>
+				{#if onCancel}<Button onclick={onCancel} disabled={applying}>{t('mediafiles.dialogs.cancel')}</Button>{/if}
+				{#if parts.change.length}
+					<Button variant="primary" onclick={apply} busy={applying}>
+						{t(parts.change.length === 1 ? 'mediafiles.rename.buttonOne' : 'mediafiles.rename.buttonMany', { n: parts.change.length })}
+					</Button>
+				{/if}
 			</div>
 		{/if}
 	{/if}

@@ -307,6 +307,7 @@
 	"plugins.needScope": "புதிய அனுமதி: {scope}",
 	"plugins.needResources": "வழக்கத்தைவிட அதிக நினைவகம், CPU, செயல்முறைகள் அல்லது திறந்த கோப்புகள்",
 	"plugins.resourcesAsked": "{memory} MiB நினைவகம், {cpus} CPU, {processes} செயல்முறைகள், {files} திறந்த கோப்புகள் கேட்கிறது",
+	"plugins.noCaps": "இந்த வரம்புகள் நடைமுறையில் இல்லை: இந்த அமைப்பு HolyArrs-ஐ அவற்றை அமைக்க விடவில்லை, எனவே செருகுநிரல் அதிகம் பயன்படுத்தலாம்.",
 	"plugins.limitsTitle": "இந்தச் செருகுநிரலின் வரம்புகள்",
 	"plugins.limitMemory": "நினைவகம் (MiB)",
 	"plugins.limitCpus": "CPU",

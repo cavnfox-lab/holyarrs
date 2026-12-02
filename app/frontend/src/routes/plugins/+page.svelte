@@ -439,7 +439,7 @@
 
 {#snippet info(p: Plugin)}
 	{#if editing === p.id}<PluginSettings {p} onback={() => (editing = '')} />{:else}
-	<PluginInfo {p} badge={badge(p)} {noLockTag} noLockReason={ov?.file_lock_reason} onclose={close}>
+	<PluginInfo {p} badge={badge(p)} {noLockTag} noCaps={!!ov?.no_caps} noLockReason={ov?.file_lock_reason} onclose={close}>
 		{#snippet actions()}{@render acts(p)}{/snippet}
 		{#snippet extra()}<ApproveAccess {p} reload={load} />{/snippet}
 	</PluginInfo>{/if}

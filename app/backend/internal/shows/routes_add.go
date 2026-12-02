@@ -85,11 +85,9 @@ func (h *AddHandlers) lookupShows(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var list []metadata.Show
-	low := strings.ToLower(term)
-	k, _, byID := strings.Cut(low, ":")
-	byID = byID && (k == "tmdb" || k == "tvdb" || k == "tvmaze" || k == "imdb")
+	k, v, byID := mediafiles.IDTerm(term)
 	if byID {
-		sh, err := New(h.Lib).LookupShow(r.Context(), k+":"+strings.TrimSpace(term[len(k)+1:]), source)
+		sh, err := New(h.Lib).LookupShow(r.Context(), k+":"+v, source)
 		if err != nil && (!errors.Is(err, metadata.ErrShowNotFound) || errors.Is(err, ErrTVDBIDNeedsKey)) {
 			h.Fail(w, err)
 			return

@@ -449,6 +449,8 @@
 	"discover.titlePage.askFor": "Запросити {name}",
 	"discover.titlePage.requestedCaption": "Запрошено",
 	"discover.titlePage.requestToo": "Теж запросити",
+	"discover.titlePage.allowAgain": "Дозволити знову",
+	"discover.titlePage.allowAgainLabel": "Дозволити {name} знову",
 	"discover.titlePage.request": "Запросити",
 	"discover.titlePage.askedFor4k": "Запрошено {name} у 4K",
 	"discover.titlePage.askFor4k": "Запросити {name} у 4K",

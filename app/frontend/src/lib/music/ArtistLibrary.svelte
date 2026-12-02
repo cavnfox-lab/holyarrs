@@ -7,7 +7,7 @@
 	import Button from '#lib/ui/Button.svelte';
 	import type { TrackView } from './types.ts';
 	import { albumCover, albumStateOf, extraKinds, mainKinds, newAlbumChoices, pressingStatuses, toggle as toggleKind } from './labels.ts';
-	import { ReleaseSheet, DeleteSheet, splitSteps, type RenameStep, RenamePreview } from '#lib/mediafiles/index.ts';
+	import { ReleaseSheet, DeleteSheet, splitSteps, type RenameStep, RenamePreview, followJob, type JobView } from '#lib/mediafiles/index.ts';
 	import { HistoryLine as CompactRow, isRoutine, groupDownloads, NoDownloaderNote } from '#lib/downloads/index.ts';
 	import { goto } from '$app/navigation';
 	import { SvelteSet } from 'svelte/reactivity';
@@ -242,9 +242,12 @@
 		const f = moveTo;
 		if (!f) return;
 		await run('move', async () => {
-			await api.post(`/titles/${titleId}/move`, { library_folder_id: f.id, apply: true });
+			const r = await api.post<{ job_id: number }>(`/titles/${titleId}/move`, { library_folder_id: f.id, apply: true });
 			moveTo = null;
+			// Wait for the move itself, so a failure is shown and the page shows the new folder.
+			const end = await followJob((id) => api.get<JobView>(`/jobs/${id}`), r.job_id, () => {});
 			await load();
+			if (end.State !== 'done') throw new Error(end.Error?.message || '');
 		}, t('music.movingFilesTo', { name: f.label }));
 	}
 </script>
@@ -385,7 +388,7 @@
 
 	{#if manage}
 		{#if linkAlbum}<AlbumFolderLink albumId={linkAlbum.id} name={linkAlbum.name} ondone={load} onclose={() => (linkAlbum = null)} />{/if}
-		<ReleaseSheet bind:open={pickOpen} {titleId} name={ti.name} scope={pickScope} onchosen={load} />
+		<ReleaseSheet bind:open={pickOpen} {titleId} name={ti.name} scope={pickScope} words={false} onchosen={load} />
 		<Sheet open={!!moveTo} onclose={() => (moveTo = null)} title={t('music.moveTo', { name: moveTo?.label ?? '' })} description={t('music.itsFilesMoveTo')} size="sm">
 			<p class="al-move-path">{moveTo?.path}</p>
 			<div class="al-move-actions">

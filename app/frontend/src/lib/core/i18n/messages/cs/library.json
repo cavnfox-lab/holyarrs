@@ -488,5 +488,13 @@
 	"library.byHand.modeLabel": "Jak se soubory dostanou do Knihovny",
 	"library.byHand.modeCopy": "Kopírovat nebo propojit",
 	"library.byHand.modeMove": "Přesunout",
-	"library.byHand.wherePlacedMove": "Import dá každý soubor do složky jeho titulu v Knihovně, nebo přímo do složky Knihovny, když ta drží filmy jako volné soubory. Původní soubor se odstraní, jakmile je soubor v Knihovně zkontrolován. Zvolte Kopírovat nebo propojit, dokud ho torrent ještě seeduje."
+	"library.byHand.wherePlacedMove": "Import dá každý soubor do složky jeho titulu v Knihovně, nebo přímo do složky Knihovny, když ta drží filmy jako volné soubory. Původní soubor se odstraní, jakmile je soubor v Knihovně zkontrolován. Zvolte Kopírovat nebo propojit, dokud ho torrent ještě seeduje.",
+	"library.deleted.deleteNow": "Smazat hned",
+	"library.deleted.deleteAskOne": "Smazat tento soubor navždy?",
+	"library.deleted.deleteAskMany": "Smazat navždy tolik souborů: {n}?",
+	"library.deleted.deleteAskBody": "Soubory teď zmizí z disku. Tuto akci nelze vrátit zpět.",
+	"library.deleted.deleteYes": "Smazat navždy",
+	"library.deleted.deletedOne": "Smazán 1 soubor",
+	"library.deleted.deletedMany": "Smazané soubory: {n}",
+	"library.deleted.deleteFailed": "Soubory se nepodařilo smazat"
 }

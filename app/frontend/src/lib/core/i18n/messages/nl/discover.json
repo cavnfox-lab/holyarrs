@@ -449,6 +449,8 @@
 	"discover.titlePage.askFor": "{name} aanvragen",
 	"discover.titlePage.requestedCaption": "Aangevraagd",
 	"discover.titlePage.requestToo": "Ook aanvragen",
+	"discover.titlePage.allowAgain": "Weer toestaan",
+	"discover.titlePage.allowAgainLabel": "{name} weer toestaan",
 	"discover.titlePage.request": "Aanvragen",
 	"discover.titlePage.askedFor4k": "{name} in 4K aangevraagd",
 	"discover.titlePage.askFor4k": "{name} aanvragen in 4K",

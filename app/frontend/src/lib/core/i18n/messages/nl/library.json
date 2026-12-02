@@ -488,5 +488,13 @@
 	"library.byHand.modeLabel": "Hoe bestanden in de Bibliotheek komen",
 	"library.byHand.modeCopy": "Kopiëren of koppelen",
 	"library.byHand.modeMove": "Verplaatsen",
-	"library.byHand.wherePlacedMove": "Importeren zet elk bestand in de map van zijn titel in de Bibliotheek, of direct in de Bibliotheekmap als die films als losse bestanden bewaart. Het originele bestand wordt verwijderd zodra het bestand in de Bibliotheek is gecontroleerd. Kies Kopiëren of koppelen zolang een torrent het nog seedt."
+	"library.byHand.wherePlacedMove": "Importeren zet elk bestand in de map van zijn titel in de Bibliotheek, of direct in de Bibliotheekmap als die films als losse bestanden bewaart. Het originele bestand wordt verwijderd zodra het bestand in de Bibliotheek is gecontroleerd. Kies Kopiëren of koppelen zolang een torrent het nog seedt.",
+	"library.deleted.deleteNow": "Nu verwijderen",
+	"library.deleted.deleteAskOne": "Dit bestand definitief verwijderen?",
+	"library.deleted.deleteAskMany": "{n} bestanden definitief verwijderen?",
+	"library.deleted.deleteAskBody": "De bestanden verdwijnen nu van je schijf. Dit kan niet ongedaan worden gemaakt.",
+	"library.deleted.deleteYes": "Definitief verwijderen",
+	"library.deleted.deletedOne": "1 bestand verwijderd",
+	"library.deleted.deletedMany": "{n} bestanden verwijderd",
+	"library.deleted.deleteFailed": "De bestanden konden niet worden verwijderd"
 }

@@ -488,5 +488,13 @@
 	"library.byHand.modeLabel": "Cum intră fișierele în Bibliotecă",
 	"library.byHand.modeCopy": "Copiază sau leagă",
 	"library.byHand.modeMove": "Mută",
-	"library.byHand.wherePlacedMove": "Importul pune fiecare fișier în dosarul titlului său din Bibliotecă, sau direct în dosarul Bibliotecii când acel dosar ține filmele ca fișiere libere. Fișierul original este șters după ce fișierul din Bibliotecă e verificat. Alege Copiază sau leagă cât timp un torrent încă îl partajează."
+	"library.byHand.wherePlacedMove": "Importul pune fiecare fișier în dosarul titlului său din Bibliotecă, sau direct în dosarul Bibliotecii când acel dosar ține filmele ca fișiere libere. Fișierul original este șters după ce fișierul din Bibliotecă e verificat. Alege Copiază sau leagă cât timp un torrent încă îl partajează.",
+	"library.deleted.deleteNow": "Șterge acum",
+	"library.deleted.deleteAskOne": "Ștergi acest fișier definitiv?",
+	"library.deleted.deleteAskMany": "Ștergi {n} fișiere definitiv?",
+	"library.deleted.deleteAskBody": "Fișierele pleacă acum de pe disc. Acțiunea nu poate fi anulată.",
+	"library.deleted.deleteYes": "Șterge definitiv",
+	"library.deleted.deletedOne": "1 fișier șters",
+	"library.deleted.deletedMany": "{n} fișiere șterse",
+	"library.deleted.deleteFailed": "Fișierele nu au putut fi șterse"
 }

@@ -58,7 +58,10 @@ var (
 	reSeason = regexp.MustCompile(`(?i)\b(?:S(\d{1,2}|(?:19|20)\d\d)|(?:Season|Stagione|Saison|Temporada|Staffel)` + sep + `?(\d{1,2}))\b`)
 	// "Сезон: 1" (Russian trackers);  does not see Cyrillic letters.
 	reSeasonCyr = regexp.MustCompile(`(?i)(?:^|[\s._/(\[-])Сезон[\s._:]*(\d{1,2})(?:\D|$)`)
-	rePart      = regexp.MustCompile(`(?i)\b(?:Part|Pt)` + sep + `?(\d{1,2}|[IVX]{1,5}|one|two|three|four|five|six|seven|eight|nine|ten)\b`)
+	// "6 сезон" (Kinozal, NNM-Club, RuTor put the number first); checked
+	// before "Сезон: 1", which would take the episode range after the colon.
+	reSeasonCyrFirst = regexp.MustCompile(`(?i)(?:^|[\s._/(\[-])(\d{1,2})[\s._-]*сезон(?:[^\p{L}]|$)`)
+	rePart           = regexp.MustCompile(`(?i)\b(?:Part|Pt)` + sep + `?(\d{1,2}|[IVX]{1,5}|one|two|three|four|five|six|seven|eight|nine|ten)\b`)
 )
 
 var roman = map[string]int{"ONE": 1, "TWO": 2, "THREE": 3, "FOUR": 4, "FIVE": 5, "SIX": 6, "SEVEN": 7, "EIGHT": 8, "NINE": 9, "TEN": 10, "I": 1, "II": 2, "III": 3, "IV": 4, "V": 5, "VI": 6, "VII": 7, "VIII": 8, "IX": 9, "X": 10,
@@ -254,7 +257,9 @@ func findShow(s string, anime, show bool) (showHit, int, int, bool) {
 	}
 	m := reSeason.FindStringSubmatchIndex(s)
 	if m == nil {
-		if m = reSeasonCyr.FindStringSubmatchIndex(s); m != nil {
+		if m = reSeasonCyrFirst.FindStringSubmatchIndex(s); m != nil {
+			m = []int{m[2], m[3], m[2], m[3], -1, -1} // the title ends before the number
+		} else if m = reSeasonCyr.FindStringSubmatchIndex(s); m != nil {
 			m = []int{m[0], m[3], m[2], m[3], -1, -1} // end at the number, not the letter after it
 		}
 	}

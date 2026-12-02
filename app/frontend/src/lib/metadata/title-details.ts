@@ -135,7 +135,7 @@ export async function loadDetails(get: Get, kind: DetailKind, tmdb: string, sign
 					const m = r.movies.find((x) => x.ids.tmdb === tmdb);
 					return m ? fromMovie(m) : null;
 				})
-			: get<{ shows: LookupShow[] }>(`/shows/lookup?term=${term}`, signal).then((r) => {
+			: get<{ shows: LookupShow[] }>(`/shows/lookup?term=${term}&source=tmdb`, signal).then((r) => {
 					const s = r.shows.find((x) => x.ids.tmdb === tmdb);
 					return s ? fromShow(s) : null;
 				});

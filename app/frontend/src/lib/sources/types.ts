@@ -40,6 +40,8 @@ export interface SourceLimits {
 	window_seconds?: number;
 	gap_ms?: number;
 	timeout_ms?: number;
+	// seed_goal: when a torrent from this Source has seeded enough; missing uses the Downloader's goal.
+	seed_goal?: { ratio?: number; minutes?: number; pack_minutes?: number };
 }
 
 export interface SourceSummary {

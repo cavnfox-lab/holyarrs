@@ -18,10 +18,12 @@ import (
 // Deps is what the Explore routes need: services and core types, and funcs
 // for anything a higher module owns.
 type Deps struct {
-	Store     *database.Store
-	Metadata  metadata.Provider
-	Secrets   *secrets.Vault
-	TraktBase string
+	Store    *database.Store
+	Metadata metadata.Provider
+	// ShowSource gives a show source by name (the calendar reads followed shows' episodes).
+	ShowSource func(name string) (metadata.ShowProvider, error)
+	Secrets    *secrets.Vault
+	TraktBase  string
 	// Modes is where details come from; nil means the metadata server.
 	Modes *metadata.Modes
 	// Cache is the Explore row and details cache shared with the program.
@@ -95,6 +97,7 @@ type Lister interface {
 type Handlers struct {
 	Deps
 	genreRows GenreRowCache
+	waiting   waitingShows
 }
 
 // ItemView is one discover item with what the Library knows of it.

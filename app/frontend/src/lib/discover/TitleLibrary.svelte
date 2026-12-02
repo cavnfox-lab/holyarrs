@@ -4,7 +4,6 @@
 	import { t, appLocale } from '#lib/core/i18n/i18n.svelte.ts';
 	import TitleSection from '#lib/ui/TitleSection.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
-	import { partlyKept } from '#lib/mediafiles/library-state.ts';
 	import Menu, { type MenuItem } from '#lib/ui/Menu.svelte';
 	import Sheet from '#lib/ui/Sheet.svelte';
 	import TitleTags from './TitleTags.svelte';
@@ -12,7 +11,7 @@
 	import { addedOn, airWords, epFile, fileLangs as langs, pathEnd, epQuality, epTone, getAllMissingShown, nothingQueuedKey, searchQueued, showOffHint, qOrder, qHints, subsCodes } from './title-library-words.ts'; import SeasonPacksRow from './SeasonPacksRow.svelte'; import TitleLeftovers from './TitleLeftovers.svelte';
 	import { ShowVersions, SeasonToolsSheet, EpisodeSheet, chosenWhy, type SheetEpisode } from '#lib/shows/index.ts';
 	import { HistoryLine as CompactRow, isRoutine, groupDownloads, downloadTone, FilePoints } from '#lib/downloads/index.ts';
-	import { leftInDownloader, qualityBadges, saveHref, ShowDeleteDialog, standInFolder, splitSteps, TitleHeldCopies, type RenameStep } from '#lib/mediafiles/index.ts';
+	import { leftInDownloader, partlyKept, qualityBadges, saveHref, ShowDeleteDialog, standInFolder, splitSteps, TitleHeldCopies, followJob, type JobView, type RenameStep } from '#lib/mediafiles/index.ts';
 	import { copyBadges, MovieVersions } from '#lib/movies/index.ts';
 	import { SubtitlePanel, type TitleSubtitles } from '#lib/subtitles/index.ts';
 	import { goto } from '$app/navigation';
@@ -29,7 +28,6 @@
 	import { EpisodeOrder } from './episode-order.svelte.ts';
 	import { belowGoodEnough, pointsOf, shownEpisodes } from './episode-points.ts';
 	import { deriveSeasonPick, type SeasonPick } from './season-pick.ts';
-
 	let { own, folders, rules }: { own: OwnedTitle; folders: LibraryFolder[]; rules: PickRulesView[] } = $props();
 	const manage = $derived(own.manage);
 	const owned = $derived(own.owned);
@@ -182,10 +180,13 @@
 		if (!o || !f) return;
 		own.busyAction = 'move';
 		try {
-			await api.post(`/titles/${o.id}/move`, { library_folder_id: f.id, apply: true });
+			const r = await api.post<{ job_id: number }>(`/titles/${o.id}/move`, { library_folder_id: f.id, apply: true });
 			toasts.push(t('discover.titleLibrary.movingFilesTo', { label: f.label }), 'info');
 			moveTo = null;
+			// Wait for the move itself, so a failure is shown and the page shows the new folder.
+			const end = await followJob((id) => api.get<JobView>(`/jobs/${id}`), r.job_id, () => {});
 			void own.loadOwned(o.id);
+			if (end.State !== 'done') throw new Error(end.Error?.message || t('discover.titleLibrary.couldntMoveFiles'));
 		} catch (e) {
 			toasts.push(t('discover.titleLibrary.couldntMoveFiles'), 'fail', { body: message(e) });
 		} finally {

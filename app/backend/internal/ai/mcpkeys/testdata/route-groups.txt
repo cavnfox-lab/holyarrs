@@ -239,6 +239,7 @@ GET /api/v1/plugins/{id}/settings admin
 GET /api/v1/public/languages see
 GET /api/v1/public/signin-art see
 GET /api/v1/public/signin-pic/t/p/{size}/{file} see
+GET /api/v1/release-files/{id} control
 GET /api/v1/releases/check/{id} see
 GET /api/v1/rename see
 GET /api/v1/reports see
@@ -307,6 +308,7 @@ GET /api/v1/titles/{id}/rename see
 GET /api/v1/titles/{id}/search-outcome see
 GET /api/v1/titles/{id}/seasons see
 GET /api/v1/titles/{id}/subtitles see
+GET /api/v1/titles/{id}/versions/{vid}/relink see
 GET /api/v1/trailer/batch see
 GET /api/v1/trailer/stream/{id}/manifest.m3u8 see
 GET /api/v1/trailer/stream/{id}/seg/{n} see
@@ -504,6 +506,7 @@ POST /api/v1/files/{id}/subtitles/translate add
 POST /api/v1/health/checks/run settings
 POST /api/v1/hidden add
 POST /api/v1/holding/clean delete
+POST /api/v1/holding/delete delete
 POST /api/v1/holding/restore control
 POST /api/v1/languages/{code} add
 POST /api/v1/library-folders settings
@@ -578,6 +581,7 @@ POST /api/v1/releases/name-check control
 POST /api/v1/releases/{id}/choose control
 POST /api/v1/releases/{id}/turn-down control
 POST /api/v1/rename control
+POST /api/v1/rename/preview control
 POST /api/v1/reports add
 POST /api/v1/reports/{id}/fix add
 POST /api/v1/reports/{id}/reopen add
@@ -588,6 +592,7 @@ POST /api/v1/search/missing control
 POST /api/v1/settings/asks/streaming-cleanup settings
 POST /api/v1/settings/import-secrets admin
 POST /api/v1/settings/metadata/test settings
+POST /api/v1/settings/music/apply settings
 POST /api/v1/settings/naming/example see
 POST /api/v1/settings/old-app-api/keys/{side} admin
 POST /api/v1/settings/plex-labels/run settings
@@ -628,6 +633,7 @@ POST /api/v1/titles/{id}/seasons/{number}/pack-next add
 POST /api/v1/titles/{id}/subtitles/clean delete
 POST /api/v1/titles/{id}/versions add
 POST /api/v1/titles/{id}/versions/{vid}/adopt add
+POST /api/v1/titles/{id}/versions/{vid}/relink add
 POST /api/v1/users/invites admin
 POST /api/v1/users/new-people/apply admin
 POST /api/v1/users/{id}/password admin

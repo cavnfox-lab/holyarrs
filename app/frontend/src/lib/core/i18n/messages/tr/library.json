@@ -488,5 +488,13 @@
 	"library.byHand.modeLabel": "Dosyalar Kütüphaneye nasıl girer",
 	"library.byHand.modeCopy": "Kopyala veya bağla",
 	"library.byHand.modeMove": "Taşı",
-	"library.byHand.wherePlacedMove": "İçe aktarma her dosyayı Kütüphanedeki başlığının klasörüne, ya da o klasör filmleri ayrı dosyalar olarak tutuyorsa doğrudan Kütüphane klasörüne koyar. Asıl dosya, Kütüphanedeki dosya kontrol edildikten sonra kaldırılır. Bir torrent onu hâlâ paylaşıyorsa Kopyala veya bağla seçeneğini seçin."
+	"library.byHand.wherePlacedMove": "İçe aktarma her dosyayı Kütüphanedeki başlığının klasörüne, ya da o klasör filmleri ayrı dosyalar olarak tutuyorsa doğrudan Kütüphane klasörüne koyar. Asıl dosya, Kütüphanedeki dosya kontrol edildikten sonra kaldırılır. Bir torrent onu hâlâ paylaşıyorsa Kopyala veya bağla seçeneğini seçin.",
+	"library.deleted.deleteNow": "Şimdi sil",
+	"library.deleted.deleteAskOne": "Bu dosya kalıcı olarak silinsin mi?",
+	"library.deleted.deleteAskMany": "{n} dosya kalıcı olarak silinsin mi?",
+	"library.deleted.deleteAskBody": "Dosyalar şimdi diskinizden kalkar. Bu geri alınamaz.",
+	"library.deleted.deleteYes": "Kalıcı olarak sil",
+	"library.deleted.deletedOne": "1 dosya silindi",
+	"library.deleted.deletedMany": "{n} dosya silindi",
+	"library.deleted.deleteFailed": "Dosyalar silinemedi"
 }

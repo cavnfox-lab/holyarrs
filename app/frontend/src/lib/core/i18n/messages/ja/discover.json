@@ -449,6 +449,8 @@
 	"discover.titlePage.askFor": "{name} をリクエスト",
 	"discover.titlePage.requestedCaption": "リクエスト済み",
 	"discover.titlePage.requestToo": "自分もリクエスト",
+	"discover.titlePage.allowAgain": "再び許可",
+	"discover.titlePage.allowAgainLabel": "{name} を再び許可",
 	"discover.titlePage.request": "リクエスト",
 	"discover.titlePage.askedFor4k": "{name} を 4K でリクエスト済み",
 	"discover.titlePage.askFor4k": "{name} を 4K でリクエスト",

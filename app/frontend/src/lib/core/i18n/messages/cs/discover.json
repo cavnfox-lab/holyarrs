@@ -449,6 +449,8 @@
 	"discover.titlePage.askFor": "Požádat o {name}",
 	"discover.titlePage.requestedCaption": "Vyžádáno",
 	"discover.titlePage.requestToo": "Požádat také",
+	"discover.titlePage.allowAgain": "Znovu povolit",
+	"discover.titlePage.allowAgainLabel": "Znovu povolit {name}",
 	"discover.titlePage.request": "Požádat",
 	"discover.titlePage.askedFor4k": "Požádáno o {name} ve 4K",
 	"discover.titlePage.askFor4k": "Požádat o {name} ve 4K",

@@ -428,6 +428,7 @@
 	"accounts.language.offer": "Používat HolyArrs v jazyce {language}?",
 	"accounts.language.offerInstall": "Nainstalovat",
 	"accounts.language.offerKeep": "Ponechat angličtinu",
+	"accounts.language.stale": "Balíček {language} je pro starší verzi HolyArrs, proto HolyArrs zobrazuje angličtinu. Nový ještě nevyšel.",
 	"accounts.language.failed": "Váš jazyk se nepodařilo stáhnout, proto je HolyArrs v angličtině. Zkusí to znovu automaticky.",
 	"accounts.language.retry": "Zkusit znovu",
 	"accounts.language.dismiss": "Zavřít"

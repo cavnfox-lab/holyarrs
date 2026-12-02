@@ -449,6 +449,8 @@
 	"discover.titlePage.askFor": "Minta {name}",
 	"discover.titlePage.requestedCaption": "Diminta",
 	"discover.titlePage.requestToo": "Ikut meminta",
+	"discover.titlePage.allowAgain": "Izinkan lagi",
+	"discover.titlePage.allowAgainLabel": "Izinkan {name} lagi",
 	"discover.titlePage.request": "Minta",
 	"discover.titlePage.askedFor4k": "Meminta {name} dalam 4K",
 	"discover.titlePage.askFor4k": "Minta {name} dalam 4K",

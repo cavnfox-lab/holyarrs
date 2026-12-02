@@ -449,6 +449,8 @@
   "discover.titlePage.askFor": "Be om {name}",
   "discover.titlePage.requestedCaption": "Forespurt",
   "discover.titlePage.requestToo": "Be om også",
+  "discover.titlePage.allowAgain": "Tillat igjen",
+  "discover.titlePage.allowAgainLabel": "Tillat {name} igjen",
   "discover.titlePage.request": "Be om",
   "discover.titlePage.askedFor4k": "Ba om {name} i 4K",
   "discover.titlePage.askFor4k": "Be om {name} i 4K",

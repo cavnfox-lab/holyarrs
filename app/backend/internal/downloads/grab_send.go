@@ -160,6 +160,22 @@ func (m *Manager) send(ctx context.Context, d domain.Downloader, rel domain.Rele
 		if err != nil {
 			return "", false, err
 		}
+		if d.Adapter == "sabnzbd" && file != nil {
+			file = gunzipNZB(file, limit)
+			warn, err := checkNZB(file)
+			if err != nil {
+				log.Printf("downloads: warning: %s answered %q with %d bytes that are not an NZB: %s", src.Name, rel.Name, len(file), nzbSnippet(file))
+				return "", false, err
+			}
+			if warn != "" {
+				if fixed, ok := repairNZB(file); ok {
+					file = fixed
+					log.Printf("downloads: %q from %s had a bare \"&\" (%s); sending it with that mended", rel.Name, src.Name, warn)
+				} else {
+					log.Printf("downloads: warning: %q from %s: %s; sending it to SABnzbd anyway", rel.Name, src.Name, warn)
+				}
+			}
+		}
 	}
 	// Prowlarr and Jackett answer magnet-only sites with a redirect to a magnet,
 	// which Transmission, Deluge, rTorrent, aria2 and some qBittorrent stand-ins cannot follow. A
@@ -175,6 +191,10 @@ func (m *Manager) send(ctx context.Context, d domain.Downloader, rel domain.Rele
 		if hash == "" {
 			hash = linkHash(link)
 		}
+	}
+	if file != nil && d.Protocol == "torrent" && packedOnly(torrentFileNames(file)) && m.neverPacked(ctx, []int64{slotID}) {
+		// Known from the .torrent before anything downloads.
+		return "", false, releaseRefused{PackedReason}
 	}
 	if d.Adapter == "qbittorrent" && file != nil {
 		// Some trackers print a newline after the file; qBittorrent reads past it.

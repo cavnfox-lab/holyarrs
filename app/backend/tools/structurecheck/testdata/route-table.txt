@@ -239,6 +239,7 @@ GET /api/v1/plugins/{id}/settings auth=owner scope=admin assurance=false part=co
 GET /api/v1/public/languages auth=public scope=admin assurance=false part=core
 GET /api/v1/public/signin-art auth=public scope=admin assurance=false part=core
 GET /api/v1/public/signin-pic/t/p/{size}/{file} auth=public scope=admin assurance=false part=core
+GET /api/v1/release-files/{id} auth=manage_library scope=write assurance=false part=media
 GET /api/v1/releases/check/{id} auth=manage_library scope=read assurance=false part=movies
 GET /api/v1/rename auth=manage_library scope=read assurance=false part=media
 GET /api/v1/reports auth=signed_in scope=read assurance=false part=core
@@ -307,6 +308,7 @@ GET /api/v1/titles/{id}/rename auth=manage_library scope=read assurance=false pa
 GET /api/v1/titles/{id}/search-outcome auth=signed_in scope=read assurance=false part=title
 GET /api/v1/titles/{id}/seasons auth=signed_in scope=read assurance=false part=shows
 GET /api/v1/titles/{id}/subtitles auth=manage_library scope=read assurance=false part=subtitles
+GET /api/v1/titles/{id}/versions/{vid}/relink auth=manage_library scope=read assurance=false part=title
 GET /api/v1/trailer/batch auth=signed_in scope=read assurance=false part=media
 GET /api/v1/trailer/stream/{id}/manifest.m3u8 auth=signed_in scope=read assurance=false part=media
 GET /api/v1/trailer/stream/{id}/seg/{n} auth=signed_in scope=read assurance=false part=media
@@ -504,6 +506,7 @@ POST /api/v1/files/{id}/subtitles/translate auth=manage_library scope=write assu
 POST /api/v1/health/checks/run auth=manage_library scope=write assurance=false part=core
 POST /api/v1/hidden auth=users scope=admin assurance=false part=media
 POST /api/v1/holding/clean auth=manage_library scope=write assurance=false part=media
+POST /api/v1/holding/delete auth=owner scope=admin assurance=false part=media
 POST /api/v1/holding/restore auth=manage_library scope=write assurance=false part=media
 POST /api/v1/languages/{code} auth=signed_in scope=write assurance=false part=core
 POST /api/v1/library-folders auth=settings scope=write assurance=false part=core
@@ -578,6 +581,7 @@ POST /api/v1/releases/name-check auth=manage_library scope=write assurance=false
 POST /api/v1/releases/{id}/choose auth=manage_library scope=write assurance=false part=media
 POST /api/v1/releases/{id}/turn-down auth=manage_library scope=write assurance=false part=media
 POST /api/v1/rename auth=manage_library scope=write assurance=false part=media
+POST /api/v1/rename/preview auth=manage_library scope=write assurance=false part=media
 POST /api/v1/reports auth=signed_in scope=write assurance=false part=core
 POST /api/v1/reports/{id}/fix auth=manage_library scope=write assurance=false part=core
 POST /api/v1/reports/{id}/reopen auth=manage_library scope=write assurance=false part=core
@@ -588,6 +592,7 @@ POST /api/v1/search/missing auth=manage_library scope=write assurance=false part
 POST /api/v1/settings/asks/streaming-cleanup auth=settings scope=write assurance=false part=wishlist
 POST /api/v1/settings/import-secrets auth=owner scope=admin assurance=false part=core
 POST /api/v1/settings/metadata/test auth=settings scope=write assurance=false part=core
+POST /api/v1/settings/music/apply auth=manage_library scope=write assurance=false part=music
 POST /api/v1/settings/naming/example auth=manage_library scope=write assurance=false part=media
 POST /api/v1/settings/old-app-api/keys/{side} auth=settings scope=admin assurance=true part=core
 POST /api/v1/settings/plex-labels/run auth=owner scope=admin assurance=false part=media
@@ -628,6 +633,7 @@ POST /api/v1/titles/{id}/seasons/{number}/pack-next auth=manage_library scope=wr
 POST /api/v1/titles/{id}/subtitles/clean auth=manage_library scope=write assurance=false part=subtitles
 POST /api/v1/titles/{id}/versions auth=manage_library scope=write assurance=false part=title
 POST /api/v1/titles/{id}/versions/{vid}/adopt auth=manage_library scope=write assurance=false part=title
+POST /api/v1/titles/{id}/versions/{vid}/relink auth=manage_library scope=write assurance=false part=title
 POST /api/v1/users/invites auth=users scope=admin assurance=true part=core
 POST /api/v1/users/new-people/apply auth=owner scope=admin assurance=true part=core
 POST /api/v1/users/{id}/password auth=users scope=admin assurance=true part=core

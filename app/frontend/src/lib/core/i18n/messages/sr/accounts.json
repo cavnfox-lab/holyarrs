@@ -428,6 +428,7 @@
 	"accounts.language.offer": "Користити HolyArrs на језику: {language}?",
 	"accounts.language.offerInstall": "Инсталирај",
 	"accounts.language.offerKeep": "Задржи енглески",
+	"accounts.language.stale": "Paket za {language} je za stariju verziju HolyArrs-a, pa HolyArrs prikazuje engleski. Novi još nije izašao.",
 	"accounts.language.failed": "Ваш језик није могао да се преузме, па је HolyArrs на енглеском. Покушаће поново аутоматски.",
 	"accounts.language.retry": "Покушај поново",
 	"accounts.language.dismiss": "Затвори"

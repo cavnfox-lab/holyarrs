@@ -287,7 +287,7 @@ export function passes(t: TitleView, f: FilterState, ctx: FilterContext, skip?: 
 
 export function filterCounts(ts: TitleView[], f: FilterState, ctx: FilterContext): FilterCounts {
 	const out: FilterCounts = {
-		status: { all: 0, missing: 0, not_out_yet: 0, better: 0, have: 0 },
+		status: { all: 0, missing: 0, file_missing: 0, not_out_yet: 0, better: 0, have: 0 },
 		kept: { any: 0, on: 0, off: 0 },
 		askers: new Map(),
 		series: new Map(),
@@ -295,7 +295,7 @@ export function filterCounts(ts: TitleView[], f: FilterState, ctx: FilterContext
 		subs: 0,
 		watched: 0
 	};
-	const statuses: Filter[] = ['all', 'missing', 'not_out_yet', 'better', 'have'];
+	const statuses: Filter[] = ['all', 'missing', 'file_missing', 'not_out_yet', 'better', 'have'];
 	for (const t of ts) {
 		if (passes(t, f, ctx, 'status')) for (const s of statuses) if (matches(t, s)) out.status[s]++;
 		if (passes(t, f, ctx, 'kept')) {

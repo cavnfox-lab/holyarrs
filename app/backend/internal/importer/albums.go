@@ -49,6 +49,10 @@ var audioExt = map[string]bool{".flac": true, ".mp3": true, ".m4a": true, ".aac"
 	".wv": true, ".ape": true, ".aiff": true, ".aif": true, ".alac": true, ".dsf": true, ".dff": true, ".wma": true, ".mka": true, ".tak": true}
 
 // IsAudio reports whether ext is a known audio extension.
+// IsAppleDouble reports whether a file name is a macOS "._" companion file,
+// which holds only Mac metadata and is never media.
+func IsAppleDouble(name string) bool { return strings.HasPrefix(name, "._") }
+
 func IsAudio(ext string) bool { return audioExt[strings.ToLower(ext)] }
 
 var (

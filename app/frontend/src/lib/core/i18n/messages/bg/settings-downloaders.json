@@ -146,6 +146,8 @@
 	"settings.downloaders.crawlHint": "0 в която и да е от двете изключва проверката за бавна скорост.",
 	"settings.downloaders.categoryAfterImport": "Категория след импортиране",
 	"settings.downloaders.categoryAfterImportHint": "След импортиране HolyArrs мести торента в тази категория. Оставете празно, за да остане в основната категория.",
+	"settings.downloaders.categoryAfterReplace": "Категория за заменени торенти",
+	"settings.downloaders.categoryAfterReplaceHint": "Когато надграждане замени файл, HolyArrs премества стария торент в тази категория. Пакет за сезон се премества, след като всичките му епизоди са заменени.",
 	"settings.downloaders.afterImportOff": "Leave categories unchanged",
 	"settings.downloaders.afterImportSingle": "Single category",
 	"settings.downloaders.afterImportType": "Separate categories by type",

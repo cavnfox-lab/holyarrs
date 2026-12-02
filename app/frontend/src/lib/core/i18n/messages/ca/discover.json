@@ -449,6 +449,8 @@
 	"discover.titlePage.askFor": "Sol·licita {name}",
 	"discover.titlePage.requestedCaption": "Sol·licitat",
 	"discover.titlePage.requestToo": "Sol·licita també",
+	"discover.titlePage.allowAgain": "Torna a permetre",
+	"discover.titlePage.allowAgainLabel": "Torna a permetre {name}",
 	"discover.titlePage.request": "Sol·licita",
 	"discover.titlePage.askedFor4k": "S'ha sol·licitat {name} en 4K",
 	"discover.titlePage.askFor4k": "Sol·licita {name} en 4K",

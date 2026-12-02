@@ -307,6 +307,7 @@
 	"plugins.needScope": "Quyền mới: {scope}",
 	"plugins.needResources": "Nhiều bộ nhớ, CPU, tiến trình hoặc tệp mở hơn bình thường",
 	"plugins.resourcesAsked": "Yêu cầu {memory} MiB bộ nhớ, {cpus} CPU, {processes} tiến trình và {files} tệp mở",
+	"plugins.noCaps": "Các giới hạn này không có hiệu lực: hệ thống này không cho HolyArrs đặt chúng, nên plugin có thể dùng nhiều hơn.",
 	"plugins.limitsTitle": "Giới hạn cho plugin này",
 	"plugins.limitMemory": "Bộ nhớ (MiB)",
 	"plugins.limitCpus": "CPU",

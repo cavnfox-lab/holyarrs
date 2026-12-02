@@ -449,6 +449,8 @@
 	"discover.titlePage.askFor": "בקשת {name}",
 	"discover.titlePage.requestedCaption": "התבקש",
 	"discover.titlePage.requestToo": "בקשה גם",
+	"discover.titlePage.allowAgain": "לאפשר שוב",
+	"discover.titlePage.allowAgainLabel": "לאפשר שוב את {name}",
 	"discover.titlePage.request": "בקשה",
 	"discover.titlePage.askedFor4k": "ביקשת את {name} ב־4K",
 	"discover.titlePage.askFor4k": "בקשת {name} ב־4K",

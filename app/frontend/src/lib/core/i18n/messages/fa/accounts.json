@@ -428,6 +428,7 @@
 	"accounts.language.offer": "HolyArrs به {language} استفاده شود؟",
 	"accounts.language.offerInstall": "نصب",
 	"accounts.language.offerKeep": "انگلیسی بماند",
+	"accounts.language.stale": "بستهٔ {language} برای نسخهٔ قدیمی‌تر HolyArrs است، برای همین HolyArrs به انگلیسی نمایش داده می‌شود. بستهٔ جدید هنوز منتشر نشده است.",
 	"accounts.language.failed": "زبان شما دانلود نشد، برای همین HolyArrs به انگلیسی نمایش داده می‌شود. خودکار دوباره تلاش می‌کند.",
 	"accounts.language.retry": "تلاش دوباره",
 	"accounts.language.dismiss": "بستن"

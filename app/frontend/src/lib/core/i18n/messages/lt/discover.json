@@ -449,6 +449,8 @@
 	"discover.titlePage.askFor": "Užsakyti: {name}",
 	"discover.titlePage.requestedCaption": "Užsakyta",
 	"discover.titlePage.requestToo": "Užsakyti ir jūs",
+	"discover.titlePage.allowAgain": "Vėl leisti",
+	"discover.titlePage.allowAgainLabel": "Vėl leisti {name}",
 	"discover.titlePage.request": "Užsakyti",
 	"discover.titlePage.askedFor4k": "Užsakyta 4K: {name}",
 	"discover.titlePage.askFor4k": "Užsakyti 4K: {name}",

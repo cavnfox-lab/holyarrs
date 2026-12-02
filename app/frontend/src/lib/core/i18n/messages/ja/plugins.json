@@ -307,6 +307,7 @@
 	"plugins.needScope": "新しい権限: {scope}",
 	"plugins.needResources": "通常より多いメモリ、CPU、プロセス、または開いているファイル",
 	"plugins.resourcesAsked": "メモリ {memory} MiB、CPU {cpus} 個、プロセス {processes} 個、開いているファイル {files} 個を要求しています",
+	"plugins.noCaps": "これらの上限は適用されていません。このシステムでは HolyArrs が設定できないため、プラグインはそれ以上を使う可能性があります。",
 	"plugins.limitsTitle": "このプラグインの上限",
 	"plugins.limitMemory": "メモリ (MiB)",
 	"plugins.limitCpus": "CPU",

@@ -307,6 +307,7 @@
 	"plugins.needScope": "Новое разрешение: {scope}",
 	"plugins.needResources": "Больше памяти, процессоров, процессов или открытых файлов, чем обычно",
 	"plugins.resourcesAsked": "Запрашивает {memory} МиБ памяти, {cpus} CPU, {processes} процессов и {files} открытых файлов",
+	"plugins.noCaps": "Эти ограничения не действуют: система не даёт HolyArrs их задать, поэтому плагин может использовать больше.",
 	"plugins.limitsTitle": "Ограничения этого плагина",
 	"plugins.limitMemory": "Память (МиБ)",
 	"plugins.limitCpus": "CPU",

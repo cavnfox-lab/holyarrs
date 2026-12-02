@@ -488,5 +488,13 @@
 	"library.byHand.modeLabel": "Kaip failai patenka į Biblioteką",
 	"library.byHand.modeCopy": "Kopijuoti arba susieti",
 	"library.byHand.modeMove": "Perkelti",
-	"library.byHand.wherePlacedMove": "Importas įdeda kiekvieną failą į jo pavadinimo aplanką Bibliotekoje arba tiesiai į Bibliotekos aplanką, kai jis laiko filmus kaip atskirus failus. Pradinis failas pašalinamas, kai Bibliotekos failas patikrintas. Rinkitės Kopijuoti arba susieti, kol torentas jį dar dalija."
+	"library.byHand.wherePlacedMove": "Importas įdeda kiekvieną failą į jo pavadinimo aplanką Bibliotekoje arba tiesiai į Bibliotekos aplanką, kai jis laiko filmus kaip atskirus failus. Pradinis failas pašalinamas, kai Bibliotekos failas patikrintas. Rinkitės Kopijuoti arba susieti, kol torentas jį dar dalija.",
+	"library.deleted.deleteNow": "Ištrinti dabar",
+	"library.deleted.deleteAskOne": "Ištrinti šį failą visam laikui?",
+	"library.deleted.deleteAskMany": "Ištrinti {n} failų visam laikui?",
+	"library.deleted.deleteAskBody": "Failai dabar dings iš disko. To atšaukti neįmanoma.",
+	"library.deleted.deleteYes": "Ištrinti visam laikui",
+	"library.deleted.deletedOne": "Ištrintas 1 failas",
+	"library.deleted.deletedMany": "Ištrinta failų: {n}",
+	"library.deleted.deleteFailed": "Nepavyko ištrinti failų"
 }

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { reducedMotion } from '#lib/core/motion.ts';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import IconButton from '#lib/ui/IconButton.svelte';
 	import Confirm from '#lib/ui/Confirm.svelte';
@@ -228,7 +229,7 @@
 			});
 		const handed = takeHandoff();
 		[ticket, importPaused] = [handed.ticket || ticket, handed.importPaused];
-		calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		calm = reducedMotion();
 		recent = recentPeople();
 		const go = () => (glWait = false);
 		if (calm || document.documentElement.dataset.signinGl) go();

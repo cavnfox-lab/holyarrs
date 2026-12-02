@@ -307,6 +307,7 @@
 	"plugins.needScope": "Yeni izin: {scope}",
 	"plugins.needResources": "Normalden fazla bellek, CPU, işlem veya açık dosya",
 	"plugins.resourcesAsked": "{memory} MiB bellek, {cpus} CPU, {processes} işlem ve {files} açık dosya istiyor",
+	"plugins.noCaps": "Bu sınırlar geçerli değil: bu sistem HolyArrs'ın bunları ayarlamasına izin vermiyor, bu yüzden eklenti daha fazlasını kullanabilir.",
 	"plugins.limitsTitle": "Bu eklentinin sınırları",
 	"plugins.limitMemory": "Bellek (MiB)",
 	"plugins.limitCpus": "CPU",

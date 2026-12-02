@@ -39,6 +39,7 @@ type ReleaseView struct {
 	SourceID   int64  `json:"source_id"`
 	SourceName string `json:"source_name"`
 	InfoURL    string `json:"info_url,omitempty"` // the release's page on its Source
+	Files      int    `json:"files,omitempty"`    // torrents: how many files its Source says it holds
 	SlotID     *int64 `json:"slot_id,omitempty"`
 	Version    string `json:"version,omitempty"`
 	TitleID    *int64 `json:"title_id,omitempty"`
@@ -71,7 +72,7 @@ func releaseView(x domain.Release) ReleaseView {
 	v := ReleaseView{ID: x.ID, Name: x.Name, Size: x.Size, Seeders: x.Seeders, Peers: x.Peers, Protocol: x.Protocol, State: x.State, FoundBy: x.FoundBy,
 		JobID: x.JobID, SourceID: x.SourceID, Published: x.PublishedAt, HoldUntil: x.HoldUntil, Verdict: x.Verdict, CreatedAt: x.CreatedAt,
 		Reasons: []Reason{}, NeedsForce: x.State == "refused" || x.State == "turned_down" || RefusedByRules(x),
-		InfoURL: storedInfoURL(x.Parsed)}
+		InfoURL: storedInfoURL(x.Parsed), Files: storedFileCount(x.Parsed)}
 	if len(x.MatchedSlotIDs) > 0 {
 		id := x.MatchedSlotIDs[0]
 		v.SlotID = &id

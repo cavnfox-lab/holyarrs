@@ -449,6 +449,8 @@
 	"discover.titlePage.askFor": "Pyydä: {name}",
 	"discover.titlePage.requestedCaption": "Pyydetty",
 	"discover.titlePage.requestToo": "Pyydä myös",
+	"discover.titlePage.allowAgain": "Salli uudelleen",
+	"discover.titlePage.allowAgainLabel": "Salli {name} uudelleen",
 	"discover.titlePage.request": "Pyydä",
 	"discover.titlePage.askedFor4k": "Pyydetty: {name} 4K:na",
 	"discover.titlePage.askFor4k": "Pyydä {name} 4K:na",

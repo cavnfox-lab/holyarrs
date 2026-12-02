@@ -71,7 +71,8 @@ export function shows(e: Pick<CalendarEntry, 'kind'>, which: TitlesShown): boole
 }
 
 /** Where an entry leads: an album's own page, else the title. */
-export function entryHref(e: Pick<CalendarEntry, 'kind' | 'title_id' | 'part_id'>): string {
+export function entryHref(e: Pick<CalendarEntry, 'kind' | 'title_id' | 'part_id'> & { tmdb?: string }): string {
+	if (!e.title_id && e.tmdb) return `/title/show/${encodeURIComponent(e.tmdb)}`; // a followed show not in the Library yet
 	return e.kind === 'album' && e.part_id ? `/library/${e.title_id}/albums/${e.part_id}` : `/library/${e.title_id}`;
 }
 
@@ -92,7 +93,8 @@ export function episodeCode(e: Pick<CalendarEntry, 'season' | 'episode'>): strin
 /** Tells entries apart in a list. */
 export function entryKey(e: CalendarEntry): string {
 	if (e.kind === 'album') return `a${e.part_id}`;
-	return e.kind === 'episode' ? `e${e.item_id}` : `${e.title_id}${e.kind}`;
+	if (e.kind === 'episode') return e.item_id ? `e${e.item_id}` : `t${e.tmdb}s${e.season}e${e.episode}`;
+	return `${e.title_id}${e.kind}`;
 }
 
 /** A calendar day as YYYY-MM-DD, read in local time. */

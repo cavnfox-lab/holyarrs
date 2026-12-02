@@ -488,5 +488,13 @@
 	"library.byHand.modeLabel": "Hogyan kerülnek a fájlok a Könyvtárba",
 	"library.byHand.modeCopy": "Másolás vagy hivatkozás",
 	"library.byHand.modeMove": "Áthelyezés",
-	"library.byHand.wherePlacedMove": "Az importálás minden fájlt a címe mappájába tesz a Könyvtárban, vagy egyenesen a könyvtármappába, ha az a filmeket különálló fájlként tartja. Az eredeti fájl törlődik, amint a Könyvtárban lévő fájl ellenőrizve van. Válaszd a Másolás vagy hivatkozás lehetőséget, amíg egy torrent még seedeli."
+	"library.byHand.wherePlacedMove": "Az importálás minden fájlt a címe mappájába tesz a Könyvtárban, vagy egyenesen a könyvtármappába, ha az a filmeket különálló fájlként tartja. Az eredeti fájl törlődik, amint a Könyvtárban lévő fájl ellenőrizve van. Válaszd a Másolás vagy hivatkozás lehetőséget, amíg egy torrent még seedeli.",
+	"library.deleted.deleteNow": "Törlés most",
+	"library.deleted.deleteAskOne": "Véglegesen törli ezt a fájlt?",
+	"library.deleted.deleteAskMany": "Véglegesen töröl {n} fájlt?",
+	"library.deleted.deleteAskBody": "A fájlok most eltűnnek a lemezről. Ez nem vonható vissza.",
+	"library.deleted.deleteYes": "Végleges törlés",
+	"library.deleted.deletedOne": "1 fájl törölve",
+	"library.deleted.deletedMany": "{n} fájl törölve",
+	"library.deleted.deleteFailed": "A fájlokat nem sikerült törölni"
 }

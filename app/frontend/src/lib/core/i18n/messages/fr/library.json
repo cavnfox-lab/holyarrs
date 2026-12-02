@@ -488,5 +488,13 @@
 	"library.byHand.modeLabel": "Comment les fichiers entrent dans la Bibliothèque",
 	"library.byHand.modeCopy": "Copier ou lier",
 	"library.byHand.modeMove": "Déplacer",
-	"library.byHand.wherePlacedMove": "L'import place chaque fichier dans le dossier de son titre dans la Bibliothèque, ou directement dans le dossier de Bibliothèque quand celui-ci garde les films en fichiers libres. Le fichier d'origine est supprimé une fois le fichier de la Bibliothèque vérifié. Choisissez Copier ou lier tant qu'un torrent le partage encore."
+	"library.byHand.wherePlacedMove": "L'import place chaque fichier dans le dossier de son titre dans la Bibliothèque, ou directement dans le dossier de Bibliothèque quand celui-ci garde les films en fichiers libres. Le fichier d'origine est supprimé une fois le fichier de la Bibliothèque vérifié. Choisissez Copier ou lier tant qu'un torrent le partage encore.",
+	"library.deleted.deleteNow": "Supprimer maintenant",
+	"library.deleted.deleteAskOne": "Supprimer ce fichier définitivement ?",
+	"library.deleted.deleteAskMany": "Supprimer {n} fichiers définitivement ?",
+	"library.deleted.deleteAskBody": "Les fichiers quittent votre disque maintenant. Cette action est irréversible.",
+	"library.deleted.deleteYes": "Supprimer définitivement",
+	"library.deleted.deletedOne": "1 fichier supprimé",
+	"library.deleted.deletedMany": "{n} fichiers supprimés",
+	"library.deleted.deleteFailed": "Impossible de supprimer les fichiers"
 }

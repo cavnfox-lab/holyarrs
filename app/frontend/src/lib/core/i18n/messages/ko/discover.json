@@ -449,6 +449,8 @@
 	"discover.titlePage.askFor": "{name} 요청",
 	"discover.titlePage.requestedCaption": "요청함",
 	"discover.titlePage.requestToo": "함께 요청",
+	"discover.titlePage.allowAgain": "다시 허용",
+	"discover.titlePage.allowAgainLabel": "{name} 다시 허용",
 	"discover.titlePage.request": "요청",
 	"discover.titlePage.askedFor4k": "{name} 4K 요청함",
 	"discover.titlePage.askFor4k": "{name} 4K 요청",

@@ -449,6 +449,8 @@
 	"discover.titlePage.askFor": "{name} kérése",
 	"discover.titlePage.requestedCaption": "Kérve",
 	"discover.titlePage.requestToo": "Kérés is",
+	"discover.titlePage.allowAgain": "Újra engedélyez",
+	"discover.titlePage.allowAgainLabel": "{name} újra engedélyezése",
 	"discover.titlePage.request": "Kérés",
 	"discover.titlePage.askedFor4k": "{name} kérve 4K-ban",
 	"discover.titlePage.askFor4k": "{name} kérése 4K-ban",

@@ -8,7 +8,8 @@
 	import { api, message, ApiError } from '#lib/core/api.ts';
 	import { bytes, agoLong } from '#lib/core/format.ts';
 	import type { Choice, LastSearch, ReleasePage, ReleaseView } from '#lib/core/types.ts';
-	import { t } from '#lib/core/i18n/i18n.svelte.ts';
+	import { fileCount, type ReleaseFiles } from './release-files.ts';
+	import { t, tn } from '#lib/core/i18n/i18n.svelte.ts';
 	import { serverWords } from '#lib/core/i18n/server-words.ts';
 	import { chosenToast } from './chosen-toast.ts';
 	import { releasePage } from './release-link.ts';
@@ -16,7 +17,8 @@
 	import type { Snippet } from 'svelte';
 
 	// check: releases of a movie not in the Library yet; it loads, searches and picks in place of the title's own list, and head holds its choices.
-	let { open = $bindable(false), titleId, name, scope = null, show = false, onchosen, check, head }: { open?: boolean; titleId: number; name: string; scope?: { label: string; query: string; body: Record<string, unknown> } | null; show?: boolean; onchosen?: () => void; check?: ReleaseCheck; head?: Snippet } = $props();
+	// words: offer searching for other words (movies and shows; an album is searched by artist and album).
+	let { open = $bindable(false), titleId, name, scope = null, show = false, words: wordsOn = true, onchosen, check, head }: { open?: boolean; titleId: number; name: string; scope?: { label: string; query: string; body: Record<string, unknown> } | null; show?: boolean; words?: boolean; onchosen?: () => void; check?: ReleaseCheck; head?: Snippet } = $props();
 	// A show is searched by season or episode: the whole-show sheet lists what was found and says where to search.
 	const partOnly = $derived(show && !scope);
 
@@ -38,6 +40,26 @@
 	let lang = $state('');
 	let whyId = $state(0);
 	let limit = $state(100);
+	// A torrent's file list is read from its .torrent only when its row asks, once per sheet.
+	let filesId = $state(0);
+	let fileLists = $state<Record<number, ReleaseFiles | 'loading' | 'failed'>>({});
+	async function toggleFiles(r: ReleaseView) {
+		filesId = filesId === r.id ? 0 : r.id;
+		const had = fileLists[r.id];
+		// A list, or a reason that will not change, is kept; a failed read is tried again.
+		if (!filesId || (had && had !== 'failed' && !(typeof had === 'object' && had.reason === 'unreadable'))) return;
+		fileLists[r.id] = 'loading';
+		try {
+			fileLists[r.id] = await api.get<ReleaseFiles>(`/release-files/${r.id}`);
+		} catch {
+			fileLists[r.id] = 'failed';
+		}
+	}
+	// Words typed to search for instead of the name: kept while the sheet is open, never saved.
+	let wordsOpen = $state(false);
+	let words = $state('');
+	const typed = $derived(words.trim().replace(/\s+/g, ' '));
+	const wordsOk = $derived([...typed].filter((c) => /[\p{L}\p{N}]/u.test(c)).length >= 3 && [...typed].length <= 120);
 	function remembered(): ReleaseSort {
 		try {
 			const v = localStorage.getItem(sortKey) as ReleaseSort | null;
@@ -65,6 +87,12 @@
 	const resolutions = $derived(resolutionsOf(releases));
 	const sources = $derived(sourcesOf(releases));
 	const languages = $derived(languagesOf(releases));
+	// A filter for a resolution, Source or language the list no longer has would hide every row with no chip left to clear it: drop it.
+	$effect(() => {
+		if (res && !resolutions.includes(res)) res = 0;
+		if (src && !sources.includes(src)) src = '';
+		if (lang && !languages.includes(lang)) lang = '';
+	});
 	const hidden = $derived(releases.length - releases.filter((r) => r.passed && r.state !== 'turned_down').length);
 
 	$effect(() => {
@@ -109,7 +137,8 @@
 	async function search() {
 		try {
 			searches++;
-			const ids = check ? await check.search() : (await api.post<{ job_ids: number[] }>(`/titles/${titleId}/search`, { ...(scope?.body ?? {}), choose: false })).job_ids;
+			const w = wordsOn && wordsOpen && wordsOk && typed !== name ? { words: typed } : {};
+			const ids = check ? await check.search() : (await api.post<{ job_ids: number[] }>(`/titles/${titleId}/search`, { ...(scope?.body ?? {}), choose: false, ...w })).job_ids;
 			running = [...new Set([...running, ...ids])];
 		} catch (e) {
 			toasts.push(t('mediafiles.title.startFailed'), 'fail', { body: message(e) });
@@ -211,8 +240,21 @@
 				<button type="button" role="tab" class:on={filter === 'good'} aria-selected={filter === 'good'} onclick={() => (filter = 'good')}>{t('mediafiles.releaseSheet.good')}</button>
 				<button type="button" role="tab" class:on={filter === 'all'} aria-selected={filter === 'all'} onclick={() => (filter = 'all')}>{t('mediafiles.releaseSheet.all')} {total || ''}</button>
 			</div>
-			{#if !partOnly}<button type="button" class="rs-search" disabled={running.length > 0} onclick={search}><Icon name="search" size={15} />{running.length ? t('mediafiles.releaseSheet.searchingDots') : t('mediafiles.releaseSheet.searchAgain')}</button>{/if}
+			{#if !partOnly}
+				<div class="rs-acts">
+					{#if wordsOn && !check && !wordsOpen}<button type="button" class="rs-link rs-words-open" onclick={() => ((words = words || name), (wordsOpen = true))} data-testid="release-words-open">{t('mediafiles.releaseSheet.otherWords')}</button>{/if}
+					<button type="button" class="rs-search" disabled={running.length > 0 || (wordsOpen && !wordsOk)} onclick={search}><Icon name="search" size={15} />{running.length ? t('mediafiles.releaseSheet.searchingDots') : t('mediafiles.releaseSheet.searchAgain')}</button>
+				</div>
+			{/if}
 		</div>
+		{#if wordsOn && wordsOpen && !partOnly && !check}
+			<form class="rs-words" onsubmit={(e) => (e.preventDefault(), wordsOk && !running.length && search())}>
+				<Icon name="search" size={15} />
+				<!-- svelte-ignore a11y_autofocus -->
+				<input class="rs-wq" type="text" enterkeyhint="search" bind:value={words} maxlength="120" autofocus aria-label={t('mediafiles.releaseSheet.wordsLabel')} placeholder={t('mediafiles.releaseSheet.wordsLabel')} data-testid="release-words" />
+				<button type="button" class="rs-x" aria-label={t('mediafiles.releaseSheet.wordsClose')} title={t('mediafiles.releaseSheet.wordsClose')} onclick={() => ((wordsOpen = false), (words = ''))}><Icon name="x" size={14} /></button>
+			</form>
+		{/if}
 		{#if releases.length}
 			<div class="rs-tools">
 				<label class="rs-sort"><span>{t('mediafiles.releaseSheet.sortLabel')}</span>
@@ -289,6 +331,7 @@
 							<p class="rs-facts">
 								<span>{bytes(r.size)}</span>
 								{#if r.seeders != null}<span class:low={r.seeders < 5}>{t('mediafiles.release.seeders', { n: r.seeders })}</span>{/if}
+								{#if r.protocol === 'torrent' && r.id > 0}<button type="button" class="rs-filesbtn" aria-expanded={filesId === r.id} aria-controls={filesId === r.id ? `rs-files-${r.id}` : undefined} onclick={() => toggleFiles(r)} data-testid="release-files">{fileCount(r) ? tn('mediafiles.unit.file', fileCount(r)) : t('mediafiles.releaseSheet.files')}<Icon name={filesId === r.id ? 'chevronUp' : 'chevronDown'} size={12} /></button>{:else if fileCount(r)}<span>{tn('mediafiles.unit.file', fileCount(r))}</span>{/if}
 								<span>{r.source_name}</span>
 								<span>{r.protocol === 'usenet' ? 'Usenet' : 'Torrent'}</span>
 								{#if r.passed || r.points}<span data-testid="release-points">{t('mediafiles.release.points', { n: r.points })}</span>{/if}
@@ -298,6 +341,18 @@
 								<ul class="rs-all" data-testid="release-reasons">{#each r.reasons as w, i (i)}<li class="rs-why {w.effect}">{serverWords(w.text)}</li>{/each}</ul>
 							{:else}
 								{#each why as w, i (i)}<p class="rs-why {w.effect}">{serverWords(w.text)}</p>{/each}
+							{/if}
+							{#if filesId === r.id}
+								{@const fl = fileLists[r.id]}
+								<div class="rs-files" id="rs-files-{r.id}" data-testid="release-file-list" aria-live="polite">
+									{#if fl === 'loading' || fl === undefined}<p class="muted">{t('mediafiles.releaseSheet.filesLoading')}</p>
+									{:else if fl === 'failed'}<p class="muted">{t('mediafiles.releaseSheet.filesNone.unreadable')}</p>
+									{:else if fl.reason}<p class="muted">{t(`mediafiles.releaseSheet.filesNone.${fl.reason}`)}</p>
+									{:else}
+										<ul>{#each fl.files as f, i (i)}<li><span class="rs-fpath">{f.path}</span><span class="rs-fsize">{bytes(f.size)}</span></li>{/each}</ul>
+										{#if fl.total > fl.files.length}<p class="muted">{t('mediafiles.releaseSheet.filesMore', { shown: fl.files.length, total: fl.total })}</p>{/if}
+									{/if}
+								</div>
 							{/if}
 							{#if confirmId === r.id}<p class="rs-warn" role="alert">{t('mediafiles.releaseSheet.anywayWarn')}</p>{/if}
 							{#if r.reasons.length > why.length && confirmId !== r.id}<button type="button" class="rs-link rs-whybtn" aria-expanded={whyId === r.id} onclick={() => (whyId = whyId === r.id ? 0 : r.id)}>{whyId === r.id ? t('mediafiles.releaseSheet.whyHide') : t('mediafiles.releaseSheet.whyAll', { n: r.reasons.length })}</button>{/if}
@@ -366,9 +421,25 @@
 	.rs-warn { color: var(--wait-text); font: 600 12.5px/1.35 var(--font-ui); }
 	.rs-whybtn { justify-self: start; font: 600 12.5px/1.35 var(--font-ui); }
 	.rs-more { justify-self: center; }
+	.rs-acts { display: inline-flex; align-items: center; gap: 12px; }
+	.rs-words-open { font: 600 13px/1 var(--font-ui); }
+	.rs-words { display: flex; align-items: center; gap: 8px; height: 42px; padding: 0 4px 0 14px; border-radius: 999px; background: color-mix(in srgb, var(--text) 7%, transparent); color: var(--text-muted); }
+	.rs-words:focus-within { box-shadow: var(--focus-ring); }
+	.rs-wq { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; background: none; color: var(--text); font: 600 14px/1 var(--font-ui); outline: none; }
 	@media (pointer: coarse) { .rs-x { width: 44px; height: 44px; } .rs-choose, .rs-sort select, .rs-q { height: 44px; } .rs-chips button { height: 40px; } }
 	.rs-facts { display: flex; flex-wrap: wrap; gap: 4px 12px; color: var(--text-muted); font: 500 12.5px/1.2 var(--font-ui); }
 	.rs-facts .low { color: var(--wait-text); }
+	.rs-filesbtn { display: inline-flex; align-items: center; gap: 3px; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+	.rs-filesbtn:hover { color: var(--text); text-decoration: underline; }
+	.rs-filesbtn:focus-visible { outline: 2px solid var(--focus, var(--text)); outline-offset: 2px; border-radius: 4px; }
+	/* A bigger touch target without making the facts line taller. */
+	@media (pointer: coarse) { .rs-filesbtn { position: relative; } .rs-filesbtn::after { content: ''; position: absolute; inset: -14px -10px; } }
+	.rs-files { display: grid; gap: 4px; font: 500 12.5px/1.35 var(--font-ui); }
+	.rs-files p { margin: 0; }
+	.rs-files ul { display: grid; gap: 2px; max-height: 240px; overflow-y: auto; margin: 0; padding: 0; list-style: none; }
+	.rs-files li { display: flex; gap: 12px; justify-content: space-between; min-width: 0; }
+	.rs-fpath { min-width: 0; overflow-wrap: anywhere; }
+	.rs-fsize { flex: none; color: var(--text-muted); font-variant-numeric: tabular-nums; }
 	.rs-why { color: var(--text-muted); font: 500 12.5px/1.35 var(--font-ui); }
 	.rs-why.fail { color: var(--fail-text); }
 	.rs-why.hold, .rs-why.warn { color: var(--wait-text); }

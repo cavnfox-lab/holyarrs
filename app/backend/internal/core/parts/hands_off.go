@@ -34,7 +34,7 @@ var HandsOffKinds = map[string]bool{
 // HandsOffRoutes are the routes that read or change files in a Library
 // folder; while hands-off mode is on they answer HandsOffFilesText.
 var HandsOffRoutes = map[string]bool{
-	"POST /api/v1/holding/clean": true, "POST /api/v1/holding/restore": true,
+	"POST /api/v1/holding/clean": true, "POST /api/v1/holding/restore": true, "POST /api/v1/holding/delete": true,
 	"POST /api/v1/library-folders/{id}/adopt": true, "POST /api/v1/library-folders/{id}/scan": true,
 	"POST /api/v1/library-folders/{id}/tidy": true, "POST /api/v1/library-folders/{id}/tidy/undo": true,
 	"POST /api/v1/manual-import": true, "POST /api/v1/manual-import/scan": true, "POST /api/v1/manual-import/folders": true, "POST /api/v1/rename": true,
@@ -42,7 +42,8 @@ var HandsOffRoutes = map[string]bool{
 	"POST /api/v1/titles/{id}/leftovers/match": true, "POST /api/v1/titles/{id}/leftovers/unmatch": true,
 	"PUT /api/v1/titles/{id}/leftovers/{fid}": true, "POST /api/v1/titles/{id}/move": true,
 	"POST /api/v1/titles/{id}/rename": true, "POST /api/v1/titles/{id}/rescan": true,
-	"POST /api/v1/titles/{id}/versions/{vid}/adopt": true,
+	"POST /api/v1/titles/{id}/versions/{vid}/adopt":  true,
+	"POST /api/v1/titles/{id}/versions/{vid}/relink": true,
 }
 
 // HandsOffSubtitlesReason is why Subtitles is off while hands-off mode is on.

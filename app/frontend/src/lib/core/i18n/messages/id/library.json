@@ -488,5 +488,13 @@
 	"library.byHand.modeLabel": "Cara file masuk ke Pustaka",
 	"library.byHand.modeCopy": "Salin atau tautkan",
 	"library.byHand.modeMove": "Pindahkan",
-	"library.byHand.wherePlacedMove": "Impor menaruh setiap file di folder judulnya di Pustaka, atau langsung di folder Pustaka bila folder itu menyimpan film sebagai file lepas. File asli dihapus setelah file di Pustaka diperiksa. Pilih Salin atau tautkan selama torrent masih membagikannya."
+	"library.byHand.wherePlacedMove": "Impor menaruh setiap file di folder judulnya di Pustaka, atau langsung di folder Pustaka bila folder itu menyimpan film sebagai file lepas. File asli dihapus setelah file di Pustaka diperiksa. Pilih Salin atau tautkan selama torrent masih membagikannya.",
+	"library.deleted.deleteNow": "Hapus sekarang",
+	"library.deleted.deleteAskOne": "Hapus file ini secara permanen?",
+	"library.deleted.deleteAskMany": "Hapus {n} file secara permanen?",
+	"library.deleted.deleteAskBody": "File akan segera hilang dari disk Anda. Tindakan ini tidak bisa dibatalkan.",
+	"library.deleted.deleteYes": "Hapus permanen",
+	"library.deleted.deletedOne": "1 file dihapus",
+	"library.deleted.deletedMany": "{n} file dihapus",
+	"library.deleted.deleteFailed": "File tidak dapat dihapus"
 }
