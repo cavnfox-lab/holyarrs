@@ -616,6 +616,7 @@
 	"requests.addAll.summaryClean": "Lisatud: {added}",
 	"requests.addAll.intro": "Iga film lisatakse sinu meediakogusse allpool valitud kausta ja valikureeglitega ning sinu salvestatud vaikeseadetega. Filmid, mis on juba meediakogus, on loendis, kuid neid ei lisata uuesti.",
 	"requests.ask.alsoAsk": "Küsi ka {name}",
+	"requests.ask.pickMany": "Pick as many as you like",
 	"requests.add.handsOff": "Sekkumiseta režiim on sees: meediakogu kausta pole vaja. See läheb allalaadijasse ja failid jäävad sinna.",
 	"requests.addShow.pickSeasons": "Vali hooajad",
 	"requests.addShow.pickSeasonsHelp": "Hoia ajakohasena ainult sisse lülitatud hooajad.",

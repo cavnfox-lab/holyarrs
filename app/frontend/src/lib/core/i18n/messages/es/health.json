@@ -292,5 +292,7 @@
 	"health.check.keyKitRecommendedOthers": "Recomendado: pide el kit de clave al propietario",
 	"health.kind.sameDownloader": "Gestor de descargas añadido dos veces",
 	"health.kind.peopleCheck": "Comprobación de personas",
-	"health.check.peopleCheck": "Comprobación de personas"
+	"health.check.peopleCheck": "Comprobación de personas",
+	"health.kind.pluginImportCheck": "Revisión de importación del plugin",
+	"health.check.pluginImportCheck": "Revisión de importación del plugin"
 }

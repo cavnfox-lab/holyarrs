@@ -130,5 +130,11 @@
 	"settings.users.couldntDelete": "Δεν ήταν δυνατή η διαγραφή",
 	"settings.users.confirmDeleteKeys": "Τα κλειδιά Seerr που δημιούργησε σταματούν να λειτουργούν για όλους μέχρι να δημιουργηθεί νέο.",
 	"settings.users.qualities": "Ποιότητες",
-	"settings.users.qualitiesHint": "Μπορούν να διαλέξουν μόνο τις ενεργές. Με όλες ενεργές, προσφέρονται και οι νέες."
+	"settings.users.qualitiesHint": "Μπορούν να διαλέξουν μόνο τις ενεργές. Με όλες ενεργές, προσφέρονται και οι νέες.",
+	"settings.users.folders": "Φάκελοι",
+	"settings.users.movieFolder": "Φάκελος ταινιών",
+	"settings.users.showFolder": "Φάκελος σειρών",
+	"settings.users.musicFolder": "Φάκελος μουσικής",
+	"settings.users.sameAsSettings": "Προεπιλογή",
+	"settings.users.foldersHint": "Πού αποθηκεύονται τα εγκεκριμένα αιτήματα αυτού του ατόμου. Δεν το βλέπει ποτέ. Η προεπιλογή ακολουθεί τους κανόνες αιτημάτων."
 }

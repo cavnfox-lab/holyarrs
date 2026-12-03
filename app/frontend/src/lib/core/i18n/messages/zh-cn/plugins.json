@@ -373,5 +373,8 @@
 	"plugins.testBadge": "测试版本",
 	"plugins.testOnToast": "{name} 将获取测试版本",
 	"plugins.testOffToast": "{name} 将获取正式版本",
-	"plugins.testFailed": "无法更改测试版本"
+	"plugins.testFailed": "无法更改测试版本",
+	"plugins.warn.import-check": "可能阻止导入：可以暂扣已完成的下载或拒绝它",
+	"plugins.importCheckHold": "无法检查时暂扣下载",
+	"plugins.importCheckHoldHelp": "如果插件已停止或 10 分钟内没有回应，下载会在“待审核”中等待，而不是未经检查就导入。"
 }

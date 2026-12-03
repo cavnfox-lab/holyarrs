@@ -107,9 +107,8 @@ export const showsNoLockTag = (ov: Pick<PluginOverview, 'can_run' | 'no_file_loc
 
 const known = new Set(['tailscale']);
 
-/** Whether the owner may add servers of their own for the plugin: Tailscale (a self-hosted Headscale), a bot-check plugin (their FlareSolverr) and a subtitle site plugin (their Whisper server). */
-export const takesOwnerHosts = (p: Pick<Plugin, 'id' | 'access'>): boolean =>
-	p.id === 'tailscale' || !!p.access?.actions?.some((a) => a === 'sources.botcheck' || a === 'sources.subtitles');
+/** Whether the owner may add servers of their own for the plugin: every plugin may (#1272), e.g. a self-hosted Headscale, FlareSolverr, Whisper, media server or downloader. The box stays empty by default. */
+export const takesOwnerHosts = (_p: Pick<Plugin, 'id' | 'access'>): boolean => true;
 
 /** The plugin's description: our own words for plugins we ship, else the signed manifest's. */
 export function pluginAbout(p: Plugin): string {

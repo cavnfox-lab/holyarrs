@@ -616,6 +616,7 @@
 	"requests.addAll.summaryClean": "已新增：{added}",
 	"requests.addAll.intro": "每部電影都會依下面選定的資料夾和挑選規則，以及你儲存的預設值新增到媒體庫。已在媒體庫中的電影會列出，但不會再次新增。",
 	"requests.ask.alsoAsk": "同時請求 {name}",
+	"requests.ask.pickMany": "Pick as many as you like",
 	"requests.add.handsOff": "免操作模式已開啟：不需要媒體庫資料夾。它會送到下載器，檔案留在那裡。",
 	"requests.addShow.pickSeasons": "選擇季",
 	"requests.addShow.pickSeasonsHelp": "只讓你開啟的季保持更新。",

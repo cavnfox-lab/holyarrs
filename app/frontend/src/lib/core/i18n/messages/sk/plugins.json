@@ -373,5 +373,8 @@
 	"plugins.testBadge": "Testovacia verzia",
 	"plugins.testOnToast": "{name} bude dostávať testovacie verzie",
 	"plugins.testOffToast": "{name} bude dostávať bežné verzie",
-	"plugins.testFailed": "Testovacie verzie nejde zmeniť"
+	"plugins.testFailed": "Testovacie verzie nejde zmeniť",
+	"plugins.warn.import-check": "Môže zastaviť importy: môže dokončené sťahovanie podržať alebo odmietnuť",
+	"plugins.importCheckHold": "Podržať sťahovania, keď ich nemôže skontrolovať",
+	"plugins.importCheckHoldHelp": "Ak je zastavený alebo neodpovie do 10 minút, sťahovanie čaká v sekcii Na kontrolu namiesto toho, aby prešlo bez kontroly."
 }

@@ -351,6 +351,15 @@ func (s *Service) SetAlbum(ctx context.Context, partID int64, keep *bool, pressi
 			} else if err != nil {
 				return err
 			}
+			if ed := p.Edition(); ed != "" && pr.MBID != ed {
+				return ErrEditionPinned
+			} else if ed == "" {
+				if kept, err := keptEditionsTx(tx, p); err != nil {
+					return err
+				} else if kept[pr.MBID] {
+					return ErrEditionKept
+				}
+			}
 			if !pr.Chosen || pr.ChosenBy != "person" {
 				if err := s.choosePressingTx(ctx, tx, p, pr, "person", by); err != nil {
 					return err
@@ -438,6 +447,7 @@ type AlbumSummary struct {
 	Pressings      int        `json:"pressings"`
 	Pressing       string     `json:"pressing,omitempty"` // the chosen Pressing, named
 	PressingID     int64      `json:"pressing_id,omitempty"`
+	Edition        bool       `json:"edition,omitempty"` // an extra edition kept as its own album
 	Tracks         int        `json:"tracks"`
 	InLibrary      int        `json:"in_library"`    // tracks with a file in the main Version
 	Missing        int        `json:"missing"`       // out, kept up to date, no file yet
@@ -531,7 +541,7 @@ func albumSummary(ctx context.Context, db database.Lister, p mediafiles.Part) (A
 // summarise builds one album's summary from its pressings and track states.
 func summarise(p mediafiles.Part, ps []domain.AlbumPressing, ts []trackState) AlbumSummary {
 	a := AlbumSummary{ID: p.ID, MBID: p.SourceIDs["musicbrainz"], Name: p.Name, SecondaryTypes: p.SecondaryTypes, ReleaseDate: p.ReleaseDate,
-		Included: p.Included, KeepUpToDate: p.KeepUpToDate, Dropped: p.DroppedAt != nil}
+		Included: p.Included, KeepUpToDate: p.KeepUpToDate, Dropped: p.DroppedAt != nil, Edition: p.Edition() != ""}
 	if p.ReleaseType != nil {
 		a.Type = *p.ReleaseType
 	}

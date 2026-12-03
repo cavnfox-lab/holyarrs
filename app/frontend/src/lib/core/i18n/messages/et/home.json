@@ -18,7 +18,7 @@
 	"home.gettingOld": "vananevad",
 	"home.holyarrsUpdate": "HolyArrsi uuendus",
 	"home.holyarrsUpdates": "HolyArrsi uuendused",
-	"home.checkFailed": "kontroll ebaõnnestus",
+	"home.checkFailed": "ei saanud allalaadimist kontrollida",
 	"home.waiting": "ootab",
 	"home.configFolder": "Config-kaust",
 	"home.almostOutOfSpace": "ruum on peaaegu otsas",
@@ -292,5 +292,6 @@
 	"home.joined.gotIt": "Selge",
 	"home.joined.explore": "Ava {explore}",
 	"home.joined.watch": "Vaata serveris {server}: logi sisse kasutajana {account}.",
-	"home.joined.open": "Ava {server}"
+	"home.joined.open": "Ava {server}",
+	"home.pluginImportCheck": "Plugina impordikontroll"
 }

@@ -45,7 +45,9 @@ func Error(w http.ResponseWriter, err error, fallback func(http.ResponseWriter, 
 		metadata.WriteSourceOff(w)
 	case errors.As(err, &dup):
 		webserver.WriteJSON(w, http.StatusConflict, map[string]any{"error": err.Error(), "title_id": dup.TitleID})
-	case errors.Is(err, library.ErrNoMusicFolder), errors.Is(err, library.ErrArtistNeverAdd), errors.Is(err, library.ErrAlbumNotIncluded):
+	case errors.Is(err, library.ErrNoMusicFolder), errors.Is(err, library.ErrArtistNeverAdd), errors.Is(err, library.ErrAlbumNotIncluded),
+		errors.Is(err, library.ErrEditionIsAlbum), errors.Is(err, library.ErrEditionKept), errors.Is(err, library.ErrEditionSameName),
+		errors.Is(err, library.ErrEditionPinned), errors.Is(err, library.ErrEditionOfEdition):
 		webserver.Fail(w, http.StatusConflict, err.Error())
 	case errors.Is(err, library.ErrBadAlbumChoice), errors.Is(err, library.ErrBadNewAlbums), errors.Is(err, library.ErrBadAlbumKinds),
 		errors.Is(err, library.ErrBadExtraKinds), errors.Is(err, library.ErrBadStatuses), errors.Is(err, library.ErrBadPressingRule),
@@ -161,7 +163,7 @@ func (h LibraryHandlers) GetAlbum(w http.ResponseWriter, r *http.Request) {
 	webserver.WriteJSON(w, http.StatusOK, map[string]any{"album": sum, "title_id": p.TitleID, "pressings": views})
 }
 
-const albumHelp = `send {"keep_up_to_date": true or false} and/or {"pressing_id": <id of one of the album's Pressings>}, and/or {"folder": "<one album folder inside the artist's folder>"} to link that folder's files to the album's tracks by hand; add "dry_run": true to see the track each file would take and the artist's folders, without linking (an empty folder lists only the folders)`
+const albumHelp = `send {"keep_up_to_date": true or false} and/or {"pressing_id": <id of one of the album's Pressings>}, or {"keep_edition": <id of another of its Pressings>} to keep that edition as its own album too, and/or {"folder": "<one album folder inside the artist's folder>"} to link that folder's files to the album's tracks by hand; add "dry_run": true to see the track each file would take and the artist's folders, without linking (an empty folder lists only the folders)`
 
 // SetAlbum answers PUT /api/v1/albums/{id}. A "folder" links that folder's
 // files to the album's tracks by hand, for a folder no scan could place: the
@@ -176,8 +178,27 @@ func (h LibraryHandlers) SetAlbum(w http.ResponseWriter, r *http.Request) {
 		PressingID   int64   `json:"pressing_id"`
 		Folder       *string `json:"folder"`
 		DryRun       bool    `json:"dry_run"`
+		KeepEdition  int64   `json:"keep_edition"`
 	}
 	if !webserver.Decode(w, r, &body, albumHelp) {
+		return
+	}
+	if body.KeepEdition != 0 {
+		if body.KeepUpToDate != nil || body.PressingID != 0 || body.Folder != nil || body.DryRun {
+			webserver.Fail(w, http.StatusBadRequest, albumHelp)
+			return
+		}
+		e, err := h.Library.KeepEdition(r.Context(), p.ID, body.KeepEdition, h.Actor(r))
+		if err != nil {
+			h.fail(w, err)
+			return
+		}
+		sum, err := library.AlbumOf(r.Context(), h.Store.Read(), e)
+		if err != nil {
+			webserver.Internal(w, "api", err)
+			return
+		}
+		webserver.WriteJSON(w, http.StatusCreated, sum)
 		return
 	}
 	if body.KeepUpToDate == nil && body.PressingID == 0 && body.Folder == nil {

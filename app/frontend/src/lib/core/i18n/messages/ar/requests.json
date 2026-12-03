@@ -616,6 +616,7 @@
 	"requests.addAll.summaryClean": "تمت إضافة: {added}",
 	"requests.addAll.intro": "تتم إضافة كل فيلم إلى مكتبتك بالمجلد وقواعد الاختيار المحددة أدناه وبإعداداتك الافتراضية المحفوظة. الأفلام الموجودة في مكتبتك مدرجة لكنها لا تُضاف مرة أخرى.",
 	"requests.ask.alsoAsk": "اطلب {name} أيضًا",
+	"requests.ask.pickMany": "Pick as many as you like",
 	"requests.add.handsOff": "وضع عدم التدخل مفعّل: لا حاجة إلى مجلد المكتبة. يُرسل إلى برنامج التنزيل وتبقى الملفات هناك.",
 	"requests.addShow.pickSeasons": "اختيار المواسم",
 	"requests.addShow.pickSeasonsHelp": "تحديث المواسم التي تفعّلها فقط.",

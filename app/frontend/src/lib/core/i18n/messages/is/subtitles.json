@@ -173,5 +173,7 @@
 	"subtitles.panel.cleanAll": "Hreinsa alla",
 	"subtitles.panel.cleanedCount": "Skjátextar hreinsaðir: {n}",
 	"subtitles.panel.cleanFailed": "Ekki tókst að hreinsa skjátextann",
-	"subtitles.panel.nothingToClean": "Ekkert að hreinsa"
+	"subtitles.panel.nothingToClean": "Ekkert að hreinsa",
+	"subtitles.panel.cleanFoundAsk": "Annað forrit vistaði þennan skjátexta. Hreinsa samt? Upprunalega skráin fer í biðmöppuna.",
+	"subtitles.panel.cleanAllFoundAsk": "Skjátextar sem annað forrit vistaði: {n}. Hreinsa þá líka? Upprunalegu skrárnar fara í biðmöppuna."
 }

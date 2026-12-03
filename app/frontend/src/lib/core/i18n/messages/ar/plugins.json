@@ -373,5 +373,8 @@
 	"plugins.testBadge": "إصدار تجريبي",
 	"plugins.testOnToast": "سيحصل {name} على إصدارات تجريبية",
 	"plugins.testOffToast": "سيحصل {name} على الإصدارات العادية",
-	"plugins.testFailed": "تعذّر تغيير الإصدارات التجريبية"
+	"plugins.testFailed": "تعذّر تغيير الإصدارات التجريبية",
+	"plugins.warn.import-check": "قد يوقف الاستيراد: يمكنه حجز تنزيل مكتمل أو رفضه",
+	"plugins.importCheckHold": "احجز التنزيلات عندما يتعذّر فحصها",
+	"plugins.importCheckHoldHelp": "إذا كانت متوقفة أو لم تُجب خلال 10 دقائق، ينتظر التنزيل في «مراجعة» بدل أن يدخل دون فحص."
 }

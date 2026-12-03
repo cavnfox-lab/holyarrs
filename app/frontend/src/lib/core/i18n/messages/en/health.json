@@ -292,5 +292,7 @@
 	"health.check.keyKitRecommendedOthers": "Recommended: ask the owner for the key kit",
 	"health.kind.sameDownloader": "Downloader added twice",
 	"health.kind.peopleCheck": "People check",
-	"health.check.peopleCheck": "People check"
+	"health.kind.pluginImportCheck": "Plugin import check",
+	"health.check.peopleCheck": "People check",
+	"health.check.pluginImportCheck": "Plugin import check"
 }

@@ -292,5 +292,7 @@
 	"health.check.keyKitRecommendedOthers": "Ajánlott: kérje el a kulcscsomagot a tulajdonostól",
 	"health.kind.sameDownloader": "Kétszer hozzáadott letöltő",
 	"health.kind.peopleCheck": "Személyek ellenőrzése",
-	"health.check.peopleCheck": "Személyek ellenőrzése"
+	"health.check.peopleCheck": "Személyek ellenőrzése",
+	"health.kind.pluginImportCheck": "Bővítmény importellenőrzése",
+	"health.check.pluginImportCheck": "Bővítmény importellenőrzése"
 }

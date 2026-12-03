@@ -373,5 +373,8 @@
 	"plugins.testBadge": "測試版本",
 	"plugins.testOnToast": "{name} 將取得測試版本",
 	"plugins.testOffToast": "{name} 將取得正式版本",
-	"plugins.testFailed": "無法變更測試版本"
+	"plugins.testFailed": "無法變更測試版本",
+	"plugins.warn.import-check": "可能阻止匯入：可以暫扣已完成的下載或拒絕它",
+	"plugins.importCheckHold": "無法檢查時暫扣下載",
+	"plugins.importCheckHoldHelp": "如果外掛已停止或 10 分鐘內沒有回應，下載會在「待審核」中等候，而不是未經檢查就匯入。"
 }

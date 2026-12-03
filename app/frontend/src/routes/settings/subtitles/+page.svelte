@@ -178,10 +178,12 @@
 		{ k: 'overlap', label: t('settings.subtitles.cleanOverlap'), hint: t('settings.subtitles.cleanOverlapHint') }
 	] as const);
 	let cleanBusy = $state(false);
-	async function cleanAll() {
+	// With found, subtitles other apps left beside the videos are cleaned too, after a yes.
+	async function cleanAll(found = false) {
+		if (found && !(await ask(t('settings.subtitles.cleanFoundAsk'), { yes: t('settings.subtitles.cleanFound') }))) return;
 		cleanBusy = true;
 		try {
-			await api.post('/subtitles/clean', {});
+			await api.post(found ? '/subtitles/clean?found=true' : '/subtitles/clean', {});
 			toasts.push(t('settings.subtitles.cleanAllQueued'), 'info');
 		} catch (err) {
 			toasts.push(t('settings.subtitles.cleanAllFailed'), 'fail', { body: message(err) });
@@ -583,7 +585,8 @@
 					{/each}
 					<p class="small muted">{t('settings.subtitles.cleanNote')}</p>
 					<div>
-						<Button size="sm" variant="plain" onclick={cleanAll} disabled={cleanBusy} busy={cleanBusy} data-testid="subtitle-clean-library">{t('settings.subtitles.cleanAll')}</Button>
+						<Button size="sm" variant="plain" onclick={() => cleanAll()} disabled={cleanBusy} busy={cleanBusy} data-testid="subtitle-clean-library">{t('settings.subtitles.cleanAll')}</Button>
+						<Button size="sm" variant="plain" onclick={() => cleanAll(true)} disabled={cleanBusy} data-testid="subtitle-clean-library-found">{t('settings.subtitles.cleanFound')}</Button>
 					</div>
 				{/snippet}
 			</SettingsCard>

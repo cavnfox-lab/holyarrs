@@ -616,6 +616,7 @@
 	"requests.addAll.summaryClean": "Pridėta: {added}",
 	"requests.addAll.intro": "Kiekvienas filmas pridedamas į jūsų Biblioteką su žemiau pasirinktu aplanku ir pasirinkimo taisyklėmis bei jūsų išsaugotomis numatytosiomis reikšmėmis. Filmai, kurie jau yra Bibliotekoje, rodomi sąraše, bet antrą kartą nepridedami.",
 	"requests.ask.alsoAsk": "Prašyti ir {name}",
+	"requests.ask.pickMany": "Pick as many as you like",
 	"requests.add.handsOff": "Nesikišimo režimas įjungtas: bibliotekos aplanko nereikia. Siunčiama į atsisiuntėją, o failai lieka ten.",
 	"requests.addShow.pickSeasons": "Rinktis sezonus",
 	"requests.addShow.pickSeasonsHelp": "Atnaujinti tik įjungtus sezonus.",

@@ -292,5 +292,7 @@
 	"health.check.keyKitRecommendedOthers": "Odporúčané: požiadajte vlastníka o súpravu kľúča",
 	"health.kind.sameDownloader": "Sťahovač pridaný dvakrát",
 	"health.kind.peopleCheck": "Kontrola ľudí",
-	"health.check.peopleCheck": "Kontrola ľudí"
+	"health.check.peopleCheck": "Kontrola ľudí",
+	"health.kind.pluginImportCheck": "Kontrola importu doplnkom",
+	"health.check.pluginImportCheck": "Kontrola importu doplnkom"
 }

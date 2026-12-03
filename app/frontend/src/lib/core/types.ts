@@ -105,6 +105,7 @@ export interface AlbumSummary {
 	disambiguation?: string;
 	release_date?: string;
 	included: boolean;
+	edition?: boolean; // an extra edition kept as its own album
 	keep_up_to_date: boolean;
 	dropped?: boolean;
 	pressings: number;
@@ -235,8 +236,7 @@ export interface LookupMovie extends Movie, ServerOwned {
 	ask?: AskBrief;
 	ask_4k?: AskBrief;
 	has_4k?: boolean;
-	/** Hidden from browsing; managers still find it to add it. */
-	hidden?: boolean;
+	hidden?: boolean; // hidden from browsing; managers still find it to add it
 }
 
 export type AskState = 'asked' | 'approved' | 'turned_down' | 'available';
@@ -522,7 +522,7 @@ export interface EventPage {
 export interface HealthCheck {
 	id: number;
 	key: string;
-	kind: 'library_folder' | 'disk_space' | 'source' | 'downloader' | 'backups' | 'update' | 'config_disk' | 'config_folder' | 'waiting_downloads' | 'clear_waiting' | 'save_folder' | 'no_downloader' | 'same_downloader' | 'people_check';
+	kind: 'library_folder' | 'disk_space' | 'source' | 'downloader' | 'backups' | 'update' | 'config_disk' | 'config_folder' | 'waiting_downloads' | 'clear_waiting' | 'save_folder' | 'no_downloader' | 'same_downloader' | 'people_check' | 'plugin_import_check';
 	subject: string;
 	state: 'ok' | 'warning' | 'error';
 	message: string;
@@ -762,8 +762,7 @@ export interface LookupShow extends ServerOwned {
 	title_id?: number;
 	never_add?: boolean;
 	ask?: AskBrief;
-	/** Hidden from browsing; managers still find it to add it. */
-	hidden?: boolean;
+	hidden?: boolean; // hidden from browsing; managers still find it to add it
 }
 
 export interface ApiKey {

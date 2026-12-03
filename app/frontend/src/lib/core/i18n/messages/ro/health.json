@@ -292,5 +292,7 @@
 	"health.check.keyKitRecommendedOthers": "Recomandat: cere proprietarului setul de chei",
 	"health.kind.sameDownloader": "Program de descărcare adăugat de două ori",
 	"health.kind.peopleCheck": "Verificarea persoanelor",
-	"health.check.peopleCheck": "Verificarea persoanelor"
+	"health.check.peopleCheck": "Verificarea persoanelor",
+	"health.kind.pluginImportCheck": "Verificare la import de către plugin",
+	"health.check.pluginImportCheck": "Verificare la import de către plugin"
 }

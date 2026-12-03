@@ -7,6 +7,9 @@
 	"accounts.pluginLinks.unlinkLabel": "Отвязать {plugin}",
 	"accounts.pluginLinks.linked": "Плагин связан",
 	"accounts.pluginLinks.removeFailed": "Не удалось отвязать плагин",
+	"accounts.pluginLinks.offer": "{plugin} хочет делать запросы и следить за тайтлами от вашего имени как {external}.",
+	"accounts.pluginLinks.offerLabel": "Привязать плагин",
+	"accounts.pluginLinks.notMe": "Это не я",
 	"accounts.about.released": "Дата выхода или премьеры",
 	"accounts.about.length": "Длительность или сезоны",
 	"accounts.about.episodes": "Серии, длительность и общее число часов",
@@ -431,5 +434,7 @@
 	"accounts.language.stale": "Пакет {language} рассчитан на более старую версию HolyArrs, поэтому HolyArrs показан на английском. Новый пакет ещё не вышел.",
 	"accounts.language.failed": "Не удалось загрузить ваш язык, поэтому HolyArrs показан на английском. Попытка повторится автоматически.",
 	"accounts.language.retry": "Повторить",
-	"accounts.language.dismiss": "Закрыть"
+	"accounts.language.dismiss": "Закрыть",
+	"accounts.account.watchAdd": "Добавлять запрошенное мной в мой список «Смотреть позже» в Plex",
+	"accounts.account.watchAddHint": "Убирается снова, если запрос отклонён или отозван."
 }

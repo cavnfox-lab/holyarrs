@@ -173,5 +173,7 @@
 	"subtitles.panel.cleanAll": "ניקוי הכול",
 	"subtitles.panel.cleanedCount": "כתוביות שנוקו: {n}",
 	"subtitles.panel.cleanFailed": "לא ניתן לנקות את הכתובית",
-	"subtitles.panel.nothingToClean": "אין מה לנקות"
+	"subtitles.panel.nothingToClean": "אין מה לנקות",
+	"subtitles.panel.cleanFoundAsk": "אפליקציה אחרת שמרה את הכתובית הזו. לנקות בכל זאת? המקור יעבור לתיקיית ההמתנה.",
+	"subtitles.panel.cleanAllFoundAsk": "כתוביות שנשמרו על ידי אפליקציה אחרת: {n}. לנקות גם אותן? המקורות שלהן יעברו לתיקיית ההמתנה."
 }

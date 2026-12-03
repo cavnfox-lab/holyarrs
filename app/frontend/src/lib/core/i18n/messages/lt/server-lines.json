@@ -1536,6 +1536,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "savininko ištrinti negalima",
 	"server.accounts.you-cannot-delete-yourself": "savęs ištrinti negalite",
 	"server.requests.give-every-quality-you-added-a": "suteikite pavadinimą kiekvienai pridėtai kokybei",
+	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
 	"server.requests.movies-and-shows-can-have-at": "filmai ir serialai gali turėti ne daugiau kaip po 8 kokybes",
 	"server.requests.leave-at-least-one-quality-this": "palik bent vieną kokybę, kurią šis žmogus gali rinktis filmams, ir vieną serialams",
 	"server.discover.added-d-ago": "Pridėta prieš {n} d.",
@@ -2490,6 +2491,13 @@
 	"server.importer.the-downloaded-file-is-a-link": "atsisiųstas failas yra nuoroda į neegzistuojantį failą; patikrinkite, ar diskas, į kurį jis rodo, prijungtas HolyArrs, ir importuokite iš naujo",
 	"server.library.a-library-file-was-saved-to": "Bibliotekos failas buvo išsaugotas įrenginyje",
 	"server.library.library-folder-of-files-are-gone-2": "Bibliotekos aplankas {label}: dingo {gone} iš {known} failų iš karto; ar neprijungtas diskas ar bendrinamas aplankas? Joks failas nepažymėtas kaip trūkstamas",
+	"server.migrate.send-the-app-as-kind-and": "siųskite programą kaip ?kind= ir atsarginės kopijos failo pavadinimą kaip ?name=",
+	"server.migrate.the-backup-upload-did-not-finish": "atsarginės kopijos įkėlimas nebaigtas",
+	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: Leidimas paliktas kaip atskiras albumas",
+	"server.mediaservers.clean-up-rules-are-not-running": "valymo taisyklės neveikia",
+	"server.mediaservers.send-keep-true-or-keep-false": "siųskite {\"keep\": true} arba {\"keep\": false}",
+	"server.mediaservers.the-rule-could-not-be-read": "taisyklės nepavyko perskaityti",
 	"server.health.only-the-owner-may-change-the-2": "tik savininkas gali keisti žurnalo lygį",
-	"server.library.emptied-from-in-the-holding-folder-2": "Ištuštinta {k} iš {day} {folder} laikymo aplanke"
+	"server.library.emptied-from-in-the-holding-folder-2": "Ištuštinta {k} iš {day} {folder} laikymo aplanke",
+	"server.requests.the-owner-has-not-turned-on-2": "savininkas Užsakymų taisyklėse neįjungė pridėjimo į Plex stebėjimo sąrašus"
 }

@@ -130,5 +130,11 @@
 	"settings.users.couldntDelete": "Không xóa được",
 	"settings.users.confirmDeleteKeys": "Các khóa Seerr người này tạo sẽ ngừng hoạt động với mọi người cho đến khi tạo khóa mới.",
 	"settings.users.qualities": "Chất lượng",
-	"settings.users.qualitiesHint": "Họ chỉ chọn được mục đang bật. Khi bật tất cả, mục mới cũng được đưa ra."
+	"settings.users.qualitiesHint": "Họ chỉ chọn được mục đang bật. Khi bật tất cả, mục mới cũng được đưa ra.",
+	"settings.users.folders": "Thư mục",
+	"settings.users.movieFolder": "Thư mục phim",
+	"settings.users.showFolder": "Thư mục chương trình",
+	"settings.users.musicFolder": "Thư mục nhạc",
+	"settings.users.sameAsSettings": "Mặc định",
+	"settings.users.foldersHint": "Nơi lưu các yêu cầu đã duyệt của người này. Họ không bao giờ thấy mục này. Mặc định dùng Quy tắc yêu cầu."
 }

@@ -49,6 +49,9 @@ type services struct {
 	// PluginStreamFile replaces the check of a plugin's granted folders in
 	// tests that have no installed plugin; nil in the real program.
 	PluginStreamFile func(ctx context.Context, plugin string, fileID int64) (string, error)
+	// PluginFolderOf replaces Plugins.FolderOf in tests that have no
+	// installed plugin; nil in the real program.
+	PluginFolderOf func(plugin, file string) (name, rel string, ok bool)
 	// Languages keeps the language packs; nil answers that they are not set up.
 	Languages *plugins.Languages
 	// DLSync is the background download reader (downloads.sync = on); nil
@@ -143,6 +146,8 @@ type services struct {
 	// Media tells media servers about changed folders; New makes one when
 	// Secrets is set.
 	Media *mediaservers.Linker
+	// Cleanup runs the clean-up rules (mediaservers).
+	Cleanup *mediaservers.Cleanup
 	// Subtitles runs subtitle work; New makes one when nil.
 	Subtitles *subtitles.Service
 	// States holds the state of every supervised stage (may be nil).

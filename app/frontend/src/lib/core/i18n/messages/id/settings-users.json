@@ -130,5 +130,11 @@
 	"settings.users.couldntDelete": "Tidak bisa menghapus",
 	"settings.users.confirmDeleteKeys": "Kunci Seerr yang dia buat berhenti berfungsi untuk semua orang sampai kunci baru dibuat.",
 	"settings.users.qualities": "Kualitas",
-	"settings.users.qualitiesHint": "Mereka hanya bisa memilih yang aktif. Jika semua aktif, yang baru juga ditawarkan."
+	"settings.users.qualitiesHint": "Mereka hanya bisa memilih yang aktif. Jika semua aktif, yang baru juga ditawarkan.",
+	"settings.users.folders": "Folder",
+	"settings.users.movieFolder": "Folder film",
+	"settings.users.showFolder": "Folder acara",
+	"settings.users.musicFolder": "Folder musik",
+	"settings.users.sameAsSettings": "Bawaan",
+	"settings.users.foldersHint": "Tempat permintaan yang disetujui orang ini disimpan. Mereka tidak pernah melihatnya. Bawaan memakai Aturan permintaan."
 }

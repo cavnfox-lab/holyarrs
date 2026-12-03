@@ -173,5 +173,7 @@
 	"subtitles.panel.cleanAll": "Limpar tudo",
 	"subtitles.panel.cleanedCount": "Legendas limpas: {n}",
 	"subtitles.panel.cleanFailed": "Não foi possível limpar a legenda",
-	"subtitles.panel.nothingToClean": "Nada para limpar"
+	"subtitles.panel.nothingToClean": "Nada para limpar",
+	"subtitles.panel.cleanFoundAsk": "Outra aplicação guardou esta legenda. Limpar mesmo assim? O original vai para a pasta de retenção.",
+	"subtitles.panel.cleanAllFoundAsk": "Legendas guardadas por outra aplicação: {n}. Limpar também? Os originais vão para a pasta de retenção."
 }

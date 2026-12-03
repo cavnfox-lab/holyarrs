@@ -1536,6 +1536,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "le propriétaire ne peut pas être supprimé",
 	"server.accounts.you-cannot-delete-yourself": "vous ne pouvez pas vous supprimer vous-même",
 	"server.requests.give-every-quality-you-added-a": "donnez un nom à chaque qualité ajoutée",
+	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
 	"server.requests.movies-and-shows-can-have-at": "les films et les séries peuvent avoir au plus 8 qualités chacun",
 	"server.requests.leave-at-least-one-quality-this": "laisse au moins une qualité que cette personne peut choisir pour les films et une pour les séries",
 	"server.discover.added-d-ago": "Ajouté il y a {n} j",
@@ -2490,6 +2491,13 @@
 	"server.importer.the-downloaded-file-is-a-link": "le fichier téléchargé est un lien vers un fichier qui n’existe pas ; vérifiez que le disque vers lequel il pointe est monté dans HolyArrs, puis importez à nouveau",
 	"server.library.a-library-file-was-saved-to": "Un fichier de la bibliothèque a été enregistré sur un appareil",
 	"server.library.library-folder-of-files-are-gone-2": "Dossier de bibliothèque {label} : {gone} fichiers sur {known} ont disparu d'un coup ; un disque ou un partage n'est-il pas monté ? Aucun fichier n'a été marqué manquant",
+	"server.migrate.send-the-app-as-kind-and": "envoyez l'application dans ?kind= et le nom du fichier de sauvegarde dans ?name=",
+	"server.migrate.the-backup-upload-did-not-finish": "l'envoi de la sauvegarde ne s'est pas terminé",
+	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: Édition gardée comme album à part",
+	"server.mediaservers.clean-up-rules-are-not-running": "les règles de nettoyage ne tournent pas",
+	"server.mediaservers.send-keep-true-or-keep-false": "envoyez {\"keep\": true} ou {\"keep\": false}",
+	"server.mediaservers.the-rule-could-not-be-read": "la règle n'a pas pu être lue",
 	"server.health.only-the-owner-may-change-the-2": "seul le propriétaire peut modifier le niveau du journal",
-	"server.library.emptied-from-in-the-holding-folder-2": "{k} vidé(s) de {day} dans le dossier de rétention de {folder}"
+	"server.library.emptied-from-in-the-holding-folder-2": "{k} vidé(s) de {day} dans le dossier de rétention de {folder}",
+	"server.requests.the-owner-has-not-turned-on-2": "le propriétaire n'a pas activé l'ajout aux listes à voir Plex dans les règles de demande"
 }

@@ -242,6 +242,12 @@ type LookupView struct {
 	Ask4K *requests.AskBrief `json:"ask_4k,omitempty"`
 	// Has4K: the Library copy has a 4K Version, so no 4K ask is needed.
 	Has4K bool `json:"has_4k,omitempty"`
+	// Copies are the request lines the Library copy already answers: "4k",
+	// the ids of lines kept as their own copy, and "main" for the plain copy.
+	Copies []string `json:"copies,omitempty"`
+	// LineAsks are the open asks on lines kept as their own copy other than
+	// 4K (a dub kept beside the original), by line id.
+	LineAsks map[string]*requests.AskBrief `json:"line_asks,omitempty"`
 	// Hidden: hidden from browsing; managers still find it here to add it.
 	Hidden bool `json:"hidden,omitempty"`
 }
@@ -310,8 +316,16 @@ func (h *TitleHandlers) lookupTitles(w http.ResponseWriter, r *http.Request) {
 				webserver.Internal(w, "api", err)
 				return
 			}
+			if v.LineAsks, err = requests.OpenMovieLineAsks(r.Context(), db, id, h.Person(r).UserID); err != nil {
+				webserver.Internal(w, "api", err)
+				return
+			}
 			if v.TitleID != 0 {
 				if v.Has4K, err = requests.HasFourK(r.Context(), db, v.TitleID); err != nil {
+					webserver.Internal(w, "api", err)
+					return
+				}
+				if v.Copies, err = requests.CopiesOf(r.Context(), db, v.TitleID, "movie"); err != nil {
 					webserver.Internal(w, "api", err)
 					return
 				}

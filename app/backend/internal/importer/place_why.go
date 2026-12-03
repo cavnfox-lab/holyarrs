@@ -48,7 +48,7 @@ const SlowReadWhy = "reading the download folder took too long; try again"
 // be imported again. So can one that matched no file: by hand finds nothing
 // in a download that holds only archives.
 func CanImportAgain(reason string) bool {
-	return reason == noMovieWhy || reason == deadLinkWhy || reason == noTrackWhy || reason == noEpisodeWhy || FilesPending(reason) || reason == noReadWhy || reason == noWriteWhy || reason == gaveUpWhy || reason == SlowReadWhy || strings.Contains(reason, "HOLYARRS_SAVE_PATH")
+	return reason == noMovieWhy || reason == deadLinkWhy || reason == noTrackWhy || reason == noEpisodeWhy || FilesPending(reason) || reason == noReadWhy || reason == noWriteWhy || reason == gaveUpWhy || reason == SlowReadWhy || strings.Contains(reason, "HOLYARRS_SAVE_PATH") || strings.HasPrefix(reason, ReviewHeldPrefix)
 }
 
 // goneWhy is the reason for a file that is not there: the path pair and the

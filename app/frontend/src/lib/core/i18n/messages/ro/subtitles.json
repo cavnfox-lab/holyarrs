@@ -173,5 +173,7 @@
 	"subtitles.panel.cleanAll": "Curăță tot",
 	"subtitles.panel.cleanedCount": "Subtitrări curățate: {n}",
 	"subtitles.panel.cleanFailed": "Subtitrarea nu a putut fi curățată",
-	"subtitles.panel.nothingToClean": "Nimic de curățat"
+	"subtitles.panel.nothingToClean": "Nimic de curățat",
+	"subtitles.panel.cleanFoundAsk": "O altă aplicație a salvat această subtitrare. O curăță oricum? Originalul merge în dosarul de păstrare.",
+	"subtitles.panel.cleanAllFoundAsk": "Subtitrări salvate de o altă aplicație: {n}. Le curăță și pe ele? Originalele lor merg în dosarul de păstrare."
 }

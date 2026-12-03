@@ -616,6 +616,7 @@
 	"requests.addAll.summaryClean": "اضافه‌شده: {added}",
 	"requests.addAll.intro": "هر فیلم با پوشه و قواعد انتخاب پایین و پیش‌فرض‌های ذخیره‌شده‌ات به کتابخانه‌ات اضافه می‌شود. فیلم‌هایی که از قبل در کتابخانه‌اند در فهرست می‌آیند ولی دوباره اضافه نمی‌شوند.",
 	"requests.ask.alsoAsk": "{name} را هم بخواه",
+	"requests.ask.pickMany": "Pick as many as you like",
 	"requests.add.handsOff": "حالت بدون دخالت روشن است: پوشه کتابخانه لازم نیست. به دانلودر می‌رود و فایل‌ها همان‌جا می‌مانند.",
 	"requests.addShow.pickSeasons": "انتخاب فصل‌ها",
 	"requests.addShow.pickSeasonsHelp": "فقط فصل‌هایی که روشن می‌کنید به‌روز بمانند.",

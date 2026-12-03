@@ -616,6 +616,7 @@
 	"requests.addAll.summaryClean": "Adăugate: {added}",
 	"requests.addAll.intro": "Fiecare film este adăugat în Biblioteca ta cu folderul și regulile de alegere de mai jos și cu setările tale implicite salvate. Filmele care sunt deja în Bibliotecă apar în listă, dar nu se adaugă din nou.",
 	"requests.ask.alsoAsk": "Cere și {name}",
+	"requests.ask.pickMany": "Pick as many as you like",
 	"requests.add.handsOff": "Modul fără intervenție este activ: nu e nevoie de dosarul Bibliotecii. Merge la programul de descărcare și fișierele rămân acolo.",
 	"requests.addShow.pickSeasons": "Alege sezoane",
 	"requests.addShow.pickSeasonsHelp": "Ține la zi doar sezoanele pe care le pornești.",

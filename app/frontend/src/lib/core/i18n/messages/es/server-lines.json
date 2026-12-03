@@ -1536,6 +1536,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "el propietario no se puede eliminar",
 	"server.accounts.you-cannot-delete-yourself": "no puedes eliminarte a ti mismo",
 	"server.requests.give-every-quality-you-added-a": "ponle un nombre a cada calidad que has añadido",
+	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
 	"server.requests.movies-and-shows-can-have-at": "las películas y las series pueden tener como máximo 8 calidades cada una",
 	"server.requests.leave-at-least-one-quality-this": "deja al menos una calidad que esta persona pueda elegir para películas y una para series",
 	"server.discover.added-d-ago": "Añadido hace {n} d",
@@ -2490,6 +2491,13 @@
 	"server.importer.the-downloaded-file-is-a-link": "el archivo descargado es un enlace a un archivo que no existe; comprueba que la unidad a la que apunta esté montada en HolyArrs y vuelve a importar",
 	"server.library.a-library-file-was-saved-to": "Un archivo de la Biblioteca se guardó en un dispositivo",
 	"server.library.library-folder-of-files-are-gone-2": "Carpeta de la Biblioteca {label}: {gone} de {known} archivos han desaparecido a la vez; ¿falta montar una unidad o recurso compartido? No se marcó ningún archivo como faltante",
+	"server.migrate.send-the-app-as-kind-and": "envía la app como ?kind= y el nombre del archivo de copia como ?name=",
+	"server.migrate.the-backup-upload-did-not-finish": "la subida de la copia de seguridad no terminó",
+	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: Edición conservada como álbum propio",
+	"server.mediaservers.clean-up-rules-are-not-running": "las reglas de limpieza no están en marcha",
+	"server.mediaservers.send-keep-true-or-keep-false": "envía {\"keep\": true} o {\"keep\": false}",
+	"server.mediaservers.the-rule-could-not-be-read": "no se pudo leer la regla",
 	"server.health.only-the-owner-may-change-the-2": "solo el propietario puede cambiar el nivel del registro",
-	"server.library.emptied-from-in-the-holding-folder-2": "Vaciados {k} de {day} en la carpeta de espera de {folder}"
+	"server.library.emptied-from-in-the-holding-folder-2": "Vaciados {k} de {day} en la carpeta de espera de {folder}",
+	"server.requests.the-owner-has-not-turned-on-2": "el propietario no activó añadir a las listas de seguimiento de Plex en Reglas de solicitudes"
 }

@@ -7,6 +7,9 @@
 	"accounts.pluginLinks.unlinkLabel": "Atsieti {plugin}",
 	"accounts.pluginLinks.linked": "Papildinys susietas",
 	"accounts.pluginLinks.removeFailed": "Nepavyko atsieti papildinio",
+	"accounts.pluginLinks.offer": "{plugin} nori jūsų vardu kaip {external} teikti užklausas ir sekti pavadinimus.",
+	"accounts.pluginLinks.offerLabel": "Susieti papildinį",
+	"accounts.pluginLinks.notMe": "Tai ne aš",
 	"accounts.about.released": "Išleista ar parodyta pirmą kartą",
 	"accounts.about.length": "Trukmė ar sezonai",
 	"accounts.about.episodes": "Epizodai, trukmė ir bendra valandų suma",
@@ -431,5 +434,7 @@
 	"accounts.language.stale": "{language} paketas skirtas senesnei HolyArrs versijai, todėl HolyArrs rodoma angliškai. Naujo dar nėra.",
 	"accounts.language.failed": "Jūsų kalbos nepavyko atsisiųsti, todėl HolyArrs rodomas angliškai. Bus bandoma dar kartą automatiškai.",
 	"accounts.language.retry": "Bandyti dar kartą",
-	"accounts.language.dismiss": "Uždaryti"
+	"accounts.language.dismiss": "Uždaryti",
+	"accounts.account.watchAdd": "Pridėti, ką užsakau, į mano Plex stebėjimo sąrašą",
+	"accounts.account.watchAddHint": "Vėl pašalinama, jei užsakymas atmetamas arba atšaukiamas."
 }

@@ -27,6 +27,9 @@ type ShowResult struct {
 	OwnedOn []string `json:"owned_on,omitempty"`
 	// Hidden: hidden from browsing; managers still find it here to add it.
 	Hidden bool `json:"hidden,omitempty"`
+	// Copies are the request lines the Library show's copies answer (see
+	// Copies on AddHandlers); set when it is in the Library.
+	Copies []string `json:"copies,omitempty"`
 }
 
 // AddHandlers serves looking up and adding shows.
@@ -41,6 +44,9 @@ type AddHandlers struct {
 	KidShows func(r *http.Request, list []metadata.Show) []metadata.Show
 	// OpenAsk is the person's view of the open ask for a show, nil when none.
 	OpenAsk func(r *http.Request, ids map[string]string) (any, error)
+	// Copies are the request lines a Library show's copies answer: "4k",
+	// lines kept as their own copy, "main" for the plain copy (nil: none).
+	Copies func(ctx context.Context, titleID int64) ([]string, error)
 	// Defaults fills the add options left out of the body from the saved TV defaults.
 	Defaults func(ctx context.Context, sent map[string]json.RawMessage, o *ShowAddOptions) error
 	// Follow puts an added show on the adder's calendar; nil when asks are off.
@@ -135,6 +141,12 @@ func (h *AddHandlers) lookupShows(w http.ResponseWriter, r *http.Request) {
 		if v.Ask, err = h.OpenAsk(r, sh.IDs); err != nil {
 			webserver.Internal(w, "api", err)
 			return
+		}
+		if v.TitleID != 0 && h.Copies != nil {
+			if v.Copies, err = h.Copies(r.Context(), v.TitleID); err != nil {
+				webserver.Internal(w, "api", err)
+				return
+			}
 		}
 		out = append(out, v)
 	}

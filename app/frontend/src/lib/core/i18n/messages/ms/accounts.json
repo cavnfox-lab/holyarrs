@@ -7,6 +7,9 @@
 	"accounts.pluginLinks.unlinkLabel": "Nyahpaut {plugin}",
 	"accounts.pluginLinks.linked": "Pemalam dipautkan",
 	"accounts.pluginLinks.removeFailed": "Tidak dapat menyahpaut pemalam",
+	"accounts.pluginLinks.offer": "{plugin} mahu membuat permintaan dan mengikuti tajuk untuk anda sebagai {external}.",
+	"accounts.pluginLinks.offerLabel": "Pautkan pemalam",
+	"accounts.pluginLinks.notMe": "Bukan saya",
 	"accounts.about.released": "Dikeluarkan atau ditayangkan",
 	"accounts.about.length": "Tempoh tayangan atau musim",
 	"accounts.about.episodes": "Episod, tempoh dan jumlah jam",
@@ -431,5 +434,7 @@
 	"accounts.language.stale": "Pek {language} adalah untuk versi HolyArrs yang lebih lama, jadi HolyArrs dipaparkan dalam bahasa Inggeris. Pek baharu belum dikeluarkan.",
 	"accounts.language.failed": "Bahasa anda tidak dapat dimuat turun, jadi HolyArrs dipaparkan dalam bahasa Inggeris. Ia akan cuba lagi secara automatik.",
 	"accounts.language.retry": "Cuba lagi",
-	"accounts.language.dismiss": "Tutup"
+	"accounts.language.dismiss": "Tutup",
+	"accounts.account.watchAdd": "Tambah apa yang saya minta ke senarai tontonan Plex saya",
+	"accounts.account.watchAddHint": "Dibuang semula jika permintaan ditolak atau ditarik balik."
 }

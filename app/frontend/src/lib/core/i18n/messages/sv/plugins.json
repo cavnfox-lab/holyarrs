@@ -373,5 +373,8 @@
 	"plugins.testBadge": "Testversion",
 	"plugins.testOnToast": "{name} får testversioner",
 	"plugins.testOffToast": "{name} får vanliga versioner",
-	"plugins.testFailed": "Kunde inte ändra testversioner"
+	"plugins.testFailed": "Kunde inte ändra testversioner",
+	"plugins.warn.import-check": "Kan stoppa importer: kan hålla kvar en färdig nedladdning eller avvisa den",
+	"plugins.importCheckHold": "Håll kvar nedladdningar när den inte kan kontrollera dem",
+	"plugins.importCheckHoldHelp": "Om den är stoppad eller inte svarar inom 10 minuter väntar nedladdningen i Granska i stället för att komma in okontrollerad."
 }

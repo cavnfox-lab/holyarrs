@@ -173,5 +173,7 @@
 	"subtitles.panel.cleanAll": "Dọn tất cả",
 	"subtitles.panel.cleanedCount": "Phụ đề đã dọn: {n}",
 	"subtitles.panel.cleanFailed": "Không thể dọn dẹp phụ đề",
-	"subtitles.panel.nothingToClean": "Không có gì để dọn"
+	"subtitles.panel.nothingToClean": "Không có gì để dọn",
+	"subtitles.panel.cleanFoundAsk": "Một ứng dụng khác đã lưu phụ đề này. Vẫn dọn dẹp? Bản gốc sẽ vào thư mục lưu giữ.",
+	"subtitles.panel.cleanAllFoundAsk": "Phụ đề do ứng dụng khác lưu: {n}. Dọn dẹp luôn chứ? Bản gốc của chúng sẽ vào thư mục lưu giữ."
 }

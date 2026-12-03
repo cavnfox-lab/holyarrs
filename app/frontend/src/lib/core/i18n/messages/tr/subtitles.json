@@ -173,5 +173,7 @@
 	"subtitles.panel.cleanAll": "Hepsini temizle",
 	"subtitles.panel.cleanedCount": "Temizlenen altyazılar: {n}",
 	"subtitles.panel.cleanFailed": "Altyazı temizlenemedi",
-	"subtitles.panel.nothingToClean": "Temizlenecek bir şey yok"
+	"subtitles.panel.nothingToClean": "Temizlenecek bir şey yok",
+	"subtitles.panel.cleanFoundAsk": "Bu altyazıyı başka bir uygulama kaydetti. Yine de temizlensin mi? Orijinali bekletme klasörüne gider.",
+	"subtitles.panel.cleanAllFoundAsk": "Başka bir uygulamanın kaydettiği altyazılar: {n}. Bunlar da temizlensin mi? Orijinalleri bekletme klasörüne gider."
 }

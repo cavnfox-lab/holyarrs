@@ -373,5 +373,8 @@
 	"plugins.testBadge": "Version de test",
 	"plugins.testOnToast": "{name} recevra les versions de test",
 	"plugins.testOffToast": "{name} recevra les versions normales",
-	"plugins.testFailed": "Impossible de changer les versions de test"
+	"plugins.testFailed": "Impossible de changer les versions de test",
+	"plugins.warn.import-check": "Peut bloquer les imports : il peut retenir un téléchargement terminé ou le refuser",
+	"plugins.importCheckHold": "Retenir les téléchargements quand il ne peut pas les vérifier",
+	"plugins.importCheckHoldHelp": "S'il est arrêté ou ne répond pas sous 10 minutes, le téléchargement attend dans « À examiner » au lieu d'entrer sans vérification."
 }

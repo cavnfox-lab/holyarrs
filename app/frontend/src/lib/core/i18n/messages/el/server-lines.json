@@ -1536,6 +1536,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "ο κάτοχος δεν μπορεί να διαγραφεί",
 	"server.accounts.you-cannot-delete-yourself": "δεν μπορείτε να διαγράψετε τον εαυτό σας",
 	"server.requests.give-every-quality-you-added-a": "δώστε όνομα σε κάθε ποιότητα που προσθέσατε",
+	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
 	"server.requests.movies-and-shows-can-have-at": "οι ταινίες και οι σειρές μπορούν να έχουν έως 8 ποιότητες η καθεμία",
 	"server.requests.leave-at-least-one-quality-this": "άφησε τουλάχιστον μία ποιότητα που μπορεί να διαλέξει αυτό το άτομο για ταινίες και μία για σειρές",
 	"server.discover.added-d-ago": "Προστέθηκε πριν από {n} ημ.",
@@ -2490,6 +2491,13 @@
 	"server.importer.the-downloaded-file-is-a-link": "το αρχείο που κατέβηκε είναι σύνδεσμος προς αρχείο που δεν υπάρχει· ελέγξτε ότι ο δίσκος στον οποίο δείχνει είναι προσαρτημένος στο HolyArrs και εισαγάγετε ξανά",
 	"server.library.a-library-file-was-saved-to": "Ένα αρχείο της βιβλιοθήκης αποθηκεύτηκε σε συσκευή",
 	"server.library.library-folder-of-files-are-gone-2": "Φάκελος βιβλιοθήκης {label}: {gone} από {known} αρχεία χάθηκαν ταυτόχρονα· δεν είναι προσαρτημένος κάποιος δίσκος ή κοινόχρηστος φάκελος; Κανένα αρχείο δεν σημάνθηκε ως χαμένο",
+	"server.migrate.send-the-app-as-kind-and": "στείλτε την εφαρμογή ως ?kind= και το όνομα του αρχείου αντιγράφου ως ?name=",
+	"server.migrate.the-backup-upload-did-not-finish": "η αποστολή του αντιγράφου ασφαλείας δεν ολοκληρώθηκε",
+	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: Η έκδοση κρατήθηκε ως ξεχωριστό άλμπουμ",
+	"server.mediaservers.clean-up-rules-are-not-running": "οι κανόνες καθαρισμού δεν τρέχουν",
+	"server.mediaservers.send-keep-true-or-keep-false": "στείλτε {\"keep\": true} ή {\"keep\": false}",
+	"server.mediaservers.the-rule-could-not-be-read": "ο κανόνας δεν διαβάστηκε",
 	"server.health.only-the-owner-may-change-the-2": "μόνο ο κάτοχος μπορεί να αλλάξει το επίπεδο καταγραφής",
-	"server.library.emptied-from-in-the-holding-folder-2": "Αδειάστηκαν {k} από {day} στον φάκελο αναμονής του {folder}"
+	"server.library.emptied-from-in-the-holding-folder-2": "Αδειάστηκαν {k} από {day} στον φάκελο αναμονής του {folder}",
+	"server.requests.the-owner-has-not-turned-on-2": "ο ιδιοκτήτης δεν έχει ενεργοποιήσει την προσθήκη στις λίστες παρακολούθησης Plex στους Κανόνες αιτημάτων"
 }

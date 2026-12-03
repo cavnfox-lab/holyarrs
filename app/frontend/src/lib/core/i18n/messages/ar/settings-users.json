@@ -130,5 +130,11 @@
 	"settings.users.couldntDelete": "تعذّر الحذف",
 	"settings.users.confirmDeleteKeys": "أي مفاتيح Seerr أنشأها تتوقف عن العمل للجميع حتى يُنشأ مفتاح جديد.",
 	"settings.users.qualities": "الجودات",
-	"settings.users.qualitiesHint": "يمكنهم اختيار المفعّل فقط. عند تفعيل الكل، تُعرض الجديدة أيضًا."
+	"settings.users.qualitiesHint": "يمكنهم اختيار المفعّل فقط. عند تفعيل الكل، تُعرض الجديدة أيضًا.",
+	"settings.users.folders": "المجلدات",
+	"settings.users.movieFolder": "مجلد الأفلام",
+	"settings.users.showFolder": "مجلد المسلسلات",
+	"settings.users.musicFolder": "مجلد الموسيقى",
+	"settings.users.sameAsSettings": "الافتراضي",
+	"settings.users.foldersHint": "مكان حفظ الطلبات المقبولة لهذا الشخص. لا يراه أبدًا. الافتراضي يستخدم قواعد الطلبات."
 }

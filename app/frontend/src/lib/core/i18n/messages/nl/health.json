@@ -292,5 +292,7 @@
 	"health.check.keyKitRecommendedOthers": "Aanbevolen: vraag de eigenaar om het sleutelpakket",
 	"health.kind.sameDownloader": "Downloader twee keer toegevoegd",
 	"health.kind.peopleCheck": "Personencontrole",
-	"health.check.peopleCheck": "Personencontrole"
+	"health.check.peopleCheck": "Personencontrole",
+	"health.kind.pluginImportCheck": "Importcontrole door plugin",
+	"health.check.pluginImportCheck": "Importcontrole door plugin"
 }

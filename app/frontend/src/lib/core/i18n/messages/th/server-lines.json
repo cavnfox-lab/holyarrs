@@ -1536,6 +1536,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "ลบเจ้าของไม่ได้",
 	"server.accounts.you-cannot-delete-yourself": "คุณลบตัวเองไม่ได้",
 	"server.requests.give-every-quality-you-added-a": "ตั้งชื่อให้ทุกคุณภาพที่คุณเพิ่ม",
+	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
 	"server.requests.movies-and-shows-can-have-at": "ภาพยนตร์และซีรีส์มีคุณภาพได้อย่างละไม่เกิน 8 แบบ",
 	"server.requests.leave-at-least-one-quality-this": "เหลือคุณภาพที่คนนี้เลือกได้อย่างน้อยหนึ่งอย่างสำหรับภาพยนตร์ และหนึ่งอย่างสำหรับซีรีส์",
 	"server.discover.added-d-ago": "เพิ่มเมื่อ {n} วันก่อน",
@@ -2490,6 +2491,13 @@
 	"server.importer.the-downloaded-file-is-a-link": "ไฟล์ที่ดาวน์โหลดเป็นลิงก์ไปยังไฟล์ที่ไม่มีอยู่ ตรวจสอบว่าไดรฟ์ที่ชี้ไปถูกเมาท์ใน HolyArrs แล้ว จากนั้นนำเข้าอีกครั้ง",
 	"server.library.a-library-file-was-saved-to": "บันทึกไฟล์ไลบรารีลงในอุปกรณ์แล้ว",
 	"server.library.library-folder-of-files-are-gone-2": "โฟลเดอร์ไลบรารี {label}: ไฟล์หายไป {gone} จาก {known} ไฟล์พร้อมกัน ไดรฟ์หรือแชร์ไม่ได้เมานต์หรือเปล่า ไม่มีไฟล์ถูกทำเครื่องหมายว่าหาย",
+	"server.migrate.send-the-app-as-kind-and": "ส่งแอปเป็น ?kind= และชื่อไฟล์ข้อมูลสำรองเป็น ?name=",
+	"server.migrate.the-backup-upload-did-not-finish": "การอัปโหลดข้อมูลสำรองไม่เสร็จ",
+	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: เก็บรุ่นนี้เป็นอัลบั้มแยกแล้ว",
+	"server.mediaservers.clean-up-rules-are-not-running": "กฎการล้างไม่ได้ทำงาน",
+	"server.mediaservers.send-keep-true-or-keep-false": "ส่ง {\"keep\": true} หรือ {\"keep\": false}",
+	"server.mediaservers.the-rule-could-not-be-read": "อ่านกฎไม่ได้",
 	"server.health.only-the-owner-may-change-the-2": "เฉพาะเจ้าของเท่านั้นที่เปลี่ยนระดับบันทึกได้",
-	"server.library.emptied-from-in-the-holding-folder-2": "ล้าง {k} จาก {day} ในโฟลเดอร์พักไว้ของ {folder} แล้ว"
+	"server.library.emptied-from-in-the-holding-folder-2": "ล้าง {k} จาก {day} ในโฟลเดอร์พักไว้ของ {folder} แล้ว",
+	"server.requests.the-owner-has-not-turned-on-2": "เจ้าของยังไม่ได้เปิดการเพิ่มลงในรายการที่ต้องการดูของ Plex ในกฎการขอ"
 }

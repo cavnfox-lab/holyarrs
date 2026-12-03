@@ -130,5 +130,11 @@
 	"settings.users.couldntDelete": "நீக்க முடியவில்லை",
 	"settings.users.confirmDeleteKeys": "அவர் உருவாக்கிய Seerr விசைகள் புதியது உருவாக்கப்படும் வரை அனைவருக்கும் வேலை செய்யாது.",
 	"settings.users.qualities": "தரங்கள்",
-	"settings.users.qualitiesHint": "இயக்கியவற்றை மட்டுமே தேர்வு செய்யலாம். அனைத்தும் இயக்கினால், புதியவையும் வழங்கப்படும்."
+	"settings.users.qualitiesHint": "இயக்கியவற்றை மட்டுமே தேர்வு செய்யலாம். அனைத்தும் இயக்கினால், புதியவையும் வழங்கப்படும்.",
+	"settings.users.folders": "கோப்புறைகள்",
+	"settings.users.movieFolder": "திரைப்பட கோப்புறை",
+	"settings.users.showFolder": "நிகழ்ச்சி கோப்புறை",
+	"settings.users.musicFolder": "இசை கோப்புறை",
+	"settings.users.sameAsSettings": "இயல்புநிலை",
+	"settings.users.foldersHint": "இந்த நபரின் ஏற்கப்பட்ட கோரிக்கைகள் சேமிக்கப்படும் இடம். அவர் இதை ஒருபோதும் பார்ப்பதில்லை. இயல்புநிலை கோரிக்கை விதிகளைப் பின்பற்றும்."
 }

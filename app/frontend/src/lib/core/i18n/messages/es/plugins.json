@@ -373,5 +373,8 @@
 	"plugins.testBadge": "Versión de prueba",
 	"plugins.testOnToast": "{name} recibirá versiones de prueba",
 	"plugins.testOffToast": "{name} recibirá versiones normales",
-	"plugins.testFailed": "No se pudieron cambiar las versiones de prueba"
+	"plugins.testFailed": "No se pudieron cambiar las versiones de prueba",
+	"plugins.warn.import-check": "Puede detener importaciones: puede retener una descarga terminada o rechazarla",
+	"plugins.importCheckHold": "Retener descargas cuando no pueda revisarlas",
+	"plugins.importCheckHoldHelp": "Si está detenido o no responde en 10 minutos, la descarga espera en Revisar en lugar de entrar sin revisar."
 }

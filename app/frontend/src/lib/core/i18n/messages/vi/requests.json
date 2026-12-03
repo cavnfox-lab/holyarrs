@@ -616,6 +616,7 @@
 	"requests.addAll.summaryClean": "Đã thêm: {added}",
 	"requests.addAll.intro": "Mỗi phim được thêm vào Thư viện của bạn với thư mục và quy tắc chọn bên dưới cùng các mặc định bạn đã lưu. Phim đã có trong Thư viện vẫn hiện trong danh sách nhưng không được thêm lại.",
 	"requests.ask.alsoAsk": "Xin cả {name}",
+	"requests.ask.pickMany": "Pick as many as you like",
 	"requests.add.handsOff": "Chế độ không can thiệp đang bật: không cần thư mục thư viện. Nó được gửi tới trình tải và tệp nằm lại ở đó.",
 	"requests.addShow.pickSeasons": "Chọn phần",
 	"requests.addShow.pickSeasonsHelp": "Chỉ cập nhật các phần bạn bật.",

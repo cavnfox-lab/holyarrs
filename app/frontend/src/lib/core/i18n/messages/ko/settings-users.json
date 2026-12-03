@@ -130,5 +130,11 @@
 	"settings.users.couldntDelete": "삭제하지 못했습니다",
 	"settings.users.confirmDeleteKeys": "이 사람이 만든 Seerr 키는 새 키를 만들 때까지 모두에게 작동하지 않습니다.",
 	"settings.users.qualities": "화질",
-	"settings.users.qualitiesHint": "켜진 항목만 고를 수 있어요. 모두 켜져 있으면 새 항목도 보여요."
+	"settings.users.qualitiesHint": "켜진 항목만 고를 수 있어요. 모두 켜져 있으면 새 항목도 보여요.",
+	"settings.users.folders": "폴더",
+	"settings.users.movieFolder": "영화 폴더",
+	"settings.users.showFolder": "쇼 폴더",
+	"settings.users.musicFolder": "음악 폴더",
+	"settings.users.sameAsSettings": "기본값",
+	"settings.users.foldersHint": "이 사람의 승인된 요청이 저장되는 곳입니다. 본인에게는 보이지 않습니다. 기본값은 요청 규칙을 따릅니다."
 }

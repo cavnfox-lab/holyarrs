@@ -173,5 +173,7 @@
 	"subtitles.panel.cleanAll": "Очистити всі",
 	"subtitles.panel.cleanedCount": "Очищено субтитрів: {n}",
 	"subtitles.panel.cleanFailed": "Не вдалося очистити субтитри",
-	"subtitles.panel.nothingToClean": "Нічого очищати"
+	"subtitles.panel.nothingToClean": "Нічого очищати",
+	"subtitles.panel.cleanFoundAsk": "Цей субтитр зберегла інша програма. Все одно очистити? Оригінал потрапить до теки очікування.",
+	"subtitles.panel.cleanAllFoundAsk": "Субтитри, збережені іншою програмою: {n}. Очистити й їх? Їхні оригінали потраплять до теки очікування."
 }

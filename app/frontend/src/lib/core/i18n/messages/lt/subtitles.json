@@ -173,5 +173,7 @@
 	"subtitles.panel.cleanAll": "Valyti visus",
 	"subtitles.panel.cleanedCount": "Išvalyta subtitrų: {n}",
 	"subtitles.panel.cleanFailed": "Nepavyko išvalyti subtitrų",
-	"subtitles.panel.nothingToClean": "Nėra ką valyti"
+	"subtitles.panel.nothingToClean": "Nėra ką valyti",
+	"subtitles.panel.cleanFoundAsk": "Šiuos subtitrus išsaugojo kita programa. Vis tiek valyti? Originalas keliauja į laikymo aplanką.",
+	"subtitles.panel.cleanAllFoundAsk": "Kitos programos išsaugoti subtitrai: {n}. Valyti ir juos? Jų originalai keliauja į laikymo aplanką."
 }

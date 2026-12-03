@@ -616,6 +616,7 @@
 	"requests.addAll.summaryClean": "Naidagdag: {added}",
 	"requests.addAll.intro": "Idinaragdag ang bawat pelikula sa Library mo gamit ang folder at Pick rules sa ibaba at ang mga naka-save mong default. Ang mga nasa Library na ay nakalista pero hindi na idinaragdag ulit.",
 	"requests.ask.alsoAsk": "Hingin din ang {name}",
+	"requests.ask.pickMany": "Pick as many as you like",
 	"requests.add.handsOff": "Naka-on ang hands-off mode: hindi kailangan ng Library folder. Pupunta ito sa Downloader at doon mananatili ang mga file.",
 	"requests.addShow.pickSeasons": "Pumili ng season",
 	"requests.addShow.pickSeasonsHelp": "Panatilihing updated lang ang mga season na binuksan mo.",

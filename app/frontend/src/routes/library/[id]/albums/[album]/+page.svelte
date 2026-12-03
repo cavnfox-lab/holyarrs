@@ -75,6 +75,8 @@
 		return `${discs > 1 ? tr('library.album.discTrack', { disc: t.disc, n }) : tr('library.album.track', { n })}${t.name ? ` ${t.name}` : ''}`;
 	}
 	async function afterDelete() {
+		// A kept edition with no files left is gone after a delete: back to the artist.
+		if (album?.edition) return goto(to(`/library/${titleId}`));
 		await load();
 		void loadHistory();
 	}
@@ -233,6 +235,20 @@
 			busy = '';
 		}
 	}
+	// Keep both: the picked edition becomes its own album, with its own tracks and folder; this album stays as it is.
+	async function keepBoth() {
+		editionOpen = false;
+		busy = 'pressing';
+		try {
+			const e = await api.put<AlbumSummary>(`/albums/${albumId}`, { keep_edition: chosen });
+			toasts.push(tr('library.album.editionKept'), 'ok', { body: e.name });
+			await goto(to(`/library/${titleId}/albums/${e.id}`));
+		} catch (err) {
+			toasts.push(tr('library.album.editionKeepFailed'), 'fail', { body: message(err) });
+		} finally {
+			busy = '';
+		}
+	}
 </script>
 
 <svelte:head><title>{album?.name ?? tr('library.album.album')} · HolyArrs</title></svelte:head>
@@ -329,7 +345,12 @@
 						<span><b>{tr('shows.sheet.keep')}</b><small>{album.included ? tr('library.album.keepHint') : tr('library.album.keepOut')}</small></span>
 						<span class="alb-switch" class:on={album.keep_up_to_date} aria-hidden="true"></span>
 					</button>
-					{#if pressings.length > 1 && current}
+					{#if album.edition && current}
+						<div class="alb-row static" data-testid="kept-edition">
+							<span><b>{tr('library.album.edition')}</b><small>{tr('library.album.keptEdition')}</small></span>
+							<div class="alb-pick"><i>{pressingLabel(current).replace(album.name + ' · ', '')}</i></div>
+						</div>
+					{:else if pressings.length > 1 && current}
 						<div class="alb-row static" data-testid="chosen-pressing">
 							<span><b>{tr('library.album.edition')}</b><small>{current.chosen_by === 'person' ? tr('library.album.byHand') : tr('library.album.byRule')}</small></span>
 							<div class="alb-pick"><Menu label={tr('library.album.edition')} variant="button" width={340} items={editionMenu}>{#snippet trigger()}<i>{pressingLabel(current!).replace(album!.name + ' · ', '')}</i><Icon name="chevronDown" size={14} />{/snippet}</Menu></div>
@@ -354,8 +375,10 @@
 			</Sheet>
 			<Sheet bind:open={editionOpen} title={tr('library.album.followEdition')} description={pressings.find((p) => p.id === chosen) ? pressingLabel(pressings.find((p) => p.id === chosen)!) : ''} size="sm">
 				<p class="small muted">{tr('library.album.followNote')}</p>
+				<p class="small muted">{tr('library.album.keepBothNote')}</p>
 				<div class="row modal-actions">
 					<Button variant="plain" onclick={() => (editionOpen = false)}>{tr('mediafiles.dialogs.cancel')}</Button>
+					<Button variant="secondary" disabled={busy === 'pressing'} onclick={() => keepBoth()}>{tr('library.album.keepBoth')}</Button>
 					<Button variant="primary" disabled={busy === 'pressing'} busy={busy === 'pressing'} onclick={() => usePressing()}>{tr('library.album.useEdition')}</Button>
 				</div>
 			</Sheet>
@@ -363,7 +386,7 @@
 			<ShowDeleteDialog bind:this={deleter} titleId={titleId} name={artist?.name ?? tr('mediafiles.kindCap.artist')} kind="artist" ondone={afterDelete} />
 
 			<Sheet bind:open={renameOpen} title={tr('shows.page.renameFiles')} description={album.name} size="md">
-				{#if renameOpen}<RenamePreview {titleId} {albumId} onDone={() => { renameOpen = false; void afterDelete(); }} />{/if}
+				{#if renameOpen}<RenamePreview {titleId} {albumId} onDone={() => { renameOpen = false; void load(); void loadHistory(); }} />{/if}
 			</Sheet>
 		{/if}
 		<!-- Last in the page, never right after the hero: title-page.css gives the hero's next sibling its top margin, which would pull the sheet up. -->

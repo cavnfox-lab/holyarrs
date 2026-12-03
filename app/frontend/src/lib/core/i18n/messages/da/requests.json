@@ -616,6 +616,7 @@
 	"requests.addAll.summaryClean": "Tilføjet: {added}",
 	"requests.addAll.intro": "Hver film føjes til dit Bibliotek med mappen og udvalgsreglerne herunder og dine gemte standardvalg. Film, der allerede er i dit Bibliotek, står på listen, men tilføjes ikke igen.",
 	"requests.ask.alsoAsk": "Bed også om {name}",
+	"requests.ask.pickMany": "Pick as many as you like",
 	"requests.add.handsOff": "Hands-off-tilstand er slået til: ingen biblioteksmappe nødvendig. Den sendes til Downloader, og filerne bliver der.",
 	"requests.addShow.pickSeasons": "Vælg sæsoner",
 	"requests.addShow.pickSeasonsHelp": "Hold kun de sæsoner, du slår til, opdateret.",

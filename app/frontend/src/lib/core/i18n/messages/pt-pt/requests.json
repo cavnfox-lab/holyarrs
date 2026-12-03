@@ -616,6 +616,7 @@
 	"requests.addAll.summaryClean": "Adicionados: {added}",
 	"requests.addAll.intro": "Cada filme é adicionado à sua Biblioteca com a pasta e as regras de escolha abaixo e as suas predefinições guardadas. Os filmes que já estão na Biblioteca aparecem na lista, mas não são adicionados outra vez.",
 	"requests.ask.alsoAsk": "Pedir também {name}",
+	"requests.ask.pickMany": "Pick as many as you like",
 	"requests.add.handsOff": "O modo sem intervenção está ativo: não é precisa pasta da Biblioteca. Vai para o gestor de downloads e os ficheiros ficam lá.",
 	"requests.addShow.pickSeasons": "Escolher temporadas",
 	"requests.addShow.pickSeasonsHelp": "Manter atualizadas só as temporadas que ativar.",

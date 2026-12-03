@@ -617,11 +617,6 @@ func candidates(root string, files []domain.SeenFile) ([]Candidate, []mediafiles
 	return cands, bad
 }
 
-// Publisher announces import events.
-type Publisher interface {
-	Publish(topic string, data any) uint64
-}
-
 // Importer places finished downloads into the library.
 type Importer struct {
 	Store      *database.Store
@@ -635,6 +630,9 @@ type Importer struct {
 	// already cleared the Slot's active download.
 	OnDownloadRejected func(ctx context.Context, downloadID int64)
 	OnImported         func(ctx context.Context, downloadID int64)
+	// Check asks the plugins that check finished downloads before an
+	// import places anything; nil asks none.
+	Check func(ctx context.Context, ask CheckAsk) CheckAnswer
 	// OnReplaced runs once an upgrade replaced a Library file: root is its
 	// Library folder and rel its path there before, so the torrent that gave
 	// it can move to its category for replaced torrents.

@@ -130,5 +130,11 @@
 	"settings.users.couldntDelete": "Brisanje nije uspjelo",
 	"settings.users.confirmDeleteKeys": "Ključevi za Seerr koje je napravio prestaju raditi za sve dok se ne napravi novi.",
 	"settings.users.qualities": "Kvalitete",
-	"settings.users.qualitiesHint": "Mogu birati samo uključene. Kad su sve uključene, nude se i nove."
+	"settings.users.qualitiesHint": "Mogu birati samo uključene. Kad su sve uključene, nude se i nove.",
+	"settings.users.folders": "Mape",
+	"settings.users.movieFolder": "Mapa filmova",
+	"settings.users.showFolder": "Mapa serija",
+	"settings.users.musicFolder": "Mapa glazbe",
+	"settings.users.sameAsSettings": "Zadano",
+	"settings.users.foldersHint": "Gdje se spremaju odobreni zahtjevi ove osobe. Nikad to ne vidi. Zadano koristi pravila zahtjeva."
 }

@@ -616,6 +616,7 @@
 	"requests.addAll.summaryClean": "เพิ่มแล้ว: {added}",
 	"requests.addAll.intro": "หนังแต่ละเรื่องจะถูกเพิ่มเข้าไลบรารีของคุณด้วยโฟลเดอร์และกฎการเลือกด้านล่าง และค่าเริ่มต้นที่คุณบันทึกไว้ เรื่องที่อยู่ในไลบรารีอยู่แล้วจะแสดงในรายการแต่ไม่ถูกเพิ่มซ้ำ",
 	"requests.ask.alsoAsk": "ขอ {name} ด้วย",
+	"requests.ask.pickMany": "Pick as many as you like",
 	"requests.add.handsOff": "เปิดโหมดไม่แตะต้องอยู่: ไม่ต้องมีโฟลเดอร์ไลบรารี ส่งไปที่ตัวดาวน์โหลดและไฟล์จะอยู่ที่นั่น",
 	"requests.addShow.pickSeasons": "เลือกซีซัน",
 	"requests.addShow.pickSeasonsHelp": "อัปเดตเฉพาะซีซันที่คุณเปิดไว้",

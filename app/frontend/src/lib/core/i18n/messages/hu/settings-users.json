@@ -130,5 +130,11 @@
 	"settings.users.couldntDelete": "Nem sikerült törölni",
 	"settings.users.confirmDeleteKeys": "Az általa készített Seerr-kulcsok mindenkinek leállnak, amíg nem készül új.",
 	"settings.users.qualities": "Minőségek",
-	"settings.users.qualitiesHint": "Csak a bekapcsoltak közül választhatnak. Ha mind be van kapcsolva, az újakat is felkínáljuk."
+	"settings.users.qualitiesHint": "Csak a bekapcsoltak közül választhatnak. Ha mind be van kapcsolva, az újakat is felkínáljuk.",
+	"settings.users.folders": "Mappák",
+	"settings.users.movieFolder": "Filmmappa",
+	"settings.users.showFolder": "Sorozatmappa",
+	"settings.users.musicFolder": "Zenemappa",
+	"settings.users.sameAsSettings": "Alapértelmezett",
+	"settings.users.foldersHint": "Ide kerülnek a személy jóváhagyott kérései. Ő ezt sosem látja. Az alapértelmezett a Kérési szabályokat használja."
 }

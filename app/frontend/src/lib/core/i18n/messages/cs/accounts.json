@@ -7,6 +7,9 @@
 	"accounts.pluginLinks.unlinkLabel": "Odpojit {plugin}",
 	"accounts.pluginLinks.linked": "Plugin propojen",
 	"accounts.pluginLinks.removeFailed": "Plugin se nepodařilo odpojit",
+	"accounts.pluginLinks.offer": "{plugin} chce za vás jako {external} zadávat požadavky a sledovat tituly.",
+	"accounts.pluginLinks.offerLabel": "Propojit plugin",
+	"accounts.pluginLinks.notMe": "To nejsem já",
 	"accounts.about.released": "Datum vydání nebo premiéry",
 	"accounts.about.length": "Délka nebo počet sezón",
 	"accounts.about.episodes": "Epizody, délka a celkový počet hodin",
@@ -431,5 +434,7 @@
 	"accounts.language.stale": "Balíček {language} je pro starší verzi HolyArrs, proto HolyArrs zobrazuje angličtinu. Nový ještě nevyšel.",
 	"accounts.language.failed": "Váš jazyk se nepodařilo stáhnout, proto je HolyArrs v angličtině. Zkusí to znovu automaticky.",
 	"accounts.language.retry": "Zkusit znovu",
-	"accounts.language.dismiss": "Zavřít"
+	"accounts.language.dismiss": "Zavřít",
+	"accounts.account.watchAdd": "Přidávat, o co žádám, do mého seznamu Plex",
+	"accounts.account.watchAddHint": "Zase se odebere, pokud je žádost zamítnuta nebo stažena."
 }

@@ -56,6 +56,8 @@ const (
 	EventFileHeld          = "file_held"                  // a File went to the holding folder
 	EventMovieFileRemoved  = "movie_file_removed"         // one file of a movie was deleted; the movie stays
 	EventHoldingCleaned    = "holding_cleaned"            // old files left the holding folder
+	EventCleanupMarked     = "cleanup_marked"             // clean-up rules put titles on the Leaving soon list
+	EventCleanupStopped    = "cleanup_stopped"            // a clean-up rule picked too much and was held back
 )
 
 // Event kinds for History, Alerts and health (5.1.10 to 5.1.14).

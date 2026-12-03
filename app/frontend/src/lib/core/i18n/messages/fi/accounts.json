@@ -7,6 +7,9 @@
 	"accounts.pluginLinks.unlinkLabel": "Poista {plugin}",
 	"accounts.pluginLinks.linked": "Laajennus linkitetty",
 	"accounts.pluginLinks.removeFailed": "Linkitystä ei voitu poistaa",
+	"accounts.pluginLinks.offer": "{plugin} haluaa tehdä pyyntöjä ja seurata nimikkeitä puolestasi nimellä {external}.",
+	"accounts.pluginLinks.offerLabel": "Yhdistä laajennus",
+	"accounts.pluginLinks.notMe": "En ole minä",
 	"accounts.about.released": "Julkaistu tai ensi-iltansa saanut",
 	"accounts.about.length": "Kesto tai kaudet",
 	"accounts.about.episodes": "Jaksot, kesto ja tunnit yhteensä",
@@ -431,5 +434,7 @@
 	"accounts.language.stale": "Kielipaketti {language} on HolyArrsin vanhemmalle versiolle, joten HolyArrs näkyy englanniksi. Uutta ei ole vielä julkaistu.",
 	"accounts.language.failed": "Kieltäsi ei voitu ladata, joten HolyArrs näkyy englanniksi. Se yrittää uudelleen automaattisesti.",
 	"accounts.language.retry": "Yritä uudelleen",
-	"accounts.language.dismiss": "Sulje"
+	"accounts.language.dismiss": "Sulje",
+	"accounts.account.watchAdd": "Lisää pyytämäni Plex-katselulistalleni",
+	"accounts.account.watchAddHint": "Poistetaan taas, jos pyyntö hylätään tai perutaan."
 }

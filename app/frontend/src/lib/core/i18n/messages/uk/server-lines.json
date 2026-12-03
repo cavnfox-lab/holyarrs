@@ -1536,6 +1536,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "власника не можна видалити",
 	"server.accounts.you-cannot-delete-yourself": "не можна видалити себе",
 	"server.requests.give-every-quality-you-added-a": "дайте назву кожній доданій якості",
+	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
 	"server.requests.movies-and-shows-can-have-at": "у фільмів і в серіалів може бути щонайбільше по 8 якостей",
 	"server.requests.leave-at-least-one-quality-this": "залиште хоча б одну якість, яку ця людина може вибрати для фільмів, і одну для серіалів",
 	"server.discover.added-d-ago": "Додано {n} дн. тому",
@@ -2490,6 +2491,13 @@
 	"server.importer.the-downloaded-file-is-a-link": "завантажений файл — це посилання на неіснуючий файл; перевірте, що диск, на який воно вказує, підключено в HolyArrs, і імпортуйте знову",
 	"server.library.a-library-file-was-saved-to": "Файл бібліотеки збережено на пристрої",
 	"server.library.library-folder-of-files-are-gone-2": "Тека бібліотеки {label}: зникло {gone} із {known} файлів одразу; можливо, диск чи ресурс не змонтовано? Жодного файлу не позначено відсутнім",
+	"server.migrate.send-the-app-as-kind-and": "надішліть застосунок як ?kind= та назву файлу резервної копії як ?name=",
+	"server.migrate.the-backup-upload-did-not-finish": "завантаження резервної копії не завершилося",
+	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: Видання збережено як окремий альбом",
+	"server.mediaservers.clean-up-rules-are-not-running": "правила очищення не запущені",
+	"server.mediaservers.send-keep-true-or-keep-false": "надішли {\"keep\": true} або {\"keep\": false}",
+	"server.mediaservers.the-rule-could-not-be-read": "не вдалося прочитати правило",
 	"server.health.only-the-owner-may-change-the-2": "лише власник може змінити рівень журналу",
-	"server.library.emptied-from-in-the-holding-folder-2": "Очищено {k} з {day} у теці очікування: {folder}"
+	"server.library.emptied-from-in-the-holding-folder-2": "Очищено {k} з {day} у теці очікування: {folder}",
+	"server.requests.the-owner-has-not-turned-on-2": "власник не ввімкнув додавання до списків перегляду Plex у правилах запитів"
 }

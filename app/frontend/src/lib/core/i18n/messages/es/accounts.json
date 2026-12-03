@@ -7,6 +7,9 @@
 	"accounts.pluginLinks.unlinkLabel": "Desvincular {plugin}",
 	"accounts.pluginLinks.linked": "Plugin vinculado",
 	"accounts.pluginLinks.removeFailed": "No se pudo desvincular el plugin",
+	"accounts.pluginLinks.offer": "{plugin} quiere hacer solicitudes y seguir títulos por ti como {external}.",
+	"accounts.pluginLinks.offerLabel": "Vincular un complemento",
+	"accounts.pluginLinks.notMe": "No soy yo",
 	"accounts.about.released": "Estreno o primera emisión",
 	"accounts.about.length": "Duración o temporadas",
 	"accounts.about.episodes": "Episodios, duración y horas totales",
@@ -431,5 +434,7 @@
 	"accounts.language.stale": "El paquete de {language} es de una versión anterior de HolyArrs, por eso HolyArrs se muestra en inglés. El nuevo aún no ha salido.",
 	"accounts.language.failed": "No se pudo descargar tu idioma, así que HolyArrs se muestra en inglés. Lo volverá a intentar automáticamente.",
 	"accounts.language.retry": "Reintentar",
-	"accounts.language.dismiss": "Descartar"
+	"accounts.language.dismiss": "Descartar",
+	"accounts.account.watchAdd": "Añadir lo que solicito a mi lista de seguimiento de Plex",
+	"accounts.account.watchAddHint": "Se quita de nuevo si la solicitud se rechaza o se retira."
 }

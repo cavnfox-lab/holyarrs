@@ -7,6 +7,9 @@
   "accounts.pluginLinks.unlinkLabel": "Aftengja {plugin}",
   "accounts.pluginLinks.linked": "Viðbót tengd",
   "accounts.pluginLinks.removeFailed": "Ekki tókst að aftengja viðbótina",
+  "accounts.pluginLinks.offer": "{plugin} vill senda beiðnir og fylgja titlum fyrir þig sem {external}.",
+  "accounts.pluginLinks.offerLabel": "Tengja viðbót",
+  "accounts.pluginLinks.notMe": "Þetta er ekki ég",
   "accounts.about.released": "Útgefið eða frumsýnt",
   "accounts.about.length": "Lengd eða þáttaraðir",
   "accounts.about.episodes": "Þættir, lengd og heildarstundir",
@@ -431,5 +434,7 @@
 	"accounts.language.stale": "Tungumálapakkinn fyrir {language} er fyrir eldri útgáfu af HolyArrs, svo HolyArrs birtist á ensku. Nýi pakkinn er ekki kominn út.",
 	"accounts.language.failed": "Ekki tókst að sækja tungumálið þitt, svo HolyArrs sýnir ensku. Það reynir aftur sjálfkrafa.",
 	"accounts.language.retry": "Reyna aftur",
-	"accounts.language.dismiss": "Loka"
+	"accounts.language.dismiss": "Loka",
+	"accounts.account.watchAdd": "Bæta því sem ég bið um á Plex-áhorfslistann minn",
+	"accounts.account.watchAddHint": "Tekið af aftur ef beiðninni er hafnað eða hún dregin til baka."
 }

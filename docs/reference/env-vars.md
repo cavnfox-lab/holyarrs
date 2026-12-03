@@ -23,6 +23,21 @@ Every variable the HolyArrs container reads. Most installs set only `PUID`, `PGI
 | `HOLYARRS_UPDATE_CHECK` | `off` starts with **Tell me about new versions** off: no update request at all. For installs updated by Watchtower or similar. Changing the switch later wins. | on | `off` |
 | `HOLYARRS_MASTER_KEY_FILE` | Read the vault's master key from its own file. The `PUID` user must be able to read it. | `/config/holyarrs.key` | `/keys/holyarrs.key` |
 
+### Names in the Sonarr and Radarr shape
+
+HolyArrs also reads the names Sonarr, Radarr, Lidarr and Prowlarr use, with `HOLYARRS` in front, in any case. Copy a setup from those apps and swap the app name. If both shapes are set to different values, HolyArrs stops and names both.
+
+| Variable | Same as | Example |
+| --- | --- | --- |
+| `HOLYARRS__SERVER__PORT` | `HOLYARRS_PORT` | `8080` |
+| `HOLYARRS__SERVER__BINDADDRESS` | The host part of `HOLYARRS_ADDR`. `*` means every address. | `0.0.0.0` |
+| `HOLYARRS__SERVER__URLBASE` | `HOLYARRS_URL_BASE` | `/holyarrs` |
+| `HOLYARRS__AUTH__INITIALUSERNAME` | `HOLYARRS_OWNER_NAME`. `admin` when only the password is set. | `admin` |
+| `HOLYARRS__AUTH__INITIALPASSWORD` | `HOLYARRS_OWNER_PASSWORD_FILE`, with the password itself as the value. | none |
+| `HOLYARRS__AUTH__APIKEY` | `HOLYARRS_API_KEY_FILE`, with the key itself as the value. It must be a HolyArrs key (`hak_` and 43 characters), not one copied from Sonarr. | none |
+
+A value in a variable shows in `docker inspect`. For the password and the key, prefer a file: `FILE__HOLYARRS__AUTH__APIKEY=/run/secrets/holyarrs_api_key` reads the value from that file. Other names in this shape are ignored with a line in the log.
+
 ## Tracker checks
 
 | Variable | What it does | Default | Example |

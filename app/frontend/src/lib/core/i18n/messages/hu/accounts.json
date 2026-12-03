@@ -7,6 +7,9 @@
 	"accounts.pluginLinks.unlinkLabel": "{plugin} leválasztása",
 	"accounts.pluginLinks.linked": "Bővítmény összekapcsolva",
 	"accounts.pluginLinks.removeFailed": "Nem sikerült leválasztani",
+	"accounts.pluginLinks.offer": "A(z) {plugin} kéréseket szeretne leadni és címeket követni helyetted, mint {external}.",
+	"accounts.pluginLinks.offerLabel": "Bővítmény összekapcsolása",
+	"accounts.pluginLinks.notMe": "Nem én vagyok",
 	"accounts.about.released": "Megjelenés vagy bemutató",
 	"accounts.about.length": "Játékidő vagy évadok",
 	"accounts.about.episodes": "Epizódok, hossz és teljes óraszám",
@@ -431,5 +434,7 @@
 	"accounts.language.stale": "A(z) {language} csomag a HolyArrs egy régebbi verziójához készült, ezért a HolyArrs angolul jelenik meg. Az újat még nem adták ki.",
 	"accounts.language.failed": "A nyelvedet nem sikerült letölteni, ezért a HolyArrs angolul jelenik meg. Automatikusan újra megpróbálja.",
 	"accounts.language.retry": "Újra",
-	"accounts.language.dismiss": "Bezárás"
+	"accounts.language.dismiss": "Bezárás",
+	"accounts.account.watchAdd": "Amit kérek, kerüljön a Plex-figyelőlistámra",
+	"accounts.account.watchAddHint": "Újra lekerül, ha a kérést elutasítják vagy visszavonják."
 }

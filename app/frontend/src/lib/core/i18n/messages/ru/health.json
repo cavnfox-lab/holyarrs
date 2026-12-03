@@ -292,5 +292,7 @@
 	"health.check.keyKitRecommendedOthers": "Рекомендуется: попросите у владельца набор ключа",
 	"health.kind.sameDownloader": "Загрузчик добавлен дважды",
 	"health.kind.peopleCheck": "Проверка людей",
-	"health.check.peopleCheck": "Проверка людей"
+	"health.check.peopleCheck": "Проверка людей",
+	"health.kind.pluginImportCheck": "Проверка импорта плагином",
+	"health.check.pluginImportCheck": "Проверка импорта плагином"
 }

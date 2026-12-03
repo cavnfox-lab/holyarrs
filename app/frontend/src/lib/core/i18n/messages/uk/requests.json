@@ -616,6 +616,7 @@
 	"requests.addAll.summaryClean": "Додано: {added}",
 	"requests.addAll.intro": "Кожен фільм додається до вашої бібліотеки з обраними нижче папкою та правилами вибору і з вашими збереженими типовими налаштуваннями. Фільми, які вже є в бібліотеці, показані в списку, але повторно не додаються.",
 	"requests.ask.alsoAsk": "Попросити й {name}",
+	"requests.ask.pickMany": "Pick as many as you like",
 	"requests.add.handsOff": "Режим «без втручання» увімкнено: тека бібліотеки не потрібна. Усе йде в завантажувач, і файли лишаються там.",
 	"requests.addShow.pickSeasons": "Вибрати сезони",
 	"requests.addShow.pickSeasonsHelp": "Оновлювати лише ввімкнені сезони.",

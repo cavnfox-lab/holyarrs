@@ -7,6 +7,9 @@
 	"accounts.pluginLinks.unlinkLabel": "Desenllaça {plugin}",
 	"accounts.pluginLinks.linked": "Complement enllaçat",
 	"accounts.pluginLinks.removeFailed": "No s'ha pogut desenllaçar el complement",
+	"accounts.pluginLinks.offer": "{plugin} vol fer peticions i seguir títols per tu com a {external}.",
+	"accounts.pluginLinks.offerLabel": "Enllaça un connector",
+	"accounts.pluginLinks.notMe": "No soc jo",
 	"accounts.about.released": "Estrena o primera emissió",
 	"accounts.about.length": "Durada o temporades",
 	"accounts.about.episodes": "Episodis, durada i hores totals",
@@ -431,5 +434,7 @@
 	"accounts.language.stale": "El paquet de {language} és d'una versió anterior de HolyArrs, per això HolyArrs es mostra en anglès. El nou encara no ha sortit.",
 	"accounts.language.failed": "No s'ha pogut baixar el teu idioma, així que HolyArrs es mostra en anglès. Ho tornarà a provar automàticament.",
 	"accounts.language.retry": "Torna-ho a provar",
-	"accounts.language.dismiss": "Descarta"
+	"accounts.language.dismiss": "Descarta",
+	"accounts.account.watchAdd": "Afegeix el que sol·licito a la meva llista de seguiment de Plex",
+	"accounts.account.watchAddHint": "Es treu de nou si la sol·licitud es rebutja o es retira."
 }

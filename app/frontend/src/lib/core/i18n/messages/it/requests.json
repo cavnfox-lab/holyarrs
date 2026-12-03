@@ -616,6 +616,7 @@
 	"requests.addAll.summaryClean": "Aggiunti: {added}",
 	"requests.addAll.intro": "Ogni film viene aggiunto alla tua Libreria con la cartella e le regole di scelta qui sotto e le tue impostazioni predefinite salvate. I film già nella Libreria compaiono nell'elenco, ma non vengono aggiunti di nuovo.",
 	"requests.ask.alsoAsk": "Chiedi anche {name}",
+	"requests.ask.pickMany": "Pick as many as you like",
 	"requests.add.handsOff": "La modalità senza intervento è attiva: non serve una cartella della Libreria. Va al Downloader e i file restano lì.",
 	"requests.addShow.pickSeasons": "Scegli stagioni",
 	"requests.addShow.pickSeasonsHelp": "Tieni aggiornate solo le stagioni che attivi.",

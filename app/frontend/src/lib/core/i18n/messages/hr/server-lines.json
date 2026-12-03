@@ -1536,6 +1536,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "vlasnik se ne može izbrisati",
 	"server.accounts.you-cannot-delete-yourself": "ne možete izbrisati sebe",
 	"server.requests.give-every-quality-you-added-a": "daj naziv svakoj kvaliteti koju si dodao",
+	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
 	"server.requests.movies-and-shows-can-have-at": "filmovi i serije mogu imati najviše po 8 kvaliteta",
 	"server.requests.leave-at-least-one-quality-this": "ostavi barem jednu kvalitetu koju ova osoba može odabrati za filmove i jednu za serije",
 	"server.discover.added-d-ago": "Dodano prije {n} d",
@@ -2490,6 +2491,13 @@
 	"server.importer.the-downloaded-file-is-a-link": "preuzeta datoteka je veza na datoteku koje nema; provjerite je li disk na koji upućuje montiran u HolyArrs i uvezite ponovno",
 	"server.library.a-library-file-was-saved-to": "Datoteka iz biblioteke spremljena je na uređaj",
 	"server.library.library-folder-of-files-are-gone-2": "Mapa biblioteke {label}: odjednom je nestalo datoteka {gone} od {known}; nije li disk ili dijeljeni resurs nepovezan? Nijedna datoteka nije označena kao nestala",
+	"server.migrate.send-the-app-as-kind-and": "pošaljite aplikaciju kao ?kind= i naziv datoteke sigurnosne kopije kao ?name=",
+	"server.migrate.the-backup-upload-did-not-finish": "prijenos sigurnosne kopije nije završio",
+	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: Izdanje zadržano kao zaseban album",
+	"server.mediaservers.clean-up-rules-are-not-running": "pravila čišćenja ne rade",
+	"server.mediaservers.send-keep-true-or-keep-false": "pošalji {\"keep\": true} ili {\"keep\": false}",
+	"server.mediaservers.the-rule-could-not-be-read": "pravilo nije moguće pročitati",
 	"server.health.only-the-owner-may-change-the-2": "samo vlasnik može promijeniti razinu zapisnika",
-	"server.library.emptied-from-in-the-holding-folder-2": "Ispražnjeno: {k} iz {day} u mapi za zadržavanje ({folder})"
+	"server.library.emptied-from-in-the-holding-folder-2": "Ispražnjeno: {k} iz {day} u mapi za zadržavanje ({folder})",
+	"server.requests.the-owner-has-not-turned-on-2": "vlasnik nije uključio dodavanje na Plex popise za gledanje u Pravilima zahtjeva"
 }

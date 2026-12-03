@@ -4,6 +4,9 @@ import { shownScore } from '../core/rating.ts';
 import { t } from '../core/i18n/i18n.svelte.ts';
 import type { AskBrief, Hide, LookupMovie, LookupShow } from '../core/types.ts';
 
+/** A movie lookup in the Library also says which request lines its copies answer ("main" for the plain copy). */
+type WithCopies = LookupMovie & { copies?: string[]; line_asks?: Record<string, AskBrief> };
+
 export type DetailKind = 'movie' | 'show';
 
 type Raw = Record<string, unknown>;
@@ -43,6 +46,10 @@ export interface TitleDetails {
 	ask?: AskBrief;
 	ask4k?: AskBrief;
 	has4k?: boolean;
+	/** In the Library: the request lines its copies answer ("4k", lines kept as their own copy, "main" for the plain copy). */
+	copies?: string[];
+	/** A movie's open asks on lines kept as their own copy other than 4K (a dub kept beside the original), by line id. */
+	lineAsks?: Record<string, AskBrief>;
 	movie?: LookupMovie;
 	show?: LookupShow;
 	/** Hidden from browsing for the viewer. */
@@ -104,10 +111,10 @@ export function fromMetadata(kind: DetailKind, tmdb: string, raw: Raw): TitleDet
 }
 
 export function fromMovie(m: LookupMovie): TitleDetails {
-	return { kind: 'movie', tmdb: m.ids.tmdb ?? '', name: m.name, year: num(m.year), overview: m.overview || undefined, poster: m.poster, genres: [], runtime: num(m.runtime), cast: [], similar: [], titleId: m.title_id, neverAdd: m.never_add, ask: m.ask, ask4k: m.ask_4k, has4k: m.has_4k, movie: m, hidden: m.hidden || undefined, ownedOn: m.owned_on };
+	return { kind: 'movie', tmdb: m.ids.tmdb ?? '', name: m.name, year: num(m.year), overview: m.overview || undefined, poster: m.poster, genres: [], runtime: num(m.runtime), cast: [], similar: [], titleId: m.title_id, neverAdd: m.never_add, ask: m.ask, ask4k: m.ask_4k, has4k: m.has_4k, copies: (m as WithCopies).copies, lineAsks: (m as WithCopies).line_asks, movie: m, hidden: m.hidden || undefined, ownedOn: m.owned_on };
 }
 export function fromShow(s: LookupShow): TitleDetails {
-	return { kind: 'show', tmdb: s.ids.tmdb ?? '', name: s.name, year: num(s.year), overview: s.overview || undefined, poster: s.poster, genres: [], runtime: num(s.runtime), network: s.network, cast: [], similar: [], titleId: s.title_id, neverAdd: s.never_add, ask: s.ask, show: s, hidden: s.hidden || undefined, ownedOn: s.owned_on };
+	return { kind: 'show', tmdb: s.ids.tmdb ?? '', name: s.name, year: num(s.year), overview: s.overview || undefined, poster: s.poster, genres: [], runtime: num(s.runtime), network: s.network, cast: [], similar: [], titleId: s.title_id, neverAdd: s.never_add, ask: s.ask, copies: (s as LookupShow & { copies?: string[] }).copies, show: s, hidden: s.hidden || undefined, ownedOn: s.owned_on };
 }
 
 // A details read the server or a proxy could not answer (0, 5xx) is asked once more after this wait, then the page says so with Retry.
@@ -157,7 +164,7 @@ export async function loadDetails(get: Get, kind: DetailKind, tmdb: string, sign
 	else if (!meta || signal?.aborted) throw r.e;
 	if (!meta) return found;
 	if (!found) return meta;
-	return { ...found, ...meta, name: meta.name || found.name, overview: meta.overview ?? found.overview, poster: meta.poster ?? found.poster, year: meta.year ?? found.year, titleId: found.titleId ?? meta.titleId, neverAdd: found.neverAdd, ask: found.ask, ask4k: found.ask4k, has4k: found.has4k, movie: found.movie, show: found.show, hidden: meta.hidden || found.hidden, hides: meta.hides, ownedOn: meta.ownedOn ?? found.ownedOn };
+	return { ...found, ...meta, name: meta.name || found.name, overview: meta.overview ?? found.overview, poster: meta.poster ?? found.poster, year: meta.year ?? found.year, titleId: found.titleId ?? meta.titleId, neverAdd: found.neverAdd, ask: found.ask, ask4k: found.ask4k, has4k: found.has4k, copies: found.copies, lineAsks: found.lineAsks, movie: found.movie, show: found.show, hidden: meta.hidden || found.hidden, hides: meta.hides, ownedOn: meta.ownedOn ?? found.ownedOn };
 }
 
 export function fourKOffer(d: Pick<TitleDetails, 'kind' | 'titleId' | 'neverAdd' | 'ask' | 'ask4k' | 'has4k'>): 'ask' | 'asked' | null {

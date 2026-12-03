@@ -292,5 +292,7 @@
 	"health.check.keyKitRecommendedOthers": "প্রস্তাবিত: ওনারের কাছে কী কিট চেয়ে নিন",
 	"health.kind.sameDownloader": "ডাউনলোডার দুবার যোগ করা",
 	"health.kind.peopleCheck": "মানুষ পরীক্ষা",
-	"health.check.peopleCheck": "মানুষ পরীক্ষা"
+	"health.check.peopleCheck": "মানুষ পরীক্ষা",
+	"health.kind.pluginImportCheck": "প্লাগইন ইমপোর্ট যাচাই",
+	"health.check.pluginImportCheck": "প্লাগইন ইমপোর্ট যাচাই"
 }

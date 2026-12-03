@@ -7,6 +7,9 @@
 	"accounts.pluginLinks.unlinkLabel": "لغو پیوند {plugin}",
 	"accounts.pluginLinks.linked": "افزونه پیوند شد",
 	"accounts.pluginLinks.removeFailed": "لغو پیوند افزونه انجام نشد",
+	"accounts.pluginLinks.offer": "{plugin} می‌خواهد به‌جای شما با نام {external} درخواست بدهد و عنوان‌ها را دنبال کند.",
+	"accounts.pluginLinks.offerLabel": "پیوند افزونه",
+	"accounts.pluginLinks.notMe": "من نیستم",
 	"accounts.about.released": "انتشار یا نمایش اول",
 	"accounts.about.length": "مدت یا فصل‌ها",
 	"accounts.about.episodes": "قسمت‌ها، مدت و مجموع ساعت‌ها",
@@ -431,5 +434,7 @@
 	"accounts.language.stale": "بستهٔ {language} برای نسخهٔ قدیمی‌تر HolyArrs است، برای همین HolyArrs به انگلیسی نمایش داده می‌شود. بستهٔ جدید هنوز منتشر نشده است.",
 	"accounts.language.failed": "زبان شما دانلود نشد، برای همین HolyArrs به انگلیسی نمایش داده می‌شود. خودکار دوباره تلاش می‌کند.",
 	"accounts.language.retry": "تلاش دوباره",
-	"accounts.language.dismiss": "بستن"
+	"accounts.language.dismiss": "بستن",
+	"accounts.account.watchAdd": "آنچه درخواست می‌کنم را به فهرست تماشای Plex من اضافه کن",
+	"accounts.account.watchAddHint": "اگر درخواست رد یا پس گرفته شود، دوباره برداشته می‌شود."
 }

@@ -7,6 +7,9 @@
 	"accounts.pluginLinks.unlinkLabel": "Відв’язати {plugin}",
 	"accounts.pluginLinks.linked": "Плагін пов’язано",
 	"accounts.pluginLinks.removeFailed": "Не вдалося відв’язати плагін",
+	"accounts.pluginLinks.offer": "{plugin} хоче робити запити й стежити за тайтлами від вашого імені як {external}.",
+	"accounts.pluginLinks.offerLabel": "Прив'язати плагін",
+	"accounts.pluginLinks.notMe": "Це не я",
 	"accounts.about.released": "Випущено або прем’єра",
 	"accounts.about.length": "Тривалість або сезони",
 	"accounts.about.episodes": "Серії, тривалість і загальний час",
@@ -431,5 +434,7 @@
 	"accounts.language.stale": "Пакет {language} призначений для старішої версії HolyArrs, тому HolyArrs показано англійською. Новий ще не вийшов.",
 	"accounts.language.failed": "Не вдалося завантажити вашу мову, тому HolyArrs показано англійською. Спроба повториться автоматично.",
 	"accounts.language.retry": "Повторити",
-	"accounts.language.dismiss": "Закрити"
+	"accounts.language.dismiss": "Закрити",
+	"accounts.account.watchAdd": "Додавати те, що я запитую, до мого списку перегляду Plex",
+	"accounts.account.watchAddHint": "Знову прибирається, якщо запит відхилено або відкликано."
 }

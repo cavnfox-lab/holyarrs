@@ -616,6 +616,7 @@
 	"requests.addAll.summaryClean": "Toegevoegd: {added}",
 	"requests.addAll.intro": "Elke film wordt aan je Bibliotheek toegevoegd met de map en keuzeregels hieronder en je opgeslagen standaardwaarden. Films die al in je Bibliotheek staan, staan in de lijst maar worden niet opnieuw toegevoegd.",
 	"requests.ask.alsoAsk": "Ook {name} vragen",
+	"requests.ask.pickMany": "Pick as many as you like",
 	"requests.add.handsOff": "Handen-af-modus staat aan: geen bibliotheekmap nodig. Het gaat naar de Downloader en de bestanden blijven daar.",
 	"requests.addShow.pickSeasons": "Seizoenen kiezen",
 	"requests.addShow.pickSeasonsHelp": "Houd alleen de seizoenen die je aanzet bij.",

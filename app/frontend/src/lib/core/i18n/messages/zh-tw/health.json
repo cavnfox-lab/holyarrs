@@ -292,5 +292,7 @@
 	"health.check.keyKitRecommendedOthers": "建議：向擁有者索取金鑰包",
 	"health.kind.sameDownloader": "下載器重複新增",
 	"health.kind.peopleCheck": "人員檢查",
-	"health.check.peopleCheck": "人員檢查"
+	"health.check.peopleCheck": "人員檢查",
+	"health.kind.pluginImportCheck": "外掛匯入檢查",
+	"health.check.pluginImportCheck": "外掛匯入檢查"
 }

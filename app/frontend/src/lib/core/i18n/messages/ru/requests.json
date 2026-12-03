@@ -616,6 +616,7 @@
 	"requests.addAll.summaryClean": "Добавлено: {added}",
 	"requests.addAll.intro": "Каждый фильм добавляется в вашу Медиатеку с выбранными ниже папкой и правилами выбора и с вашими сохранёнными настройками по умолчанию. Фильмы, которые уже в Медиатеке, показаны в списке, но повторно не добавляются.",
 	"requests.ask.alsoAsk": "Попросить и {name}",
+	"requests.ask.pickMany": "Pick as many as you like",
 	"requests.add.handsOff": "Режим «без вмешательства» включён: папка Медиатеки не нужна. Всё уходит в загрузчик, и файлы остаются там.",
 	"requests.addShow.pickSeasons": "Выбрать сезоны",
 	"requests.addShow.pickSeasonsHelp": "Обновлять только включённые сезоны.",

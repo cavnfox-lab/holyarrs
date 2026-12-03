@@ -373,5 +373,8 @@
 	"plugins.testBadge": "เวอร์ชันทดสอบ",
 	"plugins.testOnToast": "{name} จะได้รับเวอร์ชันทดสอบ",
 	"plugins.testOffToast": "{name} จะได้รับเวอร์ชันปกติ",
-	"plugins.testFailed": "เปลี่ยนเวอร์ชันทดสอบไม่ได้"
+	"plugins.testFailed": "เปลี่ยนเวอร์ชันทดสอบไม่ได้",
+	"plugins.warn.import-check": "หยุดการนำเข้าได้: พักดาวน์โหลดที่เสร็จแล้วไว้หรือปฏิเสธได้",
+	"plugins.importCheckHold": "พักดาวน์โหลดไว้เมื่อตรวจไม่ได้",
+	"plugins.importCheckHoldHelp": "ถ้าปลั๊กอินหยุดอยู่หรือไม่ตอบภายใน 10 นาที ดาวน์โหลดจะรออยู่ในตรวจสอบ แทนที่จะเข้าไปโดยไม่ได้ตรวจ"
 }

@@ -57,6 +57,8 @@ type Deps struct {
 	Details func(ctx context.Context, d metadata.Discoverer, kind, id string) (*metadata.Details, error)
 	// OpenAsk is the person's open ask for a show, nil when none.
 	OpenAsk func(r *http.Request, ids map[string]string) (any, error)
+	// Copies are the request lines a Library show's copies answer.
+	Copies func(ctx context.Context, titleID int64) ([]string, error)
 	// Follow puts an added Title on the adder's calendar.
 	Follow func(r *http.Request, titleID int64) error
 	// Added is the title view of a just added Title, also sent to live pages.
@@ -99,7 +101,7 @@ func (h *Handlers) Routes(m *http.ServeMux) {
 		KidShows: func(r *http.Request, list []metadata.Show) []metadata.Show {
 			return h.KidShows(r.Context(), h.KidMax(r), list)
 		},
-		OpenAsk: h.OpenAsk, Defaults: h.showDefaults, Follow: h.Follow, Added: h.Added, Hidden: h.Hidden}).Routes(m)
+		OpenAsk: h.OpenAsk, Copies: h.Copies, Defaults: h.showDefaults, Follow: h.Follow, Added: h.Added, Hidden: h.Hidden}).Routes(m)
 	(&EpisodeHandlers{Store: h.Store, Lib: h.Library, TitleID: h.TitleID, Fail: h.Error, StateLabels: h.StateLabels, Trim: h.Trim}).Routes(m)
 	(&SeasonHandlers{Store: h.Store, Lib: h.Library, TitleID: h.TitleID, Fail: h.Error, PackNext: h.PackNext}).Routes(m)
 }

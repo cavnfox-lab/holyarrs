@@ -373,5 +373,8 @@
 	"plugins.testBadge": "Versió de prova",
 	"plugins.testOnToast": "{name} rebrà versions de prova",
 	"plugins.testOffToast": "{name} rebrà versions normals",
-	"plugins.testFailed": "No s'han pogut canviar les versions de prova"
+	"plugins.testFailed": "No s'han pogut canviar les versions de prova",
+	"plugins.warn.import-check": "Pot aturar importacions: pot retenir una baixada acabada o rebutjar-la",
+	"plugins.importCheckHold": "Retén les baixades quan no les pugui comprovar",
+	"plugins.importCheckHoldHelp": "Si està aturat o no respon en 10 minuts, la baixada espera a Revisa en lloc d'entrar sense comprovar."
 }

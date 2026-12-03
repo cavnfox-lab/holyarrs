@@ -1536,6 +1536,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "il proprietario non può essere eliminato",
 	"server.accounts.you-cannot-delete-yourself": "non puoi eliminare te stesso",
 	"server.requests.give-every-quality-you-added-a": "dai un nome a ogni qualità che hai aggiunto",
+	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
 	"server.requests.movies-and-shows-can-have-at": "i film e le serie possono avere al massimo 8 qualità ciascuno",
 	"server.requests.leave-at-least-one-quality-this": "lascia almeno una qualità che questa persona può scegliere per i film e una per le serie",
 	"server.discover.added-d-ago": "Aggiunto {n} g fa",
@@ -2490,6 +2491,13 @@
 	"server.importer.the-downloaded-file-is-a-link": "il file scaricato è un collegamento a un file che non esiste; controlla che l’unità a cui punta sia montata in HolyArrs, poi importa di nuovo",
 	"server.library.a-library-file-was-saved-to": "Un file della Libreria è stato salvato su un dispositivo",
 	"server.library.library-folder-of-files-are-gone-2": "Cartella della Libreria {label}: {gone} file su {known} sono spariti tutti insieme; un disco o una condivisione non è montato? Nessun file è stato segnato come mancante",
+	"server.migrate.send-the-app-as-kind-and": "invia l'app come ?kind= e il nome del file di backup come ?name=",
+	"server.migrate.the-backup-upload-did-not-finish": "il caricamento del backup non è terminato",
+	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: Edizione tenuta come album a sé",
+	"server.mediaservers.clean-up-rules-are-not-running": "le regole di pulizia non sono in funzione",
+	"server.mediaservers.send-keep-true-or-keep-false": "send {\"keep\": true} o {\"keep\": false}",
+	"server.mediaservers.the-rule-could-not-be-read": "non è stato possibile leggere la regola",
 	"server.health.only-the-owner-may-change-the-2": "solo il proprietario può cambiare il livello del log",
-	"server.library.emptied-from-in-the-holding-folder-2": "{k} svuotati da {day} nella cartella di attesa di {folder}"
+	"server.library.emptied-from-in-the-holding-folder-2": "{k} svuotati da {day} nella cartella di attesa di {folder}",
+	"server.requests.the-owner-has-not-turned-on-2": "il proprietario non ha attivato l'aggiunta alle watchlist di Plex nelle Regole delle richieste"
 }

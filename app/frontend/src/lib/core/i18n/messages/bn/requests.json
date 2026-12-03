@@ -616,6 +616,7 @@
 	"requests.addAll.summaryClean": "যোগ করা হয়েছে: {added}",
 	"requests.addAll.intro": "প্রতিটি মুভি নিচে বেছে নেওয়া ফোল্ডার ও পিক রুল এবং আপনার সংরক্ষিত ডিফল্ট দিয়ে আপনার লাইব্রেরিতে যোগ হয়। যেগুলো আগেই লাইব্রেরিতে আছে সেগুলো তালিকায় দেখানো হয়, কিন্তু আবার যোগ হয় না।",
 	"requests.ask.alsoAsk": "{name}-ও চান",
+	"requests.ask.pickMany": "Pick as many as you like",
 	"requests.add.handsOff": "হ্যান্ডস-অফ মোড চালু: লাইব্রেরি ফোল্ডার লাগবে না। এটি ডাউনলোডারে যায় এবং ফাইলগুলো সেখানেই থাকে।",
 	"requests.addShow.pickSeasons": "সিজন বেছে নিন",
 	"requests.addShow.pickSeasonsHelp": "শুধু যে সিজনগুলো চালু করবেন সেগুলো হালনাগাদ রাখুন।",

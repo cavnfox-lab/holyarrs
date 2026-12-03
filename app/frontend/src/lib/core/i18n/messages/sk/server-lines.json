@@ -1536,6 +1536,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "vlastníka nemožno odstrániť",
 	"server.accounts.you-cannot-delete-yourself": "seba odstrániť nemôžete",
 	"server.requests.give-every-quality-you-added-a": "pomenujte každú pridanú kvalitu",
+	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
 	"server.requests.movies-and-shows-can-have-at": "filmy aj seriály môžu mať najviac 8 kvalít",
 	"server.requests.leave-at-least-one-quality-this": "nechaj aspoň jednu kvalitu, ktorú si tento človek môže vybrať pre filmy, a jednu pre seriály",
 	"server.discover.added-d-ago": "Pridané pred {n} d",
@@ -2490,6 +2491,13 @@
 	"server.importer.the-downloaded-file-is-a-link": "stiahnutý súbor je odkaz na súbor, ktorý neexistuje; skontrolujte, či je disk, na ktorý odkazuje, pripojený v HolyArrs, a importujte znova",
 	"server.library.a-library-file-was-saved-to": "Súbor z Knižnice bol uložený do zariadenia",
 	"server.library.library-folder-of-files-are-gone-2": "Priečinok Knižnice {label}: {gone} z {known} súborov zmizlo naraz; nie je odpojený disk alebo zdieľanie? Žiadny súbor sa neoznačil ako chýbajúci",
+	"server.migrate.send-the-app-as-kind-and": "pošlite aplikáciu ako ?kind= a názov súboru zálohy ako ?name=",
+	"server.migrate.the-backup-upload-did-not-finish": "nahrávanie zálohy sa nedokončilo",
+	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: Vydanie ponechané ako samostatný album",
+	"server.mediaservers.clean-up-rules-are-not-running": "pravidlá upratovania nebežia",
+	"server.mediaservers.send-keep-true-or-keep-false": "pošlite {\"keep\": true} alebo {\"keep\": false}",
+	"server.mediaservers.the-rule-could-not-be-read": "pravidlo sa nepodarilo prečítať",
 	"server.health.only-the-owner-may-change-the-2": "úroveň logu môže zmeniť iba vlastník",
-	"server.library.emptied-from-in-the-holding-folder-2": "Vyprázdnené: {k} z {day} v priečinku na uchovanie ({folder})"
+	"server.library.emptied-from-in-the-holding-folder-2": "Vyprázdnené: {k} z {day} v priečinku na uchovanie ({folder})",
+	"server.requests.the-owner-has-not-turned-on-2": "vlastník nezapol pridávanie do zoznamov Plex na pozeranie v Pravidlách žiadostí"
 }

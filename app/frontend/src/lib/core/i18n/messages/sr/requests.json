@@ -616,6 +616,7 @@
 	"requests.addAll.summaryClean": "Додато: {added}",
 	"requests.addAll.intro": "Сваки филм се додаје у твоју Библиотеку са фасциклом и правилима избора испод и твојим сачуваним подразумеваним подешавањима. Филмови који су већ у Библиотеци налазе се на листи, али се не додају поново.",
 	"requests.ask.alsoAsk": "Затражи и {name}",
+	"requests.ask.pickMany": "Pick as many as you like",
 	"requests.add.handsOff": "Режим без мешања је укључен: фасцикла библиотеке није потребна. Иде у преузимач и датотеке остају тамо.",
 	"requests.addShow.pickSeasons": "Изабери сезоне",
 	"requests.addShow.pickSeasonsHelp": "Ажурним држи само сезоне које укључиш.",

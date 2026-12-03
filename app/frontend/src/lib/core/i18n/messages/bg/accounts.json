@@ -7,6 +7,9 @@
 	"accounts.pluginLinks.unlinkLabel": "Прекъсни {plugin}",
 	"accounts.pluginLinks.linked": "Добавката е свързана",
 	"accounts.pluginLinks.removeFailed": "Добавката не беше прекъсната",
+	"accounts.pluginLinks.offer": "{plugin} иска да прави заявки и да следи заглавия вместо вас като {external}.",
+	"accounts.pluginLinks.offerLabel": "Свързване на добавка",
+	"accounts.pluginLinks.notMe": "Не съм аз",
 	"accounts.about.released": "Излязъл или премиерата",
 	"accounts.about.length": "Продължителност или сезони",
 	"accounts.about.episodes": "Епизоди, дължина и общо часове",
@@ -431,5 +434,7 @@
 	"accounts.language.stale": "Пакетът за {language} е за по-стара версия на HolyArrs, затова HolyArrs показва английски. Новият още не е излязъл.",
 	"accounts.language.failed": "Езикът ви не можа да бъде изтеглен, затова HolyArrs е на английски. Ще опита отново автоматично.",
 	"accounts.language.retry": "Опитай отново",
-	"accounts.language.dismiss": "Затвори"
+	"accounts.language.dismiss": "Затвори",
+	"accounts.account.watchAdd": "Добавяй заявеното от мен в списъка ми за гледане в Plex",
+	"accounts.account.watchAddHint": "Премахва се отново, ако заявката бъде отказана или оттеглена."
 }

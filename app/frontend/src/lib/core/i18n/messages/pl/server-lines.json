@@ -1536,6 +1536,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "właściciela nie można usunąć",
 	"server.accounts.you-cannot-delete-yourself": "nie możesz usunąć siebie",
 	"server.requests.give-every-quality-you-added-a": "nadaj nazwę każdej dodanej jakości",
+	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
 	"server.requests.movies-and-shows-can-have-at": "filmy i seriale mogą mieć najwyżej po 8 jakości",
 	"server.requests.leave-at-least-one-quality-this": "zostaw co najmniej jedną jakość, którą ta osoba może wybrać dla filmów, i jedną dla seriali",
 	"server.discover.added-d-ago": "Dodano {n} d. temu",
@@ -2490,6 +2491,13 @@
 	"server.importer.the-downloaded-file-is-a-link": "pobrany plik jest odnośnikiem do pliku, którego nie ma; sprawdź, czy dysk, na który wskazuje, jest zamontowany w HolyArrs, i zaimportuj ponownie",
 	"server.library.a-library-file-was-saved-to": "Plik z biblioteki został zapisany na urządzeniu",
 	"server.library.library-folder-of-files-are-gone-2": "Folder biblioteki {label}: {gone} z {known} plików zniknęło naraz; czy dysk lub udział nie jest zamontowany? Żaden plik nie został oznaczony jako brakujący",
+	"server.migrate.send-the-app-as-kind-and": "wyślij aplikację jako ?kind= i nazwę pliku kopii jako ?name=",
+	"server.migrate.the-backup-upload-did-not-finish": "przesyłanie kopii zapasowej nie zostało ukończone",
+	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: Wydanie zachowane jako osobny album",
+	"server.mediaservers.clean-up-rules-are-not-running": "reguły porządkowania nie działają",
+	"server.mediaservers.send-keep-true-or-keep-false": "wyślij {\"keep\": true} lub {\"keep\": false}",
+	"server.mediaservers.the-rule-could-not-be-read": "nie udało się odczytać reguły",
 	"server.health.only-the-owner-may-change-the-2": "tylko właściciel może zmienić poziom dziennika",
-	"server.library.emptied-from-in-the-holding-folder-2": "Opróżniono {k} z {day} w folderze przechowywania: {folder}"
+	"server.library.emptied-from-in-the-holding-folder-2": "Opróżniono {k} z {day} w folderze przechowywania: {folder}",
+	"server.requests.the-owner-has-not-turned-on-2": "właściciel nie włączył dodawania do list obserwowanych w Plex w Regułach próśb"
 }

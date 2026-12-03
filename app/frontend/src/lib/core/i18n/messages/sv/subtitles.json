@@ -173,5 +173,7 @@
 	"subtitles.panel.cleanAll": "Rensa alla",
 	"subtitles.panel.cleanedCount": "Undertexter rensade: {n}",
 	"subtitles.panel.cleanFailed": "Undertexten kunde inte rensas",
-	"subtitles.panel.nothingToClean": "Inget att rensa"
+	"subtitles.panel.nothingToClean": "Inget att rensa",
+	"subtitles.panel.cleanFoundAsk": "En annan app sparade den här undertexten. Rensa ändå? Originalet flyttas till väntemappen.",
+	"subtitles.panel.cleanAllFoundAsk": "Undertexter sparade av en annan app: {n}. Rensa dem också? Originalen flyttas till väntemappen."
 }

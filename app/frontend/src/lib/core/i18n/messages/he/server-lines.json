@@ -1536,6 +1536,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "אי אפשר למחוק את הבעלים",
 	"server.accounts.you-cannot-delete-yourself": "אי אפשר למחוק את עצמך",
 	"server.requests.give-every-quality-you-added-a": "תן שם לכל איכות שהוספת",
+	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
 	"server.requests.movies-and-shows-can-have-at": "לסרטים ולסדרות יכולות להיות עד 8 איכויות לכל אחד",
 	"server.requests.leave-at-least-one-quality-this": "השאר לפחות איכות אחת שהאדם הזה יכול לבחור לסרטים ואחת לסדרות",
 	"server.discover.added-d-ago": "נוסף לפני {n} ימים",
@@ -2490,6 +2491,13 @@
 	"server.importer.the-downloaded-file-is-a-link": "הקובץ שהורד הוא קישור לקובץ שלא קיים; בדקו שהכונן שאליו הוא מצביע מחובר ב-HolyArrs, ואז ייבאו שוב",
 	"server.library.a-library-file-was-saved-to": "קובץ מהספרייה נשמר במכשיר",
 	"server.library.library-folder-of-files-are-gone-2": "תיקיית הספרייה {label}: {gone} מתוך {known} קבצים נעלמו בבת אחת; האם כונן או שיתוף לא מחובר? אף קובץ לא סומן כחסר",
+	"server.migrate.send-the-app-as-kind-and": "שלחו את האפליקציה כ-?kind= ואת שם קובץ הגיבוי כ-?name=",
+	"server.migrate.the-backup-upload-did-not-finish": "העלאת הגיבוי לא הסתיימה",
+	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: המהדורה נשמרה כאלבום נפרד",
+	"server.mediaservers.clean-up-rules-are-not-running": "כללי הניקוי לא פועלים",
+	"server.mediaservers.send-keep-true-or-keep-false": "שלח {\"keep\": true} או {\"keep\": false}",
+	"server.mediaservers.the-rule-could-not-be-read": "לא ניתן היה לקרוא את הכלל",
 	"server.health.only-the-owner-may-change-the-2": "רק הבעלים יכול לשנות את רמת היומן",
-	"server.library.emptied-from-in-the-holding-folder-2": "{k} רוקנו מ־{day} בתיקיית ההמתנה של {folder}"
+	"server.library.emptied-from-in-the-holding-folder-2": "{k} רוקנו מ־{day} בתיקיית ההמתנה של {folder}",
+	"server.requests.the-owner-has-not-turned-on-2": "הבעלים לא הפעיל הוספה לרשימות צפייה של Plex בכללי בקשות"
 }

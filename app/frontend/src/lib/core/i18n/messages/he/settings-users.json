@@ -130,5 +130,11 @@
 	"settings.users.couldntDelete": "המחיקה נכשלה",
 	"settings.users.confirmDeleteKeys": "מפתחות Seerr שיצר יפסיקו לעבוד לכולם עד שייווצר מפתח חדש.",
 	"settings.users.qualities": "איכויות",
-	"settings.users.qualitiesHint": "אפשר לבחור רק את המופעלות. כשכולן מופעלות, גם חדשות מוצעות."
+	"settings.users.qualitiesHint": "אפשר לבחור רק את המופעלות. כשכולן מופעלות, גם חדשות מוצעות.",
+	"settings.users.folders": "תיקיות",
+	"settings.users.movieFolder": "תיקיית סרטים",
+	"settings.users.showFolder": "תיקיית סדרות",
+	"settings.users.musicFolder": "תיקיית מוזיקה",
+	"settings.users.sameAsSettings": "ברירת מחדל",
+	"settings.users.foldersHint": "היכן נשמרות הבקשות המאושרות של אדם זה. הוא אף פעם לא רואה זאת. ברירת מחדל משתמשת בכללי הבקשות."
 }

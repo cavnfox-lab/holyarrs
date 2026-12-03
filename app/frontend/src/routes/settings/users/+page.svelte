@@ -14,8 +14,8 @@
 	import Sheet from '#lib/ui/Sheet.svelte';
 	import MoreOptions from '#lib/ui/MoreOptions.svelte';
 	import { choosePreset, presetOf, presetOptions, tickPerm, type Mix, Sessions, UserMediaLink, DeletePersonAsk, focusAfterAsk, InviteLinks, InviteMediaPicker, NewPeopleCard, type NewPeople, type Invite, kidLabel, ratingChoices } from '#lib/accounts/index.ts';
-	import type { AskSettings, LimitKind, PersonLimit, PersonQualities, QualityLine } from '#lib/requests/index.ts';
-	import { QualityPicker, kindAsks } from '#lib/requests/index.ts';
+	import type { AskSettings, LimitKind, LimitRow, PersonQualities, QualityLine } from '#lib/requests/index.ts';
+	import { PersonFolders, QualityPicker, kindAsks } from '#lib/requests/index.ts';
 	import { onMount } from 'svelte';
 	import { afterNavigate } from '$app/navigation';
 	import { to } from '#lib/core/paths.ts';
@@ -66,12 +66,6 @@
 	const providerWord: Record<string, string> = { plex: 'Plex', jellyfin: 'Jellyfin', emby: 'Emby' };
 
 	// Weekly ask limits, one per kind, from Request rules (absent when it is off).
-	interface LimitRow extends PersonLimit {
-		user_id: number;
-		used: Record<LimitKind, number>;
-		no_limit: boolean;
-		qualities?: PersonQualities;
-	}
 	const limitFields = $derived([
 		{ kind: 'movies', key: 'movies_per_week', label: t('settings.users.movieReq') },
 		{ kind: 'shows', key: 'shows_per_week', label: t('settings.users.showReq') },
@@ -81,6 +75,7 @@
 	// Every line of what people can ask for, and the edited person's own choice of them.
 	let qualityLines = $state<{ movie: QualityLine[]; show: QualityLine[] } | null>(null);
 	let editQualities = $state<PersonQualities>({ movie: null, show: null });
+	let editFolders = $state({ movie: 0, show: 0, music: 0 });
 	let defaultsPerWeek = $state<Partial<Record<LimitKind, number>>>({});
 	let editLimits = $state<Record<LimitKind, string>>({ movies: '', shows: '', music: '' });
 
@@ -309,6 +304,7 @@
 			music: l?.music_per_week == null ? '' : String(l.music_per_week)
 		};
 		editQualities = { movie: l?.qualities?.movie ?? null, show: l?.qualities?.show ?? null };
+		editFolders = { movie: l?.folders?.movie ?? 0, show: l?.folders?.show ?? 0, music: l?.folders?.music ?? 0 };
 		dialog?.showModal();
 	}
 
@@ -337,8 +333,8 @@
 		if (row) {
 			// People who approve have no weekly limit to edit: their stored values go back as they are, beside the qualities.
 			const own = row.no_limit
-				? { movies_per_week: row.movies_per_week, shows_per_week: row.shows_per_week, music_per_week: row.music_per_week, qualities: editQualities }
-				: { movies_per_week: limitValue(editLimits.movies), shows_per_week: limitValue(editLimits.shows), music_per_week: limitValue(editLimits.music), qualities: editQualities };
+				? { movies_per_week: row.movies_per_week, shows_per_week: row.shows_per_week, music_per_week: row.music_per_week, qualities: editQualities, folders: editFolders }
+				: { movies_per_week: limitValue(editLimits.movies), shows_per_week: limitValue(editLimits.shows), music_per_week: limitValue(editLimits.music), qualities: editQualities, folders: editFolders };
 			if (Object.values(own).includes(undefined)) {
 				toasts.push(t('settings.users.limitInvalid'), 'fail', { body: t('settings.users.limitInvalidBody') });
 				return;
@@ -633,8 +629,9 @@
 			{:else if limits[editing.id]?.no_limit}
 				<p class="hint">{t('settings.users.noWeeklyLimit', { name: editing.name })}</p>
 			{/if}
-			{#if limits[editing.id] && qualityLines}
-				<QualityPicker lines={qualityLines} bind:value={editQualities} />
+			{#if limits[editing.id]}
+				<PersonFolders bind:value={editFolders} />
+				{#if qualityLines}<QualityPicker lines={qualityLines} bind:value={editQualities} />{/if}
 			{/if}
 			<HiddenCard people={names} userId={editing.id} />
 			<div class="row end">

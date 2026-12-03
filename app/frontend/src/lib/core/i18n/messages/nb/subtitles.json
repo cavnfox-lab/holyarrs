@@ -173,5 +173,7 @@
 	"subtitles.panel.cleanAll": "Rydd alle",
 	"subtitles.panel.cleanedCount": "Undertekster ryddet: {n}",
 	"subtitles.panel.cleanFailed": "Underteksten kunne ikke ryddes",
-	"subtitles.panel.nothingToClean": "Ingenting å rydde"
+	"subtitles.panel.nothingToClean": "Ingenting å rydde",
+	"subtitles.panel.cleanFoundAsk": "En annen app lagret denne underteksten. Rydde den likevel? Originalen flyttes til oppbevaringsmappen.",
+	"subtitles.panel.cleanAllFoundAsk": "Undertekster lagret av en annen app: {n}. Rydde dem også? Originalene flyttes til oppbevaringsmappen."
 }

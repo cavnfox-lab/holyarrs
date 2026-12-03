@@ -292,5 +292,7 @@
 	"health.check.keyKitRecommendedOthers": "Anbefalt: be eieren om nøkkelpakken",
 	"health.kind.sameDownloader": "Nedlaster lagt til to ganger",
 	"health.kind.peopleCheck": "Personsjekk",
-	"health.check.peopleCheck": "Personsjekk"
+	"health.check.peopleCheck": "Personsjekk",
+	"health.kind.pluginImportCheck": "Importsjekk fra plugin",
+	"health.check.pluginImportCheck": "Importsjekk fra plugin"
 }

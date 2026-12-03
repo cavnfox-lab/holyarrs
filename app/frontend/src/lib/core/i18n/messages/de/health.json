@@ -292,5 +292,7 @@
 	"health.check.keyKitRecommendedOthers": "Empfohlen: den Besitzer um das Schlüssel-Set bitten",
 	"health.kind.sameDownloader": "Downloader doppelt hinzugefügt",
 	"health.kind.peopleCheck": "Personenprüfung",
-	"health.check.peopleCheck": "Personenprüfung"
+	"health.check.peopleCheck": "Personenprüfung",
+	"health.kind.pluginImportCheck": "Import-Prüfung durch Plugin",
+	"health.check.pluginImportCheck": "Import-Prüfung durch Plugin"
 }

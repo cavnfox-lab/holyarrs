@@ -616,6 +616,7 @@
 	"requests.addAll.summaryClean": "已添加：{added}",
 	"requests.addAll.intro": "每部电影都会按下面选定的文件夹和选片规则，以及你保存的默认设置添加到媒体库。已在媒体库中的电影会列出，但不会再次添加。",
 	"requests.ask.alsoAsk": "同时请求 {name}",
+	"requests.ask.pickMany": "Pick as many as you like",
 	"requests.add.handsOff": "免操作模式已开启：无需媒体库文件夹。它会发送到下载器，文件留在那里。",
 	"requests.addShow.pickSeasons": "选择季",
 	"requests.addShow.pickSeasonsHelp": "只让你打开的季保持更新。",

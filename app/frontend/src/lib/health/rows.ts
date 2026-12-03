@@ -84,7 +84,8 @@ const checkFix: Record<string, string> = {
 	save_folder: '/settings/downloaders',
 	no_downloader: '/settings/downloaders',
 	same_downloader: '/settings/downloaders',
-	people_check: '/settings/media-servers'
+	people_check: '/settings/media-servers',
+	plugin_import_check: '/settings/plugins'
 };
 const checkName: Record<string, string> = {
 	get library_folder() { return t('health.check.folder'); },
@@ -97,7 +98,8 @@ const checkName: Record<string, string> = {
 	get clear_waiting() { return t('health.check.clearWaiting'); },
 	get save_folder() { return t('health.check.saveFolder'); },
 	get same_downloader() { return t('health.check.sameDownloader'); },
-	get people_check() { return t('health.check.peopleCheck'); }
+	get people_check() { return t('health.check.peopleCheck'); },
+	get plugin_import_check() { return t('health.check.pluginImportCheck'); }
 };
 
 // The server's own steps need a shell, so say what a container screen can do.

@@ -79,7 +79,7 @@ func (h *AskHandlers) askError(w http.ResponseWriter, err error) {
 		webserver.Fail(w, http.StatusServiceUnavailable, err.Error())
 	case errors.Is(err, ErrNotOpen), errors.Is(err, ErrAskedAgain), errors.Is(err, ErrQualityTaken):
 		webserver.Fail(w, http.StatusConflict, err.Error())
-	case errors.Is(err, ErrQualityNotOffered), errors.Is(err, ErrQualityName), errors.Is(err, ErrQualityAllHidden), errors.Is(err, ErrQualityOwnLine), errors.Is(err, ErrQualityTooMany), errors.Is(err, ErrQualityNoneForPerson):
+	case errors.Is(err, ErrQualityNotOffered), errors.Is(err, ErrQualityName), errors.Is(err, ErrQualityAllHidden), errors.Is(err, ErrQualityOwnLine), errors.Is(err, ErrQualityOwnPlace), errors.Is(err, ErrQualityTooMany), errors.Is(err, ErrQualityNoneForPerson):
 		webserver.Fail(w, http.StatusBadRequest, err.Error())
 	case errors.Is(err, ErrNotYours), errors.Is(err, ErrAboveLimit):
 		webserver.Fail(w, http.StatusForbidden, err.Error())
@@ -535,6 +535,8 @@ type AskLimitView struct {
 	NoLimit bool           `json:"no_limit"` // they may approve, so no limit applies
 	// Qualities are the lines they may pick (a kind at null: every line).
 	Qualities PersonQualities `json:"qualities"`
+	// Folders are the Library folders their approved asks land in (0: the Request settings' folder).
+	Folders PersonFolders `json:"folders"`
 }
 
 func (h *AskHandlers) listAskLimits(w http.ResponseWriter, r *http.Request) {
@@ -577,6 +579,10 @@ func (h *AskHandlers) listAskLimits(w http.ResponseWriter, r *http.Request) {
 			webserver.Internal(w, "api", err)
 			return
 		}
+		if x.v.Folders, err = ReadPersonFolders(ctx, h.Store.Read(), x.v.UserID); err != nil {
+			webserver.Internal(w, "api", err)
+			return
+		}
 		out = append(out, x.v)
 	}
 	// Lines are every line of what people can ask for, for the person editor.
@@ -604,8 +610,10 @@ func (h *AskHandlers) putAskLimit(w http.ResponseWriter, r *http.Request) {
 		PerWeek *int `json:"per_week"` // older form: the same limit for every kind
 		// Qualities, when sent, are the lines they may pick.
 		Qualities *PersonQualities `json:"qualities"`
+		// Folders, when sent, are the Library folders their approved asks land in (0: the Request settings' folder).
+		Folders *PersonFolders `json:"folders"`
 	}
-	if !webserver.Decode(w, r, &body, `send {"movies_per_week": <0 to 1000, 0 is no limit, null for the default>, "shows_per_week": ..., "music_per_week": ..., "qualities": {"movie": [line ids] or null for every line, "show": ...}}`) {
+	if !webserver.Decode(w, r, &body, `send {"movies_per_week": <0 to 1000, 0 is no limit, null for the default>, "shows_per_week": ..., "music_per_week": ..., "qualities": {"movie": [line ids] or null for every line, "show": ...}, "folders": {"movie": <Library folder id or 0>, "show": ...}}`) {
 		return
 	}
 	l := body.PersonLimit
@@ -614,6 +622,15 @@ func (h *AskHandlers) putAskLimit(w http.ResponseWriter, r *http.Request) {
 	}
 	if body.Qualities != nil {
 		if err := SetPersonQualities(r.Context(), h.Store, id, *body.Qualities); errors.Is(err, database.ErrNotFound) {
+			webserver.Fail(w, http.StatusNotFound, "no such user")
+			return
+		} else if err != nil {
+			h.askError(w, err)
+			return
+		}
+	}
+	if body.Folders != nil {
+		if err := SetPersonFolders(r.Context(), h.Store, id, *body.Folders); errors.Is(err, database.ErrNotFound) {
 			webserver.Fail(w, http.StatusNotFound, "no such user")
 			return
 		} else if err != nil {

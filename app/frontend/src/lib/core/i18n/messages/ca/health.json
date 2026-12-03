@@ -292,5 +292,7 @@
 	"health.check.keyKitRecommendedOthers": "Recomanat: demana el joc de claus al propietari",
 	"health.kind.sameDownloader": "Gestor de baixades afegit dues vegades",
 	"health.kind.peopleCheck": "Comprovació de persones",
-	"health.check.peopleCheck": "Comprovació de persones"
+	"health.check.peopleCheck": "Comprovació de persones",
+	"health.kind.pluginImportCheck": "Comprovació d'importació del connector",
+	"health.check.pluginImportCheck": "Comprovació d'importació del connector"
 }

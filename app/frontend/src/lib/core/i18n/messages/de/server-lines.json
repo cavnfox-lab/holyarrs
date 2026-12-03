@@ -1536,6 +1536,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "der Besitzer kann nicht gelöscht werden",
 	"server.accounts.you-cannot-delete-yourself": "du kannst dich nicht selbst löschen",
 	"server.requests.give-every-quality-you-added-a": "gib jeder hinzugefügten Qualität einen Namen",
+	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
 	"server.requests.movies-and-shows-can-have-at": "Filme und Serien können jeweils höchstens 8 Qualitäten haben",
 	"server.requests.leave-at-least-one-quality-this": "lass mindestens eine Qualität, die diese Person wählen kann, für Filme und eine für Serien",
 	"server.discover.added-d-ago": "Vor {n} T. hinzugefügt",
@@ -2490,6 +2491,13 @@
 	"server.importer.the-downloaded-file-is-a-link": "die heruntergeladene Datei ist ein Link auf eine Datei, die nicht existiert; prüfe, ob das Laufwerk, auf das er zeigt, in HolyArrs eingebunden ist, und importiere dann erneut",
 	"server.library.a-library-file-was-saved-to": "Eine Bibliotheksdatei wurde auf einem Gerät gespeichert",
 	"server.library.library-folder-of-files-are-gone-2": "Bibliotheksordner {label}: {gone} von {known} Dateien sind auf einmal weg; ist ein Laufwerk oder eine Freigabe nicht eingebunden? Keine Datei wurde als fehlend markiert",
+	"server.migrate.send-the-app-as-kind-and": "sende die App als ?kind= und den Namen der Backup-Datei als ?name=",
+	"server.migrate.the-backup-upload-did-not-finish": "der Upload des Backups wurde nicht fertig",
+	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: Ausgabe als eigenes Album behalten",
+	"server.mediaservers.clean-up-rules-are-not-running": "Aufräumregeln laufen nicht",
+	"server.mediaservers.send-keep-true-or-keep-false": "sende {\"keep\": true} oder {\"keep\": false}",
+	"server.mediaservers.the-rule-could-not-be-read": "die Regel konnte nicht gelesen werden",
 	"server.health.only-the-owner-may-change-the-2": "nur der Besitzer darf das Log-Level ändern",
-	"server.library.emptied-from-in-the-holding-folder-2": "{k} aus {day} im Ordner für Zurückgehaltenes von {folder} geleert"
+	"server.library.emptied-from-in-the-holding-folder-2": "{k} aus {day} im Ordner für Zurückgehaltenes von {folder} geleert",
+	"server.requests.the-owner-has-not-turned-on-2": "der Besitzer hat das Hinzufügen zu Plex-Merklisten in den Anfrageregeln nicht eingeschaltet"
 }

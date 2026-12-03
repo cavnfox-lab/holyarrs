@@ -7,6 +7,9 @@
 	"accounts.pluginLinks.unlinkLabel": "Ta bort länk till {plugin}",
 	"accounts.pluginLinks.linked": "Tillägget länkat",
 	"accounts.pluginLinks.removeFailed": "Kunde inte ta bort länken",
+	"accounts.pluginLinks.offer": "{plugin} vill göra förfrågningar och följa titlar åt dig som {external}.",
+	"accounts.pluginLinks.offerLabel": "Länka ett tillägg",
+	"accounts.pluginLinks.notMe": "Inte jag",
 	"accounts.about.released": "Utgivning eller premiär",
 	"accounts.about.length": "Speltid eller säsonger",
 	"accounts.about.episodes": "Avsnitt, längd och totalt antal timmar",
@@ -431,5 +434,7 @@
 	"accounts.language.stale": "Språkpaketet för {language} är för en äldre version av HolyArrs, så HolyArrs visas på engelska. Det nya har inte kommit ännu.",
 	"accounts.language.failed": "Ditt språk kunde inte laddas ner, så HolyArrs visas på engelska. Det försöker igen automatiskt.",
 	"accounts.language.retry": "Försök igen",
-	"accounts.language.dismiss": "Stäng"
+	"accounts.language.dismiss": "Stäng",
+	"accounts.account.watchAdd": "Lägg till det jag efterfrågar i min Plex-bevakningslista",
+	"accounts.account.watchAddHint": "Tas bort igen om förfrågan avslås eller dras tillbaka."
 }

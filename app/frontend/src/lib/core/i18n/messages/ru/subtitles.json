@@ -173,5 +173,7 @@
 	"subtitles.panel.cleanAll": "Очистить все",
 	"subtitles.panel.cleanedCount": "Очищено субтитров: {n}",
 	"subtitles.panel.cleanFailed": "Не удалось очистить субтитры",
-	"subtitles.panel.nothingToClean": "Нечего очищать"
+	"subtitles.panel.nothingToClean": "Нечего очищать",
+	"subtitles.panel.cleanFoundAsk": "Этот субтитр сохранило другое приложение. Всё равно очистить? Оригинал попадёт в папку отложенных.",
+	"subtitles.panel.cleanAllFoundAsk": "Субтитры, сохранённые другим приложением: {n}. Очистить и их? Их оригиналы попадут в папку отложенных."
 }

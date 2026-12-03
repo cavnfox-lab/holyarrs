@@ -7,6 +7,9 @@
 	"accounts.pluginLinks.unlinkLabel": "{plugin} ontkoppelen",
 	"accounts.pluginLinks.linked": "Plug-in gekoppeld",
 	"accounts.pluginLinks.removeFailed": "Kon de plug-in niet ontkoppelen",
+	"accounts.pluginLinks.offer": "{plugin} wil als {external} namens jou aanvragen doen en titels volgen.",
+	"accounts.pluginLinks.offerLabel": "Plug-in koppelen",
+	"accounts.pluginLinks.notMe": "Dat ben ik niet",
 	"accounts.about.released": "Uitgebracht of eerste uitzending",
 	"accounts.about.length": "Speelduur of seizoenen",
 	"accounts.about.episodes": "Afleveringen, lengte en totaal aantal uren",
@@ -431,5 +434,7 @@
 	"accounts.language.stale": "Het pakket voor {language} hoort bij een oudere versie van HolyArrs, dus HolyArrs toont Engels. Het nieuwe is nog niet uit.",
 	"accounts.language.failed": "Je taal kon niet worden gedownload, dus HolyArrs toont Engels. Het probeert het automatisch opnieuw.",
 	"accounts.language.retry": "Opnieuw proberen",
-	"accounts.language.dismiss": "Sluiten"
+	"accounts.language.dismiss": "Sluiten",
+	"accounts.account.watchAdd": "Wat ik aanvraag toevoegen aan mijn Plex-watchlist",
+	"accounts.account.watchAddHint": "Wordt weer verwijderd als de aanvraag wordt afgewezen of ingetrokken."
 }

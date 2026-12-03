@@ -7,6 +7,9 @@
 	"accounts.pluginLinks.unlinkLabel": "Atsaistīt {plugin}",
 	"accounts.pluginLinks.linked": "Spraudnis saistīts",
 	"accounts.pluginLinks.removeFailed": "Neizdevās atsaistīt spraudni",
+	"accounts.pluginLinks.offer": "{plugin} vēlas jūsu vārdā kā {external} veidot pieprasījumus un sekot nosaukumiem.",
+	"accounts.pluginLinks.offerLabel": "Saistīt spraudni",
+	"accounts.pluginLinks.notMe": "Tas neesmu es",
 	"accounts.about.released": "Izdots vai pirmizrādīts",
 	"accounts.about.length": "Ilgums vai sezonas",
 	"accounts.about.episodes": "Epizodes, garums un kopējās stundas",
@@ -431,5 +434,7 @@
 	"accounts.language.stale": "{language} pakotne ir paredzēta vecākai HolyArrs versijai, tāpēc HolyArrs tiek rādīts angliski. Jaunā vēl nav izdota.",
 	"accounts.language.failed": "Jūsu valodu neizdevās lejupielādēt, tāpēc HolyArrs rāda angliski. Tas mēģinās vēlreiz automātiski.",
 	"accounts.language.retry": "Mēģināt vēlreiz",
-	"accounts.language.dismiss": "Aizvērt"
+	"accounts.language.dismiss": "Aizvērt",
+	"accounts.account.watchAdd": "Pievienot manus pieprasījumus manam Plex vēlmju sarakstam",
+	"accounts.account.watchAddHint": "Tiek atkal noņemts, ja pieprasījums tiek noraidīts vai atsaukts."
 }

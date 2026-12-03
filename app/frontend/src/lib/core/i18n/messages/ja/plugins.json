@@ -373,5 +373,8 @@
 	"plugins.testBadge": "テスト版",
 	"plugins.testOnToast": "{name} はテスト版を受け取ります",
 	"plugins.testOffToast": "{name} は通常版を受け取ります",
-	"plugins.testFailed": "テスト版の設定を変更できませんでした"
+	"plugins.testFailed": "テスト版の設定を変更できませんでした",
+	"plugins.warn.import-check": "取り込みを止めることがあります: 完了したダウンロードを保留したり拒否したりできます",
+	"plugins.importCheckHold": "確認できないときはダウンロードを保留する",
+	"plugins.importCheckHoldHelp": "停止中か10分以内に応答がない場合、ダウンロードは確認なしで取り込まれず「要確認」で待ちます。"
 }

@@ -1536,6 +1536,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "मालिक को हटाया नहीं जा सकता",
 	"server.accounts.you-cannot-delete-yourself": "आप खुद को नहीं हटा सकते",
 	"server.requests.give-every-quality-you-added-a": "अपनी जोड़ी हर क्वालिटी को एक नाम दें",
+	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
 	"server.requests.movies-and-shows-can-have-at": "फ़िल्मों और सीरीज़ में से हर एक की ज़्यादा से ज़्यादा 8 क्वालिटी हो सकती हैं",
 	"server.requests.leave-at-least-one-quality-this": "फ़िल्मों के लिए कम से कम एक और शो के लिए एक क्वालिटी रखें जिसे यह व्यक्ति चुन सके",
 	"server.discover.added-d-ago": "{n} दिन पहले जोड़ा गया",
@@ -2490,6 +2491,13 @@
 	"server.importer.the-downloaded-file-is-a-link": "डाउनलोड की गई फ़ाइल ऐसी फ़ाइल का लिंक है जो मौजूद नहीं है; जाँचें कि वह जिस ड्राइव की ओर इशारा करती है वह HolyArrs में माउंट है, फिर दोबारा इंपोर्ट करें",
 	"server.library.a-library-file-was-saved-to": "एक लाइब्रेरी फ़ाइल डिवाइस पर सहेजी गई",
 	"server.library.library-folder-of-files-are-gone-2": "लाइब्रेरी फ़ोल्डर {label}: {known} में से {gone} फ़ाइलें एक साथ गायब हैं; कहीं कोई ड्राइव या शेयर माउंट तो नहीं है? कोई फ़ाइल गुम नहीं मानी गई",
+	"server.migrate.send-the-app-as-kind-and": "ऐप को ?kind= के रूप में और बैकअप फ़ाइल का नाम ?name= के रूप में भेजें",
+	"server.migrate.the-backup-upload-did-not-finish": "बैकअप अपलोड पूरा नहीं हुआ",
+	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: संस्करण अलग एल्बम के रूप में रखा गया",
+	"server.mediaservers.clean-up-rules-are-not-running": "सफ़ाई नियम नहीं चल रहे हैं",
+	"server.mediaservers.send-keep-true-or-keep-false": "भेजें {\"keep\": true} या {\"keep\": false}",
+	"server.mediaservers.the-rule-could-not-be-read": "नियम पढ़ा नहीं जा सका",
 	"server.health.only-the-owner-may-change-the-2": "केवल मालिक लॉग स्तर बदल सकता है",
-	"server.library.emptied-from-in-the-holding-folder-2": "{folder} के होल्डिंग फ़ोल्डर में {day} से {k} खाली किए गए"
+	"server.library.emptied-from-in-the-holding-folder-2": "{folder} के होल्डिंग फ़ोल्डर में {day} से {k} खाली किए गए",
+	"server.requests.the-owner-has-not-turned-on-2": "ओनर ने रिक्वेस्ट के नियमों में Plex वॉचलिस्ट में जोड़ना चालू नहीं किया है"
 }

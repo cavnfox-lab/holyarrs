@@ -17,6 +17,7 @@ DELETE /api/v1/held/{id} delete
 DELETE /api/v1/hidden/{id} delete
 DELETE /api/v1/languages/{code} delete
 DELETE /api/v1/library-folders/{id} delete
+DELETE /api/v1/library/cleanup-rules/{id} delete
 DELETE /api/v1/media-servers/{id} delete
 DELETE /api/v1/metadata/album/{mbid}/follow delete
 DELETE /api/v1/metadata/movie/{tmdb_id}/follow delete
@@ -157,7 +158,10 @@ GET /api/v1/languages see
 GET /api/v1/languages/{code}/pack see
 GET /api/v1/library-folders see
 GET /api/v1/library-folders/{id}/tidy see
+GET /api/v1/library/cleanup-rules see
+GET /api/v1/library/cleanup-rules/{id}/preview see
 GET /api/v1/library/copies see
+GET /api/v1/library/leaving-soon see
 GET /api/v1/library/search see
 GET /api/v1/library/stats see
 GET /api/v1/library/stats/watched see
@@ -200,6 +204,7 @@ GET /api/v1/my/alerts see
 GET /api/v1/my/follows see
 GET /api/v1/my/plex-watchlist see
 GET /api/v1/my/plugin-links see
+GET /api/v1/my/plugin-links/code/{code} see
 GET /api/v1/my/profile see
 GET /api/v1/my/views see
 GET /api/v1/my/watched see
@@ -219,6 +224,7 @@ GET /api/v1/pick-rules/{id} see
 GET /api/v1/plugin-hooks/botcheck see
 GET /api/v1/plugin-hooks/downloader see
 GET /api/v1/plugin-hooks/events see
+GET /api/v1/plugin-hooks/import-check see
 GET /api/v1/plugin-hooks/links see
 GET /api/v1/plugin-hooks/metadata see
 GET /api/v1/plugin-hooks/pages see
@@ -299,6 +305,7 @@ GET /api/v1/titles/{id}/episode-groups see
 GET /api/v1/titles/{id}/episodes see
 GET /api/v1/titles/{id}/files/{fid}/save see
 GET /api/v1/titles/{id}/follow see
+GET /api/v1/titles/{id}/keep see
 GET /api/v1/titles/{id}/leftovers see
 GET /api/v1/titles/{id}/people see
 GET /api/v1/titles/{id}/plugin-sections see
@@ -515,6 +522,8 @@ POST /api/v1/library-folders/{id}/check settings
 POST /api/v1/library-folders/{id}/scan settings
 POST /api/v1/library-folders/{id}/tidy settings
 POST /api/v1/library-folders/{id}/tidy/undo settings
+POST /api/v1/library/cleanup-rules settings
+POST /api/v1/library/cleanup-rules/preview see
 POST /api/v1/library/copies/search control
 POST /api/v1/library/copies/search/preview control
 POST /api/v1/links/{kind}/{id}/restart admin
@@ -554,6 +563,7 @@ POST /api/v1/pick-rules/{id}/trash delete
 POST /api/v1/plugin-hooks/artwork add
 POST /api/v1/plugin-hooks/botcheck add
 POST /api/v1/plugin-hooks/downloader add
+POST /api/v1/plugin-hooks/import-check add
 POST /api/v1/plugin-hooks/link add
 POST /api/v1/plugin-hooks/metadata add
 POST /api/v1/plugin-hooks/notify add
@@ -680,6 +690,7 @@ PUT /api/v1/downloads/{id}/files control
 PUT /api/v1/episodes/{id} add
 PUT /api/v1/library-folders/{id} settings
 PUT /api/v1/library-folders/{id}/path settings
+PUT /api/v1/library/cleanup-rules/{id} settings
 PUT /api/v1/media-servers/{id} settings
 PUT /api/v1/media-servers/{id}/libraries settings
 PUT /api/v1/media-servers/{id}/owned settings
@@ -740,6 +751,7 @@ PUT /api/v1/titles/{id} add
 PUT /api/v1/titles/{id}/artist add
 PUT /api/v1/titles/{id}/files/{fid}/choices add
 PUT /api/v1/titles/{id}/follow add
+PUT /api/v1/titles/{id}/keep add
 PUT /api/v1/titles/{id}/leftovers/{fid} add
 PUT /api/v1/titles/{id}/seasons/{number} add
 PUT /api/v1/titles/{id}/subtitle-wish add

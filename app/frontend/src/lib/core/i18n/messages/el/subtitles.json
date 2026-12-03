@@ -173,5 +173,7 @@
 	"subtitles.panel.cleanAll": "Καθαρισμός όλων",
 	"subtitles.panel.cleanedCount": "Υπότιτλοι που καθαρίστηκαν: {n}",
 	"subtitles.panel.cleanFailed": "Ο υπότιτλος δεν καθαρίστηκε",
-	"subtitles.panel.nothingToClean": "Τίποτα για καθάρισμα"
+	"subtitles.panel.nothingToClean": "Τίποτα για καθάρισμα",
+	"subtitles.panel.cleanFoundAsk": "Αυτόν τον υπότιτλο τον αποθήκευσε άλλη εφαρμογή. Καθαρισμός παρ' όλα αυτά; Το πρωτότυπο πηγαίνει στον φάκελο αναμονής.",
+	"subtitles.panel.cleanAllFoundAsk": "Υπότιτλοι που αποθήκευσε άλλη εφαρμογή: {n}. Να καθαριστούν κι αυτοί; Τα πρωτότυπά τους πηγαίνουν στον φάκελο αναμονής."
 }

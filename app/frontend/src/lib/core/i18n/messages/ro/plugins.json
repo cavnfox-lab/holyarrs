@@ -373,5 +373,8 @@
 	"plugins.testBadge": "Versiune de test",
 	"plugins.testOnToast": "{name} va primi versiuni de test",
 	"plugins.testOffToast": "{name} va primi versiuni obișnuite",
-	"plugins.testFailed": "Nu s-au putut schimba versiunile de test"
+	"plugins.testFailed": "Nu s-au putut schimba versiunile de test",
+	"plugins.warn.import-check": "Poate opri importurile: poate reține o descărcare terminată sau o poate respinge",
+	"plugins.importCheckHold": "Reține descărcările când nu le poate verifica",
+	"plugins.importCheckHoldHelp": "Dacă este oprit sau nu răspunde în 10 minute, descărcarea așteaptă în Verifică în loc să intre neverificată."
 }

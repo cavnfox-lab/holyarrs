@@ -130,5 +130,11 @@
 	"settings.users.couldntDelete": "Neizdevās izdzēst",
 	"settings.users.confirmDeleteKeys": "Viņa izveidotās Seerr atslēgas pārstāj darboties visiem, līdz tiek izveidota jauna.",
 	"settings.users.qualities": "Kvalitātes",
-	"settings.users.qualitiesHint": "Var izvēlēties tikai ieslēgtās. Ja ieslēgtas visas, tiek piedāvātas arī jaunās."
+	"settings.users.qualitiesHint": "Var izvēlēties tikai ieslēgtās. Ja ieslēgtas visas, tiek piedāvātas arī jaunās.",
+	"settings.users.folders": "Mapes",
+	"settings.users.movieFolder": "Filmu mape",
+	"settings.users.showFolder": "Seriālu mape",
+	"settings.users.musicFolder": "Mūzikas mape",
+	"settings.users.sameAsSettings": "Noklusējums",
+	"settings.users.foldersHint": "Kur tiek saglabāti šīs personas apstiprinātie pieprasījumi. Viņš to nekad neredz. Noklusējums izmanto Pieprasījumu noteikumus."
 }

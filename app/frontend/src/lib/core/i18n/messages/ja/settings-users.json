@@ -130,5 +130,11 @@
 	"settings.users.couldntDelete": "削除できませんでした",
 	"settings.users.confirmDeleteKeys": "この人が作った Seerr のキーは、新しいキーを作るまで全員で使えなくなります。",
 	"settings.users.qualities": "画質",
-	"settings.users.qualitiesHint": "オンのものだけ選べます。すべてオンなら、新しいものも表示されます。"
+	"settings.users.qualitiesHint": "オンのものだけ選べます。すべてオンなら、新しいものも表示されます。",
+	"settings.users.folders": "フォルダー",
+	"settings.users.movieFolder": "映画フォルダー",
+	"settings.users.showFolder": "番組フォルダー",
+	"settings.users.musicFolder": "音楽フォルダー",
+	"settings.users.sameAsSettings": "初期値",
+	"settings.users.foldersHint": "この人の承認されたリクエストの保存先です。本人には表示されません。初期値はリクエストのルールに従います。"
 }

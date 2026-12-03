@@ -174,6 +174,8 @@
 "subtitles.panel.cleanedCount": "クリーンアップした字幕：{n}",
 "subtitles.panel.cleanFailed": "字幕をクリーンアップできませんでした",
 "subtitles.panel.nothingToClean": "クリーンアップするものはありません",
+"subtitles.panel.cleanFoundAsk": "この字幕は別のアプリが保存したものです。それでもクリーンアップしますか？元のファイルは保留フォルダーに移動します。",
+"subtitles.panel.cleanAllFoundAsk": "別のアプリが保存した字幕: {n}。これらもクリーンアップしますか？元のファイルは保留フォルダーに移動します。",
 	"subtitles.wants.forced": "外国語の部分だけ",
 	"subtitles.wants.empty": "まだ言語がありません。字幕を探すには言語を追加してください。"
 }

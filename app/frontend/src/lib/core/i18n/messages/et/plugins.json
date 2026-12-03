@@ -373,5 +373,8 @@
 	"plugins.testBadge": "Testversioon",
 	"plugins.testOnToast": "{name} saab testversioone",
 	"plugins.testOffToast": "{name} saab tavaversioone",
-	"plugins.testFailed": "Testversioone ei saanud muuta"
+	"plugins.testFailed": "Testversioone ei saanud muuta",
+	"plugins.warn.import-check": "Võib importe peatada: võib lõpetatud allalaadimise kinni hoida või tagasi lükata",
+	"plugins.importCheckHold": "Hoia allalaadimised kinni, kui see ei saa neid kontrollida",
+	"plugins.importCheckHoldHelp": "Kui see on peatatud või ei vasta 10 minuti jooksul, ootab allalaadimine Ülevaatuses, mitte ei lähe sisse kontrollimata."
 }

@@ -173,5 +173,7 @@
 	"subtitles.panel.cleanAll": "Puhasta kõik",
 	"subtitles.panel.cleanedCount": "Puhastatud subtiitreid: {n}",
 	"subtitles.panel.cleanFailed": "Subtiitrit ei saanud puhastada",
-	"subtitles.panel.nothingToClean": "Pole midagi puhastada"
+	"subtitles.panel.nothingToClean": "Pole midagi puhastada",
+	"subtitles.panel.cleanFoundAsk": "Selle subtiitri salvestas teine rakendus. Kas puhastada ikkagi? Originaal läheb ooteruumi.",
+	"subtitles.panel.cleanAllFoundAsk": "Teise rakenduse salvestatud subtiitrid: {n}. Kas puhastada ka need? Nende originaalid lähevad ooteruumi."
 }

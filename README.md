@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.3.16: Seed goals per Source, packed releases can be skipped, a Delete now button and a Log level setting.** Also a file list in Choose a release, folder relink and more. [See what's new](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.3.18: Library clean-up rules, more than one edition of an album, and new plugin powers.** Also reading an old app from a backup file. [See what's new](https://holyarrs.com/whats-new/)
 
 > Every poster, trailer and score in your HolyArrs comes from a server I run and pay for myself, so it stays free for everyone. If HolyArrs made movie night a little better, a sponsor keeps the lights on for all of us 💛
 >

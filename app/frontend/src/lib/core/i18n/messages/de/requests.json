@@ -616,6 +616,7 @@
 	"requests.addAll.summaryClean": "Hinzugefügt: {added}",
 	"requests.addAll.intro": "Jeder Film wird mit dem unten gewählten Ordner, den Auswahlregeln und deinen gespeicherten Standardwerten zu deiner Bibliothek hinzugefügt. Filme, die schon in deiner Bibliothek sind, stehen in der Liste, werden aber nicht noch einmal hinzugefügt.",
 	"requests.ask.alsoAsk": "Auch {name} anfragen",
+	"requests.ask.pickMany": "Pick as many as you like",
 	"requests.add.handsOff": "Hands-off-Modus ist an: kein Bibliotheksordner nötig. Es geht an den Downloader, und die Dateien bleiben dort.",
 	"requests.addShow.pickSeasons": "Staffeln wählen",
 	"requests.addShow.pickSeasonsHelp": "Nur die eingeschalteten Staffeln aktuell halten.",

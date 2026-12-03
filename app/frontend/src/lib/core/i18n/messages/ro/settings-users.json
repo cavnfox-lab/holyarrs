@@ -130,5 +130,11 @@
 	"settings.users.couldntDelete": "Nu s-a putut șterge",
 	"settings.users.confirmDeleteKeys": "Cheile Seerr create de el nu mai funcționează pentru nimeni până nu se creează una nouă.",
 	"settings.users.qualities": "Calități",
-	"settings.users.qualitiesHint": "Pot alege doar pe cele pornite. Cu toate pornite, se oferă și cele noi."
+	"settings.users.qualitiesHint": "Pot alege doar pe cele pornite. Cu toate pornite, se oferă și cele noi.",
+	"settings.users.folders": "Dosare",
+	"settings.users.movieFolder": "Dosar filme",
+	"settings.users.showFolder": "Dosar seriale",
+	"settings.users.musicFolder": "Dosar muzică",
+	"settings.users.sameAsSettings": "Implicit",
+	"settings.users.foldersHint": "Unde se salvează cererile aprobate ale acestei persoane. Nu vede niciodată asta. Implicit folosește Regulile pentru cereri."
 }

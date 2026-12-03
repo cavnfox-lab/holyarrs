@@ -373,5 +373,8 @@
 	"plugins.testBadge": "Testversion",
 	"plugins.testOnToast": "{name} får testversioner",
 	"plugins.testOffToast": "{name} får normale versioner",
-	"plugins.testFailed": "Kunne ikke ændre testversioner"
+	"plugins.testFailed": "Kunne ikke ændre testversioner",
+	"plugins.warn.import-check": "Kan stoppe importer: den kan holde en færdig download tilbage eller afvise den",
+	"plugins.importCheckHold": "Hold downloads tilbage, når den ikke kan tjekke dem",
+	"plugins.importCheckHoldHelp": "Hvis den er stoppet eller ikke svarer inden for 10 minutter, venter downloaden i Gennemgå i stedet for at komme ind utjekket."
 }

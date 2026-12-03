@@ -7,6 +7,9 @@
 	"accounts.pluginLinks.unlinkLabel": "ביטול קישור {plugin}",
 	"accounts.pluginLinks.linked": "התוסף קושר",
 	"accounts.pluginLinks.removeFailed": "לא ניתן לבטל את קישור התוסף",
+	"accounts.pluginLinks.offer": "{plugin} רוצה להגיש בקשות ולעקוב אחרי כותרים בשמך בתור {external}.",
+	"accounts.pluginLinks.offerLabel": "קישור תוסף",
+	"accounts.pluginLinks.notMe": "זה לא אני",
 	"accounts.about.released": "תאריך יציאה או בכורה",
 	"accounts.about.length": "אורך או עונות",
 	"accounts.about.episodes": "פרקים, אורך וסך השעות",
@@ -431,5 +434,7 @@
 	"accounts.language.stale": "חבילת {language} מיועדת לגרסה ישנה יותר של HolyArrs, ולכן HolyArrs מוצג באנגלית. החבילה החדשה עדיין לא יצאה.",
 	"accounts.language.failed": "לא ניתן היה להוריד את השפה שלך, ולכן HolyArrs מוצג באנגלית. הוא ינסה שוב באופן אוטומטי.",
 	"accounts.language.retry": "לנסות שוב",
-	"accounts.language.dismiss": "סגירה"
+	"accounts.language.dismiss": "סגירה",
+	"accounts.account.watchAdd": "הוספת מה שאני מבקש לרשימת הצפייה שלי ב־Plex",
+	"accounts.account.watchAddHint": "יוסר שוב אם הבקשה תידחה או תבוטל."
 }

@@ -7,6 +7,9 @@
 	"accounts.pluginLinks.unlinkLabel": "{plugin} bağlantısını kaldır",
 	"accounts.pluginLinks.linked": "Eklenti bağlandı",
 	"accounts.pluginLinks.removeFailed": "Eklenti bağlantısı kaldırılamadı",
+	"accounts.pluginLinks.offer": "{plugin}, {external} olarak senin yerine istek yapmak ve yapımları takip etmek istiyor.",
+	"accounts.pluginLinks.offerLabel": "Eklenti bağla",
+	"accounts.pluginLinks.notMe": "Ben değilim",
 	"accounts.about.released": "Çıkış ya da prömiyer",
 	"accounts.about.length": "Süre ya da sezonlar",
 	"accounts.about.episodes": "Bölümler, süre ve toplam saat",
@@ -431,5 +434,7 @@
 	"accounts.language.stale": "{language} paketi HolyArrs'ın daha eski bir sürümü için, bu yüzden HolyArrs İngilizce gösteriliyor. Yenisi henüz çıkmadı.",
 	"accounts.language.failed": "Diliniz indirilemedi, bu yüzden HolyArrs İngilizce gösteriliyor. Otomatik olarak yeniden denenecek.",
 	"accounts.language.retry": "Yeniden dene",
-	"accounts.language.dismiss": "Kapat"
+	"accounts.language.dismiss": "Kapat",
+	"accounts.account.watchAdd": "İstediklerimi Plex izleme listeme ekle",
+	"accounts.account.watchAddHint": "İstek reddedilir ya da geri çekilirse yeniden kaldırılır."
 }

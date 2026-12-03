@@ -163,6 +163,10 @@ func (h *Handlers) read(w http.ResponseWriter, r *http.Request) {
 	if !webserver.RequireStrong(w, r) {
 		return
 	}
+	if strings.HasPrefix(r.Header.Get("Content-Type"), "application/octet-stream") {
+		h.readUpload(w, r)
+		return
+	}
 	var in MigrateSourceInput
 	src, usedSaved, ok := h.sourceFrom(w, r, &in)
 	if !ok {

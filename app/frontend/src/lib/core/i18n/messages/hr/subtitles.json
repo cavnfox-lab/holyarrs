@@ -173,5 +173,7 @@
 	"subtitles.panel.cleanAll": "Očisti sve",
 	"subtitles.panel.cleanedCount": "Očišćeni titlovi: {n}",
 	"subtitles.panel.cleanFailed": "Titl nije moguće očistiti",
-	"subtitles.panel.nothingToClean": "Nema se što očistiti"
+	"subtitles.panel.nothingToClean": "Nema se što očistiti",
+	"subtitles.panel.cleanFoundAsk": "Ovaj titl spremila je druga aplikacija. Ipak ga očistiti? Izvornik ide u mapu za zadržavanje.",
+	"subtitles.panel.cleanAllFoundAsk": "Titlovi koje je spremila druga aplikacija: {n}. Očistiti i njih? Njihovi izvornici idu u mapu za zadržavanje."
 }

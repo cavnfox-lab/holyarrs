@@ -130,5 +130,11 @@
 	"settings.users.couldntDelete": "Silinemedi",
 	"settings.users.confirmDeleteKeys": "Oluşturduğu Seerr anahtarları, yenisi oluşturulana kadar herkes için çalışmaz.",
 	"settings.users.qualities": "Kaliteler",
-	"settings.users.qualitiesHint": "Yalnızca açık olanları seçebilirler. Hepsi açıksa yeniler de sunulur."
+	"settings.users.qualitiesHint": "Yalnızca açık olanları seçebilirler. Hepsi açıksa yeniler de sunulur.",
+	"settings.users.folders": "Klasörler",
+	"settings.users.movieFolder": "Film klasörü",
+	"settings.users.showFolder": "Dizi klasörü",
+	"settings.users.musicFolder": "Müzik klasörü",
+	"settings.users.sameAsSettings": "Varsayılan",
+	"settings.users.foldersHint": "Bu kişinin onaylanan isteklerinin kaydedildiği yer. Bunu hiç görmez. Varsayılan, İstek kurallarını kullanır."
 }

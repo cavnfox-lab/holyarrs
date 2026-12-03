@@ -1536,6 +1536,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "মালিককে মোছা যায় না",
 	"server.accounts.you-cannot-delete-yourself": "আপনি নিজেকে মুছতে পারবেন না",
 	"server.requests.give-every-quality-you-added-a": "আপনার যোগ করা প্রতিটি কোয়ালিটির একটি নাম দিন",
+	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
 	"server.requests.movies-and-shows-can-have-at": "সিনেমা ও সিরিজের প্রতিটির সর্বোচ্চ 8টি কোয়ালিটি থাকতে পারে",
 	"server.requests.leave-at-least-one-quality-this": "এই ব্যক্তি মুভির জন্য অন্তত একটি এবং শোয়ের জন্য একটি কোয়ালিটি বেছে নিতে পারে এমন রাখুন",
 	"server.discover.added-d-ago": "{n} দিন আগে যোগ হয়েছে",
@@ -2490,6 +2491,13 @@
 	"server.importer.the-downloaded-file-is-a-link": "ডাউনলোড করা ফাইলটি এমন একটি ফাইলের লিংক যা নেই; এটি যে ড্রাইভকে নির্দেশ করে সেটি HolyArrs-এ মাউন্ট করা আছে কিনা দেখুন, তারপর আবার ইমপোর্ট করুন",
 	"server.library.a-library-file-was-saved-to": "একটি লাইব্রেরি ফাইল একটি ডিভাইসে সংরক্ষণ করা হয়েছে",
 	"server.library.library-folder-of-files-are-gone-2": "লাইব্রেরি ফোল্ডার {label}: {known}টি ফাইলের মধ্যে {gone}টি একসঙ্গে নেই; কোনো ড্রাইভ বা শেয়ার মাউন্ট করা নেই কি? কোনো ফাইল নেই বলে চিহ্নিত হয়নি",
+	"server.migrate.send-the-app-as-kind-and": "অ্যাপটি ?kind= হিসেবে এবং ব্যাকআপ ফাইলের নাম ?name= হিসেবে পাঠান",
+	"server.migrate.the-backup-upload-did-not-finish": "ব্যাকআপ আপলোড শেষ হয়নি",
+	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: সংস্করণটি আলাদা অ্যালবাম হিসেবে রাখা হয়েছে",
+	"server.mediaservers.clean-up-rules-are-not-running": "পরিষ্কারের নিয়ম চলছে না",
+	"server.mediaservers.send-keep-true-or-keep-false": "পাঠান {\"keep\": true} অথবা {\"keep\": false}",
+	"server.mediaservers.the-rule-could-not-be-read": "নিয়মটি পড়া গেল না",
 	"server.health.only-the-owner-may-change-the-2": "শুধু মালিক লগ লেভেল বদলাতে পারেন",
-	"server.library.emptied-from-in-the-holding-folder-2": "{folder}-এর হোল্ডিং ফোল্ডারে {day} থেকে {k}টি খালি করা হয়েছে"
+	"server.library.emptied-from-in-the-holding-folder-2": "{folder}-এর হোল্ডিং ফোল্ডারে {day} থেকে {k}টি খালি করা হয়েছে",
+	"server.requests.the-owner-has-not-turned-on-2": "ওনার রিকোয়েস্টের নিয়মে Plex ওয়াচলিস্টে যোগ করা চালু করেননি"
 }

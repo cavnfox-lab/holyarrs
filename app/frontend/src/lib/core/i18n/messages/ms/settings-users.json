@@ -130,5 +130,11 @@
 	"settings.users.couldntDelete": "Tidak dapat memadam",
 	"settings.users.confirmDeleteKeys": "Kunci Seerr yang dibuatnya berhenti berfungsi untuk semua orang sehingga kunci baharu dibuat.",
 	"settings.users.qualities": "Kualiti",
-	"settings.users.qualitiesHint": "Mereka hanya boleh pilih yang dihidupkan. Jika semua hidup, yang baharu turut ditawarkan."
+	"settings.users.qualitiesHint": "Mereka hanya boleh pilih yang dihidupkan. Jika semua hidup, yang baharu turut ditawarkan.",
+	"settings.users.folders": "Folder",
+	"settings.users.movieFolder": "Folder filem",
+	"settings.users.showFolder": "Folder rancangan",
+	"settings.users.musicFolder": "Folder muzik",
+	"settings.users.sameAsSettings": "Lalai",
+	"settings.users.foldersHint": "Tempat permintaan diluluskan orang ini disimpan. Mereka tidak pernah melihatnya. Lalai menggunakan Peraturan permintaan."
 }

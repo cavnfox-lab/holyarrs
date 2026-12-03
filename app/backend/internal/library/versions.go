@@ -46,6 +46,9 @@ type VersionInput struct {
 	// FourK makes it the title's 4K copy. A copy labelled 4K or on Pick
 	// rules named 4K is the 4K copy too when the title has none yet.
 	FourK bool `json:"four_k"`
+	// AskLine marks the copy as the one a request line kept as its own
+	// copy asked for. Only approving a request sets it.
+	AskLine string `json:"-"`
 	// ExistingFolder keeps FolderName as a folder already on disk, named
 	// as another app named it (a colon or a question mark included), as
 	// adopting a folder does. Only the move from other apps sets it.
@@ -204,15 +207,19 @@ func AddVersionTx(ctx context.Context, tx *sql.Tx, t mediafiles.Title, in Versio
 	if clash > 0 {
 		return v, ErrVersionFolder
 	}
-	fourK, err := fourKFor(tx, t.ID, label, in.PickRulesID, in.FourK)
-	if err != nil {
-		return v, err
+	fourK := false
+	if in.AskLine == "" {
+		// A request line's own copy is that line's, never taken for 4K by
+		// its label or Pick rules.
+		if fourK, err = fourKFor(tx, t.ID, label, in.PickRulesID, in.FourK); err != nil {
+			return v, err
+		}
 	}
 	if mediafiles.FolderLookOnly(ctx, tx, in.LibraryFolderID) {
 		keep = false // look-only: never searched
 	}
 	v = mediafiles.Version{TitleID: t.ID, Label: label, PickRulesID: in.PickRulesID, LibraryFolderID: in.LibraryFolderID,
-		FolderName: folder, KeepUpToDate: keep, Edition: edition, AudioLanguages: audio, FourK: fourK}
+		FolderName: folder, KeepUpToDate: keep, Edition: edition, AudioLanguages: audio, FourK: fourK, AskLine: in.AskLine}
 	if _, err := database.Insert(tx, "versions", &v, by); err != nil {
 		return v, err
 	}
@@ -493,6 +500,17 @@ func MainLabel(fourK bool) string {
 		return mediafiles.FourKName
 	}
 	return "Main"
+}
+
+// MainLabelFor is the main copy's label: the label asked for when it is a
+// usable one, else MainLabel.
+func MainLabelFor(fourK bool, label string) string {
+	if !fourK {
+		if l, err := CleanLabel(label); err == nil && l != "" {
+			return l
+		}
+	}
+	return MainLabel(fourK)
 }
 
 // ExistingVersionFolderOK says a folder already on disk, named as another

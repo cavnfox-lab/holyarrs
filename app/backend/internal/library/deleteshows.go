@@ -375,6 +375,23 @@ func (s *Service) RemoveEpisodes(ctx context.Context, titleID int64, sc RemoveSc
 				return err
 			}
 		}
+		// A kept extra edition with no file left goes entirely, so
+		// it is not listed again; the album itself always stays.
+		if sc.AlbumID != nil {
+			var ed sql.NullString
+			if err := tx.QueryRow("SELECT json_extract(source_ids, '$.edition') FROM parts WHERE id = ?", *sc.AlbumID).Scan(&ed); err != nil {
+				return err
+			}
+			if ed.Valid && ed.String != "" {
+				if held, err := partHeld(tx, *sc.AlbumID); err != nil {
+					return err
+				} else if !held {
+					if _, err := tx.Exec("DELETE FROM parts WHERE id = ?", *sc.AlbumID); err != nil {
+						return err
+					}
+				}
+			}
+		}
 		return nil
 	})
 	if err != nil {

@@ -117,11 +117,11 @@
 	// Plex watchlist: new entries are asked for as me, when the owner allows it.
 	let watch = $state<PlexWatchlist | null>(null);
 	let watchBusy = $state(false);
-	async function setWatch(kind: 'movies' | 'shows', on: boolean) {
+	async function setWatch(kind: 'movies' | 'shows' | 'add', on: boolean) {
 		if (!watch) return;
 		watchBusy = true;
 		try {
-			watch = await api.put<PlexWatchlist>('/my/plex-watchlist', { movies: watch.movies, shows: watch.shows, [kind]: on });
+			watch = await api.put<PlexWatchlist>('/my/plex-watchlist', { movies: watch.movies, shows: watch.shows, add: !!watch.add, [kind]: on });
 			toasts.push(on ? t('accounts.account.watchOn') : t('accounts.account.settingsSaved'), 'ok', on ? { body: t('accounts.account.everyFew') } : undefined);
 		} catch (err) {
 			toasts.push(t('accounts.account.saveFailed'), 'fail', { body: message(err) });
@@ -233,6 +233,9 @@
 			pwBusy = false;
 		}
 	}
+
+	// People who are not the owner or an admin get the extras (Alerts and what they follow, devices, plugin links) folded under Advanced, so the page stays plain. The fold remembers each person's choice.
+	const plain = $derived(session.s.role !== 'owner' && session.s.role !== 'admin');
 
 	let pref = $state<AutoplayPref>(autoplayPref());
 	let hoverPref = $state<PreviewPref>(previewPref());
@@ -413,7 +416,7 @@
 </SettingsCard>
 <AccountSecurity />
 
-<SettingsCard id="alerts-me" title={t('accounts.account.alerts')} description={t('accounts.account.alertsDesc')} icon="bell">
+{#snippet alertsBody()}
 	<form id="alerts-form" class="rows" onsubmit={saveTargets} novalidate>
 		<div class="srow">
 			<div class="txt"><label for="tg-email">{t('accounts.account.email')}</label><span class="hint">{emailReady ? t('accounts.account.emailNeeds') : t('accounts.account.emailNot')}</span></div>
@@ -449,7 +452,8 @@
 			</ul>
 		{/if}
 	</div>
-</SettingsCard>
+{/snippet}
+<SettingsCard id="alerts-me" title={t('accounts.account.alerts')} description={t('accounts.account.alertsDesc')} icon="bell" children={plain ? undefined : alertsBody} advanced={plain ? alertsBody : undefined} />
 
 {#if showWatchlistCard(watch) && watch}
 	<SettingsCard id="watchlist-me" title={t('accounts.account.watchlist')} description={t('accounts.account.watchlistDesc')} icon="requests">
@@ -476,6 +480,17 @@
 				</label>
 			</div>
 		</div>
+		{#if watch.add_on}
+			<div class="srow">
+				<div class="txt"><span class="label">{t('accounts.account.watchAdd')}</span><span class="hint">{t('accounts.account.watchAddHint')}</span></div>
+				<div class="ctl">
+					<label class="switch">
+						<input type="checkbox" checked={!!watch.add} disabled={watchBusy || (!watch.can_read && !watch.add)} onchange={(e) => setWatch('add', e.currentTarget.checked)} data-testid="watchlist-add" />
+						<span class="sw" aria-hidden="true"></span><span class="sr-only">{t('accounts.account.watchAdd')}</span>
+					</label>
+				</div>
+			</div>
+		{/if}
 		{#if watch.movies || watch.shows}
 			<div class="srow">
 				<div class="txt">
@@ -499,13 +514,11 @@
 	</SettingsCard>
 {/if}
 
-<SettingsCard id="sessions-me" title={t('accounts.account.devices')} description={t('accounts.account.devicesDesc')} icon="tv">
-	<Sessions path="/auth/sessions" first={5} />
-</SettingsCard>
+{#snippet devicesBody()}<Sessions path="/auth/sessions" first={5} />{/snippet}
+<SettingsCard id="sessions-me" title={t('accounts.account.devices')} description={t('accounts.account.devicesDesc')} icon="tv" children={plain ? undefined : devicesBody} advanced={plain ? devicesBody : undefined} />
 
-<SettingsCard id="plugin-links" title={t('accounts.pluginLinks.title')} description={t('accounts.pluginLinks.desc')} icon="plug">
-	<PluginLinks />
-</SettingsCard>
+{#snippet pluginsBody()}<PluginLinks />{/snippet}
+<SettingsCard id="plugin-links" title={t('accounts.pluginLinks.title')} description={t('accounts.pluginLinks.desc')} icon="plug" children={plain ? undefined : pluginsBody} advanced={plain ? pluginsBody : undefined} />
 </div>
 
 <SaveBar dirty={alertsDirty} form="alerts-form" saving={tgBusy} ondiscard={() => (targets = JSON.parse(savedTargets))} />

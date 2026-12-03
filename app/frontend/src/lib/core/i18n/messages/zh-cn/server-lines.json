@@ -1536,6 +1536,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "不能删除所有者",
 	"server.accounts.you-cannot-delete-yourself": "不能删除自己",
 	"server.requests.give-every-quality-you-added-a": "请为添加的每个画质命名",
+	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
 	"server.requests.movies-and-shows-can-have-at": "电影和剧集各自最多可有 8 个画质",
 	"server.requests.leave-at-least-one-quality-this": "请为此人至少保留一个可选的电影画质和一个剧集画质",
 	"server.discover.added-d-ago": "{n} 天前添加",
@@ -2490,6 +2491,13 @@
 	"server.importer.the-downloaded-file-is-a-link": "下载的文件是指向不存在文件的链接；请检查它指向的磁盘是否已挂载到 HolyArrs，然后重新导入",
 	"server.library.a-library-file-was-saved-to": "媒体库文件已保存到设备",
 	"server.library.library-folder-of-files-are-gone-2": "媒体库文件夹 {label}：{known} 个文件中有 {gone} 个同时消失了；是不是有驱动器或共享目录没有挂载？没有文件被标记为缺失",
+	"server.migrate.send-the-app-as-kind-and": "请用 ?kind= 指定应用，用 ?name= 指定备份文件名",
+	"server.migrate.the-backup-upload-did-not-finish": "备份上传未完成",
+	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: 已将此版本作为单独专辑保留",
+	"server.mediaservers.clean-up-rules-are-not-running": "清理规则没有运行",
+	"server.mediaservers.send-keep-true-or-keep-false": "请发送 {\"keep\": true} 或 {\"keep\": false}",
+	"server.mediaservers.the-rule-could-not-be-read": "无法读取该规则",
 	"server.health.only-the-owner-may-change-the-2": "只有所有者可以更改日志级别",
-	"server.library.emptied-from-in-the-holding-folder-2": "已从 {folder} 的暂存文件夹中的 {day} 清空 {k}"
+	"server.library.emptied-from-in-the-holding-folder-2": "已从 {folder} 的暂存文件夹中的 {day} 清空 {k}",
+	"server.requests.the-owner-has-not-turned-on-2": "所有者没有在请求规则中开启加入 Plex 想看清单"
 }

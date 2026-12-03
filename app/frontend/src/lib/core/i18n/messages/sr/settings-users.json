@@ -130,5 +130,11 @@
 	"settings.users.couldntDelete": "Брисање није успело",
 	"settings.users.confirmDeleteKeys": "Кључеви за Seerr које је направио престају да раде за све док се не направи нови.",
 	"settings.users.qualities": "Kvaliteti",
-	"settings.users.qualitiesHint": "Могу да бирају само укључене. Кад су све укључене, нуде се и нове."
+	"settings.users.qualitiesHint": "Могу да бирају само укључене. Кад су све укључене, нуде се и нове.",
+	"settings.users.folders": "Фасцикле",
+	"settings.users.movieFolder": "Фасцикла филмова",
+	"settings.users.showFolder": "Фасцикла серија",
+	"settings.users.musicFolder": "Фасцикла музике",
+	"settings.users.sameAsSettings": "Подразумевано",
+	"settings.users.foldersHint": "Где се чувају одобрени захтеви ове особе. Никад то не види. Подразумевано користи Правила захтева."
 }

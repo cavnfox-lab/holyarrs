@@ -173,5 +173,7 @@
 	"subtitles.panel.cleanAll": "Очисти све",
 	"subtitles.panel.cleanedCount": "Очишћени титлови: {n}",
 	"subtitles.panel.cleanFailed": "Титл није могао да се очисти",
-	"subtitles.panel.nothingToClean": "Нема шта да се очисти"
+	"subtitles.panel.nothingToClean": "Нема шта да се очисти",
+	"subtitles.panel.cleanFoundAsk": "Овај титл је сачувала друга апликација. Ипак га очистити? Оригинал иде у фасциклу за задржавање.",
+	"subtitles.panel.cleanAllFoundAsk": "Титлови које је сачувала друга апликација: {n}. Очистити и њих? Њихови оригинали иду у фасциклу за задржавање."
 }

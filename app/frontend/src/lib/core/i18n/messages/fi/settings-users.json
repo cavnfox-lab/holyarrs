@@ -130,5 +130,11 @@
 	"settings.users.couldntDelete": "Poistaminen epäonnistui",
 	"settings.users.confirmDeleteKeys": "Hänen tekemänsä Seerr-avaimet lakkaavat toimimasta kaikilta, kunnes uusi tehdään.",
 	"settings.users.qualities": "Laadut",
-	"settings.users.qualitiesHint": "He voivat valita vain päällä olevat. Kun kaikki ovat päällä, myös uudet tarjotaan."
+	"settings.users.qualitiesHint": "He voivat valita vain päällä olevat. Kun kaikki ovat päällä, myös uudet tarjotaan.",
+	"settings.users.folders": "Kansiot",
+	"settings.users.movieFolder": "Elokuvakansio",
+	"settings.users.showFolder": "Sarjakansio",
+	"settings.users.musicFolder": "Musiikkikansio",
+	"settings.users.sameAsSettings": "Oletus",
+	"settings.users.foldersHint": "Minne tämän henkilön hyväksytyt pyynnöt tallennetaan. Hän ei koskaan näe sitä. Oletus käyttää pyyntösääntöjä."
 }

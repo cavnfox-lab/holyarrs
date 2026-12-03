@@ -373,5 +373,8 @@
 	"plugins.testBadge": "Prófunarútgáfa",
 	"plugins.testOnToast": "{name} fær prófunarútgáfur",
 	"plugins.testOffToast": "{name} fær venjulegar útgáfur",
-	"plugins.testFailed": "Ekki tókst að breyta prófunarútgáfum"
+	"plugins.testFailed": "Ekki tókst að breyta prófunarútgáfum",
+	"plugins.warn.import-check": "Getur stöðvað innflutning: getur haldið eftir loknu niðurhali eða hafnað því",
+	"plugins.importCheckHold": "Halda niðurhali eftir þegar hún getur ekki athugað það",
+	"plugins.importCheckHoldHelp": "Ef hún er stöðvuð eða svarar ekki innan 10 mínútna bíður niðurhalið í Yfirfara í stað þess að fara inn óathugað."
 }

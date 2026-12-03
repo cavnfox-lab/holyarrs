@@ -1536,6 +1536,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "власник не може да се обрише",
 	"server.accounts.you-cannot-delete-yourself": "не можете да обришете себе",
 	"server.requests.give-every-quality-you-added-a": "дај назив сваком квалитету који си додао",
+	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
 	"server.requests.movies-and-shows-can-have-at": "филмови и серије могу имати највише по 8 квалитета",
 	"server.requests.leave-at-least-one-quality-this": "ostavi bar jedan kvalitet koji ova osoba može da izabere za filmove i jedan za serije",
 	"server.discover.added-d-ago": "Додато пре {n} д",
@@ -2490,6 +2491,13 @@
 	"server.importer.the-downloaded-file-is-a-link": "преузета датотека је веза до датотеке која не постоји; проверите да ли је диск на који показује монтиран у HolyArrs и увезите поново",
 	"server.library.a-library-file-was-saved-to": "Датотека из библиотеке сачувана је на уређају",
 	"server.library.library-folder-of-files-are-gone-2": "Фасцикла библиотеке {label}: {gone} од {known} датотека је нестало одједном; да ли диск или дељење није монтирано? Ниједна датотека није означена као недостајућа",
+	"server.migrate.send-the-app-as-kind-and": "pošaljite aplikaciju kao ?kind= i naziv datoteke rezervne kopije kao ?name=",
+	"server.migrate.the-backup-upload-did-not-finish": "otpremanje rezervne kopije nije završeno",
+	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: Издање је задржано као посебан албум",
+	"server.mediaservers.clean-up-rules-are-not-running": "правила чишћења не раде",
+	"server.mediaservers.send-keep-true-or-keep-false": "пошаљи {\"keep\": true} или {\"keep\": false}",
+	"server.mediaservers.the-rule-could-not-be-read": "правило није могуће прочитати",
 	"server.health.only-the-owner-may-change-the-2": "само власник може да промени ниво дневника",
-	"server.library.emptied-from-in-the-holding-folder-2": "Испражњено {k} из {day} у фасцикли за задржавање у {folder}"
+	"server.library.emptied-from-in-the-holding-folder-2": "Испражњено {k} из {day} у фасцикли за задржавање у {folder}",
+	"server.requests.the-owner-has-not-turned-on-2": "власник није укључио додавање на Plex листе за гледање у Правилима захтева"
 }

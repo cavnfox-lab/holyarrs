@@ -1536,6 +1536,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "소유자는 삭제할 수 없습니다",
 	"server.accounts.you-cannot-delete-yourself": "자신을 삭제할 수 없습니다",
 	"server.requests.give-every-quality-you-added-a": "추가한 품질마다 이름을 지정하세요",
+	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
 	"server.requests.movies-and-shows-can-have-at": "영화와 시리즈는 각각 최대 8개의 품질을 가질 수 있습니다",
 	"server.requests.leave-at-least-one-quality-this": "이 사람이 고를 수 있는 화질을 영화와 시리즈에 각각 하나 이상 남겨 두세요",
 	"server.discover.added-d-ago": "{n}일 전 추가",
@@ -2490,6 +2491,13 @@
 	"server.importer.the-downloaded-file-is-a-link": "다운로드한 파일은 존재하지 않는 파일로 연결된 링크입니다. 가리키는 드라이브가 HolyArrs에 마운트되어 있는지 확인한 뒤 다시 가져오세요",
 	"server.library.a-library-file-was-saved-to": "라이브러리 파일을 기기에 저장했습니다",
 	"server.library.library-folder-of-files-are-gone-2": "라이브러리 폴더 {label}: 파일 {known}개 중 {gone}개가 한꺼번에 사라졌습니다. 드라이브나 공유가 마운트되지 않았나요? 누락으로 표시된 파일은 없습니다",
+	"server.migrate.send-the-app-as-kind-and": "앱은 ?kind=로, 백업 파일 이름은 ?name=으로 보내세요",
+	"server.migrate.the-backup-upload-did-not-finish": "백업 업로드가 끝나지 않았습니다",
+	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: 에디션을 별도 앨범으로 유지했습니다",
+	"server.mediaservers.clean-up-rules-are-not-running": "정리 규칙이 실행되고 있지 않습니다",
+	"server.mediaservers.send-keep-true-or-keep-false": "{\"keep\": true} 또는 {\"keep\": false}를 보내세요",
+	"server.mediaservers.the-rule-could-not-be-read": "규칙을 읽지 못했습니다",
 	"server.health.only-the-owner-may-change-the-2": "소유자만 로그 수준을 변경할 수 있습니다",
-	"server.library.emptied-from-in-the-holding-folder-2": "{folder}의 보관 폴더에 있는 {day}에서 {k}을(를) 비웠습니다"
+	"server.library.emptied-from-in-the-holding-folder-2": "{folder}의 보관 폴더에 있는 {day}에서 {k}을(를) 비웠습니다",
+	"server.requests.the-owner-has-not-turned-on-2": "소유자가 요청 규칙에서 Plex 워치리스트에 추가를 켜지 않았습니다"
 }

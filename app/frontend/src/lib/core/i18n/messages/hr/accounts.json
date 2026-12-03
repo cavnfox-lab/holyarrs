@@ -7,6 +7,9 @@
 	"accounts.pluginLinks.unlinkLabel": "Prekini {plugin}",
 	"accounts.pluginLinks.linked": "Dodatak povezan",
 	"accounts.pluginLinks.removeFailed": "Dodatak nije prekinut",
+	"accounts.pluginLinks.offer": "{plugin} želi slati zahtjeve i pratiti naslove umjesto vas kao {external}.",
+	"accounts.pluginLinks.offerLabel": "Poveži dodatak",
+	"accounts.pluginLinks.notMe": "Nisam to ja",
 	"accounts.about.released": "Izašlo ili praizvedeno",
 	"accounts.about.length": "Trajanje ili sezone",
 	"accounts.about.episodes": "Epizode, trajanje i ukupno sati",
@@ -431,5 +434,7 @@
 	"accounts.language.stale": "Paket za {language} je za stariju verziju HolyArrsa, pa HolyArrs prikazuje engleski. Novi još nije izašao.",
 	"accounts.language.failed": "Vaš jezik nije se mogao preuzeti, pa je HolyArrs na engleskom. Pokušat će ponovno automatski.",
 	"accounts.language.retry": "Pokušaj ponovno",
-	"accounts.language.dismiss": "Zatvori"
+	"accounts.language.dismiss": "Zatvori",
+	"accounts.account.watchAdd": "Dodaj ono što zatražim na moj Plex popis za gledanje",
+	"accounts.account.watchAddHint": "Ponovno se uklanja ako je zahtjev odbijen ili povučen."
 }

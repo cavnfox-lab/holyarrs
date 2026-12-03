@@ -173,5 +173,7 @@
 	"subtitles.panel.cleanAll": "Limpiar todo",
 	"subtitles.panel.cleanedCount": "Subtítulos limpiados: {n}",
 	"subtitles.panel.cleanFailed": "No se pudo limpiar el subtítulo",
-	"subtitles.panel.nothingToClean": "Nada que limpiar"
+	"subtitles.panel.nothingToClean": "Nada que limpiar",
+	"subtitles.panel.cleanFoundAsk": "Otra aplicación guardó este subtítulo. ¿Limpiarlo de todos modos? El original va a la carpeta de espera.",
+	"subtitles.panel.cleanAllFoundAsk": "Subtítulos guardados por otra aplicación: {n}. ¿Limpiarlos también? Sus originales van a la carpeta de espera."
 }

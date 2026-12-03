@@ -530,6 +530,51 @@ test('plugins: approving sends every folder it asked for', async ({ browser }) =
 	await page.context().close();
 });
 
+// An import-check plugin: the red "Can stop imports" warning shows where access is approved, with the
+// switch to hold downloads when it can't check them; it reads the saved choice and sends the new one.
+// Other plugins show neither. Checked at 1280 and on a phone.
+test('plugins: import check warning and hold switch', async ({ browser }) => {
+	test.setTimeout(120_000);
+	for (const width of [1280, 390]) {
+		const page = await (await browser.newContext({ viewport: { width, height: 844 } })).newPage();
+		await signIn(page, owner());
+		const checker = {
+			id: 'fingerprint', name: 'Album fingerprint check', version: '1.0.0', installed: true, installed_version: '1.0.0', running: true, enabled: true,
+			access: { hosts: ['api.acoustid.org'], folders: [{ name: 'music', mode: 'read', required: true }], actions: ['sources.import-check'] },
+			scope_groups: [{ id: 'network', change: true, scopes: ['sources.import-check'], warnings: ['import-check'] }],
+			grants: { music: { path: '/data/music', mode: 'read' } }
+		};
+		const other = { id: 'reader', version: '1.0.0', installed: true, installed_version: '1.0.0', running: true, enabled: true, access: { hosts: [], folders: [], actions: ['library.read'] } };
+		let sent = '';
+		await page.route('**/api/v1/plugins**', (route) => {
+			const r = route.request();
+			if (r.method() === 'POST' && new URL(r.url()).pathname.endsWith('/approve')) {
+				sent = r.postData() ?? '';
+				return route.fulfill({ json: { ok: true } });
+			}
+			return route.fulfill({ json: { ...fake, plugins: [checker, other] } });
+		});
+		await page.route('**/api/v1/library-folders', (route) => route.fulfill({ json: { library_folders: [{ label: 'Music', path: '/data/music' }] } }));
+		await page.goto('/plugins#fingerprint');
+		const panel = page.getByTestId('plugin-detail');
+		await expect(panel.getByTestId('approve-warning').filter({ hasText: 'Can stop imports' })).toBeVisible();
+		const hold = panel.getByTestId('plugin-import-check-hold');
+		await expect(hold).toBeVisible();
+		await expect(hold.locator('input')).not.toBeChecked();
+		await hold.click();
+		await panel.getByTestId('plugin-approve-save').click();
+		await expect.poll(() => sent).not.toBe('');
+		expect(JSON.parse(sent).import_check_hold).toBe(true);
+		// Nothing runs off the side of a phone.
+		expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+		await hold.scrollIntoViewIfNeeded();
+		await page.screenshot({ path: test.info().outputPath(`import-check-${width}.png`), fullPage: true });
+		await page.goto('/plugins#reader');
+		await expect(page.getByTestId('plugin-detail').getByTestId('plugin-import-check-hold')).toHaveCount(0);
+		await page.context().close();
+	}
+});
+
 // Settings: a toggle with no default reads off and saves; a save whose restart fails says the plugin
 // did not start, not that the save failed. A plugin with its own settings opens them in its dialog.
 test('plugins: settings save, restart failure and own fields', async ({ browser }) => {

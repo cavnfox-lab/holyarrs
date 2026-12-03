@@ -173,5 +173,7 @@
 	"subtitles.panel.cleanAll": "Siivoa kaikki",
 	"subtitles.panel.cleanedCount": "Tekstityksiä siivottu: {n}",
 	"subtitles.panel.cleanFailed": "Tekstitystä ei voitu siivota",
-	"subtitles.panel.nothingToClean": "Ei siivottavaa"
+	"subtitles.panel.nothingToClean": "Ei siivottavaa",
+	"subtitles.panel.cleanFoundAsk": "Toinen sovellus tallensi tämän tekstityksen. Siivotaanko silti? Alkuperäinen siirtyy säilytyskansioon.",
+	"subtitles.panel.cleanAllFoundAsk": "Toisen sovelluksen tallentamia tekstityksiä: {n}. Siivotaanko nekin? Niiden alkuperäiset siirtyvät säilytyskansioon."
 }

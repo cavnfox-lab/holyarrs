@@ -373,5 +373,8 @@
 	"plugins.testBadge": "Test sürümü",
 	"plugins.testOnToast": "{name} test sürümlerini alacak",
 	"plugins.testOffToast": "{name} normal sürümleri alacak",
-	"plugins.testFailed": "Test sürümleri değiştirilemedi"
+	"plugins.testFailed": "Test sürümleri değiştirilemedi",
+	"plugins.warn.import-check": "İçe aktarmayı durdurabilir: biten bir indirmeyi bekletebilir veya reddedebilir",
+	"plugins.importCheckHold": "Denetleyemediğinde indirmeleri beklet",
+	"plugins.importCheckHoldHelp": "Durdurulmuşsa veya 10 dakika içinde yanıt vermezse, indirme denetlenmeden girmek yerine Gözden geçir'de bekler."
 }

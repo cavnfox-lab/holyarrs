@@ -292,5 +292,7 @@
 	"health.check.keyKitRecommendedOthers": "Rekomenduojama: paprašykite savininko raktų rinkinio",
 	"health.kind.sameDownloader": "Atsisiuntėjas pridėtas du kartus",
 	"health.kind.peopleCheck": "Žmonių patikra",
-	"health.check.peopleCheck": "Žmonių patikra"
+	"health.check.peopleCheck": "Žmonių patikra",
+	"health.kind.pluginImportCheck": "Papildinio importo patikra",
+	"health.check.pluginImportCheck": "Papildinio importo patikra"
 }

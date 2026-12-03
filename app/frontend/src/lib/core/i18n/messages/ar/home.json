@@ -18,7 +18,7 @@
 	"home.gettingOld": "أصبحت قديمة",
 	"home.holyarrsUpdate": "تحديث HolyArrs",
 	"home.holyarrsUpdates": "تحديثات HolyArrs",
-	"home.checkFailed": "فشل الفحص",
+	"home.checkFailed": "تعذّر فحص تنزيل",
 	"home.waiting": "بالانتظار",
 	"home.configFolder": "مجلد config",
 	"home.almostOutOfSpace": "مساحته توشك على النفاد",
@@ -292,5 +292,6 @@
 	"home.joined.gotIt": "فهمت",
 	"home.joined.explore": "افتح {explore}",
 	"home.joined.watch": "شاهد على {server}: سجّل الدخول باسم {account}.",
-	"home.joined.open": "فتح {server}"
+	"home.joined.open": "فتح {server}",
+	"home.pluginImportCheck": "فحص الاستيراد بالإضافة"
 }

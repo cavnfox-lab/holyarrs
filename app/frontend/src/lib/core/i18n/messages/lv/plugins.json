@@ -373,5 +373,8 @@
 	"plugins.testBadge": "Testa versija",
 	"plugins.testOnToast": "{name} saņems testa versijas",
 	"plugins.testOffToast": "{name} saņems parastās versijas",
-	"plugins.testFailed": "Neizdevās mainīt testa versijas"
+	"plugins.testFailed": "Neizdevās mainīt testa versijas",
+	"plugins.warn.import-check": "Var apturēt importu: var aizturēt pabeigtu lejupielādi vai to noraidīt",
+	"plugins.importCheckHold": "Aizturēt lejupielādes, ja to nevar pārbaudīt",
+	"plugins.importCheckHoldHelp": "Ja tas ir apturēts vai neatbild 10 minūšu laikā, lejupielāde gaida sadaļā Pārskatīt, nevis tiek ielaista bez pārbaudes."
 }

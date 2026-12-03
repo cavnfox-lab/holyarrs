@@ -7,6 +7,9 @@
 	"accounts.pluginLinks.unlinkLabel": "Lepas {plugin}",
 	"accounts.pluginLinks.linked": "Plugin tertaut",
 	"accounts.pluginLinks.removeFailed": "Tidak bisa melepas plugin",
+	"accounts.pluginLinks.offer": "{plugin} ingin membuat permintaan dan mengikuti judul untuk Anda sebagai {external}.",
+	"accounts.pluginLinks.offerLabel": "Tautkan plugin",
+	"accounts.pluginLinks.notMe": "Bukan saya",
 	"accounts.about.released": "Tanggal rilis atau tayang perdana",
 	"accounts.about.length": "Durasi atau jumlah musim",
 	"accounts.about.episodes": "Episode, durasi, dan total jam",
@@ -431,5 +434,7 @@
 	"accounts.language.stale": "Paket {language} untuk versi HolyArrs yang lebih lama, jadi HolyArrs tampil dalam bahasa Inggris. Paket barunya belum dirilis.",
 	"accounts.language.failed": "Bahasa Anda tidak bisa diunduh, jadi HolyArrs tampil dalam bahasa Inggris. Akan dicoba lagi secara otomatis.",
 	"accounts.language.retry": "Coba lagi",
-	"accounts.language.dismiss": "Tutup"
+	"accounts.language.dismiss": "Tutup",
+	"accounts.account.watchAdd": "Tambahkan yang saya minta ke watchlist Plex saya",
+	"accounts.account.watchAddHint": "Dihapus lagi jika permintaan ditolak atau ditarik."
 }

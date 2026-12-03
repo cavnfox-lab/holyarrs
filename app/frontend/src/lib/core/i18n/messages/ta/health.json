@@ -292,5 +292,7 @@
 	"health.check.keyKitRecommendedOthers": "பரிந்துரை: விசைத் தொகுப்பை உரிமையாளரிடம் கேளுங்கள்",
 	"health.kind.sameDownloader": "இருமுறை சேர்க்கப்பட்ட பதிவிறக்கி",
 	"health.kind.peopleCheck": "நபர் சரிபார்ப்பு",
-	"health.check.peopleCheck": "நபர் சரிபார்ப்பு"
+	"health.check.peopleCheck": "நபர் சரிபார்ப்பு",
+	"health.kind.pluginImportCheck": "செருகுநிரல் இறக்குமதி சரிபார்ப்பு",
+	"health.check.pluginImportCheck": "செருகுநிரல் இறக்குமதி சரிபார்ப்பு"
 }

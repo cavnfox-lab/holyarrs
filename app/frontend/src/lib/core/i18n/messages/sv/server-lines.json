@@ -1536,6 +1536,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "ägaren kan inte tas bort",
 	"server.accounts.you-cannot-delete-yourself": "du kan inte ta bort dig själv",
 	"server.requests.give-every-quality-you-added-a": "ge varje kvalitet du har lagt till ett namn",
+	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
 	"server.requests.movies-and-shows-can-have-at": "filmer och serier kan ha högst 8 kvaliteter var",
 	"server.requests.leave-at-least-one-quality-this": "lämna minst en kvalitet som den här personen kan välja för filmer och en för serier",
 	"server.discover.added-d-ago": "Tillagd för {n} d sedan",
@@ -2490,6 +2491,13 @@
 	"server.importer.the-downloaded-file-is-a-link": "den nedladdade filen är en länk till en fil som inte finns; kontrollera att enheten den pekar på är monterad i HolyArrs och importera igen",
 	"server.library.a-library-file-was-saved-to": "En biblioteksfil sparades på en enhet",
 	"server.library.library-folder-of-files-are-gone-2": "Biblioteksmappen {label}: {gone} av {known} filer är borta på en gång; är en disk eller delning inte monterad? Ingen fil markerades som saknad",
+	"server.migrate.send-the-app-as-kind-and": "skicka appen som ?kind= och säkerhetskopiefilens namn som ?name=",
+	"server.migrate.the-backup-upload-did-not-finish": "uppladdningen av säkerhetskopian blev inte klar",
+	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: Utgåvan behölls som eget album",
+	"server.mediaservers.clean-up-rules-are-not-running": "städregler körs inte",
+	"server.mediaservers.send-keep-true-or-keep-false": "skicka {\"keep\": true} eller {\"keep\": false}",
+	"server.mediaservers.the-rule-could-not-be-read": "regeln kunde inte läsas",
 	"server.health.only-the-owner-may-change-the-2": "bara ägaren får ändra loggnivån",
-	"server.library.emptied-from-in-the-holding-folder-2": "Tömde {k} från {day} i väntemappen för {folder}"
+	"server.library.emptied-from-in-the-holding-folder-2": "Tömde {k} från {day} i väntemappen för {folder}",
+	"server.requests.the-owner-has-not-turned-on-2": "ägaren har inte slagit på tillägg i Plex-bevakningslistor under Förfrågningsregler"
 }

@@ -173,5 +173,7 @@
 	"subtitles.panel.cleanAll": "Alles opschonen",
 	"subtitles.panel.cleanedCount": "Ondertitels opgeschoond: {n}",
 	"subtitles.panel.cleanFailed": "Ondertitel kon niet worden opgeschoond",
-	"subtitles.panel.nothingToClean": "Niets op te schonen"
+	"subtitles.panel.nothingToClean": "Niets op te schonen",
+	"subtitles.panel.cleanFoundAsk": "Een andere app heeft deze ondertitel opgeslagen. Toch opschonen? Het origineel gaat naar de map voor vastgehouden bestanden.",
+	"subtitles.panel.cleanAllFoundAsk": "Ondertitels opgeslagen door een andere app: {n}. Die ook opschonen? De originelen gaan naar de map voor vastgehouden bestanden."
 }

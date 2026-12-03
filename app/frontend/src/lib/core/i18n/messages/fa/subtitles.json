@@ -173,5 +173,7 @@
 	"subtitles.panel.cleanAll": "پاک‌سازی همه",
 	"subtitles.panel.cleanedCount": "زیرنویس‌های پاک‌سازی‌شده: {n}",
 	"subtitles.panel.cleanFailed": "زیرنویس پاک‌سازی نشد",
-	"subtitles.panel.nothingToClean": "چیزی برای پاک‌سازی نیست"
+	"subtitles.panel.nothingToClean": "چیزی برای پاک‌سازی نیست",
+	"subtitles.panel.cleanFoundAsk": "برنامهٔ دیگری این زیرنویس را ذخیره کرده است. با این حال پاک‌سازی شود؟ نسخهٔ اصلی به پوشه نگه‌داری می‌رود.",
+	"subtitles.panel.cleanAllFoundAsk": "زیرنویس‌های ذخیره‌شده توسط برنامهٔ دیگر: {n}. آن‌ها هم پاک‌سازی شوند؟ نسخه‌های اصلی‌شان به پوشه نگه‌داری می‌روند."
 }

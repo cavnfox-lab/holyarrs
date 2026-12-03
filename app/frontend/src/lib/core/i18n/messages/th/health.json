@@ -292,5 +292,7 @@
 	"health.check.keyKitRecommendedOthers": "แนะนำ: ขอชุดคีย์จากเจ้าของ",
 	"health.kind.sameDownloader": "ตัวดาวน์โหลดที่เพิ่มซ้ำ",
 	"health.kind.peopleCheck": "ตรวจสอบผู้ใช้",
-	"health.check.peopleCheck": "ตรวจสอบผู้ใช้"
+	"health.check.peopleCheck": "ตรวจสอบผู้ใช้",
+	"health.kind.pluginImportCheck": "การตรวจก่อนนำเข้าของปลั๊กอิน",
+	"health.check.pluginImportCheck": "การตรวจก่อนนำเข้าของปลั๊กอิน"
 }

@@ -1536,6 +1536,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "ejeren kan ikke slettes",
 	"server.accounts.you-cannot-delete-yourself": "du kan ikke slette dig selv",
 	"server.requests.give-every-quality-you-added-a": "giv hver kvalitet, du har tilføjet, et navn",
+	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
 	"server.requests.movies-and-shows-can-have-at": "film og serier kan højst have 8 kvaliteter hver",
 	"server.requests.leave-at-least-one-quality-this": "lad mindst én kvalitet, som denne person kan vælge, stå for film og én for serier",
 	"server.discover.added-d-ago": "Tilføjet for {n} d. siden",
@@ -2490,6 +2491,13 @@
 	"server.importer.the-downloaded-file-is-a-link": "den downloadede fil er et link til en fil, der ikke findes; tjek at det drev, den peger på, er monteret i HolyArrs, og importer igen",
 	"server.library.a-library-file-was-saved-to": "En biblioteksfil blev gemt på en enhed",
 	"server.library.library-folder-of-files-are-gone-2": "Biblioteksmappen {label}: {gone} af {known} filer er væk på én gang. Er et drev eller en deling ikke monteret? Ingen fil blev markeret som manglende",
+	"server.migrate.send-the-app-as-kind-and": "send appen som ?kind= og backupfilens navn som ?name=",
+	"server.migrate.the-backup-upload-did-not-finish": "upload af backuppen blev ikke færdig",
+	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: Udgaven er beholdt som eget album",
+	"server.mediaservers.clean-up-rules-are-not-running": "oprydningsregler kører ikke",
+	"server.mediaservers.send-keep-true-or-keep-false": "send {\"keep\": true} eller {\"keep\": false}",
+	"server.mediaservers.the-rule-could-not-be-read": "reglen kunne ikke læses",
 	"server.health.only-the-owner-may-change-the-2": "kun ejeren må ændre logniveauet",
-	"server.library.emptied-from-in-the-holding-folder-2": "Tømte {k} fra {day} i holdemappen for {folder}"
+	"server.library.emptied-from-in-the-holding-folder-2": "Tømte {k} fra {day} i holdemappen for {folder}",
+	"server.requests.the-owner-has-not-turned-on-2": "ejeren har ikke slået tilføjelse til Plex-ønskelister til under Anmodningsregler"
 }

@@ -1536,6 +1536,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "pemilik tidak bisa dihapus",
 	"server.accounts.you-cannot-delete-yourself": "Anda tidak bisa menghapus diri sendiri",
 	"server.requests.give-every-quality-you-added-a": "beri nama setiap kualitas yang Anda tambahkan",
+	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
 	"server.requests.movies-and-shows-can-have-at": "film dan serial masing-masing paling banyak punya 8 kualitas",
 	"server.requests.leave-at-least-one-quality-this": "sisakan setidaknya satu kualitas yang bisa dipilih orang ini untuk film dan satu untuk serial",
 	"server.discover.added-d-ago": "Ditambahkan {n} hr lalu",
@@ -2490,6 +2491,13 @@
 	"server.importer.the-downloaded-file-is-a-link": "file yang diunduh adalah tautan ke file yang tidak ada; pastikan drive yang ditujunya terpasang di HolyArrs, lalu impor lagi",
 	"server.library.a-library-file-was-saved-to": "Sebuah file pustaka disimpan ke perangkat",
 	"server.library.library-folder-of-files-are-gone-2": "Folder pustaka {label}: {gone} dari {known} file hilang sekaligus; apakah drive atau share belum terpasang? Tidak ada file yang ditandai hilang",
+	"server.migrate.send-the-app-as-kind-and": "kirim aplikasi sebagai ?kind= dan nama file cadangan sebagai ?name=",
+	"server.migrate.the-backup-upload-did-not-finish": "unggahan cadangan tidak selesai",
+	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: Edisi disimpan sebagai album tersendiri",
+	"server.mediaservers.clean-up-rules-are-not-running": "aturan pembersihan tidak berjalan",
+	"server.mediaservers.send-keep-true-or-keep-false": "kirim {\"keep\": true} atau {\"keep\": false}",
+	"server.mediaservers.the-rule-could-not-be-read": "aturan tidak bisa dibaca",
 	"server.health.only-the-owner-may-change-the-2": "hanya pemilik yang boleh mengubah tingkat log",
-	"server.library.emptied-from-in-the-holding-folder-2": "{k} dikosongkan dari {day} di folder penampungan {folder}"
+	"server.library.emptied-from-in-the-holding-folder-2": "{k} dikosongkan dari {day} di folder penampungan {folder}",
+	"server.requests.the-owner-has-not-turned-on-2": "pemilik belum menyalakan penambahan ke watchlist Plex di Aturan permintaan"
 }

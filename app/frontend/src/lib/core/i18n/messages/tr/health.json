@@ -292,5 +292,7 @@
 	"health.check.keyKitRecommendedOthers": "Önerilen: anahtar paketini sahibinden iste",
 	"health.kind.sameDownloader": "İki kez eklenmiş indirici",
 	"health.kind.peopleCheck": "Kişi denetimi",
-	"health.check.peopleCheck": "Kişi denetimi"
+	"health.check.peopleCheck": "Kişi denetimi",
+	"health.kind.pluginImportCheck": "Eklenti içe aktarma denetimi",
+	"health.check.pluginImportCheck": "Eklenti içe aktarma denetimi"
 }

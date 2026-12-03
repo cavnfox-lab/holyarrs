@@ -173,5 +173,7 @@
 	"subtitles.panel.cleanAll": "全部清理",
 	"subtitles.panel.cleanedCount": "已清理字幕：{n}",
 	"subtitles.panel.cleanFailed": "無法清理字幕",
-	"subtitles.panel.nothingToClean": "沒有需要清理的內容"
+	"subtitles.panel.nothingToClean": "沒有需要清理的內容",
+	"subtitles.panel.cleanFoundAsk": "此字幕由其他應用程式儲存。仍要清理嗎？原檔案會移到暫存資料夾。",
+	"subtitles.panel.cleanAllFoundAsk": "其他應用程式儲存的字幕：{n}。也要清理嗎？它們的原檔案會移到暫存資料夾。"
 }

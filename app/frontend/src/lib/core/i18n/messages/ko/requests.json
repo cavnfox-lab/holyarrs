@@ -616,6 +616,7 @@
 	"requests.addAll.summaryClean": "추가: {added}",
 	"requests.addAll.intro": "각 영화는 아래에서 고른 폴더와 선택 규칙, 저장해 둔 기본값으로 라이브러리에 추가됩니다. 이미 라이브러리에 있는 영화는 목록에 보이지만 다시 추가되지 않습니다.",
 	"requests.ask.alsoAsk": "{name}도 요청",
+	"requests.ask.pickMany": "Pick as many as you like",
 	"requests.add.handsOff": "핸즈오프 모드가 켜져 있습니다: 라이브러리 폴더가 필요 없습니다. 다운로더로 보내지고 파일은 그곳에 남습니다.",
 	"requests.addShow.pickSeasons": "시즌 선택",
 	"requests.addShow.pickSeasonsHelp": "켠 시즌만 최신으로 유지합니다.",

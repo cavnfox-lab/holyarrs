@@ -373,5 +373,8 @@
 	"plugins.testBadge": "Testversie",
 	"plugins.testOnToast": "{name} krijgt testversies",
 	"plugins.testOffToast": "{name} krijgt normale versies",
-	"plugins.testFailed": "Kon testversies niet wijzigen"
+	"plugins.testFailed": "Kon testversies niet wijzigen",
+	"plugins.warn.import-check": "Kan imports stoppen: kan een voltooide download vasthouden of weigeren",
+	"plugins.importCheckHold": "Downloads vasthouden als het ze niet kan controleren",
+	"plugins.importCheckHoldHelp": "Als het gestopt is of niet binnen 10 minuten antwoordt, wacht de download bij Beoordelen in plaats van ongecontroleerd binnen te komen."
 }

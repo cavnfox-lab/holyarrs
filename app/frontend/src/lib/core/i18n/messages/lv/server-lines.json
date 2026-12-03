@@ -1536,6 +1536,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "īpašnieku nevar izdzēst",
 	"server.accounts.you-cannot-delete-yourself": "jūs nevarat izdzēst sevi",
 	"server.requests.give-every-quality-you-added-a": "piešķir nosaukumu katrai pievienotajai kvalitātei",
+	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
 	"server.requests.movies-and-shows-can-have-at": "filmām un seriāliem katram var būt ne vairāk kā 8 kvalitātes",
 	"server.requests.leave-at-least-one-quality-this": "atstāj vismaz vienu kvalitāti, ko šī persona var izvēlēties filmām, un vienu seriāliem",
 	"server.discover.added-d-ago": "Pievienots pirms {n} d.",
@@ -2490,6 +2491,13 @@
 	"server.importer.the-downloaded-file-is-a-link": "lejupielādētais fails ir saite uz failu, kura nav; pārbaudiet, vai disks, uz kuru tā norāda, ir pievienots HolyArrs, un importējiet vēlreiz",
 	"server.library.a-library-file-was-saved-to": "Bibliotēkas fails tika saglabāts ierīcē",
 	"server.library.library-folder-of-files-are-gone-2": "Bibliotēkas mape {label}: uzreiz pazuduši {gone} no {known} failiem; vai disks vai koplietojums nav pievienots? Neviens fails netika atzīmēts kā trūkstošs",
+	"server.migrate.send-the-app-as-kind-and": "nosūtiet lietotni kā ?kind= un dublējuma faila nosaukumu kā ?name=",
+	"server.migrate.the-backup-upload-did-not-finish": "dublējuma augšupielāde netika pabeigta",
+	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: Izdevums paturēts kā atsevišķs albums",
+	"server.mediaservers.clean-up-rules-are-not-running": "tīrīšanas noteikumi nedarbojas",
+	"server.mediaservers.send-keep-true-or-keep-false": "sūti {\"keep\": true} vai {\"keep\": false}",
+	"server.mediaservers.the-rule-could-not-be-read": "noteikumu neizdevās nolasīt",
 	"server.health.only-the-owner-may-change-the-2": "tikai īpašnieks var mainīt žurnāla līmeni",
-	"server.library.emptied-from-in-the-holding-folder-2": "{k} iztukšoti no {day} aizturēšanas mapē: {folder}"
+	"server.library.emptied-from-in-the-holding-folder-2": "{k} iztukšoti no {day} aizturēšanas mapē: {folder}",
+	"server.requests.the-owner-has-not-turned-on-2": "īpašnieks nav ieslēdzis pievienošanu Plex vēlmju sarakstiem sadaļā Pieprasījumu noteikumi"
 }

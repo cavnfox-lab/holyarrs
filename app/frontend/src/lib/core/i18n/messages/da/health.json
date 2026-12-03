@@ -292,5 +292,7 @@
 	"health.check.keyKitRecommendedOthers": "Anbefalet: bed ejeren om nøglesættet",
 	"health.kind.sameDownloader": "Downloader tilføjet to gange",
 	"health.kind.peopleCheck": "Personkontrol",
-	"health.check.peopleCheck": "Personkontrol"
+	"health.check.peopleCheck": "Personkontrol",
+	"health.kind.pluginImportCheck": "Plugin-importtjek",
+	"health.check.pluginImportCheck": "Plugin-importtjek"
 }

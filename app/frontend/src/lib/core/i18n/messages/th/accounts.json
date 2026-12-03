@@ -7,6 +7,9 @@
 	"accounts.pluginLinks.unlinkLabel": "เลิกเชื่อม {plugin}",
 	"accounts.pluginLinks.linked": "เชื่อมปลั๊กอินแล้ว",
 	"accounts.pluginLinks.removeFailed": "เลิกเชื่อมปลั๊กอินไม่สำเร็จ",
+	"accounts.pluginLinks.offer": "{plugin} ต้องการส่งคำขอและติดตามเรื่องแทนคุณในชื่อ {external}",
+	"accounts.pluginLinks.offerLabel": "เชื่อมโยงปลั๊กอิน",
+	"accounts.pluginLinks.notMe": "ไม่ใช่ฉัน",
 	"accounts.about.released": "วางจำหน่ายหรือฉายครั้งแรก",
 	"accounts.about.length": "ความยาวหรือจำนวนซีซัน",
 	"accounts.about.episodes": "ตอน ความยาว และชั่วโมงรวม",
@@ -431,5 +434,7 @@
 	"accounts.language.stale": "แพ็ก {language} ใช้กับ HolyArrs เวอร์ชันเก่ากว่า HolyArrs จึงแสดงเป็นภาษาอังกฤษ แพ็กใหม่ยังไม่ออก",
 	"accounts.language.failed": "ดาวน์โหลดภาษาของคุณไม่ได้ HolyArrs จึงแสดงเป็นภาษาอังกฤษ ระบบจะลองใหม่โดยอัตโนมัติ",
 	"accounts.language.retry": "ลองอีกครั้ง",
-	"accounts.language.dismiss": "ปิด"
+	"accounts.language.dismiss": "ปิด",
+	"accounts.account.watchAdd": "เพิ่มสิ่งที่ฉันขอลงในรายการที่ต้องการดูของ Plex ของฉัน",
+	"accounts.account.watchAddHint": "จะถูกนำออกอีกครั้งถ้าคำขอถูกปฏิเสธหรือถูกถอน"
 }

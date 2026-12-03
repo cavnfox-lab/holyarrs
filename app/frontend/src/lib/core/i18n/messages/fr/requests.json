@@ -616,6 +616,7 @@
 	"requests.addAll.summaryClean": "Ajoutés : {added}",
 	"requests.addAll.intro": "Chaque film est ajouté à votre Bibliothèque avec le dossier et les règles de choix ci-dessous et vos réglages par défaut enregistrés. Les films déjà dans la Bibliothèque figurent dans la liste, mais ne sont pas ajoutés une seconde fois.",
 	"requests.ask.alsoAsk": "Demander aussi {name}",
+	"requests.ask.pickMany": "Pick as many as you like",
 	"requests.add.handsOff": "Le mode sans intervention est activé : aucun dossier de bibliothèque n'est nécessaire. Il part vers le client de téléchargement et les fichiers y restent.",
 	"requests.addShow.pickSeasons": "Choisir les saisons",
 	"requests.addShow.pickSeasonsHelp": "Garder à jour seulement les saisons activées.",

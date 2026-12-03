@@ -33,45 +33,6 @@ const (
 	ByTitle = startup.ByTitle
 )
 
-// All lists the parts in the order screens show them.
-func All() []Part { return startup.Parts() }
-
-// Routes, Screens, Loops and JobKinds are copies of the registry's owners.
-func Routes() map[string]Owner   { return startup.OwnersOf(startup.RouteOwners) }
-func Screens() map[string]Owner  { return startup.OwnersOf(startup.ScreenOwners) }
-func Loops() map[string]Owner    { return startup.OwnersOf(startup.LoopOwners) }
-func JobKinds() map[string]Owner { return startup.OwnersOf(startup.JobOwners) }
-
-// RouteOwner is the owner of one route pattern; ok is false when no part
-// names it.
-func RouteOwner(pattern string) (Owner, bool) { return startup.OwnerOf(startup.RouteOwners, pattern) }
-
-// LoopOwner is the owner of one loop, "" when no part names it.
-func LoopOwner(name string) Owner { o, _ := startup.OwnerOf(startup.LoopOwners, name); return o }
-
-// JobOwner is the owner of one Job kind, "" when no part names it.
-func JobOwner(kind string) Owner { o, _ := startup.OwnerOf(startup.JobOwners, kind); return o }
-
-// Valid reports whether p is a registered part.
-func Valid(p Part) bool { return startup.PartKnown(p) }
-
-// Of is the Owner for one part.
-func Of(p Part) Owner { return Owner(p) }
-
-// ForTitleKind maps a title kind (movie, show, artist) or a Library
-// folder kind (music) to its part.
-func ForTitleKind(kind string) (Part, bool) {
-	switch kind {
-	case "movie":
-		return Movies, true
-	case "show", "episode", "season":
-		return Shows, true
-	case "artist", "music", "album", "track":
-		return Music, true
-	}
-	return "", false
-}
-
 var (
 	movies    = Of(Movies)
 	shows     = Of(Shows)
@@ -513,93 +474,105 @@ var routeOwners = map[string]Owner{
 	"DELETE /api/v1/migrate/moves/{id}":     Core,
 
 	// Shared by Movies, TV shows and Music.
-	"GET /api/v1/titles":                          Media,
-	"GET /api/v1/titles/owned":                    Media,
-	"GET /api/v1/library/search":                  Media,
-	"GET /api/v1/library/stats":                   Media,
-	"GET /api/v1/library/stats/watched":           Media,
-	"GET /api/v1/media-servers/watch-links":       Media,
-	"GET /api/v1/my/watched":                      Media,
-	"GET /api/v1/library/watched-by-anyone":       Media,
-	"GET /api/v1/library/watched-cleanup":         Media,
-	"GET /api/v1/search/suggest":                  Media,
-	"GET /api/v1/search":                          Media,
-	"GET /api/v1/home":                            Media,
-	"POST /api/v1/titles/refresh":                 Media,
-	"GET /api/v1/artwork/{name}":                  Media,
-	"GET /api/v1/artwork/tmdb/{size}/{file}":      Media,
-	"GET /api/v1/calendar":                        Media,
-	"GET /api/v1/pick-rules":                      Media,
-	"GET /api/v1/settings/status":                 Core,
-	"GET /api/v1/metadata/health":                 Core,
-	"GET /api/v1/settings/title-defaults":         Media,
-	"PUT /api/v1/settings/title-defaults":         Media,
-	"GET /api/v1/pick-rules/{id}":                 Media,
-	"POST /api/v1/pick-rules":                     Media,
-	"PUT /api/v1/pick-rules/{id}":                 Media,
-	"DELETE /api/v1/pick-rules/{id}":              Media,
-	"GET /api/v1/own-traits":                      Media,
-	"POST /api/v1/own-traits":                     Media,
-	"PUT /api/v1/own-traits/{id}":                 Media,
-	"DELETE /api/v1/own-traits/{id}":              Media,
-	"GET /api/v1/trash/profiles":                  Media,
-	"POST /api/v1/pick-rules/{id}/trash":          Media,
-	"GET /api/v1/hidden":                          Media,
-	"POST /api/v1/hidden":                         Media,
-	"DELETE /api/v1/hidden/{id}":                  Media,
-	"GET /api/v1/never-add":                       Media,
-	"POST /api/v1/never-add":                      Media,
-	"DELETE /api/v1/never-add/{id}":               Media,
-	"GET /api/v1/outside-lists":                   Media,
-	"POST /api/v1/outside-lists":                  Media,
-	"PUT /api/v1/outside-lists/{id}":              Media,
-	"DELETE /api/v1/outside-lists/{id}":           Media,
-	"POST /api/v1/outside-lists/{id}/sync":        Media,
-	"POST /api/v1/releases/{id}/choose":           Media,
-	"POST /api/v1/releases/{id}/turn-down":        Media,
-	"GET /api/v1/release-files/{id}":              Media,
-	"POST /api/v1/releases/name-check":            Media,
-	"POST /api/v1/releases/check":                 movies,
-	"GET /api/v1/releases/check/{id}":             movies,
-	"POST /api/v1/releases/check/{id}/pick":       movies,
-	"GET /api/v1/held":                            Media,
-	"DELETE /api/v1/held":                         Media,
-	"DELETE /api/v1/held/{id}":                    Media,
-	"GET /api/v1/turned-down":                     Media,
-	"DELETE /api/v1/turned-down":                  Media,
-	"DELETE /api/v1/turned-down/{id}":             Media,
-	"POST /api/v1/search/missing":                 Media,
-	"POST /api/v1/search/better":                  Media,
-	"POST /api/v1/search/feed-check":              Media,
-	"GET /api/v1/searches":                        Media,
-	"GET /api/v1/settings/search":                 Media,
-	"PUT /api/v1/settings/search":                 Media,
-	"GET /api/v1/needs-decision":                  Media,
-	"POST /api/v1/needs-decision/{id}/decide":     Media,
-	"GET /api/v1/rename":                          Media,
-	"POST /api/v1/rename":                         Media,
-	"POST /api/v1/rename/preview":                 Media,
-	"GET /api/v1/settings/naming":                 Media,
-	"PUT /api/v1/settings/naming":                 Media,
-	"POST /api/v1/settings/naming/example":        Media,
-	"GET /api/v1/settings/files":                  Media,
-	"PUT /api/v1/settings/files":                  Media,
-	"POST /api/v1/holding/clean":                  Media,
-	"GET /api/v1/holding":                         Media,
-	"POST /api/v1/holding/restore":                Media,
-	"POST /api/v1/holding/delete":                 Media,
-	"POST /api/v1/library-folders/{id}/scan":      Media,
-	"POST /api/v1/library-folders/{id}/adopt":     Media,
-	"GET /api/v1/library-folders/{id}/tidy":       Media,
-	"POST /api/v1/library-folders/{id}/tidy":      Media,
-	"POST /api/v1/library-folders/{id}/tidy/undo": Media,
-	"POST /api/v1/manual-import/scan":             Media,
-	"POST /api/v1/manual-import":                  Media,
-	"POST /api/v1/manual-import/folders":          Media,
-	"GET /api/v1/settings/import-folders":         Media,
-	"PUT /api/v1/settings/import-folders":         Media,
-	"GET /api/v1/settings/side-files":             Media,
-	"PUT /api/v1/settings/side-files":             Media,
+	"GET /api/v1/plugin-hooks/import-check":          Core,
+	"POST /api/v1/plugin-hooks/import-check":         Core,
+	"GET /api/v1/my/plugin-links/code/{code}":        Core,
+	"GET /api/v1/library/cleanup-rules":              Media,
+	"POST /api/v1/library/cleanup-rules":             Media,
+	"PUT /api/v1/library/cleanup-rules/{id}":         Media,
+	"DELETE /api/v1/library/cleanup-rules/{id}":      Media,
+	"POST /api/v1/library/cleanup-rules/preview":     Media,
+	"GET /api/v1/library/cleanup-rules/{id}/preview": Media,
+	"GET /api/v1/library/leaving-soon":               Media,
+	"GET /api/v1/titles/{id}/keep":                   ByTitle,
+	"PUT /api/v1/titles/{id}/keep":                   ByTitle,
+	"GET /api/v1/titles":                             Media,
+	"GET /api/v1/titles/owned":                       Media,
+	"GET /api/v1/library/search":                     Media,
+	"GET /api/v1/library/stats":                      Media,
+	"GET /api/v1/library/stats/watched":              Media,
+	"GET /api/v1/media-servers/watch-links":          Media,
+	"GET /api/v1/my/watched":                         Media,
+	"GET /api/v1/library/watched-by-anyone":          Media,
+	"GET /api/v1/library/watched-cleanup":            Media,
+	"GET /api/v1/search/suggest":                     Media,
+	"GET /api/v1/search":                             Media,
+	"GET /api/v1/home":                               Media,
+	"POST /api/v1/titles/refresh":                    Media,
+	"GET /api/v1/artwork/{name}":                     Media,
+	"GET /api/v1/artwork/tmdb/{size}/{file}":         Media,
+	"GET /api/v1/calendar":                           Media,
+	"GET /api/v1/pick-rules":                         Media,
+	"GET /api/v1/settings/status":                    Core,
+	"GET /api/v1/metadata/health":                    Core,
+	"GET /api/v1/settings/title-defaults":            Media,
+	"PUT /api/v1/settings/title-defaults":            Media,
+	"GET /api/v1/pick-rules/{id}":                    Media,
+	"POST /api/v1/pick-rules":                        Media,
+	"PUT /api/v1/pick-rules/{id}":                    Media,
+	"DELETE /api/v1/pick-rules/{id}":                 Media,
+	"GET /api/v1/own-traits":                         Media,
+	"POST /api/v1/own-traits":                        Media,
+	"PUT /api/v1/own-traits/{id}":                    Media,
+	"DELETE /api/v1/own-traits/{id}":                 Media,
+	"GET /api/v1/trash/profiles":                     Media,
+	"POST /api/v1/pick-rules/{id}/trash":             Media,
+	"GET /api/v1/hidden":                             Media,
+	"POST /api/v1/hidden":                            Media,
+	"DELETE /api/v1/hidden/{id}":                     Media,
+	"GET /api/v1/never-add":                          Media,
+	"POST /api/v1/never-add":                         Media,
+	"DELETE /api/v1/never-add/{id}":                  Media,
+	"GET /api/v1/outside-lists":                      Media,
+	"POST /api/v1/outside-lists":                     Media,
+	"PUT /api/v1/outside-lists/{id}":                 Media,
+	"DELETE /api/v1/outside-lists/{id}":              Media,
+	"POST /api/v1/outside-lists/{id}/sync":           Media,
+	"POST /api/v1/releases/{id}/choose":              Media,
+	"POST /api/v1/releases/{id}/turn-down":           Media,
+	"GET /api/v1/release-files/{id}":                 Media,
+	"POST /api/v1/releases/name-check":               Media,
+	"POST /api/v1/releases/check":                    movies,
+	"GET /api/v1/releases/check/{id}":                movies,
+	"POST /api/v1/releases/check/{id}/pick":          movies,
+	"GET /api/v1/held":                               Media,
+	"DELETE /api/v1/held":                            Media,
+	"DELETE /api/v1/held/{id}":                       Media,
+	"GET /api/v1/turned-down":                        Media,
+	"DELETE /api/v1/turned-down":                     Media,
+	"DELETE /api/v1/turned-down/{id}":                Media,
+	"POST /api/v1/search/missing":                    Media,
+	"POST /api/v1/search/better":                     Media,
+	"POST /api/v1/search/feed-check":                 Media,
+	"GET /api/v1/searches":                           Media,
+	"GET /api/v1/settings/search":                    Media,
+	"PUT /api/v1/settings/search":                    Media,
+	"GET /api/v1/needs-decision":                     Media,
+	"POST /api/v1/needs-decision/{id}/decide":        Media,
+	"GET /api/v1/rename":                             Media,
+	"POST /api/v1/rename":                            Media,
+	"POST /api/v1/rename/preview":                    Media,
+	"GET /api/v1/settings/naming":                    Media,
+	"PUT /api/v1/settings/naming":                    Media,
+	"POST /api/v1/settings/naming/example":           Media,
+	"GET /api/v1/settings/files":                     Media,
+	"PUT /api/v1/settings/files":                     Media,
+	"POST /api/v1/holding/clean":                     Media,
+	"GET /api/v1/holding":                            Media,
+	"POST /api/v1/holding/restore":                   Media,
+	"POST /api/v1/holding/delete":                    Media,
+	"POST /api/v1/library-folders/{id}/scan":         Media,
+	"POST /api/v1/library-folders/{id}/adopt":        Media,
+	"GET /api/v1/library-folders/{id}/tidy":          Media,
+	"POST /api/v1/library-folders/{id}/tidy":         Media,
+	"POST /api/v1/library-folders/{id}/tidy/undo":    Media,
+	"POST /api/v1/manual-import/scan":                Media,
+	"POST /api/v1/manual-import":                     Media,
+	"POST /api/v1/manual-import/folders":             Media,
+	"GET /api/v1/settings/import-folders":            Media,
+	"PUT /api/v1/settings/import-folders":            Media,
+	"GET /api/v1/settings/side-files":                Media,
+	"PUT /api/v1/settings/side-files":                Media,
 
 	// The metadata server's stored title and person pictures.
 	"GET /api/v1/artwork/img/{kind}/{id}/{file}": Media,

@@ -173,5 +173,7 @@
 	"subtitles.panel.cleanAll": "Vyčistiť všetko",
 	"subtitles.panel.cleanedCount": "Vyčistené titulky: {n}",
 	"subtitles.panel.cleanFailed": "Titulky sa nepodarilo vyčistiť",
-	"subtitles.panel.nothingToClean": "Nie je čo čistiť"
+	"subtitles.panel.nothingToClean": "Nie je čo čistiť",
+	"subtitles.panel.cleanFoundAsk": "Tieto titulky uložila iná aplikácia. Vyčistiť ich aj tak? Originál pôjde do priečinka na uchovanie.",
+	"subtitles.panel.cleanAllFoundAsk": "Titulky uložené inou aplikáciou: {n}. Vyčistiť aj tie? Ich originály pôjdu do priečinka na uchovanie."
 }

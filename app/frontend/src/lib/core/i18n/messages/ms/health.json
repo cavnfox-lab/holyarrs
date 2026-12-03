@@ -292,5 +292,7 @@
 	"health.check.keyKitRecommendedOthers": "Disyorkan: minta kit kunci daripada pemilik",
 	"health.kind.sameDownloader": "Pemuat turun ditambah dua kali",
 	"health.kind.peopleCheck": "Semakan orang",
-	"health.check.peopleCheck": "Semakan orang"
+	"health.check.peopleCheck": "Semakan orang",
+	"health.kind.pluginImportCheck": "Semakan import plugin",
+	"health.check.pluginImportCheck": "Semakan import plugin"
 }

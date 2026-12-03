@@ -173,5 +173,7 @@
 	"subtitles.panel.cleanAll": "Wyczyść wszystkie",
 	"subtitles.panel.cleanedCount": "Wyczyszczone napisy: {n}",
 	"subtitles.panel.cleanFailed": "Nie udało się wyczyścić napisów",
-	"subtitles.panel.nothingToClean": "Nie ma czego czyścić"
+	"subtitles.panel.nothingToClean": "Nie ma czego czyścić",
+	"subtitles.panel.cleanFoundAsk": "Te napisy zapisała inna aplikacja. Wyczyścić mimo to? Oryginał trafi do folderu przechowywania.",
+	"subtitles.panel.cleanAllFoundAsk": "Napisy zapisane przez inną aplikację: {n}. Wyczyścić je też? Ich oryginały trafią do folderu przechowywania."
 }

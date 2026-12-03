@@ -173,5 +173,7 @@
 	"subtitles.panel.cleanAll": "Clean all",
 	"subtitles.panel.cleanedCount": "Subtitles cleaned: {n}",
 	"subtitles.panel.cleanFailed": "Could not clean the subtitle",
-	"subtitles.panel.nothingToClean": "Nothing to clean"
+	"subtitles.panel.nothingToClean": "Nothing to clean",
+	"subtitles.panel.cleanFoundAsk": "Another app saved this subtitle. Clean it anyway? The original goes to the holding folder.",
+	"subtitles.panel.cleanAllFoundAsk": "Subtitles saved by another app: {n}. Clean them too? Their originals go to the holding folder."
 }

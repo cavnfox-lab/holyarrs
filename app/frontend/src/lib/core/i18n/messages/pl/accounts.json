@@ -7,6 +7,9 @@
 	"accounts.pluginLinks.unlinkLabel": "Odłącz {plugin}",
 	"accounts.pluginLinks.linked": "Wtyczka połączona",
 	"accounts.pluginLinks.removeFailed": "Nie udało się odłączyć wtyczki",
+	"accounts.pluginLinks.offer": "{plugin} chce składać prośby i obserwować tytuły w Twoim imieniu jako {external}.",
+	"accounts.pluginLinks.offerLabel": "Połącz wtyczkę",
+	"accounts.pluginLinks.notMe": "To nie ja",
 	"accounts.about.released": "Wydany lub z premierą",
 	"accounts.about.length": "Czas trwania lub sezony",
 	"accounts.about.episodes": "Odcinki, długość i łączna liczba godzin",
@@ -431,5 +434,7 @@
 	"accounts.language.stale": "Pakiet {language} jest dla starszej wersji HolyArrs, więc HolyArrs jest po angielsku. Nowy jeszcze nie wyszedł.",
 	"accounts.language.failed": "Nie udało się pobrać Twojego języka, więc HolyArrs jest po angielsku. Spróbuje ponownie automatycznie.",
 	"accounts.language.retry": "Spróbuj ponownie",
-	"accounts.language.dismiss": "Zamknij"
+	"accounts.language.dismiss": "Zamknij",
+	"accounts.account.watchAdd": "Dodawaj to, o co proszę, do mojej listy obserwowanych w Plex",
+	"accounts.account.watchAddHint": "Zostaje usunięte, jeśli prośba zostanie odrzucona lub wycofana."
 }

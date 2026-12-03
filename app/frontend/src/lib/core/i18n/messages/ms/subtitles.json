@@ -173,5 +173,7 @@
 	"subtitles.panel.cleanAll": "Bersihkan semua",
 	"subtitles.panel.cleanedCount": "Sari kata dibersihkan: {n}",
 	"subtitles.panel.cleanFailed": "Sari kata tidak dapat dibersihkan",
-	"subtitles.panel.nothingToClean": "Tiada apa untuk dibersihkan"
+	"subtitles.panel.nothingToClean": "Tiada apa untuk dibersihkan",
+	"subtitles.panel.cleanFoundAsk": "Aplikasi lain menyimpan sari kata ini. Bersihkan juga? Fail asal dipindah ke folder penahan.",
+	"subtitles.panel.cleanAllFoundAsk": "Sari kata yang disimpan oleh aplikasi lain: {n}. Bersihkan juga? Fail asalnya dipindah ke folder penahan."
 }

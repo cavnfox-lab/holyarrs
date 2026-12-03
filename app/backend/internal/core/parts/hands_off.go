@@ -29,6 +29,7 @@ const HandsOffFilesText = "Hands-off mode is on, so HolyArrs leaves the download
 var HandsOffKinds = map[string]bool{
 	"check_library_folders": true, "scan_title": true, "rescan_title": true, "write_id_files": true, "move_title": true, "rename_files": true,
 	"clean_holding": true, "scan_library_folder": true, "adopt_library": true, "rescan_library": true, "migrate_move": true,
+	"cleanup_rules": true,
 }
 
 // HandsOffRoutes are the routes that read or change files in a Library

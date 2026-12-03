@@ -1536,6 +1536,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "vlastníka nelze smazat",
 	"server.accounts.you-cannot-delete-yourself": "sami sebe smazat nemůžete",
 	"server.requests.give-every-quality-you-added-a": "pojmenujte každou přidanou kvalitu",
+	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
 	"server.requests.movies-and-shows-can-have-at": "filmy i seriály mohou mít nejvýše 8 kvalit",
 	"server.requests.leave-at-least-one-quality-this": "nech aspoň jednu kvalitu, kterou si tento člověk může vybrat pro filmy, a jednu pro seriály",
 	"server.discover.added-d-ago": "Přidáno před {n} d",
@@ -2490,6 +2491,13 @@
 	"server.importer.the-downloaded-file-is-a-link": "stažený soubor je odkaz na soubor, který neexistuje; zkontrolujte, že disk, na který odkazuje, je v HolyArrs připojený, a importujte znovu",
 	"server.library.a-library-file-was-saved-to": "Soubor z knihovny byl uložen do zařízení",
 	"server.library.library-folder-of-files-are-gone-2": "Složka knihovny {label}: najednou zmizelo {gone} z {known} souborů; není nepřipojený disk nebo sdílená složka? Žádný soubor nebyl označen jako chybějící",
+	"server.migrate.send-the-app-as-kind-and": "pošlete aplikaci jako ?kind= a název souboru zálohy jako ?name=",
+	"server.migrate.the-backup-upload-did-not-finish": "nahrávání zálohy se nedokončilo",
+	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: Vydání ponecháno jako samostatné album",
+	"server.mediaservers.clean-up-rules-are-not-running": "pravidla úklidu neběží",
+	"server.mediaservers.send-keep-true-or-keep-false": "pošlete {\"keep\": true} nebo {\"keep\": false}",
+	"server.mediaservers.the-rule-could-not-be-read": "pravidlo se nepodařilo přečíst",
 	"server.health.only-the-owner-may-change-the-2": "úroveň logu může změnit jen vlastník",
-	"server.library.emptied-from-in-the-holding-folder-2": "Vyprázdněno: {k} z {day} v odkládací složce {folder}"
+	"server.library.emptied-from-in-the-holding-folder-2": "Vyprázdněno: {k} z {day} v odkládací složce {folder}",
+	"server.requests.the-owner-has-not-turned-on-2": "vlastník nezapnul přidávání do seznamů Plex v Pravidlech žádostí"
 }

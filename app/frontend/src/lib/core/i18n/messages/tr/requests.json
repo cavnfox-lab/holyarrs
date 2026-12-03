@@ -616,6 +616,7 @@
 	"requests.addAll.summaryClean": "Eklendi: {added}",
 	"requests.addAll.intro": "Her film, aşağıda seçilen klasör ve seçim kurallarıyla ve kayıtlı varsayılanlarınla Kütüphanene eklenir. Kütüphanende zaten olan filmler listede görünür ama tekrar eklenmez.",
 	"requests.ask.alsoAsk": "{name} da iste",
+	"requests.ask.pickMany": "Pick as many as you like",
 	"requests.add.handsOff": "Dokunmama modu açık: kütüphane klasörü gerekmez. İndiriciye gider ve dosyalar orada kalır.",
 	"requests.addShow.pickSeasons": "Sezon seç",
 	"requests.addShow.pickSeasonsHelp": "Yalnızca açtığın sezonları güncel tut.",

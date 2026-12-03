@@ -616,6 +616,7 @@
 	"requests.addAll.summaryClean": "Pridané: {added}",
 	"requests.addAll.intro": "Každý film sa pridá do vašej Knižnice s priečinkom a pravidlami výberu nižšie a s vaším uloženým predvoleným nastavením. Filmy, ktoré už v Knižnici sú, sú v zozname, ale znova sa nepridajú.",
 	"requests.ask.alsoAsk": "Požiadať aj o {name}",
+	"requests.ask.pickMany": "Pick as many as you like",
 	"requests.add.handsOff": "Režim bez zásahu je zapnutý: priečinok Knižnice nie je potrebný. Ide do sťahovača a súbory zostanú tam.",
 	"requests.addShow.pickSeasons": "Vybrať série",
 	"requests.addShow.pickSeasonsHelp": "Udržuj aktuálne len série, ktoré zapneš.",

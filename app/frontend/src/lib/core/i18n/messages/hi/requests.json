@@ -616,6 +616,7 @@
 	"requests.addAll.summaryClean": "जोड़ी गईं: {added}",
 	"requests.addAll.intro": "हर फ़िल्म नीचे चुने गए फ़ोल्डर और पिक नियमों और आपकी सहेजी गई डिफ़ॉल्ट सेटिंग के साथ आपकी लाइब्रेरी में जोड़ी जाती है। जो फ़िल्में पहले से लाइब्रेरी में हैं वे सूची में दिखती हैं, पर दोबारा नहीं जोड़ी जातीं।",
 	"requests.ask.alsoAsk": "{name} भी माँगें",
+	"requests.ask.pickMany": "Pick as many as you like",
 	"requests.add.handsOff": "हैंड्स-ऑफ़ मोड चालू है: लाइब्रेरी फ़ोल्डर की ज़रूरत नहीं। यह डाउनलोडर में जाता है और फ़ाइलें वहीं रहती हैं।",
 	"requests.addShow.pickSeasons": "सीज़न चुनें",
 	"requests.addShow.pickSeasonsHelp": "सिर्फ़ चालू किए गए सीज़न अपडेट रखें।",

@@ -616,6 +616,7 @@
 	"requests.addAll.summaryClean": "Bætt við: {added}",
 	"requests.addAll.intro": "Hverri mynd er bætt í safnið þitt með möppunni og valreglunum hér að neðan og vistuðum sjálfgefnum stillingum þínum. Myndir sem eru þegar í safninu eru á listanum en er ekki bætt við aftur.",
 	"requests.ask.alsoAsk": "Biðja líka um {name}",
+	"requests.ask.pickMany": "Pick as many as you like",
 	"requests.add.handsOff": "Afskiptalaus hamur er á: engin safnmappa þarf. Það fer í niðurhalarann og skrárnar verða þar áfram.",
 	"requests.addShow.pickSeasons": "Velja þáttaraðir",
 	"requests.addShow.pickSeasonsHelp": "Halda aðeins þeim þáttaröðum sem þú kveikir á uppfærðum.",

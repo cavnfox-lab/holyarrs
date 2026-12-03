@@ -130,5 +130,11 @@
 	"settings.users.couldntDelete": "Verwijderen mislukt",
 	"settings.users.confirmDeleteKeys": "Seerr-sleutels die diegene heeft gemaakt werken voor niemand meer tot er een nieuwe is gemaakt.",
 	"settings.users.qualities": "Kwaliteiten",
-	"settings.users.qualitiesHint": "Ze kunnen alleen de ingeschakelde kiezen. Staan ze allemaal aan, dan worden nieuwe ook aangeboden."
+	"settings.users.qualitiesHint": "Ze kunnen alleen de ingeschakelde kiezen. Staan ze allemaal aan, dan worden nieuwe ook aangeboden.",
+	"settings.users.folders": "Mappen",
+	"settings.users.movieFolder": "Filmmap",
+	"settings.users.showFolder": "Seriemap",
+	"settings.users.musicFolder": "Muziekmap",
+	"settings.users.sameAsSettings": "Standaard",
+	"settings.users.foldersHint": "Waar de goedgekeurde verzoeken van deze persoon worden opgeslagen. Die ziet dit nooit. Standaard gebruikt de Aanvraagregels."
 }

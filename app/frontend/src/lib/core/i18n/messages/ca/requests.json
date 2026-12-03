@@ -616,6 +616,7 @@
 	"requests.addAll.summaryClean": "Afegides: {added}",
 	"requests.addAll.intro": "Cada pel·lícula s'afegeix a la teva Biblioteca amb la carpeta i les regles d'elecció d'aquí sota i les teves opcions per defecte desades. Les pel·lícules que ja són a la Biblioteca surten a la llista, però no es tornen a afegir.",
 	"requests.ask.alsoAsk": "Demana també {name}",
+	"requests.ask.pickMany": "Pick as many as you like",
 	"requests.add.handsOff": "El mode sense intervenció està activat: no cal cap carpeta de la Biblioteca. Va al gestor de baixades i els fitxers s'hi queden.",
 	"requests.addShow.pickSeasons": "Tria temporades",
 	"requests.addShow.pickSeasonsHelp": "Mantén al dia només les temporades que activis.",

@@ -292,5 +292,7 @@
 	"health.check.keyKitRecommendedOthers": "Preporučeno: zatraži komplet ključeva od vlasnika",
 	"health.kind.sameDownloader": "Preuzimatelj dodan dvaput",
 	"health.kind.peopleCheck": "Provjera osoba",
-	"health.check.peopleCheck": "Provjera osoba"
+	"health.check.peopleCheck": "Provjera osoba",
+	"health.kind.pluginImportCheck": "Provjera uvoza dodatkom",
+	"health.check.pluginImportCheck": "Provjera uvoza dodatkom"
 }

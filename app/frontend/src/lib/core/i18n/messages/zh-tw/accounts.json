@@ -7,6 +7,9 @@
 	"accounts.pluginLinks.unlinkLabel": "取消連結 {plugin}",
 	"accounts.pluginLinks.linked": "外掛已連結",
 	"accounts.pluginLinks.removeFailed": "無法取消連結外掛",
+	"accounts.pluginLinks.offer": "{plugin} 想以 {external} 的身分替你提出請求並追蹤作品。",
+	"accounts.pluginLinks.offerLabel": "連結外掛",
+	"accounts.pluginLinks.notMe": "不是我",
 	"accounts.about.released": "上映或首播日期",
 	"accounts.about.length": "時長或季數",
 	"accounts.about.episodes": "集數、時長和總小時數",
@@ -431,5 +434,7 @@
 	"accounts.language.stale": "{language} 語言包適用於較舊版本的 HolyArrs，所以 HolyArrs 顯示英文。新的語言包尚未發布。",
 	"accounts.language.failed": "無法下載你的語言，因此 HolyArrs 顯示英文。它會自動重試。",
 	"accounts.language.retry": "重試",
-	"accounts.language.dismiss": "關閉"
+	"accounts.language.dismiss": "關閉",
+	"accounts.account.watchAdd": "把我請求的內容加入我的 Plex 想看清單",
+	"accounts.account.watchAddHint": "如果請求被拒絕或撤回，會再次移除。"
 }

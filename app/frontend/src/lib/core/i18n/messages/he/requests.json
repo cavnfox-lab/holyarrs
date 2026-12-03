@@ -616,6 +616,7 @@
 	"requests.addAll.summaryClean": "התווספו: {added}",
 	"requests.addAll.intro": "כל סרט מתווסף לספרייה שלך עם התיקייה וכללי הבחירה שלמטה וברירות המחדל ששמרת. סרטים שכבר בספרייה מופיעים ברשימה אבל לא מתווספים שוב.",
 	"requests.ask.alsoAsk": "לבקש גם {name}",
+	"requests.ask.pickMany": "Pick as many as you like",
 	"requests.add.handsOff": "מצב ללא התערבות פעיל: אין צורך בתיקיית ספרייה. זה נשלח למוריד והקבצים נשארים שם.",
 	"requests.addShow.pickSeasons": "בחירת עונות",
 	"requests.addShow.pickSeasonsHelp": "לעדכן רק את העונות שהפעלת.",

@@ -93,7 +93,10 @@ func buildHandlers(s services) *handlers {
 	a := &handlers{s: s, media: &mediaservers.Handlers{Store: s.Store, Vault: s.Secrets, Linker: s.Media,
 		AskedBy: func(ctx context.Context) (map[int64][]int64, error) {
 			return requests.AskersByTitle(ctx, s.Store.Read())
-		}}}
+		}, Cleanup: s.Cleanup}}
+	if s.Cleanup != nil && s.Media != nil {
+		s.Cleanup.SetLinker(s.Media)
+	}
 	if s.Auth != nil {
 		a.media.PlexServerToken = s.Auth.PlexServerToken
 		a.media.MediaSignInKey = s.Auth.MediaSignInKey
@@ -157,6 +160,12 @@ func buildHandlers(s services) *handlers {
 			}
 			return b, nil
 		},
+		Copies: func(ctx context.Context, titleID int64) ([]string, error) {
+			if a.s.Asks == nil {
+				return nil, nil
+			}
+			return requests.CopiesOf(ctx, s.Store.Read(), titleID, "show")
+		},
 		Follow: func(r *http.Request, titleID int64) error {
 			if a.s.Asks == nil {
 				return nil
@@ -173,7 +182,10 @@ func buildHandlers(s services) *handlers {
 			}
 			return v, nil
 		},
-		KindDefaultsFor: a.kindDefaultsFor, TitleID: a.titleID, StateLabels: StateLabels, Trim: discover.TrimEpisodeSlots, LibraryError: library.WriteError})
+		KindDefaultsFor: a.kindDefaultsFor, TitleID: a.titleID, StateLabels: StateLabels, Trim: func(ctx context.Context, sl map[int64][]EpisodeSlot) {
+			discover.TrimEpisodeSlots(ctx, sl)
+			discover.AddPluginFiles(ctx, a.s.Store.Read(), sl, a.pluginFolderOf())
+		}, LibraryError: library.WriteError})
 	// newTrailers built the music handlers before the trailers and shows existed.
 	mh := a.mh()
 	mh.Trailers, mh.SlotOfTitle, mh.SeasonLabel = a.trailers, a.shows.SlotOfTitle, a.shows.SeasonLabel

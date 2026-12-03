@@ -173,5 +173,7 @@
 	"subtitles.panel.cleanAll": "সব পরিষ্কার করুন",
 	"subtitles.panel.cleanedCount": "পরিষ্কার হওয়া সাবটাইটেল: {n}",
 	"subtitles.panel.cleanFailed": "সাবটাইটেল পরিষ্কার করা গেল না",
-	"subtitles.panel.nothingToClean": "পরিষ্কার করার কিছু নেই"
+	"subtitles.panel.nothingToClean": "পরিষ্কার করার কিছু নেই",
+	"subtitles.panel.cleanFoundAsk": "অন্য একটি অ্যাপ এই সাবটাইটেল সেভ করেছে। তবুও পরিষ্কার করবেন? আসলটি হোল্ডিং ফোল্ডারে যাবে।",
+	"subtitles.panel.cleanAllFoundAsk": "অন্য অ্যাপের সেভ করা সাবটাইটেল: {n}। এগুলোও পরিষ্কার করবেন? এদের আসলগুলো হোল্ডিং ফোল্ডারে যাবে।"
 }

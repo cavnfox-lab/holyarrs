@@ -1536,6 +1536,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "владельца удалить нельзя",
 	"server.accounts.you-cannot-delete-yourself": "нельзя удалить себя",
 	"server.requests.give-every-quality-you-added-a": "дайте название каждому добавленному качеству",
+	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
 	"server.requests.movies-and-shows-can-have-at": "у фильмов и у сериалов может быть не больше 8 качеств",
 	"server.requests.leave-at-least-one-quality-this": "оставьте хотя бы одно качество, которое этот человек может выбрать для фильмов, и одно для сериалов",
 	"server.discover.added-d-ago": "Добавлено {n} дн. назад",
@@ -2490,6 +2491,13 @@
 	"server.importer.the-downloaded-file-is-a-link": "скачанный файл — это ссылка на несуществующий файл; проверьте, что диск, на который она указывает, подключён в HolyArrs, и импортируйте снова",
 	"server.library.a-library-file-was-saved-to": "Файл Медиатеки сохранён на устройстве",
 	"server.library.library-folder-of-files-are-gone-2": "Папка Медиатеки {label}: сразу пропало {gone} из {known} файлов; не смонтирован ли диск или общий ресурс? Ни один файл не помечен пропавшим",
+	"server.migrate.send-the-app-as-kind-and": "передайте приложение как ?kind= и имя файла резервной копии как ?name=",
+	"server.migrate.the-backup-upload-did-not-finish": "загрузка резервной копии не завершилась",
+	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: Издание сохранено как отдельный альбом",
+	"server.mediaservers.clean-up-rules-are-not-running": "правила очистки не запущены",
+	"server.mediaservers.send-keep-true-or-keep-false": "отправьте {\"keep\": true} или {\"keep\": false}",
+	"server.mediaservers.the-rule-could-not-be-read": "не удалось прочитать правило",
 	"server.health.only-the-owner-may-change-the-2": "только владелец может изменить уровень журнала",
-	"server.library.emptied-from-in-the-holding-folder-2": "Очищено {k} из {day} в папке отложенных в {folder}"
+	"server.library.emptied-from-in-the-holding-folder-2": "Очищено {k} из {day} в папке отложенных в {folder}",
+	"server.requests.the-owner-has-not-turned-on-2": "владелец не включил добавление в списки «Смотреть позже» в Plex в правилах запросов"
 }

@@ -7744,7 +7744,7 @@
     },
     "/api/v1/albums/{id}/tracks": {
       "get": {
-        "description": "Tracks of the chosen Pressing in disc and track order, each with its length, recording id and each Version's Slot state and reason.",
+        "description": "Tracks of the chosen Pressing in disc and track order, each with its length, recording id and each Version's Slot state and reason. For a plugin, a Slot whose file sits inside a folder the owner gave it also has plugin_file (folder name and path inside it, as under HOLYARRS_PLUGIN_FOLDER_<NAME>) and file without its Library path.",
         "operationId": "listTracks",
         "parameters": [
           {
@@ -8910,6 +8910,10 @@
             "application/json": {
               "schema": {
                 "properties": {
+                  "folders": {
+                    "description": "The Library folders this person's approved requests land in: {\"movie\": id, \"show\": id, \"music\": id}, 0 for the Request settings' folder.",
+                    "type": "object"
+                  },
                   "movies_per_week": {
                     "maximum": 1000,
                     "minimum": 0,
@@ -19806,6 +19810,116 @@
         "x-holyarrs-scope": "write"
       }
     },
+    "/api/v1/library/cleanup-rules": {
+      "get": {
+        "description": "The saved clean-up rules, whether watch history is on, and the watch-history accounts a rule can wait for. Needs the owner or an admin.",
+        "responses": {
+          "200": {
+            "description": "The rules, watch_history and people."
+          }
+        },
+        "summary": "Clean-up rules",
+        "x-holyarrs-part": "media",
+        "x-holyarrs-permission": "users",
+        "x-holyarrs-scope": "admin"
+      },
+      "post": {
+        "description": "Saves a rule for movies or shows, optionally one Library folder. Conditions (all must hold): finished_by {people, days}, last_watched_days, added_unwatched_days, asked_by [user ids]. A new rule always starts in preview. Needs the owner or an admin.",
+        "responses": {
+          "201": {
+            "description": "The saved rule."
+          }
+        },
+        "summary": "Add a clean-up rule",
+        "x-holyarrs-part": "media",
+        "x-holyarrs-permission": "users",
+        "x-holyarrs-scope": "admin"
+      }
+    },
+    "/api/v1/library/cleanup-rules/preview": {
+      "post": {
+        "description": "What the rule in the body would pick today, with the conditions met, titles left alone and why, and the delete plan of the first 200. Nothing changes.",
+        "responses": {
+          "200": {
+            "description": "Matches, skipped, bytes, folder_titles and too_wide."
+          }
+        },
+        "summary": "Preview an unsaved clean-up rule",
+        "x-holyarrs-part": "media",
+        "x-holyarrs-permission": "users",
+        "x-holyarrs-scope": "admin"
+      }
+    },
+    "/api/v1/library/cleanup-rules/{id}": {
+      "delete": {
+        "description": "Deletes the rule and its Leaving soon marks; no title is deleted.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Deleted."
+          }
+        },
+        "summary": "Delete a clean-up rule",
+        "x-holyarrs-part": "media",
+        "x-holyarrs-permission": "users",
+        "x-holyarrs-scope": "admin"
+      },
+      "put": {
+        "description": "Changes a rule and its state (preview, on, off). Turning it on needs a preview from the last 24 hours; changing what it picks needs a new one (409). A rule no longer on drops its Leaving soon marks.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The saved rule."
+          }
+        },
+        "summary": "Change a clean-up rule",
+        "x-holyarrs-part": "media",
+        "x-holyarrs-permission": "users",
+        "x-holyarrs-scope": "admin"
+      }
+    },
+    "/api/v1/library/cleanup-rules/{id}/preview": {
+      "get": {
+        "description": "What the saved rule would pick today; stamps the preview so the rule may be turned on within 24 hours. Nothing else changes.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Matches, skipped, bytes, folder_titles and too_wide."
+          }
+        },
+        "summary": "Preview a clean-up rule",
+        "x-holyarrs-part": "media",
+        "x-holyarrs-permission": "users",
+        "x-holyarrs-scope": "admin"
+      }
+    },
     "/api/v1/library/copies": {
       "get": {
         "description": "Lists movie Files with their detected video codec and audio-track count for choosing copies that need another search.",
@@ -19931,6 +20045,20 @@
         "x-holyarrs-part": "movies",
         "x-holyarrs-permission": "manage_library",
         "x-holyarrs-scope": "write"
+      }
+    },
+    "/api/v1/library/leaving-soon": {
+      "get": {
+        "description": "Titles clean-up rules picked, soonest first, with the day each leaves. A Kid sees only titles within their age rating.",
+        "responses": {
+          "200": {
+            "description": "The titles."
+          }
+        },
+        "summary": "Leaving soon",
+        "x-holyarrs-part": "media",
+        "x-holyarrs-permission": "signed_in",
+        "x-holyarrs-scope": "admin"
       }
     },
     "/api/v1/library/search": {
@@ -22424,7 +22552,7 @@
                 }
               }
             },
-            "description": "The body is not a known app with an address or a full backup path."
+            "description": "The body is not a known app with an address or a full backup path, an upload lacks ?kind= or ?name=, or it did not finish."
           },
           "403": {
             "content": {
@@ -23139,13 +23267,37 @@
     },
     "/api/v1/migrate/read": {
       "post": {
-        "description": "Reads the whole setup into a snapshot kept for the move, with every secret left out and named in needs_reentry. The 50 newest snapshots are kept.",
+        "description": "Reads the whole setup into a snapshot kept for the move, with every secret left out and named in needs_reentry. The 50 newest snapshots are kept. A backup file can also be sent as the raw body (application/octet-stream) with ?kind= and ?name=; it is read like a backup path and deleted afterwards.",
         "operationId": "readOldApp",
+        "parameters": [
+          {
+            "description": "With an uploaded backup file (application/octet-stream body): the app it comes from.",
+            "in": "query",
+            "name": "kind",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "With an uploaded backup file: the file's own name, which says what a single database or settings file is.",
+            "in": "query",
+            "name": "name",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/MigrateSourceInput"
+              }
+            },
+            "application/octet-stream": {
+              "schema": {
+                "format": "binary",
+                "type": "string"
               }
             }
           },
@@ -24132,6 +24284,29 @@
         "x-holyarrs-part": "core",
         "x-holyarrs-permission": "self",
         "x-holyarrs-scope": "write"
+      }
+    },
+    "/api/v1/my/plugin-links/code/{code}": {
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "code",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The plugin and outside account a link code belongs to, without using the code"
+          }
+        },
+        "summary": "See who a plugin link code is for",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "self",
+        "x-holyarrs-scope": "admin"
       }
     },
     "/api/v1/my/plugin-links/{plugin}": {
@@ -25997,11 +26172,35 @@
         "x-holyarrs-scope": "admin"
       }
     },
+    "/api/v1/plugin-hooks/import-check": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "A job (check one finished download), or 204 when none came"
+          }
+        },
+        "summary": "Next import-check job for a plugin",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "owner",
+        "x-holyarrs-scope": "admin"
+      },
+      "post": {
+        "responses": {
+          "200": {
+            "description": "Answer taken"
+          }
+        },
+        "summary": "Answer an import-check job with pass, review or reject",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "owner",
+        "x-holyarrs-scope": "admin"
+      }
+    },
     "/api/v1/plugin-hooks/link": {
       "post": {
         "responses": {
           "200": {
-            "description": "A short code the person types in My account to link the plugin to themselves"
+            "description": "A short code the person types in My account, and link_path: My account with the code filled in, for a button"
           }
         },
         "summary": "Link code for a plugin",
@@ -32338,6 +32537,16 @@
       "post": {
         "description": "Queues a job that runs the cleanup on every SRT subtitle HolyArrs saved in the Library.",
         "operationId": "cleanAllSubtitles",
+        "parameters": [
+          {
+            "description": "true also cleans SRT subtitles another app left beside the videos, such as Bazarr's. The originals go to the holding folder.",
+            "in": "query",
+            "name": "found",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
         "responses": {
           "202": {
             "content": {
@@ -32714,6 +32923,14 @@
             "required": true,
             "schema": {
               "type": "integer"
+            }
+          },
+          {
+            "description": "true also cleans SRT subtitles another app left beside the videos, such as Bazarr's. The originals go to the holding folder.",
+            "in": "query",
+            "name": "found",
+            "schema": {
+              "type": "boolean"
             }
           }
         ],
@@ -33866,7 +34083,7 @@
     },
     "/api/v1/titles/{id}/episodes": {
       "get": {
-        "description": "Episodes in aired order with air time, air day, absolute number and each Version's Slot state and reason; ?season= for one season.",
+        "description": "Episodes in aired order with air time, air day, absolute number and each Version's Slot state and reason; ?season= for one season. For a plugin, a Slot whose file sits inside a folder the owner gave it also has plugin_file (folder name and path inside it, as under HOLYARRS_PLUGIN_FOLDER_<NAME>) and file without its Library path.",
         "operationId": "listEpisodes",
         "parameters": [
           {
@@ -34204,6 +34421,52 @@
         "x-holyarrs-part": "wishlist",
         "x-holyarrs-permission": "signed_in",
         "x-holyarrs-scope": "write"
+      }
+    },
+    "/api/v1/titles/{id}/keep": {
+      "get": {
+        "description": "Whether the title is marked Keep and, when a clean-up rule picked it, the day it leaves.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "keep and leaves_at."
+          }
+        },
+        "summary": "A title's Keep mark",
+        "x-holyarrs-part": "title",
+        "x-holyarrs-permission": "signed_in",
+        "x-holyarrs-scope": "admin"
+      },
+      "put": {
+        "description": "{\"keep\": true} keeps every clean-up rule away from the title and takes it off Leaving soon; false lets rules pick it again. Needs the owner or an admin.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The new keep value."
+          }
+        },
+        "summary": "Set a title's Keep mark",
+        "x-holyarrs-part": "title",
+        "x-holyarrs-permission": "users",
+        "x-holyarrs-scope": "admin"
       }
     },
     "/api/v1/titles/{id}/leftovers": {
@@ -35449,6 +35712,14 @@
             "required": true,
             "schema": {
               "type": "integer"
+            }
+          },
+          {
+            "description": "true also cleans SRT subtitles another app left beside the videos, such as Bazarr's. The originals go to the holding folder.",
+            "in": "query",
+            "name": "found",
+            "schema": {
+              "type": "boolean"
             }
           }
         ],

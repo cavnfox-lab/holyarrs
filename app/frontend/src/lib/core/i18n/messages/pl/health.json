@@ -292,5 +292,7 @@
 	"health.check.keyKitRecommendedOthers": "Zalecane: poproś właściciela o zestaw kluczy",
 	"health.kind.sameDownloader": "Downloader dodany dwa razy",
 	"health.kind.peopleCheck": "Sprawdzanie osób",
-	"health.check.peopleCheck": "Sprawdzanie osób"
+	"health.check.peopleCheck": "Sprawdzanie osób",
+	"health.kind.pluginImportCheck": "Sprawdzanie importu przez wtyczkę",
+	"health.check.pluginImportCheck": "Sprawdzanie importu przez wtyczkę"
 }

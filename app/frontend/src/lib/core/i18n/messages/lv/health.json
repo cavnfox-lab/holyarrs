@@ -292,5 +292,7 @@
 	"health.check.keyKitRecommendedOthers": "Ieteicams: palūdz īpašniekam atslēgu komplektu",
 	"health.kind.sameDownloader": "Lejupielādētājs pievienots divreiz",
 	"health.kind.peopleCheck": "Cilvēku pārbaude",
-	"health.check.peopleCheck": "Cilvēku pārbaude"
+	"health.check.peopleCheck": "Cilvēku pārbaude",
+	"health.kind.pluginImportCheck": "Spraudņa importa pārbaude",
+	"health.check.pluginImportCheck": "Spraudņa importa pārbaude"
 }

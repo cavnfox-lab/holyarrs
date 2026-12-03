@@ -518,13 +518,17 @@ func limitOf(r *http.Request, def int) int {
 	return n
 }
 
+// foundToo reads ?found=true: also clean subtitles other apps left beside the
+// videos. Left out, only the ones HolyArrs saved are cleaned.
+func foundToo(r *http.Request) bool { return r.URL.Query().Get("found") == "true" }
+
 func (a *Handlers) cleanSubtitle(w http.ResponseWriter, r *http.Request) {
 	id, ok := subID(r)
 	if !ok {
 		webserver.Fail(w, http.StatusNotFound, "no such subtitle")
 		return
 	}
-	changed, err := a.svc.CleanAgain(r.Context(), id, actorOf(r))
+	changed, err := a.svc.CleanOne(r.Context(), id, foundToo(r), actorOf(r))
 	if err != nil {
 		subtitleError(w, err)
 		return
@@ -537,7 +541,7 @@ func (a *Handlers) cleanTitleSubtitles(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		return
 	}
-	n, err := a.svc.CleanTitle(r.Context(), t.ID, actorOf(r))
+	n, err := a.svc.CleanTitle(r.Context(), t.ID, foundToo(r), actorOf(r))
 	if err != nil {
 		subtitleError(w, err)
 		return
@@ -546,7 +550,7 @@ func (a *Handlers) cleanTitleSubtitles(w http.ResponseWriter, r *http.Request) {
 }
 
 func (a *Handlers) cleanAllSubtitles(w http.ResponseWriter, r *http.Request) {
-	if err := a.svc.QueueCleanAll(r.Context()); err != nil {
+	if err := a.svc.QueueCleanAll(r.Context(), foundToo(r)); err != nil {
 		subtitleError(w, err)
 		return
 	}

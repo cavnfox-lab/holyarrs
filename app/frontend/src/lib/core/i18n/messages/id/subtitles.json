@@ -173,5 +173,7 @@
 	"subtitles.panel.cleanAll": "Bersihkan semua",
 	"subtitles.panel.cleanedCount": "Subtitel dibersihkan: {n}",
 	"subtitles.panel.cleanFailed": "Subtitel tidak dapat dibersihkan",
-	"subtitles.panel.nothingToClean": "Tidak ada yang perlu dibersihkan"
+	"subtitles.panel.nothingToClean": "Tidak ada yang perlu dibersihkan",
+	"subtitles.panel.cleanFoundAsk": "Aplikasi lain menyimpan subtitle ini. Tetap bersihkan? File aslinya dipindah ke folder penampungan.",
+	"subtitles.panel.cleanAllFoundAsk": "Subtitle yang disimpan aplikasi lain: {n}. Bersihkan juga? File aslinya dipindah ke folder penampungan."
 }

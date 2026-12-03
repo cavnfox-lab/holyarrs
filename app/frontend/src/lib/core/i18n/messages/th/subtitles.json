@@ -173,5 +173,7 @@
 	"subtitles.panel.cleanAll": "ล้างทั้งหมด",
 	"subtitles.panel.cleanedCount": "คำบรรยายที่ล้างแล้ว: {n}",
 	"subtitles.panel.cleanFailed": "ล้างคำบรรยายไม่ได้",
-	"subtitles.panel.nothingToClean": "ไม่มีอะไรต้องล้าง"
+	"subtitles.panel.nothingToClean": "ไม่มีอะไรต้องล้าง",
+	"subtitles.panel.cleanFoundAsk": "แอปอื่นบันทึกคำบรรยายนี้ไว้ ล้างต่อเลยไหม ไฟล์ต้นฉบับจะไปอยู่ในโฟลเดอร์พักไว้",
+	"subtitles.panel.cleanAllFoundAsk": "คำบรรยายที่แอปอื่นบันทึกไว้: {n} ล้างด้วยไหม ไฟล์ต้นฉบับจะไปอยู่ในโฟลเดอร์พักไว้"
 }

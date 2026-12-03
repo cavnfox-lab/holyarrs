@@ -130,5 +130,11 @@
 	"settings.users.couldntDelete": "Impossibile eliminare",
 	"settings.users.confirmDeleteKeys": "Le chiavi Seerr che ha creato smettono di funzionare per tutti finché non se ne crea una nuova.",
 	"settings.users.qualities": "Qualità",
-	"settings.users.qualitiesHint": "Possono scegliere solo quelle attive. Con tutte attive, vengono offerte anche le nuove."
+	"settings.users.qualitiesHint": "Possono scegliere solo quelle attive. Con tutte attive, vengono offerte anche le nuove.",
+	"settings.users.folders": "Cartelle",
+	"settings.users.movieFolder": "Cartella film",
+	"settings.users.showFolder": "Cartella serie",
+	"settings.users.musicFolder": "Cartella musica",
+	"settings.users.sameAsSettings": "Predefinito",
+	"settings.users.foldersHint": "Dove vengono salvate le richieste approvate di questa persona. Non lo vede mai. Predefinito usa le Regole delle richieste."
 }

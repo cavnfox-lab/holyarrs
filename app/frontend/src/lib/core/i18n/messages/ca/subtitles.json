@@ -173,5 +173,7 @@
 	"subtitles.panel.cleanAll": "Netejar-ho tot",
 	"subtitles.panel.cleanedCount": "Subtítols netejats: {n}",
 	"subtitles.panel.cleanFailed": "No s'ha pogut netejar el subtítol",
-	"subtitles.panel.nothingToClean": "No hi ha res a netejar"
+	"subtitles.panel.nothingToClean": "No hi ha res a netejar",
+	"subtitles.panel.cleanFoundAsk": "Una altra aplicació ha desat aquest subtítol. El vols netejar igualment? L'original va a la carpeta de retenció.",
+	"subtitles.panel.cleanAllFoundAsk": "Subtítols desats per una altra aplicació: {n}. Els vols netejar també? Els originals van a la carpeta de retenció."
 }

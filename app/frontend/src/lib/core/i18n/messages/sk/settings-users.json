@@ -130,5 +130,11 @@
   "settings.users.couldntDelete": "Nepodarilo sa odstrániť",
   "settings.users.confirmDeleteKeys": "Kľúče pre Seerr, ktoré vytvoril, prestanú fungovať pre všetkých, kým nevznikne nový.",
   "settings.users.qualities": "Kvality",
-  "settings.users.qualitiesHint": "Môžu vyberať len zapnuté. Keď sú zapnuté všetky, ponúknu sa aj nové."
+  "settings.users.qualitiesHint": "Môžu vyberať len zapnuté. Keď sú zapnuté všetky, ponúknu sa aj nové.",
+	"settings.users.folders": "Priečinky",
+	"settings.users.movieFolder": "Priečinok filmov",
+	"settings.users.showFolder": "Priečinok seriálov",
+	"settings.users.musicFolder": "Priečinok hudby",
+	"settings.users.sameAsSettings": "Predvolené",
+	"settings.users.foldersHint": "Kam sa ukladajú schválené žiadosti tejto osoby. Nikdy to nevidí. Predvolené použije Pravidlá žiadostí."
 }

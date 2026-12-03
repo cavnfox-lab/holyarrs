@@ -1536,6 +1536,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "omistajaa ei voi poistaa",
 	"server.accounts.you-cannot-delete-yourself": "et voi poistaa itseäsi",
 	"server.requests.give-every-quality-you-added-a": "anna jokaiselle lisäämällesi laadulle nimi",
+	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
 	"server.requests.movies-and-shows-can-have-at": "elokuvilla ja sarjoilla voi kummallakin olla enintään 8 laatua",
 	"server.requests.leave-at-least-one-quality-this": "jätä vähintään yksi laatu, jonka tämä henkilö voi valita elokuville, ja yksi sarjoille",
 	"server.discover.added-d-ago": "Lisätty {n} pv sitten",
@@ -2490,6 +2491,13 @@
 	"server.importer.the-downloaded-file-is-a-link": "ladattu tiedosto on linkki tiedostoon, jota ei ole; tarkista, että asema, johon se osoittaa, on liitetty HolyArrsiin, ja tuo uudelleen",
 	"server.library.a-library-file-was-saved-to": "Kirjaston tiedosto tallennettiin laitteelle",
 	"server.library.library-folder-of-files-are-gone-2": "Kirjastokansio {label}: {gone}/{known} tiedostoa on poissa kerralla; onko asema tai jako liittämättä? Tiedostoa ei merkitty puuttuvaksi",
+	"server.migrate.send-the-app-as-kind-and": "lähetä sovellus muodossa ?kind= ja varmuuskopiotiedoston nimi muodossa ?name=",
+	"server.migrate.the-backup-upload-did-not-finish": "varmuuskopion lähetys ei valmistunut",
+	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: Painos pidetty omana albuminaan",
+	"server.mediaservers.clean-up-rules-are-not-running": "siivoussäännöt eivät ole käynnissä",
+	"server.mediaservers.send-keep-true-or-keep-false": "lähetä {\"keep\": true} tai {\"keep\": false}",
+	"server.mediaservers.the-rule-could-not-be-read": "sääntöä ei voitu lukea",
 	"server.health.only-the-owner-may-change-the-2": "vain omistaja voi muuttaa lokin tasoa",
-	"server.library.emptied-from-in-the-holding-folder-2": "Tyhjennetty {k} kohteesta {day} kansion {folder} säilytyskansiossa"
+	"server.library.emptied-from-in-the-holding-folder-2": "Tyhjennetty {k} kohteesta {day} kansion {folder} säilytyskansiossa",
+	"server.requests.the-owner-has-not-turned-on-2": "omistaja ei ole ottanut Plex-katselulistoille lisäämistä käyttöön Pyyntösäännöissä"
 }

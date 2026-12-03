@@ -616,6 +616,7 @@
 	"requests.addAll.summaryClean": "追加：{added}",
 	"requests.addAll.intro": "各映画は、下で選んだフォルダと選定ルール、保存済みの既定値でライブラリに追加されます。すでにライブラリにある映画は一覧に表示されますが、再度追加されません。",
 	"requests.ask.alsoAsk": "{name}もリクエスト",
+	"requests.ask.pickMany": "Pick as many as you like",
 	"requests.add.handsOff": "ハンズオフモードがオンです：ライブラリフォルダーは不要です。ダウンローダーに送られ、ファイルはそこに残ります。",
 	"requests.addShow.pickSeasons": "シーズンを選ぶ",
 	"requests.addShow.pickSeasonsHelp": "オンにしたシーズンだけを最新に保ちます。",

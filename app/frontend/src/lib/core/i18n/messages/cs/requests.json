@@ -616,6 +616,7 @@
 	"requests.addAll.summaryClean": "Přidáno: {added}",
 	"requests.addAll.intro": "Každý film se přidá do vaší knihovny se složkou a pravidly výběru zvolenými níže a s vaším uloženým výchozím nastavením. Filmy, které už v knihovně jsou, jsou v seznamu, ale znovu se nepřidají.",
 	"requests.ask.alsoAsk": "Požádat také o {name}",
+	"requests.ask.pickMany": "Pick as many as you like",
 	"requests.add.handsOff": "Režim bez zásahu je zapnutý: složka knihovny není potřeba. Jde do stahovače a soubory zůstanou tam.",
 	"requests.addShow.pickSeasons": "Vybrat řady",
 	"requests.addShow.pickSeasonsHelp": "Udržuj aktuální jen řady, které zapneš.",

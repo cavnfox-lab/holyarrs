@@ -173,5 +173,7 @@
 	"subtitles.panel.cleanAll": "அனைத்தையும் சுத்தம் செய்",
 	"subtitles.panel.cleanedCount": "சுத்தம் செய்யப்பட்ட வசனங்கள்: {n}",
 	"subtitles.panel.cleanFailed": "வசனத்தைச் சுத்தம் செய்ய முடியவில்லை",
-	"subtitles.panel.nothingToClean": "சுத்தம் செய்ய எதுவும் இல்லை"
+	"subtitles.panel.nothingToClean": "சுத்தம் செய்ய எதுவும் இல்லை",
+	"subtitles.panel.cleanFoundAsk": "இந்த வசனத்தை வேறொரு செயலி சேமித்தது. இருந்தாலும் சுத்தம் செய்யவா? அசல் நிறுத்தி வைக்கும் கோப்புறைக்குச் செல்லும்.",
+	"subtitles.panel.cleanAllFoundAsk": "வேறொரு செயலி சேமித்த வசனங்கள்: {n}. இவற்றையும் சுத்தம் செய்யவா? இவற்றின் அசல்கள் நிறுத்தி வைக்கும் கோப்புறைக்குச் செல்லும்."
 }

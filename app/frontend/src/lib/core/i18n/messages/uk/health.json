@@ -292,5 +292,7 @@
 	"health.check.keyKitRecommendedOthers": "Рекомендовано: попроси у власника набір ключів",
 	"health.kind.sameDownloader": "Завантажувач додано двічі",
 	"health.kind.peopleCheck": "Перевірка людей",
-	"health.check.peopleCheck": "Перевірка людей"
+	"health.check.peopleCheck": "Перевірка людей",
+	"health.kind.pluginImportCheck": "Перевірка імпорту плагіном",
+	"health.check.pluginImportCheck": "Перевірка імпорту плагіном"
 }

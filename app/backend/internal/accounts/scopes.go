@@ -17,6 +17,8 @@ var RoutePerms = map[string]webserver.Perm{
 	"POST /api/v1/plugin-hooks/botcheck":                webserver.NeedOwner, // a plugin token only; the handler refuses people
 	"GET /api/v1/plugin-hooks/metadata":                 webserver.NeedOwner, // a plugin token only; the handler refuses people
 	"POST /api/v1/plugin-hooks/metadata":                webserver.NeedOwner, // a plugin token only; the handler refuses people
+	"GET /api/v1/plugin-hooks/import-check":             webserver.NeedOwner, // a plugin token only; the handler refuses people
+	"POST /api/v1/plugin-hooks/import-check":            webserver.NeedOwner, // a plugin token only; the handler refuses people
 	"GET /api/v1/plugin-hooks/subtitles":                webserver.NeedOwner, // a plugin token only; the handler refuses people
 	"POST /api/v1/plugin-hooks/subtitles":               webserver.NeedOwner, // a plugin token only; the handler refuses people
 	"GET /api/v1/plugins/{id}/activity":                 webserver.NeedOwner,
@@ -30,6 +32,7 @@ var RoutePerms = map[string]webserver.Perm{
 	"DELETE /api/v1/plugin-hooks/links/{user}":          webserver.NeedOwner, // a plugin token only; the handler refuses people
 	"GET /api/v1/my/plugin-links":                       webserver.NeedSelf,
 	"POST /api/v1/my/plugin-links":                      webserver.NeedSelf,
+	"GET /api/v1/my/plugin-links/code/{code}":           webserver.NeedSelf,
 	"DELETE /api/v1/my/plugin-links/{plugin}":           webserver.NeedSelf,
 	"GET /api/v1/plugin-widgets":                        webserver.NeedSignedIn,
 	"GET /api/v1/titles/{id}/plugin-sections":           webserver.NeedSignedIn,
@@ -105,6 +108,15 @@ var RoutePerms = map[string]webserver.Perm{
 	"GET /api/v1/my/watched":                            webserver.NeedSignedIn,
 	"GET /api/v1/library/watched-by-anyone":             webserver.NeedUsers,
 	"GET /api/v1/library/watched-cleanup":               webserver.NeedUsers,
+	"GET /api/v1/library/cleanup-rules":                 webserver.NeedUsers,
+	"POST /api/v1/library/cleanup-rules":                webserver.NeedUsers,
+	"PUT /api/v1/library/cleanup-rules/{id}":            webserver.NeedUsers,
+	"DELETE /api/v1/library/cleanup-rules/{id}":         webserver.NeedUsers,
+	"POST /api/v1/library/cleanup-rules/preview":        webserver.NeedUsers,
+	"GET /api/v1/library/cleanup-rules/{id}/preview":    webserver.NeedUsers,
+	"GET /api/v1/library/leaving-soon":                  webserver.NeedSignedIn,
+	"GET /api/v1/titles/{id}/keep":                      webserver.NeedSignedIn,
+	"PUT /api/v1/titles/{id}/keep":                      webserver.NeedUsers,
 	"GET /api/v1/settings/watch-history":                webserver.NeedOwner,
 	"GET /api/v1/settings/hands-off":                    webserver.NeedOwner,
 	"PUT /api/v1/settings/hands-off":                    webserver.NeedOwner,

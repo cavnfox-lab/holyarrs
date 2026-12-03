@@ -1536,6 +1536,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "لا يمكن حذف المالك",
 	"server.accounts.you-cannot-delete-yourself": "لا يمكنك حذف نفسك",
 	"server.requests.give-every-quality-you-added-a": "أعطِ كل جودة أضفتها اسمًا",
+	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
 	"server.requests.movies-and-shows-can-have-at": "يمكن أن يكون للأفلام وللمسلسلات 8 جودات على الأكثر لكل منهما",
 	"server.requests.leave-at-least-one-quality-this": "اترك جودة واحدة على الأقل يمكن لهذا الشخص اختيارها للأفلام وواحدة للمسلسلات",
 	"server.discover.added-d-ago": "أُضيف قبل {n} يوم",
@@ -2490,6 +2491,13 @@
 	"server.importer.the-downloaded-file-is-a-link": "الملف الذي تم تنزيله رابط إلى ملف غير موجود؛ تأكد من أن القرص الذي يشير إليه مثبّت في HolyArrs، ثم استورد مرة أخرى",
 	"server.library.a-library-file-was-saved-to": "تم حفظ ملف من المكتبة على جهاز",
 	"server.library.library-folder-of-files-are-gone-2": "مجلد المكتبة {label}: اختفى {gone} من {known} ملفات دفعة واحدة؛ هل قرص أو مشاركة غير مركّبة؟ لم يُعلَّم أي ملف بأنه ناقص",
+	"server.migrate.send-the-app-as-kind-and": "أرسل التطبيق في ?kind= واسم ملف النسخة الاحتياطية في ?name=",
+	"server.migrate.the-backup-upload-did-not-finish": "لم يكتمل رفع النسخة الاحتياطية",
+	"server.library.edition-kept-as-its-own-album": "{name}: {name2}: تم حفظ الإصدار كألبوم مستقل",
+	"server.mediaservers.clean-up-rules-are-not-running": "قواعد التنظيف لا تعمل",
+	"server.mediaservers.send-keep-true-or-keep-false": "أرسل {\"keep\": true} أو {\"keep\": false}",
+	"server.mediaservers.the-rule-could-not-be-read": "تعذّرت قراءة القاعدة",
 	"server.health.only-the-owner-may-change-the-2": "المالك وحده يمكنه تغيير مستوى السجل",
-	"server.library.emptied-from-in-the-holding-folder-2": "أُفرغ {k} من {day} في مجلد الاحتفاظ لـ {folder}"
+	"server.library.emptied-from-in-the-holding-folder-2": "أُفرغ {k} من {day} في مجلد الاحتفاظ لـ {folder}",
+	"server.requests.the-owner-has-not-turned-on-2": "لم يفعّل المالك الإضافة إلى قوائم مشاهدة Plex في قواعد الطلبات"
 }

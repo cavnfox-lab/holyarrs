@@ -130,5 +130,11 @@
 	"settings.users.couldntDelete": "মুছতে পারা যায়নি",
 	"settings.users.confirmDeleteKeys": "তার তৈরি করা Seerr কী সবার জন্য কাজ করা বন্ধ করবে, যতক্ষণ না নতুন একটি তৈরি হয়।",
 	"settings.users.qualities": "কোয়ালিটি",
-	"settings.users.qualitiesHint": "শুধু চালু থাকাগুলো বেছে নিতে পারবেন। সব চালু থাকলে নতুনগুলোও দেখানো হয়।"
+	"settings.users.qualitiesHint": "শুধু চালু থাকাগুলো বেছে নিতে পারবেন। সব চালু থাকলে নতুনগুলোও দেখানো হয়।",
+	"settings.users.folders": "ফোল্ডার",
+	"settings.users.movieFolder": "সিনেমার ফোল্ডার",
+	"settings.users.showFolder": "শো-এর ফোল্ডার",
+	"settings.users.musicFolder": "গানের ফোল্ডার",
+	"settings.users.sameAsSettings": "ডিফল্ট",
+	"settings.users.foldersHint": "এই ব্যক্তির অনুমোদিত অনুরোধ কোথায় রাখা হবে। তিনি এটি কখনো দেখেন না। ডিফল্ট রিকোয়েস্টের নিয়ম মেনে চলে।"
 }

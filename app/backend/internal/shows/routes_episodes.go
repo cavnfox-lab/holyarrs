@@ -33,6 +33,16 @@ type EpisodeSlot struct {
 	GoodEnoughPoints *int `json:"good_enough_points,omitempty"`
 	// File is the episode's file (path, size, quality, media info), asked for with files=1.
 	File *mediafiles.File `json:"file,omitempty"`
+	// PluginFile is where a plugin finds the file: the folder the owner gave
+	// it and the path inside. Only for a plugin, only when it holds the file.
+	PluginFile *PluginFile `json:"plugin_file,omitempty"`
+}
+
+// PluginFile is a file as a plugin finds it: under
+// HOLYARRS_PLUGIN_FOLDER_<FOLDER>, at Path (forward slashes).
+type PluginFile struct {
+	Folder string `json:"folder"`
+	Path   string `json:"path"`
 }
 
 // EpisodeView is one episode with its Slots.

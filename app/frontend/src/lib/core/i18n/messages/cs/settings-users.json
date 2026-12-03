@@ -130,5 +130,11 @@
 	"settings.users.couldntDelete": "Nepodařilo se smazat",
 	"settings.users.confirmDeleteKeys": "Klíče pro Seerr, které vytvořil, přestanou fungovat pro všechny, dokud nevznikne nový.",
 	"settings.users.qualities": "Kvality",
-	"settings.users.qualitiesHint": "Mohou vybírat jen zapnuté. Když jsou zapnuté všechny, nabídnou se i nové."
+	"settings.users.qualitiesHint": "Mohou vybírat jen zapnuté. Když jsou zapnuté všechny, nabídnou se i nové.",
+	"settings.users.folders": "Složky",
+	"settings.users.movieFolder": "Složka filmů",
+	"settings.users.showFolder": "Složka seriálů",
+	"settings.users.musicFolder": "Složka hudby",
+	"settings.users.sameAsSettings": "Výchozí",
+	"settings.users.foldersHint": "Kam se ukládají schválené žádosti této osoby. Nikdy to nevidí. Výchozí použije Pravidla žádostí."
 }

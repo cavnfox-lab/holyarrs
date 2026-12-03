@@ -94,6 +94,7 @@ type albumRef struct {
 	Year     int
 	PartID   int64
 	Included bool
+	Edition  bool // an extra edition row: its Pressing never changes
 }
 
 // albumDir is an album folder with its audio files.
@@ -656,7 +657,7 @@ func (s *Service) adoptAlbums(ctx context.Context, lf mediafiles.LibraryFolder, 
 	}
 	refs := make([]albumRef, len(parts))
 	for i, p := range parts {
-		refs[i] = albumRef{ID: p.SourceIDs["musicbrainz"], Name: p.Name, PartID: p.ID, Included: p.Included}
+		refs[i] = albumRef{ID: p.SourceIDs["musicbrainz"], Name: p.Name, PartID: p.ID, Included: p.Included, Edition: p.Edition() != ""}
 		if p.ReleaseDate != nil {
 			refs[i].Year = p.ReleaseDate.Year()
 		}
@@ -690,7 +691,7 @@ func (s *Service) adoptAlbums(ctx context.Context, lf mediafiles.LibraryFolder, 
 				return err
 			}
 		}
-		if i := pickPressing(ps, len(d.files), statuses, defs.PressingRule); !tagged && i >= 0 && !ps[i].Chosen {
+		if i := pickPressing(ps, len(d.files), statuses, defs.PressingRule); !tagged && !r.Edition && i >= 0 && !ps[i].Chosen {
 			if _, err := s.SetAlbum(ctx, r.PartID, nil, ps[i].ID, by); err != nil {
 				return err
 			}

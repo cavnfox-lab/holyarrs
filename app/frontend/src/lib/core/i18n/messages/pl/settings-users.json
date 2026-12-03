@@ -130,5 +130,11 @@
 	"settings.users.couldntDelete": "Nie udało się usunąć",
 	"settings.users.confirmDeleteKeys": "Klucze Seerr, które utworzył, przestają działać dla wszystkich, dopóki nie powstanie nowy.",
 	"settings.users.qualities": "Jakości",
-	"settings.users.qualitiesHint": "Mogą wybrać tylko włączone. Gdy włączone są wszystkie, nowe też są oferowane."
+	"settings.users.qualitiesHint": "Mogą wybrać tylko włączone. Gdy włączone są wszystkie, nowe też są oferowane.",
+	"settings.users.folders": "Foldery",
+	"settings.users.movieFolder": "Folder filmów",
+	"settings.users.showFolder": "Folder seriali",
+	"settings.users.musicFolder": "Folder muzyki",
+	"settings.users.sameAsSettings": "Domyślny",
+	"settings.users.foldersHint": "Gdzie zapisywane są zatwierdzone prośby tej osoby. Nigdy tego nie widzi. Domyślny używa Reguł próśb."
 }

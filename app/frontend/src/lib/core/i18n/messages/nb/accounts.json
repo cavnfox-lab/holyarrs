@@ -7,6 +7,9 @@
 	"accounts.pluginLinks.unlinkLabel": "Koble fra {plugin}",
 	"accounts.pluginLinks.linked": "Utvidelse koblet",
 	"accounts.pluginLinks.removeFailed": "Kunne ikke koble fra utvidelsen",
+	"accounts.pluginLinks.offer": "{plugin} vil sende forespørsler og følge titler for deg som {external}.",
+	"accounts.pluginLinks.offerLabel": "Koble til et tillegg",
+	"accounts.pluginLinks.notMe": "Ikke meg",
 	"accounts.about.released": "Utgitt eller premiere",
 	"accounts.about.length": "Spilletid eller sesonger",
 	"accounts.about.episodes": "Episoder, lengde og totalt antall timer",
@@ -431,5 +434,7 @@
 	"accounts.language.stale": "Språkpakken for {language} er for en eldre versjon av HolyArrs, så HolyArrs vises på engelsk. Den nye er ikke ute ennå.",
 	"accounts.language.failed": "Språket ditt kunne ikke lastes ned, så HolyArrs vises på engelsk. Det prøver igjen automatisk.",
 	"accounts.language.retry": "Prøv igjen",
-	"accounts.language.dismiss": "Lukk"
+	"accounts.language.dismiss": "Lukk",
+	"accounts.account.watchAdd": "Legg det jeg ber om til i Plex-ønskelisten min",
+	"accounts.account.watchAddHint": "Fjernes igjen hvis forespørselen blir avslått eller trukket tilbake."
 }

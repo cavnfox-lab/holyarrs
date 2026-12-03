@@ -297,6 +297,8 @@ type Linker struct {
 	// background one.
 	labelling sync.Mutex
 	stopLabel context.CancelFunc
+	// stopScanLabel ends the tries LabelAfterScan is waiting on.
+	stopScanLabel context.CancelFunc
 	// Langs reads language codes for default tracks.
 	Langs TrackLanguages
 	// tracking lets one default track pass run at a time; stopTracks ends
@@ -478,6 +480,9 @@ func (l *Linker) Stop() {
 	if l.stopLabel != nil {
 		l.stopLabel()
 	}
+	if l.stopScanLabel != nil {
+		l.stopScanLabel()
+	}
 	if l.stopTracks != nil {
 		l.stopTracks()
 	}
@@ -530,6 +535,14 @@ func (l *Linker) Flush(ctx context.Context) {
 		}
 		err := l.Tell(ctx, m, send)
 		l.record(ctx, m, send, err)
+		if err == nil && m.Kind == "plex" {
+			for _, u := range send {
+				if u.Change == sentChange(Created) {
+					l.LabelAfterScan() // new in the Library: label it once Plex has it
+					break
+				}
+			}
+		}
 	}
 }
 
@@ -539,33 +552,6 @@ type Update struct {
 	Change string `json:"change"`
 	// Kind is the title kind (movie, show, artist); empty counts as movie.
 	Kind string `json:"-"`
-}
-
-// MapPath turns a HolyArrs folder into the media server's path with the
-// server's path map.
-func MapPath(m domain.MediaServer, p string) string {
-	if m.PathFrom == "" {
-		return p
-	}
-	from := strings.TrimRight(m.PathFrom, `/\`)
-	// A Windows path (drive letter or \\server) ignores case.
-	if len(p) < len(from) || (p[:len(from)] != from && !(winPath(from) && strings.EqualFold(p[:len(from)], from))) ||
-		(len(p) > len(from) && p[len(from)] != '/' && p[len(from)] != '\\') {
-		return p
-	}
-	rest := p[len(from):]
-	to := strings.TrimRight(m.PathTo, `/\`)
-	if strings.Contains(to, "/") || strings.HasPrefix(to, "/") {
-		rest = strings.ReplaceAll(rest, `\`, "/")
-	} else {
-		rest = strings.ReplaceAll(rest, "/", `\`)
-	}
-	return to + rest
-}
-
-// winPath says whether p is a Windows path: a drive letter or \\server.
-func winPath(p string) bool {
-	return strings.HasPrefix(p, `\\`) || len(p) >= 2 && p[1] == ':' && (p[0]|0x20) >= 'a' && (p[0]|0x20) <= 'z'
 }
 
 func (l *Linker) record(ctx context.Context, m domain.MediaServer, sent []Update, sendErr error) {

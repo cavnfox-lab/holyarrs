@@ -203,7 +203,7 @@ func foundMusicFiles(ctx context.Context, db *sql.DB, lf mediafiles.LibraryFolde
 	}
 	refs := make([]albumRef, len(parts))
 	for i, p := range parts {
-		refs[i] = albumRef{ID: p.SourceIDs["musicbrainz"], Name: p.Name, PartID: p.ID, Included: p.Included}
+		refs[i] = albumRef{ID: p.SourceIDs["musicbrainz"], Name: p.Name, PartID: p.ID, Included: p.Included, Edition: p.Edition() != ""}
 		if p.ReleaseDate != nil {
 			refs[i].Year = p.ReleaseDate.Year()
 		}

@@ -173,5 +173,7 @@
 	"subtitles.panel.cleanAll": "Összes tisztítása",
 	"subtitles.panel.cleanedCount": "Megtisztított feliratok: {n}",
 	"subtitles.panel.cleanFailed": "A feliratot nem sikerült megtisztítani",
-	"subtitles.panel.nothingToClean": "Nincs mit tisztítani"
+	"subtitles.panel.nothingToClean": "Nincs mit tisztítani",
+	"subtitles.panel.cleanFoundAsk": "Ezt a feliratot egy másik alkalmazás mentette. Mégis tisztítsuk? Az eredeti a gyűjtőmappába kerül.",
+	"subtitles.panel.cleanAllFoundAsk": "Másik alkalmazás által mentett feliratok: {n}. Ezeket is tisztítsuk? Az eredetijük a gyűjtőmappába kerül."
 }

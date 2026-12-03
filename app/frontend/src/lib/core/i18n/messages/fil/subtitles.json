@@ -173,5 +173,7 @@
 	"subtitles.panel.cleanAll": "Linisin lahat",
 	"subtitles.panel.cleanedCount": "Mga nalinis na subtitle: {n}",
 	"subtitles.panel.cleanFailed": "Hindi malinis ang subtitle",
-	"subtitles.panel.nothingToClean": "Walang lilinisin"
+	"subtitles.panel.nothingToClean": "Walang lilinisin",
+	"subtitles.panel.cleanFoundAsk": "Ibang app ang nag-save ng subtitle na ito. Linisin pa rin? Mapupunta ang orihinal sa holding folder.",
+	"subtitles.panel.cleanAllFoundAsk": "Mga subtitle na na-save ng ibang app: {n}. Linisin din ba? Mapupunta ang mga orihinal sa holding folder."
 }

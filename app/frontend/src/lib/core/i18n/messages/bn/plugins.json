@@ -373,5 +373,8 @@
 	"plugins.testBadge": "পরীক্ষামূলক সংস্করণ",
 	"plugins.testOnToast": "{name} পরীক্ষামূলক সংস্করণ পাবে",
 	"plugins.testOffToast": "{name} সাধারণ সংস্করণ পাবে",
-	"plugins.testFailed": "পরীক্ষামূলক সংস্করণ বদলানো গেল না"
+	"plugins.testFailed": "পরীক্ষামূলক সংস্করণ বদলানো গেল না",
+	"plugins.warn.import-check": "ইমপোর্ট থামাতে পারে: শেষ হওয়া ডাউনলোড আটকে রাখতে বা বাতিল করতে পারে",
+	"plugins.importCheckHold": "যাচাই করতে না পারলে ডাউনলোড আটকে রাখুন",
+	"plugins.importCheckHoldHelp": "এটি বন্ধ থাকলে বা ১০ মিনিটে উত্তর না দিলে, ডাউনলোড যাচাই ছাড়া না ঢুকে \"যাচাই\"-এ অপেক্ষা করে।"
 }

@@ -130,5 +130,11 @@
 	"settings.users.couldntDelete": "Tókst ekki að eyða",
 	"settings.users.confirmDeleteKeys": "Seerr-lyklar sem viðkomandi bjó til hætta að virka fyrir alla þar til nýr er búinn til.",
 	"settings.users.qualities": "Gæði",
-	"settings.users.qualitiesHint": "Þau geta aðeins valið það sem er kveikt á. Ef kveikt er á öllu bjóðast ný líka."
+	"settings.users.qualitiesHint": "Þau geta aðeins valið það sem er kveikt á. Ef kveikt er á öllu bjóðast ný líka.",
+	"settings.users.folders": "Möppur",
+	"settings.users.movieFolder": "Kvikmyndamappa",
+	"settings.users.showFolder": "Þáttamappa",
+	"settings.users.musicFolder": "Tónlistarmappa",
+	"settings.users.sameAsSettings": "Sjálfgefið",
+	"settings.users.foldersHint": "Hvar samþykktar beiðnir þessa aðila eru vistaðar. Viðkomandi sér það aldrei. Sjálfgefið notar Beiðnareglur."
 }

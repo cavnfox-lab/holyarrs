@@ -616,6 +616,7 @@
 	"requests.addAll.summaryClean": "Pievienots: {added}",
 	"requests.addAll.intro": "Katra filma tiek pievienota tavai Bibliotēkai ar zemāk izvēlēto mapi un izvēles noteikumiem un tavām saglabātajām noklusējuma vērtībām. Filmas, kas jau ir Bibliotēkā, ir sarakstā, bet netiek pievienotas vēlreiz.",
 	"requests.ask.alsoAsk": "Lūgt arī {name}",
+	"requests.ask.pickMany": "Pick as many as you like",
 	"requests.add.handsOff": "Neiejaukšanās režīms ir ieslēgts: bibliotēkas mape nav vajadzīga. Tas tiek nosūtīts lejupielādētājam, un faili paliek tur.",
 	"requests.addShow.pickSeasons": "Izvēlēties sezonas",
 	"requests.addShow.pickSeasonsHelp": "Atjaunināt tikai ieslēgtās sezonas.",

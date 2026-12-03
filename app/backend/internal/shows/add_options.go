@@ -25,6 +25,8 @@ type ShowAddOptions struct {
 	Tags []string `json:"tags"`
 	// MainFourK adds the main copy as the 4K copy, labelled 4K (a 4K ask).
 	MainFourK bool `json:"-"`
+	// MainLine and MainLabel: as library.AddOptions.
+	MainLine, MainLabel string `json:"-"`
 	// WhyAdded records why the show was added (by_hand when empty).
 	WhyAdded string `json:"-"`
 	// ListName is the Outside list that added the show, kept in its History line.

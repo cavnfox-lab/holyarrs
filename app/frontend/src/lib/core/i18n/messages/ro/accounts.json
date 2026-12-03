@@ -7,6 +7,9 @@
 	"accounts.pluginLinks.unlinkLabel": "Deconectează {plugin}",
 	"accounts.pluginLinks.linked": "Plugin conectat",
 	"accounts.pluginLinks.removeFailed": "Pluginul nu a putut fi deconectat",
+	"accounts.pluginLinks.offer": "{plugin} vrea să facă cereri și să urmărească titluri în locul tău ca {external}.",
+	"accounts.pluginLinks.offerLabel": "Leagă un plugin",
+	"accounts.pluginLinks.notMe": "Nu sunt eu",
 	"accounts.about.released": "Data lansării sau premierei",
 	"accounts.about.length": "Durată sau sezoane",
 	"accounts.about.episodes": "Episoade, durată și total de ore",
@@ -431,5 +434,7 @@
 	"accounts.language.stale": "Pachetul {language} este pentru o versiune mai veche de HolyArrs, așa că HolyArrs apare în engleză. Cel nou nu a apărut încă.",
 	"accounts.language.failed": "Limba ta nu a putut fi descărcată, așa că HolyArrs apare în engleză. Va încerca din nou automat.",
 	"accounts.language.retry": "Încearcă din nou",
-	"accounts.language.dismiss": "Închide"
+	"accounts.language.dismiss": "Închide",
+	"accounts.account.watchAdd": "Adaugă ce cer în lista mea de urmărit Plex",
+	"accounts.account.watchAddHint": "Se scoate din nou dacă cererea e respinsă sau retrasă."
 }

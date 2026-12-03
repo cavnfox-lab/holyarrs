@@ -111,6 +111,25 @@ type mediaServerView struct {
 	Kind string `json:"kind"`
 }
 
+// mayListServer says whether a person is shown a server of this kind. The
+// owner and admins see every one. Anyone else who came in through a media
+// server (a Plex, Jellyfin or Emby link) sees only the kinds they are linked
+// to, so a Jellyfin person is not told the owner also runs Emby, and a Plex
+// person sees neither; the owner can still link them in Settings > Users.
+// A person with a HolyArrs password only and no link sees every one, since
+// linking it themselves is their only way to their watched marks.
+func mayListServer(role string, links []LinkView, plex bool, kind string) bool {
+	if role == webserver.RoleOwner || role == webserver.RoleAdmin || (len(links) == 0 && !plex) {
+		return true
+	}
+	for _, l := range links {
+		if l.Provider == kind {
+			return true
+		}
+	}
+	return false
+}
+
 // myMediaLinks lists the servers I may link to and my Jellyfin and Emby links.
 func (a *Auth) myMediaLinks(w http.ResponseWriter, r *http.Request) {
 	who, ok := webserver.From(r.Context())
@@ -128,14 +147,23 @@ func (a *Auth) myMediaLinks(w http.ResponseWriter, r *http.Request) {
 		mediaServerView
 		WebURL string `json:"web_url,omitempty"`
 	}
-	servers := []serverView{}
-	for _, m := range ms {
-		servers = append(servers, serverView{mediaServerView{m.ID, m.Name, m.Kind}, m.WebURL})
-	}
 	links, err := mediaLinksOf(r.Context(), a.s.Read(), who.UserID)
 	if err != nil {
 		serverError(w, "media link", err)
 		return
+	}
+	_, perr := plexExternalID(r.Context(), a.s.Read(), who.UserID)
+	if perr != nil && !errors.Is(perr, sql.ErrNoRows) {
+		serverError(w, "media link", perr)
+		return
+	}
+	plex := perr == nil
+	servers := []serverView{}
+	for _, m := range ms {
+		if !mayListServer(who.Role, links, plex, m.Kind) {
+			continue
+		}
+		servers = append(servers, serverView{mediaServerView{m.ID, m.Name, m.Kind}, m.WebURL})
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"servers": servers, "links": links})
 }

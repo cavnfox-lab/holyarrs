@@ -7,6 +7,9 @@
 	"accounts.pluginLinks.unlinkLabel": "إلغاء ربط {plugin}",
 	"accounts.pluginLinks.linked": "تم ربط الإضافة",
 	"accounts.pluginLinks.removeFailed": "تعذّر إلغاء ربط الإضافة",
+	"accounts.pluginLinks.offer": "يريد {plugin} تقديم الطلبات ومتابعة العناوين نيابةً عنك باسم {external}.",
+	"accounts.pluginLinks.offerLabel": "ربط إضافة",
+	"accounts.pluginLinks.notMe": "لست أنا",
 	"accounts.about.released": "تاريخ الصدور أو العرض الأول",
 	"accounts.about.length": "المدة أو عدد المواسم",
 	"accounts.about.episodes": "الحلقات والمدة وإجمالي الساعات",
@@ -431,5 +434,7 @@
 	"accounts.language.stale": "حزمة {language} مخصّصة لإصدار أقدم من HolyArrs، لذا يعرض HolyArrs الإنجليزية. الحزمة الجديدة لم تصدر بعد.",
 	"accounts.language.failed": "تعذر تنزيل لغتك، لذلك يظهر HolyArrs بالإنجليزية. سيحاول مرة أخرى تلقائيًا.",
 	"accounts.language.retry": "إعادة المحاولة",
-	"accounts.language.dismiss": "إغلاق"
+	"accounts.language.dismiss": "إغلاق",
+	"accounts.account.watchAdd": "أضف ما أطلبه إلى قائمة مشاهدة Plex الخاصة بي",
+	"accounts.account.watchAddHint": "يُزال مرة أخرى إذا رُفض الطلب أو سُحب."
 }

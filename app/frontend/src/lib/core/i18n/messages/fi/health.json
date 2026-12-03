@@ -292,5 +292,7 @@
 	"health.check.keyKitRecommendedOthers": "Suositus: pyydä avainpaketti omistajalta",
 	"health.kind.sameDownloader": "Lataaja lisätty kahdesti",
 	"health.kind.peopleCheck": "Henkilötarkistus",
-	"health.check.peopleCheck": "Henkilötarkistus"
+	"health.check.peopleCheck": "Henkilötarkistus",
+	"health.kind.pluginImportCheck": "Laajennuksen tuontitarkistus",
+	"health.check.pluginImportCheck": "Laajennuksen tuontitarkistus"
 }

@@ -130,5 +130,11 @@
 	"settings.users.couldntDelete": "Kustutamine ebaõnnestus",
 	"settings.users.confirmDeleteKeys": "Tema loodud Seerri võtmed lakkavad kõigi jaoks töötamast, kuni luuakse uus.",
 	"settings.users.qualities": "Kvaliteedid",
-	"settings.users.qualitiesHint": "Nad saavad valida ainult sisselülitatuid. Kui kõik on sees, pakutakse ka uusi."
+	"settings.users.qualitiesHint": "Nad saavad valida ainult sisselülitatuid. Kui kõik on sees, pakutakse ka uusi.",
+	"settings.users.folders": "Kaustad",
+	"settings.users.movieFolder": "Filmide kaust",
+	"settings.users.showFolder": "Sarjade kaust",
+	"settings.users.musicFolder": "Muusika kaust",
+	"settings.users.sameAsSettings": "Vaikimisi",
+	"settings.users.foldersHint": "Kuhu selle inimese kinnitatud päringud salvestatakse. Ta ei näe seda kunagi. Vaikimisi kasutab taotluste reegleid."
 }

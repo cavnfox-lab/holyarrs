@@ -24,7 +24,7 @@ import (
 // Import places one download into the library, or only plans it when dryRun is set.
 func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, by domain.Actor) (*mediafiles.Import, error) {
 	unlock := im.Store.LockFiles()
-	defer unlock()
+	defer func() { unlock() }()
 	db := im.Store.Read()
 	var d domain.Download
 	if err := database.Get(ctx, db, "downloads", downloadID, &d); err != nil {
@@ -57,6 +57,32 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 	}
 	if titleState == "removed" || sl.State == mediafiles.SlotRemoved {
 		return nil, errors.New("the title or item was removed; import stopped")
+	}
+	if !dryRun && im.Check != nil {
+		checkKind := map[string]string{"artist": "album", "show": "show"}[kind]
+		if checkKind == "" {
+			checkKind = "movie"
+		}
+		// A check can take minutes: other imports must not wait behind it.
+		unlock()
+		unlock = func() {} // a panic in the check must not unlock twice
+		imp, handled, err := im.checkBeforeImport(ctx, d, dr, sl, checkKind, by)
+		unlock = im.Store.LockFiles()
+		if handled || err != nil {
+			return imp, err
+		}
+		if err := ctx.Err(); err != nil {
+			return nil, err // stopping: the Slots stay for the next start
+		}
+		// The files were free while the plugin looked: the download and its Slot
+		// may have changed. Stop and let the next attempt start from what is there.
+		var d2 domain.Download
+		var s2 mediafiles.Slot
+		if database.Get(ctx, db, "downloads", d.ID, &d2) != nil || mediafiles.LoadSlot(ctx, db, sl.ID, &s2) != nil ||
+			(d2.State != "finished" && d2.State != "seeding") || s2.State != sl.State ||
+			(s2.ActiveDownloadID == nil) != (sl.ActiveDownloadID == nil) {
+			return nil, errors.New("the download changed while a plugin checked it; importing it again")
+		}
 	}
 	if kind == "artist" {
 		if !canImportAlbums {
