@@ -350,6 +350,7 @@
 	"accounts.login.ssoFailed": "Hindi natapos ang single sign-on. Subukan ulit, o mag-sign in sa ibang paraan.",
 	"accounts.login.ssoElsewhere": "Sinimulan ang sign-in na iyon sa ibang browser o masyadong natagalan. Subukan ulit dito.",
 	"accounts.login.tooMany": "Masyadong maraming nabigong sign-in. Maghintay sandali at subukan ulit.",
+	"accounts.login.cookieLost": "Naka-sign in ka, pero hindi ito itinago ng browser mo. Kung may proxy sa harap ng HolyArrs, ipasa nito ang cookies nang walang binabago.",
 	"accounts.login.useAtLeast": "Gumamit ng hindi bababa sa {n} karakter.",
 	"accounts.login.noMatch": "Hindi magkatugma ang mga password.",
 	"accounts.login.ownerExists": "May owner na. Mag-sign in na lang.",

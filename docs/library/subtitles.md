@@ -36,7 +36,7 @@ A movie page has a **Subtitles** card. A show page has one for the whole show. E
 | **Languages** | Shows what this title wants and where it comes from: the default languages, the show, or its own. **Change** switches to its own list. An empty own list means no subtitles. |
 | **Look for subtitles** | Searches for what is missing now. |
 | **Choose a subtitle** | Lists every result from every site with its score out of 100 and what matched. **Choose** saves it, whatever its score. |
-| **Sync fix** | For subtitles HolyArrs saved. Shifts every line by up to 10 minutes, changes the frame rate (such as 25 to 23.976), or both. The old file goes to the holding folder. |
+| **Sync fix** | For subtitles HolyArrs saved. Shifts every line by up to 10 minutes, changes the frame rate (such as 25 to 23.976), or both. Through the API it can also shift by a different amount from set points on, for a cut that adds or removes scenes. The old file goes to the holding folder. |
 | **Clean** | For SRT subtitles HolyArrs saved. Runs the cleanup steps again with today's settings. **Clean all** does every subtitle of the title. The text before goes to the holding folder. |
 | **Translate** | Next to a missing language, when a translator is set up. Pick a text subtitle beside the video or inside it, and your translator makes the missing one. |
 | **Turn down** | For subtitles HolyArrs saved. The file goes to the holding folder, that subtitle is never picked again for this file, and HolyArrs looks for another. |
@@ -155,6 +155,19 @@ Scoring, schedule and Sync fix settings are in [Subtitle scoring and sites](subt
 <details class="ha-more"><summary>API</summary>
 
 Every subtitle route is in `http://your-server:6262/api/v1/openapi.json`, under the Subtitles tag. Searches answer with the ids of their Jobs, so a script can follow them. See [API routes](../reference/api-routes.md).
+
+**Sync with breaks.** `POST /api/v1/subtitles/{id}/sync` takes `offset_ms` for one shift, and `breaks` for a shift that changes partway, such as an extended cut, a recap the video left out, or ad gaps in a recording:
+
+```json
+{"offset_ms": 500, "breaks": [{"from_ms": 754000, "offset_ms": 4500}, {"from_ms": 1630000, "offset_ms": -500}], "from_fps": 25, "to_fps": 23.976}
+```
+
+- `offset_ms` is the shift from 0. Each break's `offset_ms` is the whole shift from its `from_ms` on, not added to the one before.
+- `from_ms` is a time in the subtitle as it is now, before any change. The frame-rate change, if any, is applied first.
+- A line moves with the break its start falls in, and is never split.
+- Where the shift grows, a gap opens and nothing else changes. Where it shrinks, the subtitle has a part the video does not: lines before the break that would start at or after 84 ms before the first line after it are left out, and a line that starts earlier but would run past that point is cut short, so 84 ms stay between them. The lines after a break always stay.
+- Limits: up to 50 breaks, rising `from_ms`, a shift at 0 and each jump of at most 10 minutes, and at most an hour in all. A break at 0 can't be sent with a non-zero top-level `offset_ms`. A break with the same shift as the one before is merged into it. Anything else out of range is refused with `409`.
+- The saved subtitle's `sync` keeps `offset_ms` as the shift at 0, and adds `breaks` when there is more than one: each holds `from_ms`, `offset_ms`, and `dropped` and `trimmed`, the number of lines left out and cut short there. History lists every break.
 
 </details>
 

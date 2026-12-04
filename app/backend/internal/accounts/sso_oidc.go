@@ -392,6 +392,7 @@ func (r *oidcRuntime) exchange(ctx context.Context, code string, tx oidcTransact
 		AZP               string `json:"azp"`
 		Name              string `json:"name"`
 		PreferredUsername string `json:"preferred_username"`
+		Email             string `json:"email"`
 		AuthTime          int64  `json:"auth_time"`
 	}
 	if id.Claims(&extra) != nil ||
@@ -415,6 +416,11 @@ func (r *oidcRuntime) exchange(ctx context.Context, code string, tx oidcTransact
 	}
 	if role == "" {
 		role = groupRole(r.opt.GroupsClaim, r.opt.GroupRoles, info)
+	}
+	// Providers with no name claims at all (Cloudflare Access PIN and
+	// passkey logins) still send a readable, unique email.
+	if !ssoText(display, 200) {
+		display = strings.TrimSpace(extra.Email)
 	}
 	if !ssoText(display, 200) {
 		display = "oidc-user"

@@ -233,8 +233,26 @@ func TestSubtitleRoutes(t *testing.T) {
 	do(t, "POST", u+"/subtitles/clean", `{}`, 202)
 	// Timing fix and turn down.
 	do(t, "POST", u+"/subtitles/"+itoa(subID)+"/sync", `{"offset_ms": 99999999}`, 409)
+	do(t, "POST", u+"/subtitles/"+itoa(subID)+"/sync", `{"breaks": [{"from_ms": 5000, "offset_ms": 100}, {"from_ms": 4000, "offset_ms": 200}]}`, 409)
+	do(t, "POST", u+"/subtitles/"+itoa(subID)+"/sync", `{"offset_ms": 100, "breaks": [{"from_ms": 0, "offset_ms": 200}]}`, 409)
 	var nr struct{ ID int64 }
 	decodeJSON(t, do(t, "POST", u+"/subtitles/"+itoa(subID)+"/sync", `{"offset_ms": 1000}`, 200), &nr)
+	var nb struct {
+		ID   int64
+		Sync map[string]any `json:"sync"`
+	}
+	decodeJSON(t, do(t, "POST", u+"/subtitles/"+itoa(nr.ID)+"/sync", `{"offset_ms": 500, "breaks": [{"from_ms": 60000, "offset_ms": 2500}]}`, 200), &nb)
+	bs, _ := nb.Sync["breaks"].([]any)
+	if len(bs) != 2 || nb.Sync["offset_ms"] != 500.0 {
+		t.Fatalf("breaks: %+v", nb.Sync)
+	}
+	for i, want := range [][2]float64{{0, 500}, {60000, 2500}} {
+		b, _ := bs[i].(map[string]any)
+		if b["from_ms"] != want[0] || b["offset_ms"] != want[1] || b["dropped"] != 0.0 || b["trimmed"] != 0.0 {
+			t.Fatalf("break %d: %+v", i, b)
+		}
+	}
+	nr.ID = nb.ID
 	do(t, "POST", u+"/subtitles/9999/sync", `{"offset_ms": 1000}`, 404)
 	do(t, "POST", u+"/subtitles/"+itoa(subID)+"/turn-down", `{}`, 409) // the old row is replaced
 	do(t, "POST", u+"/subtitles/"+itoa(nr.ID)+"/turn-down", `{"reason": "wrong film"}`, 204)

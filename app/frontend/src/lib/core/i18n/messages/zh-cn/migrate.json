@@ -105,6 +105,7 @@
 	"migrate.useAtLeastCharacters": "至少使用 {n} 个字符。",
 	"migrate.passwordsDonTMatch": "两次输入的密码不一致。",
 	"migrate.passwordSet": "密码已设置",
+	"migrate.stillBeingPlanned": "你的更改仍在规划中。请稍后再试。",
 	"migrate.somethingChangedSoHolyarrs": "有内容发生了变化，所以 HolyArrs 重新检查了一遍。",
 	"migrate.moveUndone": "导入 {id} 已撤销",
 	"migrate.couldnTUndoMove": "无法撤销导入",

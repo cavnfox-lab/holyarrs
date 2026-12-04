@@ -799,6 +799,7 @@
 	"server.migrate.announced": "announced",
 	"server.migrate.another-app-sends-this-client-folder": "another app sends this client folder somewhere else; neither is imported, add the right one yourself",
 	"server.migrate.another-backup-is-being-read-try": "another backup is being read; try again when it is done",
+	"server.migrate.not-enough-free-space-in-the-temp": "not enough free space in the temp folder to copy the database",
 	"server.migrate.app-wide-settings-of-the-old": "app-wide settings of the old app are not imported; set the Request defaults under Settings > Request rules",
 	"server.migrate.applied-only-to-titles-tagged-holyarrs": "applied only to titles tagged {tags}; the import does not bring tags over, so its waits ({values}) were not imported; set them on a copy of the Pick rules if those titles need them",
 	"server.migrate.artist-and-album-choices-restored": "artist and album choices restored",
@@ -2502,5 +2503,6 @@
 	"server.health.only-the-owner-may-change-the-2": "only the owner may change the log level",
 	"server.library.emptied-from-in-the-holding-folder-2": "Emptied {k} from {day} in the holding folder of {folder}",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} refused to remove the download: {why}. HolyArrs stops asking: remove it again keeping its files, or cancel the removal",
-	"server.downloads.removal-cancelled-the-download-stays-in": "Removal cancelled; the download stays in {name}"
+	"server.downloads.removal-cancelled-the-download-stays-in": "Removal cancelled; the download stays in {name}",
+	"server.migrate.album-choices-are-not-here-yet": "{d}; skipped {n} album choices that are not here yet: {names}. Once they appear, set them on the artist page"
 }

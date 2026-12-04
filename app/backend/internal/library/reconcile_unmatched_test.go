@@ -5,6 +5,7 @@ import (
 	"context"
 	"database/sql"
 	"encoding/binary"
+	"encoding/json"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -14,6 +15,7 @@ import (
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/importer"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
@@ -418,9 +420,33 @@ func TestReconcileUnmatchedEdges(t *testing.T) {
 	// Undo the link by hand: it stays unmatched after a scan.
 	var fid int64
 	_ = w.s.Read().QueryRow("SELECT id FROM files WHERE relative_path = ?", "Main Band/Short/01 - Alpha.flac").Scan(&fid)
+	// Open pages hear about it once (#1323); an unmatch that changes nothing stays quiet.
+	hub := webserver.NewLiveHub(webserver.LiveOptions{})
+	defer hub.Close()
+	heard := make(chan string, 8)
+	hub.Tap(func(topic string, data json.RawMessage) { heard <- topic + " " + string(data) })
+	w.svc.Live = hub
 	if n, err := w.svc.UnmatchLeftovers(ctx, w.ids["Main Band"], []int64{fid}, domain.System); err != nil || n != 1 {
 		t.Fatalf("unmatch: %d %v", n, err)
 	}
+	if n, err := w.svc.UnmatchLeftovers(ctx, w.ids["Main Band"], []int64{fid}, domain.System); err != nil || n != 0 {
+		t.Fatalf("unmatch again: %d %v", n, err)
+	}
+	wantLive := fmt.Sprintf(`title {"id":%d}`, w.ids["Main Band"])
+	select {
+	case got := <-heard:
+		if got != wantLive {
+			t.Fatalf("live: got %q, want %q", got, wantLive)
+		}
+	case <-time.After(2 * time.Second):
+		t.Fatal("unmatch told no open page")
+	}
+	select {
+	case got := <-heard:
+		t.Fatalf("an unmatch of nothing still told pages: %q", got)
+	case <-time.After(200 * time.Millisecond):
+	}
+	w.svc.Live = nil
 	// Leave one alone.
 	var vaID int64
 	_ = w.s.Read().QueryRow("SELECT id FROM files WHERE relative_path = ?", "Main Band/VA/01.flac").Scan(&vaID)

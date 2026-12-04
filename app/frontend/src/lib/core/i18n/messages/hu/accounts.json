@@ -350,6 +350,7 @@
 	"accounts.login.ssoFailed": "Az egyszeri bejelentkezés nem fejeződött be. Próbálja újra, vagy jelentkezzen be másként.",
 	"accounts.login.ssoElsewhere": "Ez a bejelentkezés egy másik böngészőben indult, vagy túl sokáig tartott. Próbálja újra itt.",
 	"accounts.login.tooMany": "Túl sok sikertelen bejelentkezés. Várjon egy kicsit, és próbálja újra.",
+	"accounts.login.cookieLost": "Bejelentkeztél, de a böngésző nem tartotta meg. Ha proxy áll a HolyArrs előtt, változatlanul adja tovább a sütiket.",
 	"accounts.login.useAtLeast": "Legalább {n} karaktert használjon.",
 	"accounts.login.noMatch": "A jelszavak nem egyeznek.",
 	"accounts.login.ownerExists": "Már van tulajdonos. Inkább jelentkezzen be.",

@@ -350,6 +350,7 @@
   "accounts.login.ssoFailed": "Einskráningu lauk ekki. Reyndu aftur, eða skráðu þig inn á annan hátt.",
   "accounts.login.ssoElsewhere": "Þessi innskráning hófst í öðrum vafra eða tók of langan tíma. Reyndu aftur hér.",
   "accounts.login.tooMany": "Of margar misheppnaðar innskráningar. Bíddu aðeins og reyndu aftur.",
+	"accounts.login.cookieLost": "Innskráning tókst en vafrinn hélt henni ekki. Ef proxy er fyrir framan HolyArrs, láttu hann skila vafrakökum óbreyttum.",
   "accounts.login.useAtLeast": "Notaðu að minnsta kosti {n} stafi.",
   "accounts.login.noMatch": "Lykilorðin passa ekki saman.",
   "accounts.login.ownerExists": "Eigandi er þegar til. Skráðu þig frekar inn.",

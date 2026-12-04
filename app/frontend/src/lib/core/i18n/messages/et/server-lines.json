@@ -800,6 +800,7 @@
 	"server.migrate.announced": "välja kuulutatud",
 	"server.migrate.another-app-sends-this-client-folder": "teine rakendus saadab selle kliendi kausta mujale; kumbagi ei imporditud, lisa õige ise",
 	"server.migrate.another-backup-is-being-read-try": "loetakse teist varukoopiat; proovi uuesti, kui see on valmis",
+	"server.migrate.not-enough-free-space-in-the-temp": "ajutises kaustas pole andmebaasi kopeerimiseks piisavalt vaba ruumi",
 	"server.migrate.app-wide-settings-of-the-old": "vana rakenduse üldrakenduse seadeid ei imporditud; määra taotluste vaikeväärtused jaotises Seaded > Taotluste reeglid",
 	"server.migrate.applied-only-to-titles-tagged-holyarrs": "kehtis ainult siltidega {tags} pealkirjadele; import silte üle ei too, seega selle ooteaegu ({values}) ei imporditud; kui need pealkirjad neid vajavad, määra need valikureeglite koopiale",
 	"server.migrate.artist-and-album-choices-restored": "artisti ja albumi valikud taastatud",
@@ -2501,5 +2502,6 @@
 	"server.library.emptied-from-in-the-holding-folder-2": "{k} tühjendati kaustast {day} kausta {folder} ooteruumis",
 	"server.requests.the-owner-has-not-turned-on-2": "omanik pole taotluste reeglites Plexi vaatamisnimekirjadesse lisamist sisse lülitanud",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "Allalaadija {name} keeldus allalaadimist eemaldamast: {why}. HolyArrs lõpetab küsimise: eemalda see uuesti faile alles jättes või tühista eemaldamine",
-	"server.downloads.removal-cancelled-the-download-stays-in": "Eemaldamine tühistati; allalaadimine jääb allalaadijasse {name}"
+	"server.downloads.removal-cancelled-the-download-stays-in": "Eemaldamine tühistati; allalaadimine jääb allalaadijasse {name}",
+	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} albumivalikut pole veel siin, seega jäeti need vahele: {names}. Kui need ilmuvad, määra need esitaja lehel"
 }

@@ -691,6 +691,10 @@
             "description": "Addresses (comma separated) for the ask_waiting moment.",
             "type": "string"
           },
+          "thread_id": {
+            "description": "Optional topic a telegram Alert posts into, in a group with Topics on: its number. Empty posts to the General topic.",
+            "type": "string"
+          },
           "topic": {
             "description": "ntfy topic an ntfy Alert posts to: 1 to 64 letters, digits, - or _.",
             "type": "string"
@@ -817,6 +821,10 @@
           },
           "staff_to": {
             "description": "Addresses (comma separated) for the ask_waiting moment.",
+            "type": "string"
+          },
+          "thread_id": {
+            "description": "Optional topic a telegram Alert posts into, in a group with Topics on: its number. Empty posts to the General topic.",
             "type": "string"
           },
           "topic": {
@@ -1575,6 +1583,7 @@
             "type": "integer"
           },
           "keep_up_to_date": {
+            "description": "The title is kept up to date (for an episode or album, it too). Always sent; false for a followed show not in the Library yet.",
             "type": "boolean"
           },
           "kind": {
@@ -4242,7 +4251,7 @@
       },
       "PickRulesBody": {
         "additionalProperties": true,
-        "description": "The rules: steps (quality, allowed) in ladder order, good_enough_at, traits (trait, points), must_have, never, min_points, good_enough_points, size_limits (by step or *: min, max, per_minute), protocol (prefer, wait_minutes_torrent, wait_minutes_usenet, skip_wait_at_good_enough), language (wanted, original_ok), order, upgrade_min_points, proper_policy (mode, max_age_days).",
+        "description": "The rules: steps (quality, allowed) in ladder order, good_enough_at, traits (trait, points), must_have, never, min_points, good_enough_points, size_limits (by step or *: min, max, per_minute), protocol (prefer, wait_minutes_torrent, wait_minutes_usenet, skip_wait_at_good_enough, first: the preferred protocol ranks above quality and points), language (wanted, original_ok), order, upgrade_min_points, proper_policy (mode, max_age_days).",
         "type": "object"
       },
       "PickRulesDetail": {
@@ -33086,7 +33095,7 @@
     },
     "/api/v1/subtitles/{id}/sync": {
       "post": {
-        "description": "Moves every cue by offset_ms (up to 600000 either way) and/or scales times by from_fps/to_fps (1 to 120); SRT, VTT, ASS and SSA. The old text goes to the holding folder.",
+        "description": "Moves every cue by offset_ms (up to 600000 either way), or by breaks when the shift changes partway (up to 50, rising from_ms on the subtitle's own clock, each offset_ms the whole shift from there on, each jump up to 600000, an hour in all), and/or scales times by from_fps/to_fps (1 to 120); SRT, VTT, ASS and SSA. A cue moves with the break its start falls in; where the shift shrinks, cues the video does not have are left out and an end that runs into the next part is cut. The old text goes to the holding folder.",
         "operationId": "syncSubtitle",
         "parameters": [
           {
@@ -33103,6 +33112,20 @@
             "application/json": {
               "schema": {
                 "properties": {
+                  "breaks": {
+                    "items": {
+                      "properties": {
+                        "from_ms": {
+                          "type": "integer"
+                        },
+                        "offset_ms": {
+                          "type": "integer"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "type": "array"
+                  },
                   "from_fps": {
                     "type": "number"
                   },

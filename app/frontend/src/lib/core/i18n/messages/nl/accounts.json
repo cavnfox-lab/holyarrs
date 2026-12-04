@@ -350,6 +350,7 @@
 	"accounts.login.ssoFailed": "Single sign-on is niet afgerond. Probeer het opnieuw, of meld je op een andere manier aan.",
 	"accounts.login.ssoElsewhere": "Die aanmelding is in een andere browser gestart of duurde te lang. Probeer het hier opnieuw.",
 	"accounts.login.tooMany": "Te veel mislukte aanmeldingen. Wacht even en probeer het opnieuw.",
+	"accounts.login.cookieLost": "Je bent ingelogd, maar je browser hield de aanmelding niet vast. Staat er een proxy voor HolyArrs, laat die cookies dan ongewijzigd doorgeven.",
 	"accounts.login.useAtLeast": "Gebruik minstens {n} tekens.",
 	"accounts.login.noMatch": "Wachtwoorden komen niet overeen.",
 	"accounts.login.ownerExists": "Er is al een eigenaar. Meld je in plaats daarvan aan.",

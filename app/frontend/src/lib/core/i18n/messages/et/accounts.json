@@ -350,6 +350,7 @@
 	"accounts.login.ssoFailed": "Ühtne sisselogimine ei lõppenud. Proovi uuesti või logi sisse muul viisil.",
 	"accounts.login.ssoElsewhere": "See sisselogimine algas teises brauseris või võttis liiga kaua aega. Proovi siin uuesti.",
 	"accounts.login.tooMany": "Liiga palju ebaõnnestunud sisselogimisi. Oota veidi ja proovi uuesti.",
+	"accounts.login.cookieLost": "Sisselogimine õnnestus, kuid brauser ei jätnud seda meelde. Kui HolyArrsi ees on puhverserver, lase sel küpsised muutmata edasi anda.",
 	"accounts.login.useAtLeast": "Kasuta vähemalt {n} märki.",
 	"accounts.login.noMatch": "Paroolid ei kattu.",
 	"accounts.login.ownerExists": "Omanik on juba olemas. Logi hoopis sisse.",

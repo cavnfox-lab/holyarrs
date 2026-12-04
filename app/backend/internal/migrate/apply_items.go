@@ -677,6 +677,7 @@ func (r *run) alert(it Item) (string, string) {
 	}
 	row := domain.Alert{Name: it.Name, Kind: a.Kind, Enabled: false, Moments: append([]string{}, alerts.Moments...), SMTPHost: a.SMTPHost,
 		SMTPPort: 587, SMTPSecurity: "starttls", SMTPFrom: a.SMTPFrom, SMTPUser: a.SMTPUser, StaffTo: a.StaffTo, WebhookAuth: "sign", ChatID: a.ChatID,
+		ThreadID:  a.ThreadID,
 		ServerURL: a.ServerURL, AllowLocal: a.AllowLocal}
 	if a.Moments != nil {
 		row.Moments = append([]string{}, a.Moments...)

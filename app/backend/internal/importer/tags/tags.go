@@ -6,6 +6,7 @@ import (
 	"errors"
 	"io"
 	"os"
+	"path/filepath"
 	"strconv"
 	"strings"
 	"unicode/utf16"
@@ -42,16 +43,21 @@ const (
 )
 
 // ErrNoTags says the file holds no tag this package reads.
-var ErrNoTags = errors.New("no ID3v2 or FLAC tags")
+var ErrNoTags = errors.New("no ID3v2, FLAC or MP4 tags")
 
 // ErrNotRegular says the path is not a regular file.
 var ErrNotRegular = errors.New("not a regular file")
 
-// ReadFile reads the tags of an MP3 or FLAC file.
+// ReadFile reads the tags of an MP3, FLAC or MP4 (.m4a) file.
 // Anything but a regular file (a folder, a link, a device or pipe) is
-// refused before it is opened.
+// refused before it is opened. A path with a ".." part is refused, and the
+// rest must be absolute (it starts at its volume's root).
 func ReadFile(path string) (Tags, error) {
 	if hasDotDot(path) {
+		return Tags{}, ErrNotRegular
+	}
+	path = filepath.Clean(path)
+	if !strings.HasPrefix(path, filepath.VolumeName(path)+string(filepath.Separator)) {
 		return Tags{}, ErrNotRegular
 	}
 	fi, err := os.Lstat(path)
@@ -90,6 +96,13 @@ func Read(r io.ReadSeeker) (Tags, error) {
 		return readID3(r, magic[3])
 	case string(magic[:]) == "fLaC":
 		return readFLAC(r)
+	}
+	// An MP4 file (.m4a, .mp4) opens with a box size, then "ftyp".
+	var kind [4]byte
+	if _, err := io.ReadFull(r, kind[:]); err == nil && string(kind[:]) == "ftyp" {
+		if _, err := r.Seek(0, io.SeekStart); err == nil {
+			return readMP4(r)
+		}
 	}
 	return Tags{}, ErrNoTags
 }

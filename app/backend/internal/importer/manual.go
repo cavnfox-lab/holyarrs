@@ -662,7 +662,7 @@ func (im *Importer) recordByHand(ctx context.Context, r *ByHandResult, src, targ
 		size = fi.Size()
 	}
 	facts := InspectFacts(target)
-	info := map[string]any{"step": mediafiles.StepFor(p)}
+	info := byHandInfo(ctx, im.Store.Read(), p, rec.download)
 	for k, v := range facts {
 		info[k] = v
 	}

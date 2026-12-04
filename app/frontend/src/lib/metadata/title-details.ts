@@ -2,7 +2,7 @@ import { ApiError } from '../core/api.ts';
 import { detailPath } from '../core/paths.ts';
 import { shownScore } from '../core/rating.ts';
 import { t } from '../core/i18n/i18n.svelte.ts';
-import type { AskBrief, Hide, LookupMovie, LookupShow } from '../core/types.ts';
+import type { AskBrief, Hide, LookupMovie, LookupShow, TitleView } from '../core/types.ts';
 
 /** A movie lookup in the Library also says which request lines its copies answer ("main" for the plain copy). */
 type WithCopies = LookupMovie & { copies?: string[]; line_asks?: Record<string, AskBrief> };
@@ -58,6 +58,8 @@ export interface TitleDetails {
 	hides?: Hide[];
 	/** The media servers holding it in a library counted as owned. */
 	ownedOn?: string[];
+	/** Built from what HolyArrs stores because the metadata server did not answer: no cast, similar titles or scores. */
+	partial?: boolean;
 }
 
 // Kept so a title page can paint at once from what search already knew.
@@ -117,6 +119,11 @@ export function fromShow(s: LookupShow): TitleDetails {
 	return { kind: 'show', tmdb: s.ids.tmdb ?? '', name: s.name, year: num(s.year), overview: s.overview || undefined, poster: s.poster, genres: [], runtime: num(s.runtime), network: s.network, cast: [], similar: [], titleId: s.title_id, neverAdd: s.never_add, ask: s.ask, copies: (s as LookupShow & { copies?: string[] }).copies, show: s, hidden: s.hidden || undefined, ownedOn: s.owned_on };
 }
 
+/** A Library title's own record as a details page, for when the metadata server cannot be reached. */
+export function fromLibrary(kind: DetailKind, tmdb: string, v: TitleView): TitleDetails {
+	return { kind, tmdb, name: v.name, year: num(v.year), overview: str(v.overview), poster: v.artwork?.[0] ?? null, backdrop: str(v.backdrop) ?? null, genres: v.genres ?? [], runtime: num(v.runtime_minutes), rating: str(v.rating), cast: [], similar: [], titleId: v.id, partial: true };
+}
+
 // A details read the server or a proxy could not answer (0, 5xx) is asked once more after this wait, then the page says so with Retry.
 export const DETAILS_RETRY_MS = 1500;
 const passing = (e: unknown) => e instanceof ApiError && (e.status === 0 || e.status >= 500);
@@ -127,7 +134,7 @@ const pause = (ms: number, signal?: AbortSignal) =>
 		signal?.addEventListener('abort', () => (clearTimeout(t), fail(signal.reason ?? new DOMException('Aborted', 'AbortError'))), { once: true });
 	});
 
-export async function loadDetails(get: Get, kind: DetailKind, tmdb: string, signal?: AbortSignal, onMeta?: (meta: TitleDetails) => void, retryMs = DETAILS_RETRY_MS): Promise<TitleDetails | null> {
+export async function loadDetails(get: Get, kind: DetailKind, tmdb: string, signal?: AbortSignal, onMeta?: (meta: TitleDetails) => void, retryMs = DETAILS_RETRY_MS, libraryId?: number): Promise<TitleDetails | null> {
 	const path = `/metadata/${kind}/${encodeURIComponent(tmdb)}`;
 	// Both asks start together; the lookup is settled below so its failure is never unhandled while metadata is awaited.
 	const metaAsk = get<Raw>(path, signal).catch(async (e: unknown) => {
@@ -151,17 +158,21 @@ export async function loadDetails(get: Get, kind: DetailKind, tmdb: string, sign
 		(e: unknown) => ({ ok: false as const, e })
 	);
 	let meta: TitleDetails | null = null;
+	// The server being down (after its one retry) is not fatal for a Library title: the page opens from the stored record.
+	let down: unknown;
 	try {
 		meta = fromMetadata(kind, tmdb, await metaAsk);
 	} catch (e) {
-		if (!(e instanceof ApiError) || (e.status !== 404 && e.status !== 405)) throw e;
+		if (!(e instanceof ApiError) || (e.status !== 404 && e.status !== 405 && !(passing(e) && libraryId))) throw e;
+		if (passing(e)) down = e;
 	}
 	if (meta && meta.name) onMeta?.(meta);
 	let found: TitleDetails | null = null;
 	const r = await looked;
 	if (r.ok) found = r.v;
 	// A busy lookup still lets the page show from metadata.
-	else if (!meta || signal?.aborted) throw r.e;
+	else if ((!meta && !down) || signal?.aborted) throw r.e;
+	if (down) return { ...(found ?? fromLibrary(kind, tmdb, await get<TitleView>(`/titles/${libraryId}`, signal))), partial: true };
 	if (!meta) return found;
 	if (!found) return meta;
 	return { ...found, ...meta, name: meta.name || found.name, overview: meta.overview ?? found.overview, poster: meta.poster ?? found.poster, year: meta.year ?? found.year, titleId: found.titleId ?? meta.titleId, neverAdd: found.neverAdd, ask: found.ask, ask4k: found.ask4k, has4k: found.has4k, copies: found.copies, lineAsks: found.lineAsks, movie: found.movie, show: found.show, hidden: meta.hidden || found.hidden, hides: meta.hides, ownedOn: meta.ownedOn ?? found.ownedOn };

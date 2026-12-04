@@ -105,6 +105,7 @@
 	"migrate.useAtLeastCharacters": "Dùng ít nhất {n} ký tự.",
 	"migrate.passwordsDonTMatch": "Mật khẩu không khớp.",
 	"migrate.passwordSet": "Đã đặt mật khẩu",
+	"migrate.stillBeingPlanned": "Các thay đổi của bạn vẫn đang được lên kế hoạch. Hãy thử lại sau giây lát.",
 	"migrate.somethingChangedSoHolyarrs": "Có gì đó đã thay đổi, nên HolyArrs đã kiểm tra lại.",
 	"migrate.moveUndone": "Đã hoàn tác lần nhập {id}",
 	"migrate.couldnTUndoMove": "Không thể hoàn tác lần nhập",

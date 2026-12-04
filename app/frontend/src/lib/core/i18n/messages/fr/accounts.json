@@ -350,6 +350,7 @@
 	"accounts.login.ssoFailed": "L'authentification unique n'a pas abouti. Réessayez, ou connectez-vous autrement.",
 	"accounts.login.ssoElsewhere": "Cette connexion a été lancée dans un autre navigateur ou a pris trop de temps. Réessayez ici.",
 	"accounts.login.tooMany": "Trop de connexions échouées. Patientez un peu et réessayez.",
+	"accounts.login.cookieLost": "Connexion réussie, mais votre navigateur ne l'a pas gardée. Si un proxy est devant HolyArrs, faites-lui transmettre les cookies sans les modifier.",
 	"accounts.login.useAtLeast": "Utilisez au moins {n} caractères.",
 	"accounts.login.noMatch": "Les mots de passe ne correspondent pas.",
 	"accounts.login.ownerExists": "Un propriétaire existe déjà. Connectez-vous plutôt.",

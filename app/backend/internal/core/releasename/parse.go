@@ -449,7 +449,7 @@ func Parse(name string, h Hints) Result {
 	}
 	first := len(toks)
 	for i, t := range toks {
-		if i > titleUpTo && isTag(t) && !titleTag(toks, i) {
+		if i > titleUpTo && isTag(t) && !titleTag(toks, i) && !langInTitle(toks, i) {
 			first = i
 			break
 		}

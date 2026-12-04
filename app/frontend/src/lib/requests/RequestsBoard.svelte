@@ -75,7 +75,8 @@
 
 	// The status row of answered cards. Processing and Failed: a button-shaped capsule that fills in its tone (the live download share when known, else the stage's place on the line). Done: an icon chip like the who row.
 	const stTone = (t: Life['tone']) => (t === 'bad' ? 'bad' : t === 'go' ? 'go' : t === 'ok' ? 'ok' : 'soft');
-	const stKey = (l: Life): StatusKey => (l.stage === 'asked' ? 'pending' : l.stage === 'getting' ? 'processing' : l.stage);
+	// Waiting on something (a release, a decision, a season switched back on) is a still clock, not a spinner that never stops.
+	const stKey = (l: Life): StatusKey => (l.stage === 'asked' || (l.stage === 'getting' && l.tone === 'wait') ? 'pending' : l.stage === 'getting' ? 'processing' : l.stage);
 	/** The status word: "Downloading · 48%" becomes "Downloading". */
 	const stWord = (l: Life) => l.label.split(' · ')[0];
 	/** The live download share, only when the label carries one. */

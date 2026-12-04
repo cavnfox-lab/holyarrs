@@ -350,6 +350,7 @@
 	"accounts.login.ssoFailed": "O login único não terminou. Tente de novo, ou entre de outra forma.",
 	"accounts.login.ssoElsewhere": "Esse login foi iniciado em outro navegador ou demorou demais. Tente de novo aqui.",
 	"accounts.login.tooMany": "Muitas tentativas de login falhas. Espere um pouco e tente de novo.",
+	"accounts.login.cookieLost": "Você entrou, mas o navegador não manteve o login. Se houver um proxy na frente do HolyArrs, faça-o repassar os cookies sem alterações.",
 	"accounts.login.useAtLeast": "Use pelo menos {n} caracteres.",
 	"accounts.login.noMatch": "As senhas não coincidem.",
 	"accounts.login.ownerExists": "Já existe um dono. Entre no lugar.",

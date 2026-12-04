@@ -105,6 +105,7 @@
 	"migrate.useAtLeastCharacters": "Kasuta vähemalt {n} märki.",
 	"migrate.passwordsDonTMatch": "Paroolid ei kattu.",
 	"migrate.passwordSet": "Parool määratud",
+	"migrate.stillBeingPlanned": "Sinu muudatusi planeeritakse veel. Proovi hetke pärast uuesti.",
 	"migrate.somethingChangedSoHolyarrs": "Midagi muutus, seega HolyArrs kontrollis uuesti.",
 	"migrate.moveUndone": "Import {id} tagasi võetud",
 	"migrate.couldnTUndoMove": "Importi ei õnnestunud tagasi võtta",

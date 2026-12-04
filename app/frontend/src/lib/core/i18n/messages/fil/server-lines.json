@@ -800,6 +800,7 @@
 	"server.migrate.announced": "inanunsyo",
 	"server.migrate.another-app-sends-this-client-folder": "ipinapadala ng ibang app ang client folder na ito sa ibang lugar; wala sa dalawa ang ini-import, idagdag mismo ang tama",
 	"server.migrate.another-backup-is-being-read-try": "may ibang backup na binabasa; subukan ulit kapag tapos na ito",
+	"server.migrate.not-enough-free-space-in-the-temp": "walang sapat na libreng espasyo sa temp folder para makopya ang database",
 	"server.migrate.app-wide-settings-of-the-old": "hindi ini-import ang mga setting sa buong app ng lumang app; itakda ang mga default ng Request sa Settings > Mga panuntunan sa request",
 	"server.migrate.applied-only-to-titles-tagged-holyarrs": "inilapat lang sa mga title na may tag na {tags}; hindi dinadala ng import ang mga tag, kaya hindi na-import ang mga paghihintay nito ({values}); itakda ang mga ito sa kopya ng Pick rules kung kailangan ng mga title na iyon",
 	"server.migrate.artist-and-album-choices-restored": "naibalik ang mga pinili sa artist at album",
@@ -2501,5 +2502,6 @@
 	"server.library.emptied-from-in-the-holding-folder-2": "Inalis ang {k} mula sa {day} sa holding folder ng {folder}",
 	"server.requests.the-owner-has-not-turned-on-2": "hindi in-on ng owner ang pagdagdag sa mga Plex watchlist sa Mga panuntunan sa request",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "Tumanggi ang {name} na alisin ang download: {why}. Hihinto na ang HolyArrs sa paghiling: alisin ito ulit nang pinapanatili ang mga file, o kanselahin ang pag-alis",
-	"server.downloads.removal-cancelled-the-download-stays-in": "Kinansela ang pag-alis; mananatili ang download sa {name}"
+	"server.downloads.removal-cancelled-the-download-stays-in": "Kinansela ang pag-alis; mananatili ang download sa {name}",
+	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} pinili sa album ang wala pa rito, kaya nilaktawan: {names}. Kapag lumabas na ang mga ito, itakda sa pahina ng artist"
 }

@@ -350,6 +350,7 @@
 	"accounts.login.ssoFailed": "O início de sessão único não terminou. Tente novamente, ou entre de outra forma.",
 	"accounts.login.ssoElsewhere": "Esse início de sessão foi começado noutro navegador ou demorou demasiado. Tente novamente aqui.",
 	"accounts.login.tooMany": "Muitas tentativas de início de sessão falhas. Aguarde um pouco e tente novamente.",
+	"accounts.login.cookieLost": "Sessão iniciada, mas o navegador não a guardou. Se houver um proxy à frente do HolyArrs, faça-o passar os cookies sem alterações.",
 	"accounts.login.useAtLeast": "Use pelo menos {n} caracteres.",
 	"accounts.login.noMatch": "As palavras-passe não coincidem.",
 	"accounts.login.ownerExists": "Já existe um proprietário. Inicie antes sessão.",

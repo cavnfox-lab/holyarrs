@@ -161,6 +161,7 @@ The two `ALLOW_LOCAL_NETWORK` and `ALLOW_LOOPBACK_HTTP` settings also apply to s
 
 - The provider must support authorization code sign-in with PKCE S256 and RS256 tokens, with every endpoint on the issuer's origin.
 - Accounts match by the provider's own account id, never by email.
+- A newcomer's username is the provider's name, then their username, then their email, and `oidc-user` only when none is sent.
 - Provider roles and groups are not used.
 - The client secret is stored encrypted and never shown again. Leave the field empty to keep it.
 

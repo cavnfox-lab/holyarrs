@@ -105,6 +105,7 @@
 	"migrate.useAtLeastCharacters": "Gunakan sekurang-kurangnya {n} aksara.",
 	"migrate.passwordsDonTMatch": "Kata laluan tidak sepadan.",
 	"migrate.passwordSet": "Kata laluan ditetapkan",
+	"migrate.stillBeingPlanned": "Perubahan anda masih dirancang. Cuba lagi sebentar lagi.",
 	"migrate.somethingChangedSoHolyarrs": "Sesuatu berubah, jadi HolyArrs menyemak semula.",
 	"migrate.moveUndone": "Import {id} dibuat asal",
 	"migrate.couldnTUndoMove": "Tidak dapat membuat asal import",

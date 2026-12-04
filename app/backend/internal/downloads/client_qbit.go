@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"io"
 	"mime/multipart"
+	"net"
 	"net/http"
 	"net/http/cookiejar"
 	"net/url"
@@ -149,9 +150,39 @@ func (q *Qbittorrent) Health(ctx context.Context) (Health, error) {
 	return h, nil
 }
 
+// errQbitNotListed says why a send stays unconfirmed when the torrent is not in the list.
+var errQbitNotListed = errors.New("qBittorrent does not list this torrent (it keeps no history)")
+
+// qbitConfirm is how often and how long an add that got an error is looked for.
+var qbitConfirm = struct {
+	tries int
+	every time.Duration
+}{6, 500 * time.Millisecond}
+
 // Add sends a torrent file or link and returns its info hash when known, else empty. The category is created first; a 409 means it exists.
 // The reply is checked for the plain text failure word since older clients answer 200 for it.
 func (q *Qbittorrent) Add(ctx context.Context, r AddRequest) (string, error) {
+	hash := strings.ToLower(r.InfoHash)
+	if r.ReconcileOnly {
+		// Without a hash the torrent cannot be looked up, but sending again is safe:
+		// a send first looks for the torrent by the hash in its file.
+		if !releasename.ValidInfoHash(hash) {
+			return "", errors.Join(ErrUncertain, ErrNotArrived)
+		}
+		if r.Skip[hash] {
+			return "", ErrUncertain
+		}
+		j, err := q.Get(ctx, hash)
+		if errors.Is(err, ErrNotFound) {
+			// qBittorrent keeps no history: a torrent that finished and was removed
+			// (debrid stand-ins do this in seconds) looks the same as one never taken.
+			return "", errors.Join(ErrUncertain, errQbitNotListed)
+		}
+		if err != nil || !sameCategory(j.Category, r.Category) || r.Skip[j.ID] {
+			return "", errors.Join(ErrUncertain, err)
+		}
+		return j.ID, nil
+	}
 	if r.Category != "" {
 		if _, err := q.call(ctx, http.MethodPost, "torrents/createCategory", url.Values{"category": {r.Category}}, http.StatusConflict); err != nil {
 			return "", err
@@ -159,6 +190,7 @@ func (q *Qbittorrent) Add(ctx context.Context, r AddRequest) (string, error) {
 	}
 	var b []byte
 	var err error
+	var code int
 	if len(r.File) > 0 {
 		var body bytes.Buffer
 		mw := multipart.NewWriter(&body)
@@ -179,7 +211,7 @@ func (q *Qbittorrent) Add(ctx context.Context, r AddRequest) (string, error) {
 		}
 		_, _ = w.Write(r.File)
 		_ = mw.Close()
-		_, b, err = q.callRaw(ctx, "torrents/add", mw.FormDataContentType(), body.Bytes())
+		code, b, err = q.callRaw(ctx, "torrents/add", mw.FormDataContentType(), body.Bytes())
 	} else {
 		f := url.Values{"urls": {r.URL}}
 		if r.Category != "" {
@@ -193,16 +225,50 @@ func (q *Qbittorrent) Add(ctx context.Context, r AddRequest) (string, error) {
 			// arrives and qBittorrent (4.5+) stops it then, before any file data.
 			f.Set("stopCondition", "MetadataReceived")
 		}
-		b, err = q.call(ctx, http.MethodPost, "torrents/add", f)
+		code, b, err = q.callRaw(ctx, "torrents/add", "application/x-www-form-urlencoded", []byte(f.Encode()))
 	}
 	if err != nil {
-		return "", err
+		// A 4xx answer (400 bad arguments, 415 unreadable torrent file) is a clear no.
+		// 408 and 429 are not: the client may still take the torrent.
+		refused := code >= 400 && code < 500 && code != http.StatusRequestTimeout && code != http.StatusTooManyRequests
+		// A failed connect never reached qBittorrent, so another Downloader can take over.
+		var op *net.OpError
+		if errors.As(err, &op) && op.Op == "dial" {
+			refused = true
+		}
+		if !releasename.ValidInfoHash(hash) || refused || errors.Is(err, ErrAuth) {
+			return "", err
+		}
+		// qBittorrent may have taken the torrent and lost the answer (a timeout, or a
+		// stand-in that errors while its provider is busy), so look before failing.
+		// A torrent file shows up in the list a moment after the add, so look a few times.
+		var getErr error
+		for i := 0; i < qbitConfirm.tries && ctx.Err() == nil; i++ {
+			if i > 0 {
+				select {
+				case <-ctx.Done():
+				case <-time.After(qbitConfirm.every):
+				}
+			}
+			var j Job
+			if j, getErr = q.Get(ctx, hash); errors.Is(getErr, ErrNotFound) {
+				continue
+			}
+			if getErr == nil && sameCategory(j.Category, r.Category) && !r.Skip[j.ID] {
+				return j.ID, nil
+			}
+			break
+		}
+		if errors.Is(getErr, ErrNotFound) {
+			getErr = errQbitNotListed
+		}
+		return "", errors.Join(ErrUncertain, err, getErr)
 	}
 	if strings.TrimSpace(string(b)) == "Fails." {
 		return "", errors.New("qbittorrent refused the torrent")
 	}
-	if h := strings.ToLower(r.InfoHash); releasename.ValidInfoHash(h) {
-		return h, nil
+	if releasename.ValidInfoHash(hash) {
+		return hash, nil
 	}
 	return "", nil
 }

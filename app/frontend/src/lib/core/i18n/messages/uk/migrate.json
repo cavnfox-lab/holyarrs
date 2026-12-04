@@ -105,6 +105,7 @@
 	"migrate.useAtLeastCharacters": "Щонайменше {n} символів.",
 	"migrate.passwordsDonTMatch": "Паролі не збігаються.",
 	"migrate.passwordSet": "Пароль задано",
+	"migrate.stillBeingPlanned": "Ваші зміни ще плануються. Спробуйте ще раз за мить.",
 	"migrate.somethingChangedSoHolyarrs": "Дещо змінилося, тому HolyArrs перевірив ще раз.",
 	"migrate.moveUndone": "Імпорт {id} скасовано",
 	"migrate.couldnTUndoMove": "Не вдалося скасувати імпорт",

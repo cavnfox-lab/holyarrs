@@ -350,6 +350,7 @@
 	"accounts.login.ssoFailed": "Jedinstvena prijava nije završila. Pokušaj ponovno ili se prijavi drugim načinom.",
 	"accounts.login.ssoElsewhere": "Ta je prijava započeta u drugom pregledniku ili je trajala predugo. Pokušaj ponovno ovdje.",
 	"accounts.login.tooMany": "Previše neuspjelih prijava. Pričekaj malo i pokušaj ponovno.",
+	"accounts.login.cookieLost": "Prijava je uspjela, ali preglednik je nije zadržao. Ako je ispred HolyArrsa proxy, neka kolačiće prosljeđuje nepromijenjene.",
 	"accounts.login.useAtLeast": "Upiši najmanje znakova: {n}.",
 	"accounts.login.noMatch": "Lozinke se ne podudaraju.",
 	"accounts.login.ownerExists": "Vlasnik već postoji. Umjesto toga se prijavi.",

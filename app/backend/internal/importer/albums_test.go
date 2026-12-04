@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"encoding/binary"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"os"
@@ -541,5 +542,38 @@ func TestAlbumImportKeepsUnreadableM4ACopy(t *testing.T) {
 		if err != nil || lossyRefused(imp) != 3 {
 			t.Fatalf("%s: import %v: %+v", stored, err, imp.Plan)
 		}
+	}
+}
+
+// Two copies of a track where the bigger one, listed first, has not reached
+// the disk yet: the track waits for it with a reason that is tried again,
+// never the smaller copy's "a bigger file holds the same track" (which left
+// the track out of every later import).
+func TestAlbumImportBiggerCopyNotHereYetIsTriedAgain(t *testing.T) {
+	w := albumSetup(t, 1, "01 - Dawn.flac", "02 - Glass River (LP).flac", "03 - Night Train.flac")
+	big := domain.SeenFile{Name: albumRel + "/02 - Glass River (Clean).flac", Size: 4096}
+	var dl domain.Download
+	if err := database.Get(context.Background(), w.s.Read(), "downloads", w.dlID, &dl); err != nil {
+		t.Fatal(err)
+	}
+	dl.FilesSeen = append([]domain.SeenFile{big}, dl.FilesSeen...)
+	seen, err := json.Marshal(dl.FilesSeen)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := execSQL(w.s, "UPDATE downloads SET files_seen = ? WHERE id = ?", string(seen), w.dlID); err != nil {
+		t.Fatal(err)
+	}
+	im := &Importer{Store: w.s}
+	if _, err := im.Import(context.Background(), w.dlID, false, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	var sl mediafiles.Slot
+	if err := database.Get(context.Background(), w.s.Read(), "slots", w.slots[1], &sl); err != nil {
+		t.Fatal(err)
+	}
+	reason := ptrText(sl.LastReason)
+	if strings.Contains(reason, biggerTrackWhy) || !FilesPending(reason) {
+		t.Fatalf("track 2: %s, reason %q: want a reason that is tried again", sl.State, reason)
 	}
 }

@@ -350,6 +350,7 @@
 	"accounts.login.ssoFailed": "L'accesso singolo non è finito. Riprova, oppure accedi in un altro modo.",
 	"accounts.login.ssoElsewhere": "Quell'accesso è stato avviato in un altro browser o ha richiesto troppo tempo. Riprova qui.",
 	"accounts.login.tooMany": "Troppi accessi non riusciti. Aspetta un po' e riprova.",
+	"accounts.login.cookieLost": "Accesso riuscito, ma il browser non l'ha mantenuto. Se c'è un proxy davanti a HolyArrs, fai in modo che passi i cookie senza modificarli.",
 	"accounts.login.useAtLeast": "Usa almeno {n} caratteri.",
 	"accounts.login.noMatch": "Le password non coincidono.",
 	"accounts.login.ownerExists": "Esiste già un proprietario. Accedi invece.",

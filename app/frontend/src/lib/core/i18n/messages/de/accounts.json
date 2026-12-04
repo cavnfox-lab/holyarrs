@@ -350,6 +350,7 @@
 	"accounts.login.ssoFailed": "Single Sign-on wurde nicht abgeschlossen. Versuch es erneut oder melde dich anders an.",
 	"accounts.login.ssoElsewhere": "Diese Anmeldung wurde in einem anderen Browser begonnen oder hat zu lange gedauert. Versuch es hier erneut.",
 	"accounts.login.tooMany": "Zu viele fehlgeschlagene Anmeldungen. Warte einen Moment und versuch es erneut.",
+	"accounts.login.cookieLost": "Angemeldet, aber dein Browser hat die Anmeldung nicht behalten. Wenn ein Proxy vor HolyArrs steht, lass ihn Cookies unverändert weitergeben.",
 	"accounts.login.useAtLeast": "Nimm mindestens {n} Zeichen.",
 	"accounts.login.noMatch": "Die Passwörter stimmen nicht überein.",
 	"accounts.login.ownerExists": "Es gibt schon einen Besitzer. Melde dich stattdessen an.",

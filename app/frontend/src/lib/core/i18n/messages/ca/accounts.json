@@ -350,6 +350,7 @@
 	"accounts.login.ssoFailed": "L'inici de sessió únic no ha acabat. Torna-ho a provar o inicia la sessió d'una altra manera.",
 	"accounts.login.ssoElsewhere": "Aquest inici de sessió es va començar en un altre navegador o ha trigat massa. Torna-ho a provar aquí.",
 	"accounts.login.tooMany": "Massa inicis de sessió fallits. Espera una mica i torna-ho a provar.",
+	"accounts.login.cookieLost": "Has iniciat la sessió, però el navegador no l'ha conservat. Si hi ha un proxy davant d'HolyArrs, fes que passi les galetes sense canvis.",
 	"accounts.login.useAtLeast": "Fes servir almenys {n} caràcters.",
 	"accounts.login.noMatch": "Les contrasenyes no coincideixen.",
 	"accounts.login.ownerExists": "Ja hi ha un propietari. Inicia la sessió.",

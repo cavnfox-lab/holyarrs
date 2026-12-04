@@ -804,6 +804,7 @@
 	"server.migrate.announced": "duyuruldu",
 	"server.migrate.another-app-sends-this-client-folder": "başka bir uygulama bu istemci klasörünü başka bir yere gönderiyor; ikisi de içe aktarılmaz, doğrusunu kendin ekle",
 	"server.migrate.another-backup-is-being-read-try": "başka bir yedek okunuyor; bitince tekrar dene",
+	"server.migrate.not-enough-free-space-in-the-temp": "veritabanını kopyalamak için geçici klasörde yeterli boş alan yok",
 	"server.migrate.app-wide-settings-of-the-old": "eski uygulamanın uygulama geneli ayarları içe aktarılmaz; İstek varsayılanlarını Ayarlar > İstek kuralları altında ayarla",
 	"server.migrate.applied-only-to-titles-tagged-holyarrs": "yalnızca {tags} etiketli başlıklara uygulanıyordu; içe aktarma etiketleri getirmez, bu yüzden bekleme süreleri ({values}) içe aktarılmadı; o başlıklar gerektiriyorsa bunları Seçim kurallarının bir kopyasında ayarla",
 	"server.migrate.artist-and-album-choices-restored": "sanatçı ve albüm seçimleri geri yüklendi",
@@ -2501,5 +2502,6 @@
 	"server.library.emptied-from-in-the-holding-folder-2": "{k}, {folder} bekletme klasöründeki {day} içinden boşaltıldı",
 	"server.requests.the-owner-has-not-turned-on-2": "sahip İstek kurallarında Plex izleme listelerine eklemeyi açmamış",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} indirmeyi kaldırmayı reddetti: {why}. HolyArrs istemeyi bırakıyor: dosyaları tutarak yeniden kaldırın ya da kaldırmayı iptal edin",
-	"server.downloads.removal-cancelled-the-download-stays-in": "Kaldırma iptal edildi; indirme {name} içinde kalıyor"
+	"server.downloads.removal-cancelled-the-download-stays-in": "Kaldırma iptal edildi; indirme {name} içinde kalıyor",
+	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} albüm seçimi henüz burada değil, bu yüzden atlandı: {names}. Göründüklerinde sanatçı sayfasından ayarla"
 }

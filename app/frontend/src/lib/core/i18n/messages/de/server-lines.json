@@ -804,6 +804,7 @@
 	"server.migrate.announced": "angekündigt",
 	"server.migrate.another-app-sends-this-client-folder": "eine andere App schickt diesen Client-Ordner woandershin; keiner von beiden wird importiert, füge den richtigen selbst hinzu",
 	"server.migrate.another-backup-is-being-read-try": "ein anderes Backup wird gerade gelesen; versuche es noch einmal, wenn es fertig ist",
+	"server.migrate.not-enough-free-space-in-the-temp": "nicht genug freier Platz im temporären Ordner, um die Datenbank zu kopieren",
 	"server.migrate.app-wide-settings-of-the-old": "die App-weiten Einstellungen der alten App werden nicht importiert; lege die Anfrage-Standards unter Einstellungen > Anfrageregeln fest",
 	"server.migrate.applied-only-to-titles-tagged-holyarrs": "gilt nur für Titel mit den Tags {tags}; der Import übernimmt keine Tags, deshalb wurden die Wartezeiten ({values}) nicht importiert; lege sie auf einer Kopie der Auswahlregeln fest, wenn diese Titel sie brauchen",
 	"server.migrate.artist-and-album-choices-restored": "Künstler- und Albumauswahl wiederhergestellt",
@@ -2501,5 +2502,6 @@
 	"server.library.emptied-from-in-the-holding-folder-2": "{k} aus {day} im Ordner für Zurückgehaltenes von {folder} geleert",
 	"server.requests.the-owner-has-not-turned-on-2": "der Besitzer hat das Hinzufügen zu Plex-Merklisten in den Anfrageregeln nicht eingeschaltet",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} hat das Entfernen des Downloads abgelehnt: {why}. HolyArrs fragt nicht mehr nach: Entferne ihn erneut und behalte die Dateien, oder brich das Entfernen ab",
-	"server.downloads.removal-cancelled-the-download-stays-in": "Entfernen abgebrochen; der Download bleibt in {name}"
+	"server.downloads.removal-cancelled-the-download-stays-in": "Entfernen abgebrochen; der Download bleibt in {name}",
+	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} Albumauswahlen sind noch nicht hier und wurden übersprungen: {names}. Sobald sie erscheinen, lege sie auf der Künstlerseite fest"
 }

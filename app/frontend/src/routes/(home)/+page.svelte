@@ -388,7 +388,7 @@
 					<Shelf title={opts.title} subtitle={opts.subtitle} href={opts.href} item="var(--title-item)">
 						{#each cards as c (c.key)}
 							<!-- Every card is 16:9; an artist shows its wide picture with the new album's cover inset. -->
-							<WideCard cover title={c.name} kind={c.kind} typed row={type} href={to(c.href)} image={c.backdrop || c.poster || undefined} logo={c.kind === 'artist' || !(c.backdrop || c.poster) ? null : c.logo} inset={c.kind === 'artist' ? c.albums?.[0]?.cover : undefined} subtitle={serverWords(c.line)} fresh={strip(c, type)} />
+							<WideCard cover title={c.name} kind={c.kind} typed row={type} href={to(c.href)} image={c.backdrop} poster={c.poster} logo={c.kind === 'artist' || !(c.backdrop || c.poster) ? null : c.logo} inset={c.kind === 'artist' ? c.albums?.[0]?.cover : undefined} subtitle={serverWords(c.line)} fresh={strip(c, type)} />
 						{/each}
 					</Shelf>
 				</div>
@@ -453,7 +453,7 @@
 				<Shelf title={serverWords(r.title)} subtitle={r.subtitle ? serverWords(r.subtitle) : undefined} href={to('/explore')} item="var(--title-item)">
 					{#each r.cards as c (c.key)}
 						{@const tmdb = cardTmdb(c)}
-						<WideCard cover title={c.name} href={pickHref(c)} image={c.wide ?? c.image} art={c.art} kind={c.kind} subtitle={c.subtitle} fresh={c.fresh} typed row={r.type} preview={tmdb && (c.kind === 'movie' || c.kind === 'show') ? { kind: c.kind, tmdb, year: c.year, titleId: c.titleId } : undefined}>
+						<WideCard cover title={c.name} href={pickHref(c)} image={c.wide} poster={c.image} art={c.art} kind={c.kind} subtitle={c.subtitle} fresh={c.fresh} typed row={r.type} preview={tmdb && (c.kind === 'movie' || c.kind === 'show') ? { kind: c.kind, tmdb, year: c.year, titleId: c.titleId } : undefined}>
 							{#snippet growAction()}
 								{#if blocker && c.titleId === undefined}
 									<IconButton icon="plus" label={t('home.setUpToAdd', { name: c.name })} variant="glass" size="lg" href={to(blocker)} />

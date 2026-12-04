@@ -800,6 +800,7 @@
 	"server.migrate.announced": "اعلام‌شده",
 	"server.migrate.another-app-sends-this-client-folder": "برنامه دیگری این پوشه کلاینت را جای دیگری می‌فرستد؛ هیچ‌کدام وارد نمی‌شود، درستش را خودت اضافه کن",
 	"server.migrate.another-backup-is-being-read-try": "پشتیبان دیگری در حال خواندن است؛ وقتی تمام شد دوباره امتحان کن",
+	"server.migrate.not-enough-free-space-in-the-temp": "فضای خالی کافی در پوشه موقت برای کپی کردن پایگاه داده وجود ندارد",
 	"server.migrate.app-wide-settings-of-the-old": "تنظیمات سراسری برنامه قدیمی وارد نمی‌شوند؛ پیش‌فرض‌های درخواست را زیر تنظیمات > قوانین درخواست تنظیم کن",
 	"server.migrate.applied-only-to-titles-tagged-holyarrs": "فقط برای عنوان‌های دارای برچسب {tags} اعمال می‌شد؛ وارد کردن برچسب‌ها را منتقل نمی‌کند، پس انتظارهایش ({values}) وارد نشد؛ اگر آن عنوان‌ها لازم دارند، روی یک کپی از قوانین انتخاب تنظیم‌شان کن",
 	"server.migrate.artist-and-album-choices-restored": "انتخاب‌های هنرمند و آلبوم بازیابی شد",
@@ -2501,5 +2502,6 @@
 	"server.library.emptied-from-in-the-holding-folder-2": "{k} از {day} در پوشه نگه‌داری {folder} خالی شد",
 	"server.requests.the-owner-has-not-turned-on-2": "مالک افزودن به فهرست‌های تماشای Plex را در قوانین درخواست روشن نکرده",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} حذف دانلود را نپذیرفت: {why}. HolyArrs دیگر درخواست نمی‌کند: آن را دوباره با نگه داشتن فایل‌ها حذف کنید، یا حذف را لغو کنید",
-	"server.downloads.removal-cancelled-the-download-stays-in": "حذف لغو شد؛ دانلود در {name} می‌ماند"
+	"server.downloads.removal-cancelled-the-download-stays-in": "حذف لغو شد؛ دانلود در {name} می‌ماند",
+	"server.migrate.album-choices-are-not-here-yet": "{d}؛ {n} انتخاب آلبوم هنوز اینجا نیست، پس رد شد: {names}. وقتی ظاهر شدند، آن‌ها را در صفحهٔ هنرمند تنظیم کن"
 }

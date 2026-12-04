@@ -16,8 +16,14 @@ import (
 func TestMoveMergesFourKSonarrCopy(t *testing.T) {
 	right := cunk(map[string]string{"tmdb": "211", "tvdb": "414217", "imdb": "tt16867040"})
 	aired := time.Date(2022, 9, 1, 0, 0, 0, 0, time.UTC)
-	right.Episodes = []metadata.Episode{{Season: 1, Number: 1, AirDate: &aired, AirDay: "2022-09-01"}, {Season: 1, Number: 2, AirDate: &aired, AirDay: "2022-09-01"}}
-	l, _ := cunkSetup(t, cunkSonarr, []metadata.Show{right}, cunkFiles...)
+	right.Episodes = []metadata.Episode{{Season: 1, Number: 1, Name: "Religion", AirDate: &aired, AirDay: "2022-09-01"}, {Season: 1, Number: 2, Name: "Empire", AirDate: &aired, AirDay: "2022-09-01"}}
+	// The 1080p Sonarr tracks its files by episode name: the lab never links
+	// a file it does not track, nor by number on a shared air day.
+	var old []TitleFile
+	for i, n := range []string{"Religion", "Empire"} {
+		old = append(old, TitleFile{Name: filepath.Base(cunkFiles[i]), Quality: "WEBDL-1080p", Episodes: []OldEpisode{{Season: 1, Number: i + 1, Title: n, AirDate: "2022-09-01"}}})
+	}
+	l, _ := cunkSetupOld(t, cunkSonarr, []metadata.Show{right}, old, cunkFiles...)
 	tv4k := filepath.Join(t.TempDir(), "tv4k")
 	file := filepath.Join(tv4k, "Cunk on Earth", "Season 01", "Cunk.on.Earth.S01E01.2160p.WEB.mkv")
 	if err := os.MkdirAll(filepath.Dir(file), 0o755); err != nil {

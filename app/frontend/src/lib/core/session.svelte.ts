@@ -1,6 +1,7 @@
 // Who is signed in, what they may do, and every sign-in route.
 
-import { api as defaultClient, type Client } from './api';
+import { api as defaultClient, ApiError, type Client } from './api';
+import { t } from '#lib/core/i18n/i18n.svelte.ts';
 import { setHeld } from './settings.ts';
 import { views as accountViews } from './views.svelte.ts';
 
@@ -257,6 +258,9 @@ export function createSession(client: Client = defaultClient, views: Pick<typeof
 			if (expected === generation) apply(me);
 		} catch (err) {
 			await signedOutState(expected);
+			// The sign-in was accepted, yet the very next call came without its cookie: the browser
+			// or a proxy dropped it. Say so instead of a bare "sign in first" (#1350).
+			if (err instanceof ApiError && err.status === 401) throw new ApiError(t('accounts.login.cookieLost'), 401, err.body);
 			throw err;
 		}
 		return { done: true };

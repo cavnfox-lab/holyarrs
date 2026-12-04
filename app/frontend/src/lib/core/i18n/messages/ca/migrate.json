@@ -105,6 +105,7 @@
 	"migrate.useAtLeastCharacters": "Fes servir almenys {n} caràcters.",
 	"migrate.passwordsDonTMatch": "Les contrasenyes no coincideixen.",
 	"migrate.passwordSet": "Contrasenya definida",
+	"migrate.stillBeingPlanned": "Els canvis encara s'estan planificant. Torna-ho a provar d'aquí a un moment.",
 	"migrate.somethingChangedSoHolyarrs": "Alguna cosa ha canviat, així que HolyArrs ha tornat a comprovar.",
 	"migrate.moveUndone": "Importació {id} desfeta",
 	"migrate.couldnTUndoMove": "No s'ha pogut desfer la importació",

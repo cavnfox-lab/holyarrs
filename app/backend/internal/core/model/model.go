@@ -474,6 +474,9 @@ type Alert struct {
 	// ChatID is the Telegram chat a telegram Alert writes to: a number
 	// (negative for groups) or @channelname.
 	ChatID string `db:"chat_id"`
+	// ThreadID is the topic a telegram Alert posts into, in a group with
+	// Topics on; empty means the General topic.
+	ThreadID string `db:"thread_id"`
 	// ServerURL is an ntfy or Gotify server (http or https, may hold a path).
 	ServerURL string `db:"server_url"`
 	// Topic is the ntfy topic a ntfy Alert posts to.

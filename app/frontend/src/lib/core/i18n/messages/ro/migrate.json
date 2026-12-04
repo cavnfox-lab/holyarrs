@@ -105,6 +105,7 @@
 	"migrate.useAtLeastCharacters": "Folosește cel puțin {n} caractere.",
 	"migrate.passwordsDonTMatch": "Parolele nu se potrivesc.",
 	"migrate.passwordSet": "Parolă setată",
+	"migrate.stillBeingPlanned": "Modificările tale încă sunt planificate. Încearcă din nou într-un moment.",
 	"migrate.somethingChangedSoHolyarrs": "Ceva s-a schimbat, așa că HolyArrs a verificat din nou.",
 	"migrate.moveUndone": "Importul {id} a fost anulat",
 	"migrate.couldnTUndoMove": "Nu s-a putut anula importul",

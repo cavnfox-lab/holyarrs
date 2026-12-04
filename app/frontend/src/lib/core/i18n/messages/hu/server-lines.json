@@ -800,6 +800,7 @@
 	"server.migrate.announced": "bejelentve",
 	"server.migrate.another-app-sends-this-client-folder": "egy másik alkalmazás ezt a kliensmappát máshová küldi; egyik sem importálódik, adja hozzá a helyeset magának",
 	"server.migrate.another-backup-is-being-read-try": "egy másik biztonsági mentés beolvasása folyamatban; próbálja újra, ha kész",
+	"server.migrate.not-enough-free-space-in-the-temp": "nincs elég szabad hely az ideiglenes mappában az adatbázis másolásához",
 	"server.migrate.app-wide-settings-of-the-old": "a régi alkalmazás alkalmazás-szintű beállításai nem importálódnak; a Kérés-alapértékeket a Beállítások > Kérési szabályok alatt állítsa be",
 	"server.migrate.applied-only-to-titles-tagged-holyarrs": "csak a(z) {tags} címkéjű címekre vonatkozott; az importálás nem hozza át a címkéket, ezért a várakozásai ({values}) nem importálódtak; ha ezeknek a címeknek szükségük van rájuk, állítsa be a Kiválasztási szabályok egy másolatán",
 	"server.migrate.artist-and-album-choices-restored": "az előadó- és albumválasztások visszaállítva",
@@ -2501,5 +2502,6 @@
 	"server.library.emptied-from-in-the-holding-folder-2": "{k} kiürítve a(z) {day} mappából a(z) {folder} megőrzési mappájában",
 	"server.requests.the-owner-has-not-turned-on-2": "a tulajdonos nem kapcsolta be a Plex-figyelőlistákra való felvételt a Kérési szabályokban",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "A(z) {name} nem volt hajlandó eltávolítani a letöltést: {why}. A HolyArrs nem kéri többet: távolítsa el újra a fájlok megtartásával, vagy vonja vissza az eltávolítást",
-	"server.downloads.removal-cancelled-the-download-stays-in": "Eltávolítás visszavonva; a letöltés a(z) {name} alkalmazásban marad"
+	"server.downloads.removal-cancelled-the-download-stays-in": "Eltávolítás visszavonva; a letöltés a(z) {name} alkalmazásban marad",
+	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} albumválasztás még nincs itt, ezért kimaradt: {names}. Amikor megjelennek, állítsd be őket az előadó oldalán"
 }

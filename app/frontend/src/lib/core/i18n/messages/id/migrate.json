@@ -105,6 +105,7 @@
 	"migrate.useAtLeastCharacters": "Pakai minimal {n} karakter.",
 	"migrate.passwordsDonTMatch": "Kata sandi tidak cocok.",
 	"migrate.passwordSet": "Kata sandi diatur",
+	"migrate.stillBeingPlanned": "Perubahan Anda masih direncanakan. Coba lagi sebentar lagi.",
 	"migrate.somethingChangedSoHolyarrs": "Ada yang berubah, jadi HolyArrs memeriksa lagi.",
 	"migrate.moveUndone": "Impor {id} dibatalkan",
 	"migrate.couldnTUndoMove": "Tidak bisa membatalkan impor",

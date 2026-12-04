@@ -800,6 +800,7 @@
 	"server.migrate.announced": "diumumkan",
 	"server.migrate.another-app-sends-this-client-folder": "aplikasi lain mengirim folder klien ini ke tempat lain; keduanya tidak diimpor, tambahkan yang benar sendiri",
 	"server.migrate.another-backup-is-being-read-try": "backup lain sedang dibaca; coba lagi setelah selesai",
+	"server.migrate.not-enough-free-space-in-the-temp": "ruang kosong di folder sementara tidak cukup untuk menyalin database",
 	"server.migrate.app-wide-settings-of-the-old": "pengaturan aplikasi lama yang berlaku menyeluruh tidak diimpor; atur bawaan Permintaan di Pengaturan > Aturan permintaan",
 	"server.migrate.applied-only-to-titles-tagged-holyarrs": "hanya berlaku untuk judul bertag {tags}; impor tidak membawa tag, jadi waktu tunggunya ({values}) tidak diimpor; atur pada salinan Aturan pilihan jika judul itu membutuhkannya",
 	"server.migrate.artist-and-album-choices-restored": "pilihan artis dan album dipulihkan",
@@ -2501,5 +2502,6 @@
 	"server.library.emptied-from-in-the-holding-folder-2": "{k} dikosongkan dari {day} di folder penampungan {folder}",
 	"server.requests.the-owner-has-not-turned-on-2": "pemilik belum menyalakan penambahan ke watchlist Plex di Aturan permintaan",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} menolak menghapus unduhan: {why}. HolyArrs berhenti meminta: hapus lagi dengan menyimpan filenya, atau batalkan penghapusan",
-	"server.downloads.removal-cancelled-the-download-stays-in": "Penghapusan dibatalkan; unduhan tetap ada di {name}"
+	"server.downloads.removal-cancelled-the-download-stays-in": "Penghapusan dibatalkan; unduhan tetap ada di {name}",
+	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} pilihan album belum ada di sini, jadi dilewati: {names}. Setelah muncul, atur di halaman artis"
 }

@@ -105,6 +105,7 @@
 	"migrate.useAtLeastCharacters": "Använd minst {n} tecken.",
 	"migrate.passwordsDonTMatch": "Lösenorden matchar inte.",
 	"migrate.passwordSet": "Lösenord angivet",
+	"migrate.stillBeingPlanned": "Dina ändringar planeras fortfarande. Försök igen om ett ögonblick.",
 	"migrate.somethingChangedSoHolyarrs": "Något ändrades, så HolyArrs kontrollerade igen.",
 	"migrate.moveUndone": "Import {id} ångrades",
 	"migrate.couldnTUndoMove": "Det gick inte att ångra importen",

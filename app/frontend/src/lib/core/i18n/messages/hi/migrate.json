@@ -105,6 +105,7 @@
 	"migrate.useAtLeastCharacters": "कम से कम {n} अक्षर रखें।",
 	"migrate.passwordsDonTMatch": "पासवर्ड मेल नहीं खाते।",
 	"migrate.passwordSet": "पासवर्ड सेट हो गया",
+	"migrate.stillBeingPlanned": "आपके बदलावों की योजना अभी बन रही है। कुछ देर बाद फिर कोशिश करें।",
 	"migrate.somethingChangedSoHolyarrs": "कुछ बदल गया, इसलिए HolyArrs ने दोबारा जांचा।",
 	"migrate.moveUndone": "इंपोर्ट {id} वापस लिया गया",
 	"migrate.couldnTUndoMove": "इंपोर्ट वापस नहीं हो सका",

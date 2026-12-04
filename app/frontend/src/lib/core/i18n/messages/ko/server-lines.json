@@ -804,6 +804,7 @@
 	"server.migrate.announced": "발표됨",
 	"server.migrate.another-app-sends-this-client-folder": "다른 앱이 이 클라이언트 폴더를 다른 곳으로 보냅니다. 둘 다 가져오지 않으니 알맞은 것을 직접 추가하세요",
 	"server.migrate.another-backup-is-being-read-try": "다른 백업을 읽는 중입니다. 끝난 뒤 다시 시도하세요",
+	"server.migrate.not-enough-free-space-in-the-temp": "데이터베이스를 복사하기에 임시 폴더의 여유 공간이 부족합니다",
 	"server.migrate.app-wide-settings-of-the-old": "기존 앱의 앱 전체 설정은 가져오지 않습니다. 설정 > 요청 규칙에서 요청 기본값을 정하세요",
 	"server.migrate.applied-only-to-titles-tagged-holyarrs": "{tags} 태그가 붙은 작품에만 적용됩니다. 가져오기는 태그를 가져오지 않아 대기 시간({values})을 가져오지 않았습니다. 해당 작품에 필요하면 선택 규칙 사본에 설정하세요",
 	"server.migrate.artist-and-album-choices-restored": "아티스트와 앨범 선택을 복원함",
@@ -2501,5 +2502,6 @@
 	"server.library.emptied-from-in-the-holding-folder-2": "{folder}의 보관 폴더에 있는 {day}에서 {k}을(를) 비웠습니다",
 	"server.requests.the-owner-has-not-turned-on-2": "소유자가 요청 규칙에서 Plex 워치리스트에 추가를 켜지 않았습니다",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name}이(가) 다운로드 제거를 거부했습니다: {why}. HolyArrs는 더 이상 요청하지 않습니다. 파일을 유지한 채 다시 제거하거나 제거를 취소하세요",
-	"server.downloads.removal-cancelled-the-download-stays-in": "제거가 취소되었습니다. 다운로드는 {name}에 남습니다"
+	"server.downloads.removal-cancelled-the-download-stays-in": "제거가 취소되었습니다. 다운로드는 {name}에 남습니다",
+	"server.migrate.album-choices-are-not-here-yet": "{d}; 앨범 선택 {n}개가 아직 여기에 없어 건너뛰었습니다: {names}. 나타나면 아티스트 페이지에서 설정하세요"
 }

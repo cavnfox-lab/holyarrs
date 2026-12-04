@@ -34,6 +34,7 @@ type ShowTarget struct {
 	Order       string
 	Episodes    []Episode
 	ReleaseName string
+	Protocol    string // the Downloader's protocol, stored on the File
 	Naming      *mediafiles.NamingSettings
 	// ByOrder names files by the show's chosen episode order.
 	ByOrder bool
@@ -350,7 +351,7 @@ func PlanEpisodes(cands []Candidate, t ShowTarget) []mediafiles.PlanStep {
 		}
 		if clash {
 			steps[i].Method, steps[i].TargetPath = "skip", ""
-			steps[i].Why = append(steps[i].Why, "a bigger file in the same download holds the same episode")
+			steps[i].Why = append(steps[i].Why, biggerEpisodeWhy)
 			continue
 		}
 		for _, id := range steps[i].TargetSlotIDs {

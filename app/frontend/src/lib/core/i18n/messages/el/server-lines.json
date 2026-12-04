@@ -800,6 +800,7 @@
 	"server.migrate.announced": "ανακοινώθηκε",
 	"server.migrate.another-app-sends-this-client-folder": "άλλη εφαρμογή στέλνει αυτόν τον φάκελο client αλλού· κανένας δεν εισάγεται, προσθέστε μόνοι σας τον σωστό",
 	"server.migrate.another-backup-is-being-read-try": "διαβάζεται άλλο αντίγραφο ασφαλείας· δοκιμάστε ξανά όταν τελειώσει",
+	"server.migrate.not-enough-free-space-in-the-temp": "δεν υπάρχει αρκετός ελεύθερος χώρος στον προσωρινό φάκελο για την αντιγραφή της βάσης δεδομένων",
 	"server.migrate.app-wide-settings-of-the-old": "οι ρυθμίσεις ολόκληρης της παλιάς εφαρμογής δεν εισάγονται· ορίστε τις προεπιλογές αιτημάτων στις Ρυθμίσεις > Κανόνες αιτημάτων",
 	"server.migrate.applied-only-to-titles-tagged-holyarrs": "εφαρμόστηκε μόνο σε τίτλους με ετικέτα {tags}· η εισαγωγή δεν μεταφέρει τις ετικέτες, γι' αυτό οι αναμονές του ({values}) δεν εισήχθησαν· ορίστε τις σε αντίγραφο των κανόνων επιλογής αν αυτοί οι τίτλοι τις χρειάζονται",
 	"server.migrate.artist-and-album-choices-restored": "οι επιλογές καλλιτέχνη και άλμπουμ επαναφέρθηκαν",
@@ -2501,5 +2502,6 @@
 	"server.library.emptied-from-in-the-holding-folder-2": "Αδειάστηκαν {k} από {day} στον φάκελο αναμονής του {folder}",
 	"server.requests.the-owner-has-not-turned-on-2": "ο ιδιοκτήτης δεν έχει ενεργοποιήσει την προσθήκη στις λίστες παρακολούθησης Plex στους Κανόνες αιτημάτων",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "Το «{name}» αρνήθηκε να αφαιρέσει τη λήψη: {why}. Το HolyArrs σταματά να ζητά: αφαιρέστε την ξανά διατηρώντας τα αρχεία της ή ακυρώστε την αφαίρεση",
-	"server.downloads.removal-cancelled-the-download-stays-in": "Η αφαίρεση ακυρώθηκε· η λήψη μένει στο «{name}»"
+	"server.downloads.removal-cancelled-the-download-stays-in": "Η αφαίρεση ακυρώθηκε· η λήψη μένει στο «{name}»",
+	"server.migrate.album-choices-are-not-here-yet": "{d}· {n} επιλογές άλμπουμ δεν υπάρχουν ακόμα εδώ, οπότε παραλείφθηκαν: {names}. Μόλις εμφανιστούν, όρισέ τες στη σελίδα του καλλιτέχνη"
 }

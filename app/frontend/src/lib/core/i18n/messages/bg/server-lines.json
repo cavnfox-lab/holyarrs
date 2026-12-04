@@ -800,6 +800,7 @@
 	"server.migrate.announced": "обявен",
 	"server.migrate.another-app-sends-this-client-folder": "друго приложение праща тази папка на клиента другаде; нито една не е импортирана, добавете правилната сами",
 	"server.migrate.another-backup-is-being-read-try": "друго резервно копие се чете; опитайте пак, когато приключи",
+	"server.migrate.not-enough-free-space-in-the-temp": "няма достатъчно свободно място във временната папка за копиране на базата данни",
 	"server.migrate.app-wide-settings-of-the-old": "настройките на цялото старо приложение не се импортират; задайте стойностите по подразбиране за заявки в Настройки > Правила за заявки",
 	"server.migrate.applied-only-to-titles-tagged-holyarrs": "прилага се само за заглавия с тагове {tags}; импортът не пренася таговете, затова чаканията му ({values}) не бяха импортирани; задайте ги в копие на правилата за избор, ако тези заглавия ги изискват",
 	"server.migrate.artist-and-album-choices-restored": "изборите за изпълнител и албум са възстановени",
@@ -2501,5 +2502,6 @@
 	"server.library.emptied-from-in-the-holding-folder-2": "Изпразнени {k} от {day} в папката за задържане на {folder}",
 	"server.requests.the-owner-has-not-turned-on-2": "собственикът не е включил добавянето в списъците за гледане в Plex в „Правила за заявки“",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} отказа да премахне изтеглянето: {why}. HolyArrs спира да пита: премахнете го пак, като запазите файловете, или отменете премахването",
-	"server.downloads.removal-cancelled-the-download-stays-in": "Премахването е отменено; изтеглянето остава в {name}"
+	"server.downloads.removal-cancelled-the-download-stays-in": "Премахването е отменено; изтеглянето остава в {name}",
+	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} избора за албуми още ги няма тук, затова са пропуснати: {names}. Когато се появят, задай ги от страницата на изпълнителя"
 }

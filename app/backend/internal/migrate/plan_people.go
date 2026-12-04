@@ -345,6 +345,9 @@ func (b *builder) alerts(s *Snapshot) {
 			ap = &AlertPlan{Kind: "telegram"}
 			if chat := strings.TrimSpace(setStr(n.Settings, "chatId")); alerts.CheckTelegramChat(chat) == nil {
 				ap.ChatID = chat
+				if id, ok := setNum(n.Settings, "topicId"); ok && id > 1 {
+					ap.ThreadID = strconv.FormatInt(id, 10)
+				}
 			}
 		case "ntfy":
 			// The topics are tokens in disguise, so the read drops them; the
@@ -433,9 +436,6 @@ func alertLeft(kind string, set map[string]any) []string {
 	}
 	switch kind {
 	case "telegram":
-		if other("topicId", 0) {
-			out = append(out, "the Telegram topic")
-		}
 		if boolean(anyKey(set, "sendSilently")) {
 			out = append(out, "sending silently")
 		}

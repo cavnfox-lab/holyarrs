@@ -29,6 +29,11 @@ func LinkedFile(p string) (os.FileInfo, bool) {
 	if !LinksFollowed() || hasDotDot(p) {
 		return nil, false
 	}
+	// The path must be absolute (it starts at its volume's root).
+	p = filepath.Clean(p)
+	if !strings.HasPrefix(p, filepath.VolumeName(p)+string(filepath.Separator)) {
+		return nil, false
+	}
 	if fi, err := os.Lstat(p); err != nil || fi.Mode()&os.ModeSymlink == 0 {
 		return nil, false
 	}

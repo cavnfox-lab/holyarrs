@@ -47,6 +47,8 @@ type TitleHandlers struct {
 	KidMovies        func(ctx context.Context, max string, ms []metadata.Movie) []metadata.Movie
 	OpenAsk          func(ctx context.Context, tmdbID string, me int64) (*requests.AskBrief, error)
 	OpenMovieAsk     func(ctx context.Context, tmdbID string, me int64, fourK bool) (*requests.AskBrief, error)
+	// CardArt is the picked card art of search results by TMDB id; nil leaves it out.
+	CardArt func(r *http.Request, kind string, backdrops map[string]string) map[string]metadata.CardArt
 }
 
 // Routes registers the title routes.
@@ -232,6 +234,8 @@ func (h *TitleHandlers) moveTitle(w http.ResponseWriter, r *http.Request) {
 // LookupView is a looked-up movie with what the Library knows of it.
 type LookupView struct {
 	metadata.Movie
+	// Card is the picked wide card art and logo, as Explore's cards have.
+	Card *metadata.CardArt `json:"card,omitempty"`
 	TitleID  int64 `json:"title_id,omitempty"` // set when already in the Library
 	NeverAdd bool  `json:"never_add"`
 	// OwnedOn names the media servers holding it in a library counted as owned.
@@ -332,6 +336,20 @@ func (h *TitleHandlers) lookupTitles(w http.ResponseWriter, r *http.Request) {
 			}
 		}
 		out = append(out, v)
+	}
+	if h.CardArt != nil {
+		ids := map[string]string{}
+		for _, v := range out {
+			if id := v.IDs["tmdb"]; id != "" {
+				ids[id] = v.Backdrop
+			}
+		}
+		picks := h.CardArt(r, "movie", ids)
+		for i := range out {
+			if p, ok := picks[out[i].IDs["tmdb"]]; ok {
+				out[i].Card = &p
+			}
+		}
 	}
 	webserver.WriteJSON(w, http.StatusOK, map[string]any{"movies": out, "attribution": metadata.Attribution})
 }

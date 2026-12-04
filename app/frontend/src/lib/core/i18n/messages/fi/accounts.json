@@ -350,6 +350,7 @@
 	"accounts.login.ssoFailed": "Kertakirjautuminen ei valmistunut. Yritä uudelleen tai kirjaudu toisella tavalla.",
 	"accounts.login.ssoElsewhere": "Tämä kirjautuminen aloitettiin toisessa selaimessa tai se kesti liian kauan. Yritä uudelleen tässä.",
 	"accounts.login.tooMany": "Liian monta epäonnistunutta kirjautumista. Odota hetki ja yritä uudelleen.",
+	"accounts.login.cookieLost": "Kirjauduit sisään, mutta selain ei säilyttänyt kirjautumista. Jos HolyArrsin edessä on välityspalvelin, anna sen välittää evästeet muuttamatta.",
 	"accounts.login.useAtLeast": "Käytä vähintään {n} merkkiä.",
 	"accounts.login.noMatch": "Salasanat eivät täsmää.",
 	"accounts.login.ownerExists": "Omistaja on jo olemassa. Kirjaudu sen sijaan.",

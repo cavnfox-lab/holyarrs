@@ -105,6 +105,7 @@
 	"migrate.useAtLeastCharacters": "{n} 文字以上にしてください。",
 	"migrate.passwordsDonTMatch": "パスワードが一致しません。",
 	"migrate.passwordSet": "パスワードを設定しました",
+	"migrate.stillBeingPlanned": "変更内容はまだ計画中です。しばらくしてからもう一度お試しください。",
 	"migrate.somethingChangedSoHolyarrs": "変更があったため、HolyArrs が再確認しました。",
 	"migrate.moveUndone": "インポート {id} を取り消しました",
 	"migrate.couldnTUndoMove": "インポートを取り消せませんでした",

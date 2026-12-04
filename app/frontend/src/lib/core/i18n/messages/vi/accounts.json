@@ -350,6 +350,7 @@
 	"accounts.login.ssoFailed": "Đăng nhập một lần chưa hoàn tất. Hãy thử lại, hoặc đăng nhập bằng cách khác.",
 	"accounts.login.ssoElsewhere": "Lần đăng nhập đó được bắt đầu ở trình duyệt khác hoặc mất quá nhiều thời gian. Hãy thử lại tại đây.",
 	"accounts.login.tooMany": "Quá nhiều lần đăng nhập thất bại. Hãy đợi một lát rồi thử lại.",
+	"accounts.login.cookieLost": "Đã đăng nhập, nhưng trình duyệt không giữ lại. Nếu có proxy đứng trước HolyArrs, hãy để nó chuyển cookie mà không thay đổi.",
 	"accounts.login.useAtLeast": "Dùng ít nhất {n} ký tự.",
 	"accounts.login.noMatch": "Mật khẩu không khớp.",
 	"accounts.login.ownerExists": "Đã có chủ sở hữu. Hãy đăng nhập thay vào đó.",

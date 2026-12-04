@@ -186,8 +186,12 @@ for (const width of [1366, 375]) {
 		await page.keyboard.press('ArrowRight');
 		await expect(row('old-thing').getByRole('button', { name: 'Open Old thing' })).toBeFocused();
 
-		// Install from the card: the button shows the steps, then Running.
+		// Install from the card opens the details first (#1425): nothing installs until Install there.
 		await row('a-plugin-with-a-really-quite-long-name-to-wrap').getByTestId('plugin-card-install').click();
+		await expect(page.getByTestId('plugin-detail').getByTestId('plugin-reach')).toBeVisible();
+		expect(calls.filter((c) => c.endsWith('/install'))).toEqual([]);
+		await page.getByTestId('plugin-detail').getByTestId('plugin-main-install').click();
+		await page.keyboard.press('Escape');
 		await expect.poll(() => calls).toContain('POST /api/v1/plugins/a-plugin-with-a-really-quite-long-name-to-wrap/install');
 		await expect(row('a-plugin-with-a-really-quite-long-name-to-wrap').getByTestId('plugin-step')).toHaveText('Running');
 
@@ -303,11 +307,14 @@ for (const [width, height] of [[1366, 768], [1280, 800], [375, 844]]) {
 		const row = (id: string) => page.locator(`[data-testid="plugin-row"][data-id="${id}"]`);
 		const id = 'tailscale';
 		await row(id).getByTestId('plugin-card-install').click();
+		await page.getByTestId('plugin-detail').getByTestId('plugin-main-install').click();
 		await expect.poll(() => calls).toContain(`POST /api/v1/plugins/${id}/install`);
-		await expect(page.getByTestId('plugin-detail')).toHaveCount(0);
+		await expect(page.getByTestId('plugin-detail').getByTestId('plugin-main-install')).toHaveCount(0);
+		await page.keyboard.press('Escape');
+		await expect(page.getByTestId('plugin-detail')).toBeHidden();
 		await row(id).getByTestId('plugin-card-stop').click();
 		await expect.poll(() => calls).toContain(`POST /api/v1/plugins/${id}/stop`);
-		await expect(page.getByTestId('plugin-detail')).toHaveCount(0);
+		await expect(page.getByTestId('plugin-detail')).toBeHidden();
 		await row(id).getByTestId('plugin-card-start').click();
 		await expect.poll(() => calls).toContain(`POST /api/v1/plugins/${id}/start`);
 		await expect(row(id).getByTestId('plugin-card-stop')).toBeVisible();
@@ -550,7 +557,7 @@ test('plugins: import check warning and hold switch', async ({ browser }) => {
 		const checker = {
 			id: 'fingerprint', name: 'Album fingerprint check', version: '1.0.0', installed: true, installed_version: '1.0.0', running: true, enabled: true,
 			access: { hosts: ['api.acoustid.org'], folders: [{ name: 'music', mode: 'read', required: true }], actions: ['sources.import-check'] },
-			scope_groups: [{ id: 'network', change: true, scopes: ['sources.import-check'], warnings: ['import-check'] }],
+			scope_groups: [{ id: 'sources', change: true, scopes: ['sources.import-check'], warnings: ['import-check'] }],
 			grants: { music: { path: '/data/music', mode: 'read' } }
 		};
 		const other = { id: 'reader', version: '1.0.0', installed: true, installed_version: '1.0.0', running: true, enabled: true, access: { hosts: [], folders: [], actions: ['library.read'] } };
@@ -1201,6 +1208,7 @@ for (const [width, height] of [[1280, 800], [390, 844]]) {
 		});
 		await page.goto('/plugins');
 		await page.locator('[data-testid="plugin-row"][data-id="subtitle-log"]').getByTestId('plugin-card-install').click();
+		await page.getByTestId('plugin-detail').getByTestId('plugin-main-install').click();
 		await expect.poll(() => calls).toContain('POST /api/v1/plugins/subtitle-log/dev-install');
 		expect(calls).not.toContain('POST /api/v1/plugins/subtitle-log/install');
 		// One whose files can't be read can't be installed from the card either.

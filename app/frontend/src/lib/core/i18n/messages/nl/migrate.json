@@ -105,6 +105,7 @@
 	"migrate.useAtLeastCharacters": "Gebruik minstens {n} tekens.",
 	"migrate.passwordsDonTMatch": "Wachtwoorden komen niet overeen.",
 	"migrate.passwordSet": "Wachtwoord ingesteld",
+	"migrate.stillBeingPlanned": "Je wijzigingen worden nog gepland. Probeer het zo meteen opnieuw.",
 	"migrate.somethingChangedSoHolyarrs": "Er is iets veranderd, dus HolyArrs heeft opnieuw gecontroleerd.",
 	"migrate.moveUndone": "Import {id} ongedaan gemaakt",
 	"migrate.couldnTUndoMove": "Import ongedaan maken mislukt",

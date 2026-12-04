@@ -77,6 +77,7 @@ func (s *Service) heldFiles(ctx context.Context, id, titleID int64) ([]heldRow, 
 	}
 	defer rows.Close()
 	var out []heldRow
+	var emptied []int64 // rows whose file is gone from a Library folder that is there
 	for rows.Next() {
 		var h heldRow
 		var at, slots, fstate string
@@ -91,6 +92,11 @@ func (s *Service) heldFiles(ctx context.Context, id, titleID int64) ([]heldRow, 
 		// A link HolyArrs placed (a link pair, HOLYARRS_FOLLOW_LINKS) is held
 		// as the link itself, and moveFile puts it back as one.
 		if fi, err := os.Lstat(filepath.Join(h.root, filepath.FromSlash(h.HeldPath))); err != nil || !fi.Mode().IsRegular() && fi.Mode()&os.ModeSymlink == 0 {
+			if err != nil && errors.Is(err, os.ErrNotExist) {
+				if _, rerr := os.Stat(h.root); rerr == nil {
+					emptied = append(emptied, h.ID)
+				}
+			}
 			continue // emptied already, or a folder
 		}
 		h.Path = rest
@@ -110,6 +116,20 @@ func (s *Service) heldFiles(ctx context.Context, id, titleID int64) ([]heldRow, 
 	}
 	if err := rows.Err(); err != nil {
 		return nil, err
+	}
+	// Rows an older version left behind when their file was deleted for good:
+	// move them out of the holding folder so the badge stops counting them.
+	rows.Close()
+	if len(emptied) > 0 {
+		_ = s.Store.Write(ctx, func(tx *sql.Tx) error {
+			for _, id := range emptied {
+				if _, err := tx.Exec(`UPDATE files SET state = 'gone', relative_path = ? || substr(relative_path, ?) || '~' || id
+					WHERE id = ? AND state IN ('gone', 'replaced') AND substr(relative_path, 1, ?) = ?`, goneDir+"/", len(prefix)+1, id, len(prefix), prefix); err != nil {
+					return err
+				}
+			}
+			return nil
+		})
 	}
 	// The exact place it came from is in its file_held event; a name the
 	// holding folder had to change (name.1) comes back as it was.

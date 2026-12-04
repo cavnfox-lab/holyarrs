@@ -800,6 +800,7 @@
 	"server.migrate.announced": "najavljeno",
 	"server.migrate.another-app-sends-this-client-folder": "druga aplikacija šalje ovu mapu klijenta negdje drugdje; ništa se ne uvozi, sam dodaj pravu",
 	"server.migrate.another-backup-is-being-read-try": "čita se druga sigurnosna kopija; pokušaj ponovno kad završi",
+	"server.migrate.not-enough-free-space-in-the-temp": "u privremenoj mapi nema dovoljno slobodnog prostora za kopiranje baze podataka",
 	"server.migrate.app-wide-settings-of-the-old": "postavke stare aplikacije za cijelu aplikaciju ne uvoze se; postavi zadane postavke zahtjeva u Postavke > Pravila zahtjeva",
 	"server.migrate.applied-only-to-titles-tagged-holyarrs": "primijenjeno samo na naslove s oznakom {tags}; uvoz ne prenosi oznake pa se njegova čekanja ({values}) nisu uvezla; postavi ih na kopiji pravila odabira ako ih ti naslovi trebaju",
 	"server.migrate.artist-and-album-choices-restored": "odabiri izvođača i albuma vraćeni",
@@ -2501,5 +2502,6 @@
 	"server.library.emptied-from-in-the-holding-folder-2": "Ispražnjeno: {k} iz {day} u mapi za zadržavanje ({folder})",
 	"server.requests.the-owner-has-not-turned-on-2": "vlasnik nije uključio dodavanje na Plex popise za gledanje u Pravilima zahtjeva",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} je odbio ukloniti preuzimanje: {why}. HolyArrs prestaje tražiti: ponovno ga uklonite i zadržite datoteke ili otkažite uklanjanje",
-	"server.downloads.removal-cancelled-the-download-stays-in": "Uklanjanje otkazano; preuzimanje ostaje u {name}"
+	"server.downloads.removal-cancelled-the-download-stays-in": "Uklanjanje otkazano; preuzimanje ostaje u {name}",
+	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} odabira albuma još nema ovdje pa su preskočeni: {names}. Kad se pojave, postavi ih na stranici izvođača"
 }

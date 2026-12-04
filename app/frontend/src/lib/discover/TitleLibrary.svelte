@@ -8,7 +8,7 @@
 	import Sheet from '#lib/ui/Sheet.svelte';
 	import TitleTags from './TitleTags.svelte';
 	import type { OwnedTitle } from './title-owned.svelte.ts';
-	import { addedOn, airWords, epFile, fileLangs as langs, pathEnd, epQuality, epTone, getAllMissingShown, nothingQueuedKey, searchQueued, showOffHint, qOrder, qHints, subsCodes } from './title-library-words.ts'; import SeasonPacksRow from './SeasonPacksRow.svelte'; import TitleLeftovers from './TitleLeftovers.svelte';
+	import { addedOn, airWords, epFile, fileLangs as langs, pathEnd, epQuality, epTone, getAllMissingShown, nothingQueuedKey, searchQueued, showOffHint, qOrder, qHints, subsCodes } from './title-library-words.ts'; import SeasonPacksRow from './SeasonPacksRow.svelte'; import TitleLeftovers from './TitleLeftovers.svelte'; import { SeasonLists } from './season-lists.svelte.ts';
 	import { ShowVersions, SeasonToolsSheet, EpisodeSheet, chosenWhy, type SheetEpisode } from '#lib/shows/index.ts';
 	import { HistoryLine as CompactRow, isRoutine, groupDownloads, downloadTone, FilePoints } from '#lib/downloads/index.ts';
 	import { leftInDownloader, partlyKept, qualityBadges, saveHref, ShowDeleteDialog, standInFolder, splitSteps, TitleHeldCopies, followJob, type JobView, type RenameStep } from '#lib/mediafiles/index.ts';
@@ -16,7 +16,6 @@
 	import { SubtitlePanel, type TitleSubtitles } from '#lib/subtitles/index.ts';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import { SvelteSet } from 'svelte/reactivity';
 	import { to } from '#lib/core/paths.ts';
 	import { episodeWords } from '#lib/core/episodes.ts';
 	import { api, message } from '#lib/core/api.ts';
@@ -45,32 +44,12 @@
 	// Shows only episodes held below good enough, in every open season.
 	let belowOnly = $state(false);
 	let epPicked = $state<SheetEpisode | null>(null);
-	// Seasons start closed; each one opened loads its episodes (with files) once.
-	const openSeasons = new SvelteSet<number>();
-	const seasonFailed = new SvelteSet<number>();
-	let seasonEps = $state<Record<number, SheetEpisode[]>>({});
-	const below = $derived(manage ? Object.values(seasonEps).flat().filter(belowGoodEnough).length : 0);
-
-	async function loadSeason(id: number, n: number) {
-		try {
-			const r = await api.get<{ episodes: SheetEpisode[] }>(`/titles/${id}/episodes?season=${n}&files=1${manage ? '&points=1' : ''}`);
-			seasonEps = { ...seasonEps, [n]: r.episodes ?? [] };
-			seasonFailed.delete(n);
-		} catch {
-			// Left unset, so opening it again (or Retry) asks once more.
-			seasonFailed.add(n);
-		}
-	}
-
-	function toggleSeason(id: number, n: number) {
-		if (openSeasons.has(n)) return void openSeasons.delete(n);
-		openSeasons.add(n);
-		if (!seasonEps[n]) void loadSeason(id, n);
-	}
+	const sl = new SeasonLists(() => ({ id: owned?.id, seasons: owned?.show?.seasons, rev: own.episodesRev, manage }));
+	const below = $derived(manage ? Object.values(sl.eps).flat().filter(belowGoodEnough).length : 0);
 
 	function toggleAll(o: TitleView) {
-		if (openSeasons.size) return openSeasons.clear();
-		for (const se of o.show?.seasons ?? []) toggleSeason(o.id, se.number);
+		if (sl.open.size) return sl.open.clear();
+		for (const se of o.show?.seasons ?? []) sl.toggle(o.id, se.number);
 	}
 
 	async function keepSeason(id: number, n: number, keep: boolean) {
@@ -78,7 +57,7 @@
 		try {
 			await api.put(`/titles/${id}/seasons/${n}`, { keep_up_to_date: keep });
 			await own.loadOwned(id);
-			if (seasonEps[n]) await loadSeason(id, n);
+			if (sl.eps[n]) await sl.load(id, n);
 		} catch (e) {
 			toasts.push(t('discover.titleLibrary.couldntUpdateSeason'), 'fail', { body: message(e) });
 		} finally {
@@ -90,7 +69,7 @@
 		const keep = e.keep_up_to_date === false;
 		try {
 			await api.put(`/episodes/${e.id}`, { keep_up_to_date: keep });
-			seasonEps = { ...seasonEps, [n]: (seasonEps[n] ?? []).map((x) => (x.id === e.id ? { ...x, keep_up_to_date: keep } : x)) };
+			sl.eps = { ...sl.eps, [n]: (sl.eps[n] ?? []).map((x) => (x.id === e.id ? { ...x, keep_up_to_date: keep } : x)) };
 		} catch (err) {
 			toasts.push(t('discover.titleLibrary.couldntUpdateEpisode'), 'fail', { body: message(err) });
 		}
@@ -106,7 +85,7 @@
 		toolsSeason = n;
 		toolsMode = 'files';
 		toolsOpen = true;
-		if (!seasonEps[n]) void loadSeason(id, n);
+		if (!sl.eps[n]) void sl.load(id, n);
 	}
 
 	// Look for one episode, or a whole season's missing ones.
@@ -185,7 +164,7 @@
 			moveTo = null;
 			// Wait for the move itself, so a failure is shown and the page shows the new folder.
 			const end = await followJob((id) => api.get<JobView>(`/jobs/${id}`), r.job_id, () => {});
-			void own.loadOwned(o.id);
+			void own.loadOwned(o.id, true);
 			if (end.State !== 'done') throw new Error(end.Error?.message || t('discover.titleLibrary.couldntMoveFiles'));
 		} catch (e) {
 			toasts.push(t('discover.titleLibrary.couldntMoveFiles'), 'fail', { body: message(e) });
@@ -225,8 +204,8 @@
 				if (o.show?.season_choice !== pick) patch.season_choice = pick;
 				if (Object.keys(patch).length) await api.put(`/titles/${o.id}`, patch);
 			}
-			seasonEps = {};
-			openSeasons.clear();
+			sl.eps = {};
+			sl.open.clear();
 			await own.loadOwned(o.id);
 		} catch (e) {
 			toasts.push(t('discover.titleLibrary.couldntSaveSeasons'), 'fail', { body: message(e) });
@@ -244,9 +223,9 @@
 
 	// A new order renumbers the seasons, so loaded episodes are dropped; the rename preview is offered, never run.
 	function afterGroupChange(id: number, rename: boolean) {
-		seasonEps = {};
+		sl.eps = {};
 		eo.reload();
-		for (const n of openSeasons) void loadSeason(id, n);
+		for (const n of sl.open) void sl.load(id, n);
 		if (rename) toasts.push(t('discover.titleLibrary.orderChanged'), 'ok', { body: t('discover.titleLibrary.orderChangedBody'), action: { label: t('discover.titleLibrary.previewRename'), run: () => (own.renameOpen = true) } });
 	}
 
@@ -412,17 +391,17 @@
 					<span class="lib-head-acts">
 						{#if getAllMissingShown(manage, !!o.keep_up_to_date, o.show.seasons)}<button type="button" class="lib-btn sm" disabled={busyAction === 'all'} onclick={() => epSearch({}, 'all', t('discover.titleLibrary.searchingMissing'))}><Icon name="search" size={15} />{t('discover.titleLibrary.getAllMissing')}</button>{/if}
 						{#if below || belowOnly}<button type="button" class="lib-btn sm" class:on={belowOnly} aria-pressed={belowOnly} data-testid="below-filter" onclick={() => (belowOnly = !belowOnly)}>{t('shows.list.belowGoodEnough')} · {below}</button>{/if}
-						<button type="button" class="lib-btn sm" onclick={() => toggleAll(o)}>{openSeasons.size ? t('discover.titleLibrary.collapseAll') : t('discover.titleLibrary.expandAll')}</button>
+						<button type="button" class="lib-btn sm" onclick={() => toggleAll(o)}>{sl.open.size ? t('discover.titleLibrary.collapseAll') : t('discover.titleLibrary.expandAll')}</button>
 					</span>
 				</div>
 				{#if manage && (showOffHint(!!o.keep_up_to_date, o.show.seasons) || (!o.keep_up_to_date && o.show.in_library < o.show.episodes - (o.show.not_out_yet ?? 0)))}<p class="lib-off-hint" role="note" data-testid="show-off-hint"><Icon name="info" size={15} />{t('discover.titleLibrary.turnShowOnHint')}</p>{/if}<div class="lib-sl">
 					{#each [...o.show.seasons].sort((x, y) => y.number - x.number) as se (se.number)}
-						{@const isOpen = openSeasons.has(se.number)}
+						{@const isOpen = sl.open.has(se.number)}
 						{@const full = se.episodes > 0 && se.in_library >= se.episodes}
 						<section class="lib-sr" class:open={isOpen}>
 							<div class="lib-sr-head">
 								{#if manage}<button type="button" class="lib-keep" class:on={se.keep_up_to_date} aria-pressed={se.keep_up_to_date} title={se.keep_up_to_date ? t('discover.titleLibrary.keptUpToDate') : t('discover.titleLibrary.notKeptUpToDate')} aria-label={t('discover.titleLibrary.keepSeasonUpTo', { number: se.number })} disabled={busyAction === `k${se.number}`} onclick={() => keepSeason(o.id, se.number, !se.keep_up_to_date)}><Icon name="check" size={13} /></button>{/if}
-								<button type="button" class="lib-sr-main" aria-expanded={isOpen} onclick={() => toggleSeason(o.id, se.number)}>
+								<button type="button" class="lib-sr-main" aria-expanded={isOpen} onclick={() => sl.toggle(o.id, se.number)}>
 									<b>{se.number === 0 ? t('discover.titleLibrary.specials') : t('discover.titleLibrary.seasonN', { n: se.number })}</b>
 									<span class="lib-count" class:full class:part={!full && se.in_library > 0} class:none={!se.in_library && se.missing > 0}>{se.in_library} / {se.episodes}</span>
 									{#if se.downloading}<span class="lib-sr-note dl">{t('discover.titleLibrary.downloading', { downloading: se.downloading })}</span>{/if}
@@ -440,8 +419,8 @@
 							</div>
 							{#if isOpen}
 								<div class="lib-eps">
-									{#if seasonFailed.has(se.number) && !seasonEps[se.number]}<p class="form-error" role="alert">{t('discover.titleLibrary.couldnTLoadThis')} <button type="button" class="lib-link" onclick={() => loadSeason(o.id, se.number)}>{t('discover.titleLibrary.retry')}</button></p>{/if}
-									{#each shownEpisodes(splitOutside(seasonEps[se.number] ?? []).inside, belowOnly) as e (e.id)}
+									{#if sl.failed.has(se.number) && !sl.eps[se.number]}<p class="form-error" role="alert">{t('discover.titleLibrary.couldnTLoadThis')} <button type="button" class="lib-link" onclick={() => sl.load(o.id, se.number)}>{t('discover.titleLibrary.retry')}</button></p>{/if}
+									{#each shownEpisodes(splitOutside(sl.eps[se.number] ?? []).inside, belowOnly) as e (e.id)}
 										{@const st = e.slots[0]}
 										{@const pts = manage ? pointsOf(e) : null}
 										{@const tone = epTone(st?.state ?? '', !!st?.file)}
@@ -451,7 +430,7 @@
 											{#if manage}<button type="button" class="lib-keep sm" class:on={e.keep_up_to_date !== false} aria-pressed={e.keep_up_to_date !== false} title={e.keep_up_to_date !== false ? t('discover.titleLibrary.keptUpToDate') : t('discover.titleLibrary.notKeptUpToDate')} aria-label={t('discover.titleLibrary.keepEpisodeUpTo', { episode: e.episode })} onclick={(ev) => { ev.stopPropagation(); void keepEpisode(e, se.number); }}><Icon name="check" size={11} /></button>{/if}
 											<span class="lib-ep-still">{#if e.still}<img src={e.still.replace('/w780/', '/w300/')} alt="" loading="lazy" decoding="async" />{/if}<span class="lib-ep-n">{e.episode}</span></span>
 											<button type="button" class="lib-ep-text" aria-label={t('discover.titleLibrary.episodeNamed', { episode: e.episode, name: e.name ?? '' })} onclick={() => { epPicked = e; epOpen = true; }}>
-												<b>{e.name ?? t('discover.titleLibrary.episodeN', { episode: e.episode })}{#if e.episode === (seasonEps[se.number]?.length ?? 0) && se.episodes > 1}<span class="lib-tag">{t('discover.titleLibrary.finale')}</span>{/if}</b>
+												<b>{e.name ?? t('discover.titleLibrary.episodeN', { episode: e.episode })}{#if e.episode === (sl.eps[se.number]?.length ?? 0) && se.episodes > 1}<span class="lib-tag">{t('discover.titleLibrary.finale')}</span>{/if}</b>
 												<small>{[airWords(e.air_day, e.air_date), e.runtime_minutes ? t('discover.titleLibrary.runtimeMin', { n: e.runtime_minutes }) : '', epFile(e)].filter(Boolean).join(' · ')}{#if pts?.text}<span class="lib-ep-ptm" title={pts.label}> · {t('shows.list.points')} {pts.text}</span>{/if}</small>
 												{#if manage && chosenWhy(st)}<small class="lib-ep-why" data-testid="episode-chosen-why">{serverWords(chosenWhy(st))}</small>{/if}
 											</button>
@@ -601,7 +580,7 @@
 						</ul>
 					</TitleSection>
 				{/if}
-				{#if o.kind === 'show'}<ShowVersions bind:this={own.showVersions} title={o} staff onchange={() => own.loadOwned(o.id)} />
+				{#if o.kind === 'show'}<ShowVersions bind:this={own.showVersions} title={o} staff onchange={() => own.loadOwned(o.id, true)} />
 				{:else}<MovieVersions bind:this={own.movieVersions} list={false} title={o} onchange={() => own.loadOwned(o.id)} />{/if}
 			</div>
 		{/if}
@@ -621,10 +600,10 @@
 				<button type="button" class="lib-btn primary" disabled={busyAction === 'move'} onclick={moveFolder}>{t('discover.titleLibrary.moveFiles')}</button>
 			</div>
 		</Sheet>
-		{#if o.show}<SeasonToolsSheet bind:open={toolsOpen} bind:mode={toolsMode} titleId={o.id} season={toolsSeason} episodes={seasonEps[toolsSeason] ?? []} packWindow={o.show.pack_window ?? 0} onchange={() => loadSeason(o.id, toolsSeason)} ondelete={() => { toolsOpen = false; showDeleter?.open({ season: toolsSeason, label: toolsSeason === 0 ? t('discover.titleLibrary.specials') : t('discover.titleLibrary.seasonN', { n: toolsSeason }) }); }} />{/if}
+		{#if o.show}<SeasonToolsSheet bind:open={toolsOpen} bind:mode={toolsMode} titleId={o.id} season={toolsSeason} episodes={sl.eps[toolsSeason] ?? []} packWindow={o.show.pack_window ?? 0} onchange={() => sl.load(o.id, toolsSeason)} ondelete={() => { toolsOpen = false; showDeleter?.open({ season: toolsSeason, label: toolsSeason === 0 ? t('discover.titleLibrary.specials') : t('discover.titleLibrary.seasonN', { n: toolsSeason }) }); }} />{/if}
 		{#if o.show}<EpisodeSheet bind:open={epOpen} ep={epPicked} titleId={o.id} tmdb={o.ids?.tmdb} {manage} show={o} ondelete={() => { const e = epPicked; if (!e) return; epOpen = false; showDeleter?.open({ episodeIds: [e.id], label: `S${String(e.season ?? 0).padStart(2, '0')}E${String(e.episode).padStart(2, '0')}` }); }} />{/if}
 		<!-- One season or one episode (and its files) goes through the show's delete dialog. -->
-		{#if o.show}<ShowDeleteDialog bind:this={showDeleter} titleId={o.id} name={o.name} ondone={() => { seasonEps = {}; openSeasons.clear(); void own.loadOwned(o.id); }} />{/if}
+		{#if o.show}<ShowDeleteDialog bind:this={showDeleter} titleId={o.id} name={o.name} ondone={() => { sl.eps = {}; sl.open.clear(); void own.loadOwned(o.id); }} />{/if}
 {/if}
 
 <style>

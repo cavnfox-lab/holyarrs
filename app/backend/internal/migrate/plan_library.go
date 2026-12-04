@@ -23,15 +23,7 @@ func (b *builder) folderList(s *Snapshot) {
 			continue
 		}
 		np, _ := MapPath(b.rules, op)
-		b.p.Paths = append(b.p.Paths, op)
-		label := path.Base(np)
-		b.folders = append(b.folders, FolderPlan{OldPath: op, Path: np, Kind: kind, Label: label})
-		detail := "at " + np
-		if np != op {
-			detail = op + " becomes " + np
-		}
-		b.add(GroupFolders, Item{Key: "folder:" + np, Name: label, From: from, Detail: detail,
-			Folder: &FolderPlan{OldPath: op, Path: np, Kind: kind, Label: clip(label, 100), Left: b.leave[op]}})
+		b.addFolder(op, np, kind, from, "")
 		keys := make([]string, 0, len(f.Extra))
 		for k := range f.Extra {
 			keys = append(keys, k)
@@ -41,6 +33,23 @@ func (b *builder) folderList(s *Snapshot) {
 			b.not(GroupFolders, from+"."+k, k, "a library folder here has a path, a kind and default Pick rules only")
 		}
 	}
+}
+
+// addFolder plans a Library folder: old path op becomes np. note, when
+// set, says why it comes (a folder found from its titles).
+func (b *builder) addFolder(op, np, kind, from, note string) {
+	b.p.Paths = append(b.p.Paths, op)
+	label := path.Base(np)
+	b.folders = append(b.folders, FolderPlan{OldPath: op, Path: np, Kind: kind, Label: label})
+	detail := "at " + np
+	if np != op {
+		detail = op + " becomes " + np
+	}
+	if note != "" {
+		detail += "; " + note
+	}
+	b.add(GroupFolders, Item{Key: "folder:" + np, Name: label, From: from, Detail: detail,
+		Folder: &FolderPlan{OldPath: op, Path: np, Kind: kind, Label: clip(label, 100), Left: b.leave[op]}})
 }
 
 // fourKCutoff says a profile's cutoff aims for 2160p (the 4K kind).
@@ -512,7 +521,7 @@ func musicPolicy(s *Snapshot, t Title) (*MusicPolicyPlan, []musicIssue) {
 			issues = append(issues, musicIssue{fmt.Sprintf("music_albums[%d].mbid", i), a.MBID, "the album id is invalid, so its monitoring choice is left unchanged"})
 			continue
 		}
-		ap := MusicAlbumPlan{MBID: strings.ToLower(a.MBID), KeepUpToDate: a.Monitored}
+		ap := MusicAlbumPlan{MBID: strings.ToLower(a.MBID), KeepUpToDate: a.Monitored, Name: a.Name}
 		if isMBID(a.WatchedEdition) {
 			ap.PressingMBID = strings.ToLower(a.WatchedEdition)
 		} else if a.WatchedEdition != "" {
@@ -580,6 +589,7 @@ func isMBID(s string) bool {
 
 func (b *builder) titleList(s *Snapshot) {
 	b.cover("titles")
+	b.outsideParents(s)
 	extras := map[string]int{}
 	tags := 0
 	usedMetadata := map[int64]bool{}

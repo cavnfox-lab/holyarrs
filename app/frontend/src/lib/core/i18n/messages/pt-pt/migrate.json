@@ -105,6 +105,7 @@
 	"migrate.useAtLeastCharacters": "Use pelo menos {n} caracteres.",
 	"migrate.passwordsDonTMatch": "As palavras-passe não coincidem.",
 	"migrate.passwordSet": "Palavra-passe definida",
+	"migrate.stillBeingPlanned": "As suas alterações ainda estão a ser planeadas. Tente novamente dentro de instantes.",
 	"migrate.somethingChangedSoHolyarrs": "Algo mudou, então o HolyArrs verificou novamente.",
 	"migrate.moveUndone": "Importação {id} desfeita",
 	"migrate.couldnTUndoMove": "Não foi possível desfazer a importação",

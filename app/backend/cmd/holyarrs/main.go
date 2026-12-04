@@ -468,10 +468,10 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	lib.Artists, lib.DownloadRunning, lib.UnlinkDownloads = artistMD, downloads.RunningTx, downloads.UnlinkTitleTx
 	lib.Register(q)
 	startLibraryChores(ctx, lib, q)
-	// Moves from the old apps: each part that is off is left out, and safe
-	// mode refuses moves at the API.
+	// Moves from the old apps: a part that is off is left out; safe mode refuses them at the API.
 	mover := &migrate.Mover{Store: s, Library: lib, Queue: q, Secrets: vault, PartOn: func(p string) bool { return !c.SafeMode && pc.On(parts.Part(p)) }}
 	mover.Register(q)
+	go migrate.SweepTemp(os.TempDir(), time.Now()) // backup copies a stop cut off are removed
 	// A move or undo whose Job a crash left behind is failed, so it never
 	// blocks the next one; one whose Job is still there resumes.
 	if err := mover.Recover(ctx); err != nil {

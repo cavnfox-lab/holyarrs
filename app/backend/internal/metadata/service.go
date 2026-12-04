@@ -403,9 +403,12 @@ func (s *Service) get(ctx context.Context, path, provider, id string, q url.Valu
 				return out, ErrServiceInvalid
 			}
 			now := time.Now()
-			if out.SchemaVersion != 1 || out.Source != provider || out.SourceID != id || out.Completeness != "complete" || out.Stale == nil || *out.Stale || out.FetchedAt == nil || out.FetchedAt.IsZero() || out.ExpiresAt == nil || !now.Before(*out.ExpiresAt) || out.FetchedAt.After(now.Add(time.Minute)) || !out.FetchedAt.Before(*out.ExpiresAt) || len(out.Data) == 0 || out.Data[0] != '{' || path != "/v1/search" && out.NextCursor != "" {
+			if out.SchemaVersion != 1 || out.Source != provider || out.SourceID != id || out.Completeness != "complete" || out.Stale == nil || out.FetchedAt == nil || out.FetchedAt.IsZero() || out.ExpiresAt == nil || out.FetchedAt.After(now.Add(time.Minute)) || !out.FetchedAt.Before(*out.ExpiresAt) || len(out.Data) == 0 || out.Data[0] != '{' || path != "/v1/search" && out.NextCursor != "" {
 				return out, ErrServiceInvalid
 			}
+			// A stale or expired copy is still a whole answer: the server serves
+			// its stored copy and refreshes it in the background (stale while
+			// revalidate), so it is used, like a kept answer.
 			return out, nil
 		case http.StatusAccepted:
 			if pending >= pendingTries {

@@ -800,6 +800,7 @@
 	"server.migrate.announced": "paziņots",
 	"server.migrate.another-app-sends-this-client-folder": "cita lietotne sūta šī klienta mapi citur; neviena netiek importēta, pievieno pareizo pats",
 	"server.migrate.another-backup-is-being-read-try": "tiek lasīts cits dublējums; mēģini vēlreiz, kad tas beigsies",
+	"server.migrate.not-enough-free-space-in-the-temp": "pagaidu mapē nav pietiekami daudz brīvas vietas datu bāzes kopēšanai",
 	"server.migrate.app-wide-settings-of-the-old": "vecās lietotnes visas lietotnes iestatījumi netiek importēti; iestati Pieprasījumu noklusējumus sadaļā Iestatījumi > Pieprasījumu noteikumi",
 	"server.migrate.applied-only-to-titles-tagged-holyarrs": "attiecināts tikai uz nosaukumiem ar birkām {tags}; imports birkas nepārnes, tāpēc tā gaidīšanas ({values}) netika importētas; iestati tās Izvēles noteikumu kopijai, ja šiem nosaukumiem tās vajag",
 	"server.migrate.artist-and-album-choices-restored": "izpildītāju un albumu izvēles atjaunotas",
@@ -2501,5 +2502,6 @@
 	"server.library.emptied-from-in-the-holding-folder-2": "{k} iztukšoti no {day} aizturēšanas mapē: {folder}",
 	"server.requests.the-owner-has-not-turned-on-2": "īpašnieks nav ieslēdzis pievienošanu Plex vēlmju sarakstiem sadaļā Pieprasījumu noteikumi",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} atteicās noņemt lejupielādi: {why}. HolyArrs vairs nelūdz: noņemiet to vēlreiz, paturot failus, vai atceliet noņemšanu",
-	"server.downloads.removal-cancelled-the-download-stays-in": "Noņemšana atcelta; lejupielāde paliek {name}"
+	"server.downloads.removal-cancelled-the-download-stays-in": "Noņemšana atcelta; lejupielāde paliek {name}",
+	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} albumu izvēles šeit vēl nav, tāpēc tās izlaistas: {names}. Kad tās parādās, iestati tās izpildītāja lapā"
 }

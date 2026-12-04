@@ -124,6 +124,8 @@ func fail(w http.ResponseWriter, err error) {
 		webserver.Fail(w, http.StatusBadGateway, err.Error())
 	case errors.Is(err, ErrSnapshotTooBig), errors.Is(err, ErrTooBig):
 		webserver.Fail(w, http.StatusRequestEntityTooLarge, ErrTooBig.Error())
+	case errors.Is(err, ErrNoSpace):
+		webserver.Fail(w, http.StatusInsufficientStorage, ErrNoSpace.Error())
 	case errors.Is(err, ErrBackupBusy):
 		webserver.Fail(w, http.StatusConflict, err.Error())
 	case errors.Is(err, ErrHeldKey):

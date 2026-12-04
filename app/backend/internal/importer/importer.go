@@ -2,6 +2,7 @@ package importer
 
 import (
 	"context"
+	"database/sql"
 	"errors"
 	"fmt"
 	"io"
@@ -44,6 +45,7 @@ type Target struct {
 	IDs         map[string]string
 	Naming      *mediafiles.NamingSettings
 	ReleaseName string // the grabbed release's name, when the download is a grab
+	Protocol    string // the Downloader's protocol, stored on the File
 	oneVideo    bool   // the download holds a single video (movieName)
 }
 
@@ -721,4 +723,16 @@ func (im *Importer) RequeueStranded(ctx context.Context, enqueue func(ctx contex
 func mapPath(p string, maps []domain.PathMap) string {
 	out, _ := domain.MapPath(p, maps)
 	return out
+}
+
+// byHandInfo starts the MediaInfo of a File imported by hand. From a
+// download (id > 0) it keeps the Downloader's protocol, as an automatic
+// import does, so Preferred protocol first can read it.
+func byHandInfo(ctx context.Context, db *sql.DB, p releasename.Result, download int64) map[string]any {
+	info := map[string]any{"step": mediafiles.StepFor(p)}
+	var proto string
+	if download > 0 && db.QueryRowContext(ctx, "SELECT dr.protocol FROM downloads d JOIN downloaders dr ON dr.id = d.downloader_id WHERE d.id = ?", download).Scan(&proto) == nil {
+		info["protocol"] = proto
+	}
+	return info
 }

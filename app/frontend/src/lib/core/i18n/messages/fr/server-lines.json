@@ -804,6 +804,7 @@
 	"server.migrate.announced": "annoncé",
 	"server.migrate.another-app-sends-this-client-folder": "une autre application envoie ce dossier du client ailleurs ; aucun des deux n'est importé, ajoutez le bon vous-même",
 	"server.migrate.another-backup-is-being-read-try": "une autre sauvegarde est en cours de lecture ; réessayez quand elle sera terminée",
+	"server.migrate.not-enough-free-space-in-the-temp": "pas assez d'espace libre dans le dossier temporaire pour copier la base de données",
 	"server.migrate.app-wide-settings-of-the-old": "les paramètres globaux de l'ancienne application ne sont pas importés ; réglez les valeurs par défaut des demandes dans Paramètres > Règles de demande",
 	"server.migrate.applied-only-to-titles-tagged-holyarrs": "appliqué seulement aux titres étiquetés {tags} ; l'import ne reprend pas les étiquettes, donc ses attentes ({values}) n'ont pas été importées ; réglez-les sur une copie des règles de sélection si ces titres en ont besoin",
 	"server.migrate.artist-and-album-choices-restored": "choix des artistes et des albums rétablis",
@@ -2501,5 +2502,6 @@
 	"server.library.emptied-from-in-the-holding-folder-2": "{k} vidé(s) de {day} dans le dossier de rétention de {folder}",
 	"server.requests.the-owner-has-not-turned-on-2": "le propriétaire n'a pas activé l'ajout aux listes à voir Plex dans les règles de demande",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} a refusé de retirer le téléchargement : {why}. HolyArrs arrête de le demander : retirez-le à nouveau en gardant ses fichiers, ou annulez le retrait",
-	"server.downloads.removal-cancelled-the-download-stays-in": "Retrait annulé ; le téléchargement reste dans {name}"
+	"server.downloads.removal-cancelled-the-download-stays-in": "Retrait annulé ; le téléchargement reste dans {name}",
+	"server.migrate.album-choices-are-not-here-yet": "{d} ; {n} choix d'albums ne sont pas encore ici, ils ont donc été ignorés : {names}. Quand ils apparaissent, réglez-les sur la page de l'artiste"
 }

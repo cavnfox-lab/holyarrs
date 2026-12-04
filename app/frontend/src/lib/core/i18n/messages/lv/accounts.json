@@ -350,6 +350,7 @@
 	"accounts.login.ssoFailed": "Vienotā pieteikšanās netika pabeigta. Mēģini vēlreiz vai piesakies citādi.",
 	"accounts.login.ssoElsewhere": "Šī pieteikšanās tika sākta citā pārlūkā vai aizņēma pārāk ilgu laiku. Mēģini vēlreiz šeit.",
 	"accounts.login.tooMany": "Pārāk daudz neveiksmīgu pieteikšanos. Pagaidi mazliet un mēģini vēlreiz.",
+	"accounts.login.cookieLost": "Pierakstīšanās izdevās, bet pārlūks to nesaglabāja. Ja pirms HolyArrs ir starpniekserveris, lai tas sīkdatnes nodod nemainītas.",
 	"accounts.login.useAtLeast": "Izmanto vismaz {n} rakstzīmes.",
 	"accounts.login.noMatch": "Paroles nesakrīt.",
 	"accounts.login.ownerExists": "Īpašnieks jau pastāv. Tā vietā piesakies.",

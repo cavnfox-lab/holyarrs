@@ -804,6 +804,7 @@
 	"server.migrate.announced": "घोषित",
 	"server.migrate.another-app-sends-this-client-folder": "दूसरा ऐप इस क्लाइंट फ़ोल्डर को कहीं और भेजता है; दोनों इंपोर्ट नहीं हुए, सही वाला खुद जोड़ें",
 	"server.migrate.another-backup-is-being-read-try": "दूसरा बैकअप पढ़ा जा रहा है; पूरा होने पर फिर कोशिश करें",
+	"server.migrate.not-enough-free-space-in-the-temp": "डेटाबेस कॉपी करने के लिए अस्थायी फ़ोल्डर में पर्याप्त खाली जगह नहीं है",
 	"server.migrate.app-wide-settings-of-the-old": "पुराने ऐप की पूरे ऐप वाली सेटिंग इंपोर्ट नहीं होतीं; रिक्वेस्ट डिफ़ॉल्ट सेटिंग > रिक्वेस्ट के नियम में सेट करें",
 	"server.migrate.applied-only-to-titles-tagged-holyarrs": "सिर्फ़ {tags} टैग वाले टाइटल पर लागू; इंपोर्ट टैग साथ नहीं लाता, इसलिए इसका इंतज़ार ({values}) इंपोर्ट नहीं हुआ; ज़रूरत हो तो चुनाव के नियमों की कॉपी पर सेट करें",
 	"server.migrate.artist-and-album-choices-restored": "आर्टिस्ट और एल्बम के चुनाव वापस आ गए",
@@ -2501,5 +2502,6 @@
 	"server.library.emptied-from-in-the-holding-folder-2": "{folder} के होल्डिंग फ़ोल्डर में {day} से {k} खाली किए गए",
 	"server.requests.the-owner-has-not-turned-on-2": "ओनर ने रिक्वेस्ट के नियमों में Plex वॉचलिस्ट में जोड़ना चालू नहीं किया है",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} ने डाउनलोड हटाने से मना कर दिया: {why}। HolyArrs अब नहीं पूछेगा: फ़ाइलें रखते हुए इसे फिर से हटाएं, या हटाना रद्द करें",
-	"server.downloads.removal-cancelled-the-download-stays-in": "हटाना रद्द किया गया; डाउनलोड {name} में ही रहेगा"
+	"server.downloads.removal-cancelled-the-download-stays-in": "हटाना रद्द किया गया; डाउनलोड {name} में ही रहेगा",
+	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} एल्बम विकल्प अभी यहाँ नहीं हैं, इसलिए छोड़े गए: {names}। जब वे दिखें, उन्हें कलाकार के पेज पर सेट करें"
 }

@@ -31,7 +31,7 @@ export interface LifeFacts {
 	/** The download's progress, 0 to 1. */
 	progress?: number;
 	/** What the pipeline is doing for it right now (from the live searches and downloads). */
-	phase?: 'searching' | 'downloading' | 'importing' | 'stuck' | 'failed' | 'waiting';
+	phase?: 'searching' | 'downloading' | 'importing' | 'stuck' | 'failed' | 'waiting' | 'not_kept';
 	/** Not released yet: the short date it comes out ('' when the date is unknown). */
 	upcoming?: string;
 	/** How many of the seasons or albums the ask covers (as approved, never the whole catalogue) are in the Library. `unit` adds the word: "Processing · 1 season left". */
@@ -79,6 +79,11 @@ export function lifecycle(a: Pick<Ask, 'state' | 'title_id' | 'adding' | 'owned_
 		if (facts.searchedAt) life.searchedAt = facts.searchedAt;
 		if (facts.nextSearch) life.nextSearch = facts.nextSearch;
 		return life;
+	}
+	// What is missing is switched off, so nobody looks for it: say so instead of a Processing that never ends.
+	if (facts.phase === 'not_kept') {
+		const done = part && part.total > 0 ? Math.min(part.have / part.total, 1) : 0;
+		return { stage: 'getting', pct: lo + (hi - lo) * done, tone: 'wait', status: 'not kept', label: t('requests.life.notKept') };
 	}
 	// Everything asked for is in: Ready, however much more the title has.
 	if (part && part.total > 0 && part.have >= part.total) return ready(facts);

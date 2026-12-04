@@ -103,3 +103,13 @@ describe('facts', () => {
 		expect(f.map((x) => x.label)).toEqual(['Name', 'Status', 'Size', 'Downloader', 'Path', 'Source', 'Added']);
 	});
 });
+
+describe('facts Path', () => {
+	const im = (...t: string[]) => ({ ID: 1, State: 'done', CreatedAt: '', Plan: t.map((x, i) => ({ source_file: `s${i}`, target_path: x })) });
+	const path = (i: ReturnType<typeof im>) => facts(row({}), i).find((f) => f.label === 'Path')?.value;
+	it('an album shows its folder, a movie keeps its file', () => {
+		expect(path(im('/music/A/B (2000)/1-01 - Intro.flac', '/music/A/B (2000)/1-02 - Two.flac'))).toBe('/music/A/B (2000)');
+		expect(path(im('/movies/Se7en (1995)/Se7en (1995).mkv'))).toBe('/movies/Se7en (1995)/Se7en (1995).mkv');
+		expect(path(im('/music/a.flac', '/movies/b.mkv'))).toBeUndefined();
+	});
+});

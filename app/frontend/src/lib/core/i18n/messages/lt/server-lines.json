@@ -800,6 +800,7 @@
 	"server.migrate.announced": "paskelbta",
 	"server.migrate.another-app-sends-this-client-folder": "kita programa siunčia šį kliento aplanką kitur; nė vienas neimportuotas, pridėkite tinkamą patys",
 	"server.migrate.another-backup-is-being-read-try": "skaitoma kita atsarginė kopija; bandykite dar kartą, kai ji baigsis",
+	"server.migrate.not-enough-free-space-in-the-temp": "laikinajame aplanke nepakanka laisvos vietos duomenų bazei nukopijuoti",
 	"server.migrate.app-wide-settings-of-the-old": "visos senosios programos nustatymai neimportuojami; Užsakymų numatytuosius nustatykite skiltyje Nustatymai > Užsakymų taisyklės",
 	"server.migrate.applied-only-to-titles-tagged-holyarrs": "taikoma tik kūriniams su žymomis {tags}; importas neperkelia žymų, todėl jos laukimai ({values}) neimportuoti; jei šiems kūriniams reikia, nustatykite juos Pasirinkimo taisyklių kopijoje",
 	"server.migrate.artist-and-album-choices-restored": "atlikėjų ir albumų pasirinkimai atkurti",
@@ -2501,5 +2502,6 @@
 	"server.library.emptied-from-in-the-holding-folder-2": "Ištuštinta {k} iš {day} {folder} laikymo aplanke",
 	"server.requests.the-owner-has-not-turned-on-2": "savininkas Užsakymų taisyklėse neįjungė pridėjimo į Plex stebėjimo sąrašus",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} atsisakė pašalinti atsisiuntimą: {why}. HolyArrs nebeprašo: pašalinkite jį dar kartą palikdami failus arba atšaukite šalinimą",
-	"server.downloads.removal-cancelled-the-download-stays-in": "Šalinimas atšauktas; atsisiuntimas lieka {name}"
+	"server.downloads.removal-cancelled-the-download-stays-in": "Šalinimas atšauktas; atsisiuntimas lieka {name}",
+	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} albumų pasirinkimų čia dar nėra, todėl jie praleisti: {names}. Kai jie atsiras, nustatyk juos atlikėjo puslapyje"
 }

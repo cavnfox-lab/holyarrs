@@ -800,6 +800,7 @@
 	"server.migrate.announced": "julkistettu",
 	"server.migrate.another-app-sends-this-client-folder": "toinen sovellus lähettää tämän asiakkaan kansion muualle; kumpaakaan ei tuoda, lisää oikea itse",
 	"server.migrate.another-backup-is-being-read-try": "toista varmuuskopiota luetaan; yritä uudelleen, kun se on valmis",
+	"server.migrate.not-enough-free-space-in-the-temp": "väliaikaisessa kansiossa ei ole tarpeeksi vapaata tilaa tietokannan kopioimiseen",
 	"server.migrate.app-wide-settings-of-the-old": "vanhan sovelluksen koko sovelluksen asetuksia ei tuoda; aseta Pyyntöjen oletukset kohdassa Asetukset > Pyyntösäännöt",
 	"server.migrate.applied-only-to-titles-tagged-holyarrs": "sovellettu vain nimikkeisiin, joilla on tunniste {tags}; tuonti ei tuo tunnisteita mukanaan, joten sen odotuksia ({values}) ei tuotu; aseta ne valintasääntöjen kopiolle, jos nuo nimikkeet tarvitsevat niitä",
 	"server.migrate.artist-and-album-choices-restored": "artistin ja albumin valinnat palautettu",
@@ -2501,5 +2502,6 @@
 	"server.library.emptied-from-in-the-holding-folder-2": "Tyhjennetty {k} kohteesta {day} kansion {folder} säilytyskansiossa",
 	"server.requests.the-owner-has-not-turned-on-2": "omistaja ei ole ottanut Plex-katselulistoille lisäämistä käyttöön Pyyntösäännöissä",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} kieltäytyi poistamasta latausta: {why}. HolyArrs lakkaa pyytämästä: poista se uudelleen ja säilytä tiedostot, tai peru poisto",
-	"server.downloads.removal-cancelled-the-download-stays-in": "Poisto peruttiin; lataus jää kohteeseen {name}"
+	"server.downloads.removal-cancelled-the-download-stays-in": "Poisto peruttiin; lataus jää kohteeseen {name}",
+	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} albumivalintaa ei ole vielä täällä, joten ne ohitettiin: {names}. Kun ne ilmestyvät, aseta ne artistin sivulla"
 }

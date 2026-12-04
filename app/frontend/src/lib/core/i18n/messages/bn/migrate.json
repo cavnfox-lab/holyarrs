@@ -105,6 +105,7 @@
 	"migrate.useAtLeastCharacters": "কমপক্ষে {n}টি অক্ষর দিন।",
 	"migrate.passwordsDonTMatch": "পাসওয়ার্ড মেলেনি।",
 	"migrate.passwordSet": "পাসওয়ার্ড সেট হয়েছে",
+	"migrate.stillBeingPlanned": "আপনার পরিবর্তনগুলো এখনও পরিকল্পনা করা হচ্ছে। একটু পরে আবার চেষ্টা করুন।",
 	"migrate.somethingChangedSoHolyarrs": "কিছু বদলেছে, তাই HolyArrs আবার চেক করেছে।",
 	"migrate.moveUndone": "ইমপোর্ট {id} আনডু হয়েছে",
 	"migrate.couldnTUndoMove": "ইমপোর্ট আনডু করা যায়নি",

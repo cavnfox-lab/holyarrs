@@ -350,6 +350,7 @@
 	"accounts.login.ssoFailed": "Single sign-on się nie zakończyło. Spróbuj ponownie albo zaloguj się inaczej.",
 	"accounts.login.ssoElsewhere": "To logowanie zaczęto w innej przeglądarce albo trwało za długo. Spróbuj ponownie tutaj.",
 	"accounts.login.tooMany": "Zbyt wiele nieudanych logowań. Poczekaj chwilę i spróbuj ponownie.",
+	"accounts.login.cookieLost": "Zalogowano, ale przeglądarka nie zachowała logowania. Jeśli przed HolyArrs jest proxy, niech przekazuje ciasteczka bez zmian.",
 	"accounts.login.useAtLeast": "Użyj co najmniej {n} znaków.",
 	"accounts.login.noMatch": "Hasła się nie zgadzają.",
 	"accounts.login.ownerExists": "Właściciel już istnieje. Zaloguj się.",

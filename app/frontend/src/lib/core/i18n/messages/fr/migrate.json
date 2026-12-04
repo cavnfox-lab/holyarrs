@@ -105,6 +105,7 @@
 	"migrate.useAtLeastCharacters": "Utilisez au moins {n} caractères.",
 	"migrate.passwordsDonTMatch": "Les mots de passe ne correspondent pas.",
 	"migrate.passwordSet": "Mot de passe défini",
+	"migrate.stillBeingPlanned": "Vos modifications sont encore en cours de planification. Réessayez dans un instant.",
 	"migrate.somethingChangedSoHolyarrs": "Quelque chose a changé, donc HolyArrs a revérifié.",
 	"migrate.moveUndone": "Import {id} annulé",
 	"migrate.couldnTUndoMove": "Impossible d'annuler l'import",

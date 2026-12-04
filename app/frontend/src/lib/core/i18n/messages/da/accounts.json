@@ -350,6 +350,7 @@
 	"accounts.login.ssoFailed": "Single sign-on blev ikke færdig. Prøv igen, eller log ind på en anden måde.",
 	"accounts.login.ssoElsewhere": "Det login blev startet i en anden browser eller tog for lang tid. Prøv igen her.",
 	"accounts.login.tooMany": "For mange mislykkede login. Vent lidt, og prøv igen.",
+	"accounts.login.cookieLost": "Du er logget ind, men din browser beholdt ikke login. Hvis der er en proxy foran HolyArrs, så lad den sende cookies uændret videre.",
 	"accounts.login.useAtLeast": "Brug mindst {n} tegn.",
 	"accounts.login.noMatch": "Adgangskoderne er ikke ens.",
 	"accounts.login.ownerExists": "Der findes allerede en ejer. Log ind i stedet.",

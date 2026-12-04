@@ -399,6 +399,10 @@ func (s *Service) UnmatchLeftovers(ctx context.Context, titleID int64, fileIDs [
 		}
 		return nil
 	})
+	// Open pages (the Library tab's seasons, other tabs) reload, as after a match or a file delete (#1323).
+	if err == nil && n > 0 {
+		s.Publish("title", map[string]any{"id": titleID})
+	}
 	return n, err
 }
 

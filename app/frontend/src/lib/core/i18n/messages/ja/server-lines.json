@@ -804,6 +804,7 @@
 	"server.migrate.announced": "発表済み",
 	"server.migrate.another-app-sends-this-client-folder": "別のアプリがこのクライアントのフォルダーを別の場所に送っています。どちらもインポートしないので、正しいほうを自分で追加してください",
 	"server.migrate.another-backup-is-being-read-try": "別のバックアップを読み取り中です。終わってからもう一度試してください",
+	"server.migrate.not-enough-free-space-in-the-temp": "データベースをコピーするための一時フォルダーの空き容量が足りません",
 	"server.migrate.app-wide-settings-of-the-old": "元のアプリ全体の設定はインポートしません。設定 > リクエストのルール でリクエストの初期設定を行ってください",
 	"server.migrate.applied-only-to-titles-tagged-holyarrs": "タグ {tags} が付いた作品にだけ適用されます。インポートではタグを引き継がないため、その待ち時間 ({values}) はインポートしませんでした。その作品に必要なら、選定ルールのコピーに設定してください",
 	"server.migrate.artist-and-album-choices-restored": "アーティストとアルバムの選択を復元しました",
@@ -2501,5 +2502,6 @@
 	"server.library.emptied-from-in-the-holding-folder-2": "{folder} の保留フォルダー内の {day} から {k} を空にしました",
 	"server.requests.the-owner-has-not-turned-on-2": "リクエストのルールで、オーナーが Plex ウォッチリストへの追加をオンにしていません",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} がダウンロードの削除を拒否しました：{why}。HolyArrs は依頼をやめます。ファイルを残して削除し直すか、削除を取り消してください",
-	"server.downloads.removal-cancelled-the-download-stays-in": "削除を取り消しました。ダウンロードは {name} に残ります"
+	"server.downloads.removal-cancelled-the-download-stays-in": "削除を取り消しました。ダウンロードは {name} に残ります",
+	"server.migrate.album-choices-are-not-here-yet": "{d}。アルバムの選択 {n} 件はまだここにないためスキップしました: {names}。表示されたら、アーティストのページで設定してください"
 }

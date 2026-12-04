@@ -800,6 +800,7 @@
 	"server.migrate.announced": "ประกาศแล้ว",
 	"server.migrate.another-app-sends-this-client-folder": "แอปอื่นส่งโฟลเดอร์ไคลเอนต์นี้ไปที่อื่น ไม่นำเข้าทั้งสอง เพิ่มอันที่ถูกเอง",
 	"server.migrate.another-backup-is-being-read-try": "กำลังอ่านข้อมูลสำรองอื่นอยู่ ลองอีกครั้งเมื่อเสร็จ",
+	"server.migrate.not-enough-free-space-in-the-temp": "พื้นที่ว่างในโฟลเดอร์ชั่วคราวไม่พอสำหรับคัดลอกฐานข้อมูล",
 	"server.migrate.app-wide-settings-of-the-old": "ไม่นำเข้าการตั้งค่าทั้งแอปของแอปเก่า ตั้งค่าเริ่มต้นการขอในการตั้งค่า > กฎการขอ",
 	"server.migrate.applied-only-to-titles-tagged-holyarrs": "ใช้เฉพาะกับเรื่องที่ติดแท็ก {tags} การนำเข้าไม่ได้นำแท็กมาด้วย จึงไม่ได้นำเข้าการรอของมัน ({values}) ตั้งไว้ที่สำเนากฎการเลือกถ้าเรื่องเหล่านั้นต้องการ",
 	"server.migrate.artist-and-album-choices-restored": "คืนค่าตัวเลือกศิลปินและอัลบั้มแล้ว",
@@ -2501,5 +2502,6 @@
 	"server.library.emptied-from-in-the-holding-folder-2": "ล้าง {k} จาก {day} ในโฟลเดอร์พักไว้ของ {folder} แล้ว",
 	"server.requests.the-owner-has-not-turned-on-2": "เจ้าของยังไม่ได้เปิดการเพิ่มลงในรายการที่ต้องการดูของ Plex ในกฎการขอ",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} ปฏิเสธการลบการดาวน์โหลด: {why} HolyArrs จะหยุดขอ: ลบอีกครั้งโดยเก็บไฟล์ไว้ หรือยกเลิกการลบ",
-	"server.downloads.removal-cancelled-the-download-stays-in": "ยกเลิกการลบแล้ว การดาวน์โหลดยังอยู่ใน {name}"
+	"server.downloads.removal-cancelled-the-download-stays-in": "ยกเลิกการลบแล้ว การดาวน์โหลดยังอยู่ใน {name}",
+	"server.migrate.album-choices-are-not-here-yet": "{d}; ตัวเลือกอัลบั้ม {n} รายการยังไม่อยู่ที่นี่ จึงข้ามไป: {names} เมื่อปรากฏแล้ว ให้ตั้งค่าในหน้าศิลปิน"
 }

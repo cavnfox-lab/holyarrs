@@ -800,6 +800,7 @@
 	"server.migrate.announced": "anunciada",
 	"server.migrate.another-app-sends-this-client-folder": "una altra app envia aquesta carpeta del client a un altre lloc; cap de les dues s'importa, afegeix la correcta tu mateix",
 	"server.migrate.another-backup-is-being-read-try": "s'està llegint una altra còpia de seguretat; torna-ho a provar quan acabi",
+	"server.migrate.not-enough-free-space-in-the-temp": "no hi ha prou espai lliure a la carpeta temporal per copiar la base de dades",
 	"server.migrate.app-wide-settings-of-the-old": "els paràmetres globals de l'app antiga no s'importen; defineix els valors per defecte de sol·licitud a Configuració > Regles de sol·licitud",
 	"server.migrate.applied-only-to-titles-tagged-holyarrs": "només s'aplicava als títols amb l'etiqueta {tags}; la importació no porta les etiquetes, així que les seves esperes ({values}) no s'han importat; defineix-les en una còpia de les Regles d'elecció si aquests títols les necessiten",
 	"server.migrate.artist-and-album-choices-restored": "opcions d'artistes i àlbums restaurades",
@@ -2501,5 +2502,6 @@
 	"server.library.emptied-from-in-the-holding-folder-2": "S'han buidat {k} de {day} a la carpeta de retenció de {folder}",
 	"server.requests.the-owner-has-not-turned-on-2": "el propietari no ha activat afegir a les llistes de seguiment de Plex a les Regles de sol·licitud",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} s'ha negat a eliminar la baixada: {why}. HolyArrs deixa de demanar-ho: torna-la a eliminar conservant-ne els fitxers, o cancel·la l'eliminació",
-	"server.downloads.removal-cancelled-the-download-stays-in": "S'ha cancel·lat l'eliminació; la baixada es queda a {name}"
+	"server.downloads.removal-cancelled-the-download-stays-in": "S'ha cancel·lat l'eliminació; la baixada es queda a {name}",
+	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} opcions d'àlbum encara no són aquí, així que s'han omès: {names}. Quan apareguin, configura-les a la pàgina de l'artista"
 }

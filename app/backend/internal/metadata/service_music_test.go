@@ -550,3 +550,32 @@ func TestServiceArtistLongListWithDirectOffKeepsServerList(t *testing.T) {
 		t.Fatalf("long list, direct off: %d albums, partial %v, %v", len(got.Albums), got.Partial, err)
 	}
 }
+
+// A search the server answers with its stored copy, marked stale or past its
+// expiry, uses that copy at once (the server refreshes it in the background):
+// one call, no wait, the direct source not asked.
+func TestServiceMusicSearchStaleCopyUsed(t *testing.T) {
+	for _, change := range []string{"stale", "expired", "both"} {
+		var calls atomic.Int32
+		s := testService(t, func(w http.ResponseWriter, r *http.Request) {
+			calls.Add(1)
+			expires := time.Now().Add(time.Hour)
+			if change != "stale" {
+				expires = time.Now().Add(-7 * 24 * time.Hour)
+			}
+			_ = json.NewEncoder(w).Encode(map[string]any{"schema_version": 1, "source": "musicbrainz", "source_id": "",
+				"fetched_at": time.Now().Add(-30 * 24 * time.Hour), "expires_at": expires, "stale": change != "expired", "completeness": "complete",
+				"data": map[string]any{"items": []any{musicItem(serviceArtistID, "artist", "Stored Artist", map[string]any{"id": serviceArtistID, "name": "Stored Artist", "score": 100})},
+					"pagination": map[string]any{"page": 1, "limit": serviceMusicSearchLimit, "offset": 0, "total_results": 1}}})
+		})
+		direct := &serviceDirectMusic{search: []Artist{{MBID: serviceArtistID, Name: "Direct Artist"}}}
+		start := time.Now()
+		got, err := s.Artists(direct).SearchArtists(context.Background(), "Stored Artist")
+		if err != nil || len(got) != 1 || got[0].Name != "Stored Artist" || calls.Load() != 1 || direct.searchHits.Load() != 0 || time.Since(start) > time.Second {
+			t.Fatalf("%s: %#v, %v, server calls %d, direct hits %d, took %v", change, got, err, calls.Load(), direct.searchHits.Load(), time.Since(start))
+		}
+		if got, err := s.Artists(nil).SearchArtists(context.Background(), "Stored Artist"); err != nil || len(got) != 1 {
+			t.Fatalf("%s without direct: %#v, %v", change, got, err)
+		}
+	}
+}

@@ -206,6 +206,8 @@ What HolyArrs does with it:
 - If HolyArrs restarts mid-make, the Job runs again by itself and the plugin is asked for the same `key` once it polls again. Keep finished files in the data folder by `key` and `file_id` for a while, so a second ask answers at once.
 - The site's **Downloads per day** caps how many made files HolyArrs takes. A make that found the plugin not running doesn't count.
 
+To line up a saved subtitle with the audio, a plugin with `files.subtitles.change` calls `POST /api/v1/subtitles/{id}/sync` with one `offset_ms`, or with `breaks` when the offset changes partway through, as it does for an extended cut or a recording with ad gaps. See [Subtitles](../library/subtitles.md#for-experts) for the rules.
+
 ## The sandbox
 
 Plugins run only when HolyArrs runs on Linux, which includes the Docker image. Each running plugin gets:

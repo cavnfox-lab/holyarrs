@@ -292,7 +292,6 @@
 {:else}
 <PageLoader loading={!title} label={tr('library.title.loading')} onretry={() => load()}>
 {#if title}
-{#if title.kind !== 'artist'}<div class="leave-row"><LeavingBadge titleId={title.id} /></div>{/if}
 {#if shared(title)}
 	{#key title.id}<TitlePage kind={title.kind} tmdb={extrasIdOf(title)} libraryId={title.id} backHref={page.url.searchParams.has('returnTo') ? libraryBack : undefined} />{/key}
 {:else if title.kind === 'show'}
@@ -319,7 +318,7 @@
 			description={title.overview || rich?.overview}
 			vtName={artName(title.id)}
 		>
-			{#snippet byline()}<AskedByLine {askers} />{/snippet}
+			{#snippet byline()}<AskedByLine {askers} /><LeavingBadge titleId={title!.id} />{/snippet}
 			{#snippet actions()}
 				{#if manage}
 					<ActionButton icon="library" label={tr('shows.page.goLibrary')} caption={tr('shows.page.inLibraryCaption')} primary onclick={toLibrary} data-testid="hero-library" />
@@ -733,8 +732,6 @@
 </dialog>
 
 <style>
-	.leave-row:empty { display: none; }
-	.leave-row { padding: 0 var(--s-4, 16px); }
 	.path { overflow-wrap: anywhere; }
 	.modal { width: min(480px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow: auto; padding: var(--s-6); border: 0; border-radius: var(--r-modal); background: var(--surface-1); color: var(--text); box-shadow: var(--shadow-modal); }
 	.modal.wide { width: min(640px, calc(100vw - 32px)); }

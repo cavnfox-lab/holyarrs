@@ -35,9 +35,11 @@ type Input struct {
 	// AllowLocal lets the Alert reach the local network; nil keeps what is
 	// stored (off for a new Alert).
 	AllowLocal *bool `json:"allow_local_network"`
-	// BotToken and ChatID are a Telegram Alert's bot and chat.
+	// BotToken and ChatID are a Telegram Alert's bot and chat; ThreadID is
+	// the optional topic in that chat.
 	BotToken string `json:"bot_token"`
 	ChatID   string `json:"chat_id"`
+	ThreadID string `json:"thread_id"`
 	// ServerURL is an ntfy or Gotify server (ntfy: empty means ntfy.sh),
 	// Topic the ntfy topic and UserKey the Pushover user key. AppToken is the
 	// ntfy access token, the Gotify app token or the Pushover app token.
@@ -115,7 +117,11 @@ func fill(in Input, a *domain.Alert, isNew bool) error {
 		if CheckTelegramChat(chat) != nil {
 			return ErrTelegramChat
 		}
-		a.ChatID = chat
+		thread := strings.TrimSpace(in.ThreadID)
+		if CheckTelegramThread(thread) != nil {
+			return ErrTelegramThread
+		}
+		a.ChatID, a.ThreadID = chat, thread
 		return nil
 	}
 	if a.Kind == "ntfy" || a.Kind == "gotify" || a.Kind == "pushover" {
@@ -344,7 +350,7 @@ func originOf(raw string) string { return outbound.Origin(strings.TrimSpace(raw)
 
 // IsInputError says err is a refusal of what was sent.
 func IsInputError(err error) bool {
-	for _, e := range []error{ErrName, ErrKind, ErrURL, ErrMoment, ErrSMTP, ErrSecurity, ErrAddress, ErrPasswordAgain, ErrHook, ErrAuth, ErrSecretAgain, ErrTelegramToken, ErrTelegramChat,
+	for _, e := range []error{ErrName, ErrKind, ErrURL, ErrMoment, ErrSMTP, ErrSecurity, ErrAddress, ErrPasswordAgain, ErrHook, ErrAuth, ErrSecretAgain, ErrTelegramToken, ErrTelegramChat, ErrTelegramThread,
 		ErrServer, ErrNtfyTopic, ErrNtfyToken, ErrGotifyToken, ErrPushToken, ErrPushUser, ErrTokenAgain} {
 		if errors.Is(err, e) {
 			return true

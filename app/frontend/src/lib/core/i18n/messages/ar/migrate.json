@@ -105,6 +105,7 @@
 	"migrate.useAtLeastCharacters": "استخدم {n} أحرف على الأقل.",
 	"migrate.passwordsDonTMatch": "كلمتا المرور غير متطابقتين.",
 	"migrate.passwordSet": "تم تعيين كلمة المرور",
+	"migrate.stillBeingPlanned": "ما زالت تغييراتك قيد التخطيط. حاول مرة أخرى بعد لحظة.",
 	"migrate.somethingChangedSoHolyarrs": "تغيّر شيء، فأعاد HolyArrs الفحص.",
 	"migrate.moveUndone": "تم التراجع عن الاستيراد {id}",
 	"migrate.couldnTUndoMove": "تعذّر التراجع عن الاستيراد",

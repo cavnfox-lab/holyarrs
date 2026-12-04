@@ -350,6 +350,7 @@
 	"accounts.login.ssoFailed": "单点登录没有完成。请重试，或用其他方式登录。",
 	"accounts.login.ssoElsewhere": "这次登录是在另一个浏览器中开始的，或者用时太长。请在这里重试。",
 	"accounts.login.tooMany": "登录失败次数过多。请稍等片刻再试。",
+	"accounts.login.cookieLost": "已登录，但浏览器没有保留登录状态。如果 HolyArrs 前面有代理，请让它原样传递 Cookie。",
 	"accounts.login.useAtLeast": "至少使用 {n} 个字符。",
 	"accounts.login.noMatch": "两次输入的密码不一致。",
 	"accounts.login.ownerExists": "所有者已经存在。请直接登录。",

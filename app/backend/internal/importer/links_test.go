@@ -82,4 +82,9 @@ func TestLinkedFileRefusesDotDot(t *testing.T) {
 	if _, ok := LinkedFile(sub + "/../a.mkv"); ok {
 		t.Fatal("a path with .. was followed")
 	}
+	// A path that is not absolute is not a followed link either.
+	t.Chdir(dir)
+	if _, ok := LinkedFile("a.mkv"); ok {
+		t.Fatal("a relative path was followed")
+	}
 }

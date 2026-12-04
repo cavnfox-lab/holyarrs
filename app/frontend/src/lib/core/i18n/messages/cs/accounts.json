@@ -350,6 +350,7 @@
 	"accounts.login.ssoFailed": "Jednotné přihlášení se nedokončilo. Zkuste to znovu nebo se přihlaste jinak.",
 	"accounts.login.ssoElsewhere": "Toto přihlášení začalo v jiném prohlížeči nebo trvalo příliš dlouho. Zkuste to znovu tady.",
 	"accounts.login.tooMany": "Příliš mnoho neúspěšných přihlášení. Chvíli počkejte a zkuste to znovu.",
+	"accounts.login.cookieLost": "Přihlášení proběhlo, ale prohlížeč si ho nepodržel. Pokud je před HolyArrs proxy, ať předává cookies beze změny.",
 	"accounts.login.useAtLeast": "Použijte alespoň {n} znaků.",
 	"accounts.login.noMatch": "Hesla se neshodují.",
 	"accounts.login.ownerExists": "Vlastník už existuje. Raději se přihlaste.",

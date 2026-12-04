@@ -31,7 +31,7 @@
 	import TitleOwnedSheets from './TitleOwnedSheets.svelte';
 	import { type NeverAddEntry, SearchOutcomeLine, keptSeasons, completeSeasons, seasonsToAsk, QuickAsk, AddMovieDialog, AddShowDialog, AskShowDialog, AskMovieDialog, fourKReady, askQualities, copyMissing } from '#lib/requests/index.ts';
 	import { seasonWords, SeasonFolds } from '#lib/shows/index.ts';
-	import { detailPath, fourKOffer, isDetailKind, loadDetails, remembered, type TitleDetails } from '#lib/metadata/index.ts';
+	import { detailPath, fourKOffer, isDetailKind, loadDetails, metadataDownText, metadataDownTitle, metadataHealth, remembered, type TitleDetails } from '#lib/metadata/index.ts';
 	import type { GateDefaults } from '#lib/mediafiles/index.ts';
 	import type { ShowSettings } from '#lib/shows/index.ts';
 	import { savedDefaults } from '#lib/mediafiles/index.ts';
@@ -52,7 +52,7 @@
 	import type { MenuItem } from '#lib/ui/Menu.svelte';
 	import HideSheet from './HideSheet.svelte';
 	import CheckReleasesSheet from './CheckReleasesSheet.svelte';
-	import { chosenToast } from '#lib/mediafiles/index.ts';
+	import { chosenToast, LeavingBadge } from '#lib/mediafiles/index.ts';
 	import type { Choice, ReleaseView } from '#lib/core/types.ts';
 	import { hiddenPill, type Hide } from './hidden.ts';
 
@@ -169,7 +169,7 @@
 	let allCast = $state(false);
 	let askMovieDialog: ReturnType<typeof AskMovieDialog> | undefined = $state();
 	let loadedSettings = false;
-	async function load(k: string, id: string) {
+	async function load(k: string, id: string, quiet = false) {
 		if (!isDetailKind(k) || !id) {
 			missing = true;
 			loading = false;
@@ -178,20 +178,22 @@
 		const first = remembered(k, id);
 		// The hero backdrop starts loading before the details answer arrives.
 		preloadHero(first?.backdrop);
-		details = first ? { kind: k, tmdb: id, name: '', genres: [], cast: [], similar: [], ...first } : null;
-		loading = true;
-		error = '';
-		missing = false;
-		blocked = false;
+		if (!quiet) {
+			details = first ? { kind: k, tmdb: id, name: '', genres: [], cast: [], similar: [], ...first } : null;
+			loading = true;
+			error = '';
+			missing = false;
+			blocked = false;
+		}
 		// Opened from the Library: its record loads beside the details, not after them.
 		if (libraryId && own.ownedFor !== libraryId) void own.loadOwned(libraryId);
 		try {
 			// The metadata answer draws the hero at once; the Library and ask facts follow.
-			const d = await loadDetails(api.get, k, id, undefined, (m) => {
+			const d = await loadDetails(api.get, k, id, undefined, quiet ? undefined : (m) => {
 				if (k !== kind || id !== tmdb) return;
 				preloadHero(m.backdrop);
 				details = { ...m, titleId: m.titleId ?? details?.titleId };
-			});
+			}, undefined, libraryId);
 			if (k !== kind || id !== tmdb) return;
 			preloadHero(d?.backdrop);
 			if (!d) {
@@ -208,6 +210,8 @@
 				void own.loadOwned(ownId);
 			}
 		} catch (e) {
+			// A quiet retry that fails keeps the page as it is.
+			if (quiet) return;
 			if (e instanceof ApiError && e.status === 403) {
 				blocked = true;
 				details = null;
@@ -216,6 +220,19 @@
 			loading = false;
 		}
 	}
+	// A Library page built without the metadata server fills in cast, similar titles and scores after the app's own health check (every 10 s while down) finds it back. No timer of its own.
+	// Only a new check counts, so a title the server still cannot answer is asked once per check, never in a loop.
+	let refillAt = 0;
+	$effect(() => {
+		const at = metadataHealth.checked;
+		if (!at || at === refillAt || !metadataHealth.up) return;
+		const k = sameKind, id = sameTmdb;
+		untrack(() => {
+			if (!details?.partial) return;
+			refillAt = at;
+			void load(k, id, true);
+		});
+	});
 	// Load only when the title itself changes. A live update hands over the same kind and TMDB id, and reloading then would drop open sheets and scroll.
 	let loadedKey = '';
 	$effect(() => {
@@ -507,7 +524,7 @@
 			statusLabel={hiddenShown(d) ? hiddenPill(d.hides ?? [], people) : ownedOn ? ownedOnWords(ownedOn) : d.neverAdd || d.ask ? heroPill(d).label : undefined}
 			vtName={tmdbArtName(d.kind, d.tmdb)}
 		>
-			{#snippet byline()}{#if owned}<AskedByLine {askers} />{#if ownState.kind !== 'have' && ownState.kind !== 'downloading'}<SearchOutcomeLine titleId={owned.id} />{/if}{/if}{/snippet}
+			{#snippet byline()}{#if owned}<AskedByLine {askers} /><LeavingBadge titleId={owned.id} />{#if ownState.kind !== 'have' && ownState.kind !== 'downloading'}<SearchOutcomeLine titleId={owned.id} />{/if}{/if}{/snippet}
 			{#snippet actions()}
 				{#if owned}
 					<ActionButton icon={ownState.kind === 'have' ? 'check' : ownState.kind === 'failed' ? 'refresh' : ownState.kind === 'downloading' ? 'download' : 'search'} label={ownState.label} caption={ownState.kind === 'failed' && manage ? t('discover.titlePage.retry') : ownState.kind === 'missing' && manage ? t('discover.titlePage.searchNow') : ownState.label} primary onclick={() => (manage && (ownState.kind === 'failed' || ownState.kind === 'missing') ? own.ownRun('search') : own.setTab('library'))} data-testid="hero-library" />
@@ -593,6 +610,7 @@
 				{/each}
 			</div>
 		{/snippet}
+		{#if d.partial}<p class="details-offline" data-testid="details-offline" role="status"><strong>{metadataDownTitle()}</strong> {metadataDownText()}</p>{/if}
 		{#if !owned && ownedFailed && libraryId}
 			<LoadError hasData={false} message={t('discover.titlePage.couldNotLoadThis2')} onretry={() => libraryId && void own.loadOwned(libraryId)} />
 		{/if}
@@ -704,6 +722,8 @@
 	
 	.own-badge { margin-left: 6px; display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; background: var(--fail); color: #fff; font-size: 11px; }
 	/* Every separator is one fixed 21px lead before its item, and the row is pulled 21px left and clipped there, so a line that wraps never starts with a lone dot. */
+	.details-offline { max-width: 72ch; margin: 0 0 12px; font: 400 14px/1.45 var(--font-ui); color: var(--text-muted); }
+	.details-offline strong { color: var(--text); font-weight: 600; }
 	.calm-meta .sep { flex: none; width: 21px; text-align: center; color: var(--text-faint); }
 	.calm-meta { margin: 0; margin-inline-start: -21px; clip-path: inset(-8px -8px -8px 21px); }
 	.calm-meta > :first-child { margin-inline-start: 21px; }

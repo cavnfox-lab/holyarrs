@@ -2,7 +2,7 @@
 import { t } from '#lib/core/i18n/i18n.svelte.ts';
 import type { ImportRecord } from './types.ts';
 import { stageOf, statusWord } from './status-tabs.ts';
-import { failReason, filesGone, statusDetail } from './imports.ts';
+import { failReason, filesGone, placedPath, statusDetail } from './imports.ts';
 import { size } from './size.ts';
 import { waitingForFiles } from './problem.ts';
 import { quality } from './columns.ts';
@@ -115,7 +115,7 @@ export function historyStatus(r: DownloadRow, im: ImportRecord | undefined): { t
 /** The details panel as label and value pairs, only those with a value. */
 export function facts(r: DownloadRow, im: ImportRecord | undefined): Fact[] {
 	const more = statusDetail(r, im);
-	const target = im?.Plan?.find((p) => p.target_path)?.target_path;
+	const target = placedPath(im);
 	const source = im?.Plan?.[0]?.source_file;
 	const out: [string, string | undefined][] = [
 		[t('downloads.fact.name'), r.name],

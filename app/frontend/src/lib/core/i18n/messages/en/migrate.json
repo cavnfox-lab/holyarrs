@@ -105,6 +105,7 @@
 	"migrate.useAtLeastCharacters": "Use at least {n} characters.",
 	"migrate.passwordsDonTMatch": "Passwords don't match.",
 	"migrate.passwordSet": "Password set",
+	"migrate.stillBeingPlanned": "Your changes are still being planned. Try again in a moment.",
 	"migrate.somethingChangedSoHolyarrs": "Something changed, so HolyArrs checked again.",
 	"migrate.moveUndone": "Import {id} undone",
 	"migrate.couldnTUndoMove": "Couldn't undo import",

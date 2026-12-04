@@ -230,7 +230,7 @@ If nothing else passes your rules, the title shows **Needs a decision**.
 **Cause:** Transmission, Deluge, rTorrent, aria2 and NZBGet cannot take those files through a proxied Source yet. Magnet links work.
 
 **Symptom:** A row says **Check whether this download arrived**.
-**Cause:** The connection dropped while Transmission, Deluge, rTorrent, aria2 or NZBGet was taking a Release. HolyArrs does not send it again by itself.
+**Cause:** The connection dropped while qBittorrent, Transmission, Deluge, rTorrent, aria2 or NZBGet was taking a Release. HolyArrs does not send it again by itself.
 **Fix:**
 1. Look for the download in the Downloader app.
 2. In HolyArrs, press **Give up on it**. The download stays in the Downloader. Pick another Release under **Needs a decision** if you want one.

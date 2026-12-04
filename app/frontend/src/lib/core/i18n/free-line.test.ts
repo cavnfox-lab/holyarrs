@@ -1,7 +1,7 @@
 // The folder row puts the free size where {unit} sits in each language's line (#1298), so every language needs exactly one.
 import { describe, expect, it } from 'vitest';
 
-const files = import.meta.glob<Record<string, string>>('../../../lib/core/i18n/messages/*/*.json', { eager: true, import: 'default' });
+const files = import.meta.glob<Record<string, string>>('./messages/*/*.json', { eager: true, import: 'default' });
 
 describe('free-space line', () => {
 	const lines = Object.entries(files)

@@ -105,6 +105,7 @@
 	"migrate.useAtLeastCharacters": "Naudokite bent {n} simbolių.",
 	"migrate.passwordsDonTMatch": "Slaptažodžiai nesutampa.",
 	"migrate.passwordSet": "Slaptažodis nustatytas",
+	"migrate.stillBeingPlanned": "Jūsų pakeitimai vis dar planuojami. Pabandykite dar kartą po akimirkos.",
 	"migrate.somethingChangedSoHolyarrs": "Kažkas pasikeitė, todėl HolyArrs patikrino dar kartą.",
 	"migrate.moveUndone": "Importas {id} atšauktas",
 	"migrate.couldnTUndoMove": "Nepavyko atšaukti importo",

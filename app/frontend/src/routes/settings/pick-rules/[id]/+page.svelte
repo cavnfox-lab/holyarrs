@@ -601,6 +601,12 @@
 				<div><SegmentedControl label={t('settings.pickRuleEdit.prefer')} options={preferChoices} bind:value={form.body.protocol.prefer} /></div>
 				<span class="hint">{t('settings.pickRuleEdit.winsTie')}</span>
 			</div>
+			{#if form.body.protocol.prefer !== 'either'}
+				<label class="checkline">
+					<input id="pr-protocol-first" type="checkbox" bind:checked={form.body.protocol.first} />
+					<span><b>{t('settings.pickRuleEdit.protocolFirst')}</b><br /><span class="hint">{t('settings.pickRuleEdit.protocolFirstHint')}</span></span>
+				</label>
+			{/if}
 			<div class="pair">
 				<Field id="pr-wait-torrent" label={t('settings.pickRuleEdit.waitTorrent')} error={errors.wait_minutes_torrent}>
 					<input id="pr-wait-torrent" class="input" type="number" min="0" max="10080" step="1" bind:value={form.body.protocol.wait_minutes_torrent} {...bad('wait_minutes_torrent')} />

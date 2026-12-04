@@ -305,9 +305,11 @@ type CalendarEntry struct {
 	Timed   bool   `json:"timed"`
 	Runtime int    `json:"runtime,omitempty"` // minutes
 	Network string `json:"network,omitempty"`
-	// State is the main Version's Slot state of the episode.
+	// State is the main Version's Slot state of the episode. KeepUpToDate
+	// says the title is kept up to date, and an episode or album too; it is
+	// always sent, so a Library date not kept reads apart from a missing one.
 	State        string `json:"state,omitempty"`
-	KeepUpToDate bool   `json:"keep_up_to_date,omitempty"`
+	KeepUpToDate bool   `json:"keep_up_to_date"`
 	// Versions are every Version's Slot state of the episode (main first),
 	// only when the show has more than one Version.
 	Versions []VersionState `json:"versions,omitempty"`
@@ -509,7 +511,7 @@ func Calendar(ctx context.Context, db Reader, from, to time.Time, titles ...stri
 		}{{"cinema", ti.CinemaDate}, {"digital", ti.DigitalDate}, {"physical", ti.PhysicalDate}} {
 			if d.at != nil && !d.at.Before(from) && d.at.Before(to) {
 				e := CalendarEntry{TitleID: ti.ID, Name: ti.Name, Year: ti.Year, Kind: d.kind, Date: *d.at, TMDB: ti.SourceIDs["tmdb"],
-					Poster: posterOf(ti), Backdrop: ti.Backdrop}
+					KeepUpToDate: ti.KeepUpToDate, Poster: posterOf(ti), Backdrop: ti.Backdrop}
 				movieDetails(&e, ti, series)
 				if vs := slotStates[ti.ID]; len(vs) > 0 {
 					e.State = vs[0].State
@@ -566,7 +568,7 @@ func calendarAlbums(ctx context.Context, db Reader, from, to time.Time) ([]Calen
 			}
 			artists[p.TitleID] = t
 		}
-		e := CalendarEntry{TitleID: t.ID, Name: t.Name, Kind: "album", Date: p.ReleaseDate.UTC(), PartID: p.ID, Album: p.Name, KeepUpToDate: p.KeepUpToDate,
+		e := CalendarEntry{TitleID: t.ID, Name: t.Name, Kind: "album", Date: p.ReleaseDate.UTC(), PartID: p.ID, Album: p.Name, KeepUpToDate: p.KeepUpToDate && t.KeepUpToDate,
 			Poster: posterOf(t), Backdrop: t.Backdrop}
 		if p.ReleaseType != nil {
 			e.AlbumType = *p.ReleaseType
@@ -650,7 +652,7 @@ func CalendarEpisodes(ctx context.Context, db Reader, from, to time.Time) ([]Cal
 			return nil, database.ErrNotFound
 		}
 		e := CalendarEntry{TitleID: t.ID, Name: t.Name, Year: t.Year, Kind: "episode", ItemID: it.ID, Season: it.Numbers.Season, Episode: it.Numbers.Episode,
-			KeepUpToDate: it.KeepUpToDate, Poster: posterOf(t), Backdrop: t.Backdrop, Still: it.Still, TMDB: t.SourceIDs["tmdb"]}
+			KeepUpToDate: it.KeepUpToDate && t.KeepUpToDate, Poster: posterOf(t), Backdrop: t.Backdrop, Still: it.Still, TMDB: t.SourceIDs["tmdb"]}
 		if t.EpisodeGroupID != nil && *t.EpisodeGroupID != "" && it.Numbers.AltSeason != nil && it.Numbers.AltEpisode != nil {
 			e.Season, e.Episode = it.Numbers.AltSeason, it.Numbers.AltEpisode // the show's chosen episode order
 		}

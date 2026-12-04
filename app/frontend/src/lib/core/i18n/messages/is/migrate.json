@@ -105,6 +105,7 @@
 	"migrate.useAtLeastCharacters": "Notaðu að minnsta kosti {n} stafi.",
 	"migrate.passwordsDonTMatch": "Lykilorðin passa ekki saman.",
 	"migrate.passwordSet": "Lykilorð sett",
+	"migrate.stillBeingPlanned": "Breytingarnar þínar eru enn í áætlun. Reyndu aftur eftir augnablik.",
 	"migrate.somethingChangedSoHolyarrs": "Eitthvað breyttist, svo HolyArrs athugaði aftur.",
 	"migrate.moveUndone": "Innflutningur {id} afturkallaður",
 	"migrate.couldnTUndoMove": "Ekki tókst að afturkalla innflutning",

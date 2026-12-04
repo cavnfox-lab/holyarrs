@@ -804,6 +804,7 @@
 	"server.migrate.announced": "aangekondigd",
 	"server.migrate.another-app-sends-this-client-folder": "een andere app stuurt deze downloadermap ergens anders heen; geen van beide is geïmporteerd, voeg de juiste zelf toe",
 	"server.migrate.another-backup-is-being-read-try": "er wordt al een andere backup uitgelezen; probeer het opnieuw als die klaar is",
+	"server.migrate.not-enough-free-space-in-the-temp": "niet genoeg vrije ruimte in de tijdelijke map om de database te kopiëren",
 	"server.migrate.app-wide-settings-of-the-old": "instellingen van de oude app voor de hele app worden niet geïmporteerd; stel de standaardinstellingen voor aanvragen in onder Instellingen > Aanvraagregels",
 	"server.migrate.applied-only-to-titles-tagged-holyarrs": "geldt alleen voor titels met de tags {tags}; de import neemt geen tags mee, dus de wachttijden ({values}) zijn niet geïmporteerd; stel ze in op een kopie van de Keuzeregels als die titels ze nodig hebben",
 	"server.migrate.artist-and-album-choices-restored": "keuzes voor artiesten en albums teruggezet",
@@ -2501,5 +2502,6 @@
 	"server.library.emptied-from-in-the-holding-folder-2": "{k} geleegd uit {day} in de map voor vastgehouden bestanden van {folder}",
 	"server.requests.the-owner-has-not-turned-on-2": "de eigenaar heeft toevoegen aan Plex-watchlists niet aangezet in Aanvraagregels",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} weigerde de download te verwijderen: {why}. HolyArrs vraagt het niet meer: verwijder hem opnieuw en houd de bestanden, of annuleer het verwijderen",
-	"server.downloads.removal-cancelled-the-download-stays-in": "Verwijderen geannuleerd; de download blijft in {name}"
+	"server.downloads.removal-cancelled-the-download-stays-in": "Verwijderen geannuleerd; de download blijft in {name}",
+	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} albumkeuzes zijn hier nog niet, dus ze zijn overgeslagen: {names}. Zodra ze verschijnen, stel ze in op de artiestpagina"
 }

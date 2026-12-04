@@ -105,6 +105,7 @@
 	"migrate.useAtLeastCharacters": "Gumamit ng kahit {n} karakter.",
 	"migrate.passwordsDonTMatch": "Hindi magkatugma ang mga password.",
 	"migrate.passwordSet": "Naitakda ang password",
+	"migrate.stillBeingPlanned": "Pinaplano pa rin ang iyong mga pagbabago. Subukan ulit sa ilang sandali.",
 	"migrate.somethingChangedSoHolyarrs": "May nagbago, kaya sinuri ulit ng HolyArrs.",
 	"migrate.moveUndone": "Na-undo ang Import {id}",
 	"migrate.couldnTUndoMove": "Hindi na-undo ang import",

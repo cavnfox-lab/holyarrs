@@ -105,6 +105,7 @@
 	"migrate.useAtLeastCharacters": "Käytä vähintään {n} merkkiä.",
 	"migrate.passwordsDonTMatch": "Salasanat eivät täsmää.",
 	"migrate.passwordSet": "Salasana asetettu",
+	"migrate.stillBeingPlanned": "Muutoksiasi suunnitellaan vielä. Yritä hetken kuluttua uudelleen.",
 	"migrate.somethingChangedSoHolyarrs": "Jokin muuttui, joten HolyArrs tarkisti uudelleen.",
 	"migrate.moveUndone": "Tuonti {id} peruttu",
 	"migrate.couldnTUndoMove": "Tuontia ei voitu perua",

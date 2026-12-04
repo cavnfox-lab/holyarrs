@@ -159,7 +159,7 @@ func TestPlanMergesFourKCopyWithImportedRules(t *testing.T) {
 func TestPlanMergesUnplacedFourKCopy(t *testing.T) {
 	hd := radarrOneMovie("/movies", "Bluray-1080p", true)
 	uhd := radarrOneMovie("/movies4k", "Remux-2160p", true)
-	uhd.Titles[0].Path = "/elsewhere/The Matrix (1999)"
+	uhd.Titles[0].Path = "/The Matrix (1999)"
 	p := BuildPlan([]Input{{1, hd}, {2, uhd}}, Choices{})
 	it := item(t, p, GroupTitles, "title:movie:tmdb:603")
 	fk := it.Title.FourK
@@ -172,7 +172,7 @@ func TestPlanMergesUnplacedFourKCopy(t *testing.T) {
 		}
 	}
 	// The other order: the 1080p copy cannot be placed, so it stays behind.
-	hd.Titles[0].Path = "/elsewhere/The Matrix (1999)"
+	hd.Titles[0].Path = "/The Matrix (1999)"
 	uhd.Titles[0].Path = "/movies4k/The Matrix (1999)"
 	p = BuildPlan([]Input{{1, uhd}, {2, hd}}, Choices{})
 	it = item(t, p, GroupTitles, "title:movie:tmdb:603")
@@ -231,7 +231,7 @@ func TestPlanFolderCaseIsAToZOnly(t *testing.T) {
 func TestPlanUnplacedFourKCopyReadFirst(t *testing.T) {
 	hd := radarrOneMovie("/movies", "Bluray-1080p", true)
 	uhd := radarrOneMovie("/movies4k", "Remux-2160p", true)
-	uhd.Titles[0].Path = "/elsewhere/The Matrix (1999)"
+	uhd.Titles[0].Path = "/The Matrix (1999)"
 	for _, in := range [][]Input{{{1, uhd}, {2, hd}}, {{1, hd}, {2, uhd}}} {
 		p := BuildPlan(in, Choices{})
 		it := item(t, p, GroupTitles, "title:movie:tmdb:603")
@@ -251,11 +251,11 @@ func TestPlanUnplacedFourKCopyReadFirst(t *testing.T) {
 // the same from (both apps' first title is "radarr titles[0]").
 func TestPlanUnplacedFourKCopyKeepsOtherLines(t *testing.T) {
 	uhd := radarrOneMovie("/movies4k", "Remux-2160p", true)
-	uhd.Titles[0].Path = "/elsewhere/The Matrix (1999)"
+	uhd.Titles[0].Path = "/The Matrix (1999)"
 	hd := radarrOneMovie("/movies", "Bluray-1080p", true)
 	hd.Titles[0].SourceID = 2
 	hd.Titles = append([]Title{{SourceID: 1, Kind: "movie", Name: "Heat", Year: 1995, IDs: map[string]string{"tmdb": "949"},
-		Path: "/elsewhere/Heat (1995)", Monitored: true, ProfileID: 1}}, hd.Titles...)
+		Path: "/Heat (1995)", Monitored: true, ProfileID: 1}}, hd.Titles...)
 	p := BuildPlan([]Input{{1, uhd}, {2, hd}}, Choices{})
 	if it := item(t, p, GroupTitles, "title:movie:tmdb:603"); it.Title.FourK == nil || it.Title.FourK.Unresolved == "" {
 		t.Fatalf("the 4K copy was not carried: %+v", it.Title)

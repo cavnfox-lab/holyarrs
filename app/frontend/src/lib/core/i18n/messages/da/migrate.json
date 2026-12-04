@@ -105,6 +105,7 @@
 	"migrate.useAtLeastCharacters": "Brug mindst {n} tegn.",
 	"migrate.passwordsDonTMatch": "Adgangskoderne er ikke ens.",
 	"migrate.passwordSet": "Adgangskode sat",
+	"migrate.stillBeingPlanned": "Dine ændringer bliver stadig planlagt. Prøv igen om et øjeblik.",
 	"migrate.somethingChangedSoHolyarrs": "Noget ændrede sig, så HolyArrs tjekkede igen.",
 	"migrate.moveUndone": "Import {id} fortrudt",
 	"migrate.couldnTUndoMove": "Kunne ikke fortryde importen",

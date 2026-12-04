@@ -804,6 +804,7 @@
 	"server.migrate.announced": "анонсовано",
 	"server.migrate.another-app-sends-this-client-folder": "інший застосунок спрямовує цю теку клієнта в інше місце; жодну не імпортовано, додай потрібну сам",
 	"server.migrate.another-backup-is-being-read-try": "зараз зчитується інша резервна копія; спробуй ще раз, коли завершиться",
+	"server.migrate.not-enough-free-space-in-the-temp": "у тимчасовій папці недостатньо вільного місця для копіювання бази даних",
 	"server.migrate.app-wide-settings-of-the-old": "загальні налаштування старого застосунку не імпортуються; задай типові для запитів у Налаштування > Правила запитів",
 	"server.migrate.applied-only-to-titles-tagged-holyarrs": "діяло лише для тайтлів із тегами {tags}; імпорт не переносить теги, тому очікування ({values}) не імпортовано; задай їх у копії правил вибору, якщо ці тайтли потребують",
 	"server.migrate.artist-and-album-choices-restored": "вибір виконавців і альбомів відновлено",
@@ -2501,5 +2502,6 @@
 	"server.library.emptied-from-in-the-holding-folder-2": "Очищено {k} з {day} у теці очікування: {folder}",
 	"server.requests.the-owner-has-not-turned-on-2": "власник не ввімкнув додавання до списків перегляду Plex у правилах запитів",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} відмовився прибрати завантаження: {why}. HolyArrs більше не просить: видаліть його знову, зберігши файли, або скасуйте видалення",
-	"server.downloads.removal-cancelled-the-download-stays-in": "Видалення скасовано; завантаження залишається в {name}"
+	"server.downloads.removal-cancelled-the-download-stays-in": "Видалення скасовано; завантаження залишається в {name}",
+	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} виборів альбомів тут ще немає, тому їх пропущено: {names}. Коли вони з'являться, задайте їх на сторінці виконавця"
 }

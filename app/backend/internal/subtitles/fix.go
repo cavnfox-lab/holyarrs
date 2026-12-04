@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
+	"maps"
 	"os"
 	"path"
 	"path/filepath"
@@ -35,11 +36,13 @@ func (s *Service) besideRow(ctx context.Context, id int64) (Subtitle, *fileCtx, 
 	return row, fc, err
 }
 
-// Sync shifts the timing of a subtitle beside the video, by an offset and a
-// frame-rate fix, and writes it back under the same name with the safe write.
-// The previous text moves to the holding folder so it can be restored.
+// Sync shifts the timing of a subtitle beside the video, by an offset or a
+// list of breaks and a frame-rate fix, and writes it back under the same name
+// with the safe write. The previous text moves to the holding folder so it
+// can be restored.
 func (s *Service) Sync(ctx context.Context, id int64, fix subtext.Fix, by domain.Actor) (Subtitle, error) {
-	if err := fix.Check(); err != nil {
+	plan, err := fix.Plan()
+	if err != nil {
 		return Subtitle{}, err
 	}
 	row, fc, err := s.besideRow(ctx, id)
@@ -73,20 +76,34 @@ func (s *Service) Sync(ctx context.Context, id int64, fix subtext.Fix, by domain
 	if err != nil {
 		return row, err
 	}
-	out, err := subtext.Retime(text, format, fix)
+	out, rep, err := subtext.RetimeWith(text, format, fix)
 	if err != nil {
 		return row, err
 	}
+	// offset_ms stays the shift at 0, so readers of a single offset keep
+	// working; breaks is there only when there is more than one.
+	done := map[string]any{"offset_ms": plan[0].OffsetMS, "from_fps": fix.FromFPS, "to_fps": fix.ToFPS}
+	summary := fmt.Sprintf("Moved the timing of %s", path.Base(rel))
+	if len(plan) > 1 {
+		done["breaks"] = rep.Breaks
+		summary += fmt.Sprintf(" at %d breaks", len(plan))
+		if n := rep.Dropped(); n > 0 {
+			summary += fmt.Sprintf(", leaving out %d lines the video does not have", n)
+		}
+	}
 	nr := row
 	nr.ID = 0
-	nr.Sync = map[string]any{"offset_ms": fix.OffsetMS, "from_fps": fix.FromFPS, "to_fps": fix.ToFPS, "from_subtitle_id": row.ID}
+	nr.Sync = map[string]any{"from_subtitle_id": row.ID}
+	maps.Copy(nr.Sync, done)
 	if _, err := s.writeAt(ctx, fc, &nr, out, rel, &row, by); err != nil {
 		return row, err
 	}
 	titleID, slotID := fc.title.ID, fc.file.SlotIDs[0]
+	data := map[string]any{"file_id": row.FileID, "subtitle_id": nr.ID, "language": row.Language, "path": rel}
+	maps.Copy(data, done)
 	s.event(ctx, &domain.Event{Actor: by, Kind: EventSynced, TitleID: &titleID, SlotID: &slotID,
-		Summary:  fmt.Sprintf("Moved the timing of %s", path.Base(rel)),
-		Data:     map[string]any{"file_id": row.FileID, "subtitle_id": nr.ID, "offset_ms": fix.OffsetMS, "from_fps": fix.FromFPS, "to_fps": fix.ToFPS},
+		Summary:  summary,
+		Data:     data,
 		GroupKey: "subtitles:" + itoa(row.FileID)})
 	return nr, nil
 }

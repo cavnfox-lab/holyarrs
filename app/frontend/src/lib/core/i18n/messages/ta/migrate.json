@@ -105,6 +105,7 @@
 	"migrate.useAtLeastCharacters": "குறைந்தது {n} எழுத்துகளைப் பயன்படுத்துங்கள்.",
 	"migrate.passwordsDonTMatch": "கடவுச்சொற்கள் பொருந்தவில்லை.",
 	"migrate.passwordSet": "கடவுச்சொல் அமைக்கப்பட்டது",
+	"migrate.stillBeingPlanned": "உங்கள் மாற்றங்கள் இன்னும் திட்டமிடப்படுகின்றன. சிறிது நேரம் கழித்து மீண்டும் முயலவும்.",
 	"migrate.somethingChangedSoHolyarrs": "ஏதோ மாறிவிட்டது; எனவே HolyArrs மீண்டும் சோதித்தது.",
 	"migrate.moveUndone": "இறக்குமதி {id} செயல்தவிர்க்கப்பட்டது",
 	"migrate.couldnTUndoMove": "இறக்குமதியைச் செயல்தவிர்க்க முடியவில்லை",

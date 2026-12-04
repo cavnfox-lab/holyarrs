@@ -301,6 +301,13 @@ func (v *Verdict) better(rel ReleaseFacts, rules PickRulesBody, cur *Current, id
 		v.add("better", "french_version", "fail", "the current file has a wanted French version; this one does not", 0)
 		return
 	}
+	// Preferred protocol first: a file that came on the preferred protocol
+	// is never replaced by a Release on another one, or the Release that
+	// lost the rank would be taken as an upgrade once the file is in.
+	if pref := rules.Protocol.Prefer; rules.Protocol.First && pref != "either" && cur.Protocol == pref && rel.Protocol != pref {
+		v.add("better", "preferred_protocol", "fail", "the current file came on the preferred protocol ("+pref+")", 0)
+		return
+	}
 	// Points first is a choice old apps do not have, so once it is set
 	// the rules are judged the way rules made here are.
 	if rules.Synced.OldApp() && rules.Order != "points_then_quality" {

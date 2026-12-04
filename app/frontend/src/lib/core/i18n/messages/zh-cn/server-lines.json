@@ -804,6 +804,7 @@
 	"server.migrate.announced": "已公布",
 	"server.migrate.another-app-sends-this-client-folder": "另一个应用把这个下载客户端的文件夹送到了别处；两者都不会导入，请自己添加正确的那个",
 	"server.migrate.another-backup-is-being-read-try": "另一个备份正在读取；请等它完成后再试",
+	"server.migrate.not-enough-free-space-in-the-temp": "临时文件夹的可用空间不足，无法复制数据库",
 	"server.migrate.app-wide-settings-of-the-old": "旧应用的全局设置不会导入；请在 设置 > 请求规则 中设置请求默认值",
 	"server.migrate.applied-only-to-titles-tagged-holyarrs": "只适用于带有 {tags} 标签的条目；导入不会带过来标签，所以它的等待时间（{values}）没有导入；如果这些条目需要，请在挑选规则的副本上设置",
 	"server.migrate.artist-and-album-choices-restored": "艺人和专辑的选择已恢复",
@@ -2501,5 +2502,6 @@
 	"server.library.emptied-from-in-the-holding-folder-2": "已从 {folder} 的暂存文件夹中的 {day} 清空 {k}",
 	"server.requests.the-owner-has-not-turned-on-2": "所有者没有在请求规则中开启加入 Plex 想看清单",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} 拒绝移除该下载：{why}。HolyArrs 不再请求：请保留文件后再次移除，或取消移除",
-	"server.downloads.removal-cancelled-the-download-stays-in": "已取消移除；下载保留在 {name} 中"
+	"server.downloads.removal-cancelled-the-download-stays-in": "已取消移除；下载保留在 {name} 中",
+	"server.migrate.album-choices-are-not-here-yet": "{d}；有 {n} 个专辑选择暂时不在这里，已跳过：{names}。出现后，请在艺术家页面设置"
 }

@@ -47,6 +47,18 @@ func rank(rels []ReleaseFacts, vs []Verdict, rules PickRulesBody, packsFirst boo
 		}
 		keys = append([]key{{"season pack", pack, pack, true}}, keys...)
 	}
+	if pref := rules.Protocol.Prefer; rules.Protocol.First && pref != "either" {
+		// Protocol first: the other protocol is used only when nothing on
+		// the preferred one passes. A wanted language and normal audio
+		// still come before it.
+		on := func(i int) int {
+			if rels[i].Protocol == pref {
+				return 1
+			}
+			return 0
+		}
+		keys = append([]key{{"preferred protocol", on, on, true}}, keys...)
+	}
 	// Normal audio beats Audio Description; only a wanted language ranks higher.
 	normal := func(i int) int {
 		if rels[i].Parse.Has("audio_description") {
@@ -72,6 +84,9 @@ func rank(rels []ReleaseFacts, vs []Verdict, rules PickRulesBody, packsFirst boo
 			if x, y := k.a(a), k.a(b); x != y {
 				if k.name == "normal audio" {
 					return y - x, "on audio description (normal audio preferred)"
+				}
+				if k.name == "preferred protocol" {
+					return y - x, "on preferred protocol"
 				}
 				if x > y {
 					return -1, fmt.Sprintf("on %s (%d vs %d)", k.name, y, x)

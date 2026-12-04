@@ -350,6 +350,7 @@
 	"accounts.login.ssoFailed": "ההתחברות היחידה לא הושלמה. נסה שוב, או התחבר בדרך אחרת.",
 	"accounts.login.ssoElsewhere": "ההתחברות הזו התחילה בדפדפן אחר או נמשכה יותר מדי זמן. נסה שוב כאן.",
 	"accounts.login.tooMany": "יותר מדי התחברויות שנכשלו. המתן קצת ונסה שוב.",
+	"accounts.login.cookieLost": "נכנסת, אבל הדפדפן לא שמר את הכניסה. אם יש פרוקסי לפני HolyArrs, ודא שהוא מעביר עוגיות בלי שינוי.",
 	"accounts.login.useAtLeast": "השתמש בלפחות {n} תווים.",
 	"accounts.login.noMatch": "הסיסמאות לא תואמות.",
 	"accounts.login.ownerExists": "כבר קיים בעלים. התחבר במקום זאת.",

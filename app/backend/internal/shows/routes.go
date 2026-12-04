@@ -79,6 +79,8 @@ type Deps struct {
 	// PackNext switches on the next episodes of a season pack fetched a few at
 	// a time, returning the Download and how many were switched on.
 	PackNext func(ctx context.Context, titleID int64, season int, by domain.Actor) (int64, int, error)
+	// CardArt is the picked card art of lookup results by TMDB id; nil leaves it out.
+	CardArt func(r *http.Request, kind string, backdrops map[string]string) map[string]metadata.CardArt
 }
 
 // Handlers serves the Shows routes. Its state fields are private and
@@ -101,7 +103,7 @@ func (h *Handlers) Routes(m *http.ServeMux) {
 		KidShows: func(r *http.Request, list []metadata.Show) []metadata.Show {
 			return h.KidShows(r.Context(), h.KidMax(r), list)
 		},
-		OpenAsk: h.OpenAsk, Copies: h.Copies, Defaults: h.showDefaults, Follow: h.Follow, Added: h.Added, Hidden: h.Hidden}).Routes(m)
+		OpenAsk: h.OpenAsk, Copies: h.Copies, Defaults: h.showDefaults, Follow: h.Follow, Added: h.Added, Hidden: h.Hidden, CardArt: h.CardArt}).Routes(m)
 	(&EpisodeHandlers{Store: h.Store, Lib: h.Library, Metadata: h.Metadata, TitleID: h.TitleID, Fail: h.Error, StateLabels: h.StateLabels, Trim: h.Trim}).Routes(m)
 	(&SeasonHandlers{Store: h.Store, Lib: h.Library, TitleID: h.TitleID, Fail: h.Error, PackNext: h.PackNext}).Routes(m)
 }

@@ -377,6 +377,7 @@
             "smtp_user": "s",
             "staff_to": "s",
             "chat_id": "s",
+            "thread_id": "s",
             "server_url": "s",
             "allow_local": true,
             "moments": [

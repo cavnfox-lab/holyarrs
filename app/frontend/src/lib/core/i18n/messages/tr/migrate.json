@@ -105,6 +105,7 @@
 	"migrate.useAtLeastCharacters": "En az {n} karakter kullan.",
 	"migrate.passwordsDonTMatch": "Parolalar eşleşmiyor.",
 	"migrate.passwordSet": "Parola belirlendi",
+	"migrate.stillBeingPlanned": "Değişiklikleriniz hâlâ planlanıyor. Birazdan tekrar deneyin.",
 	"migrate.somethingChangedSoHolyarrs": "Bir şey değişti, bu yüzden HolyArrs yeniden denetledi.",
 	"migrate.moveUndone": "{id} içe aktarması geri alındı",
 	"migrate.couldnTUndoMove": "İçe aktarma geri alınamadı",

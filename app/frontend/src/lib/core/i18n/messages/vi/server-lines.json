@@ -800,6 +800,7 @@
 	"server.migrate.announced": "đã công bố",
 	"server.migrate.another-app-sends-this-client-folder": "một ứng dụng khác gửi thư mục client này đi nơi khác; cả hai đều không được nhập, hãy tự thêm cái đúng",
 	"server.migrate.another-backup-is-being-read-try": "đang đọc một bản sao lưu khác; hãy thử lại khi nó xong",
+	"server.migrate.not-enough-free-space-in-the-temp": "không đủ dung lượng trống trong thư mục tạm để sao chép cơ sở dữ liệu",
 	"server.migrate.app-wide-settings-of-the-old": "các cài đặt toàn ứng dụng của ứng dụng cũ không được nhập; hãy đặt mặc định Yêu cầu trong Cài đặt > Quy tắc yêu cầu",
 	"server.migrate.applied-only-to-titles-tagged-holyarrs": "chỉ áp dụng cho các tựa gắn thẻ {tags}; việc nhập không mang thẻ theo, nên các khoảng chờ của nó ({values}) không được nhập; hãy đặt chúng trên một bản sao của Quy tắc chọn nếu các tựa đó cần",
 	"server.migrate.artist-and-album-choices-restored": "đã khôi phục các lựa chọn nghệ sĩ và album",
@@ -2501,5 +2502,6 @@
 	"server.library.emptied-from-in-the-holding-folder-2": "Đã dọn {k} khỏi {day} trong thư mục lưu giữ của {folder}",
 	"server.requests.the-owner-has-not-turned-on-2": "chủ sở hữu chưa bật thêm vào danh sách xem Plex trong Quy tắc yêu cầu",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} đã từ chối xóa lượt tải: {why}. HolyArrs ngừng yêu cầu: hãy xóa lại và giữ tệp, hoặc hủy việc xóa",
-	"server.downloads.removal-cancelled-the-download-stays-in": "Đã hủy việc xóa; lượt tải vẫn ở trong {name}"
+	"server.downloads.removal-cancelled-the-download-stays-in": "Đã hủy việc xóa; lượt tải vẫn ở trong {name}",
+	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} lựa chọn album chưa có ở đây nên đã bị bỏ qua: {names}. Khi chúng xuất hiện, hãy đặt chúng trên trang nghệ sĩ"
 }

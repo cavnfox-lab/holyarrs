@@ -68,6 +68,9 @@ type Current struct {
 	// Download is the name of the download the file came from ("": not
 	// known); a Release of the same name is never better (sameRelease).
 	Download string
+	// Protocol is the protocol the file was downloaded on ("": not known,
+	// such as files from before it was stored or added by hand).
+	Protocol string
 	// parse is the file's name as read, kept so Judge can score it again
 	// once it knows the title (its original language and year).
 	parse *releasename.Result

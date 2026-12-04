@@ -105,6 +105,7 @@
 	"migrate.useAtLeastCharacters": "至少使用 {n} 個字元。",
 	"migrate.passwordsDonTMatch": "兩次輸入的密碼不一致。",
 	"migrate.passwordSet": "密碼已設定",
+	"migrate.stillBeingPlanned": "你的變更仍在規劃中。請稍後再試。",
 	"migrate.somethingChangedSoHolyarrs": "有內容發生了變化，所以 HolyArrs 重新檢查了一遍。",
 	"migrate.moveUndone": "匯入 {id} 已復原",
 	"migrate.couldnTUndoMove": "無法復原匯入",

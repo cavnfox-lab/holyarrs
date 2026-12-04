@@ -105,6 +105,7 @@
 	"migrate.useAtLeastCharacters": "دست‌کم {n} نویسه بگذار.",
 	"migrate.passwordsDonTMatch": "رمزهای عبور یکی نیستند.",
 	"migrate.passwordSet": "رمز عبور تنظیم شد",
+	"migrate.stillBeingPlanned": "تغییرات شما هنوز در حال برنامه‌ریزی است. چند لحظه بعد دوباره تلاش کنید.",
 	"migrate.somethingChangedSoHolyarrs": "چیزی تغییر کرد، پس HolyArrs دوباره بررسی کرد.",
 	"migrate.moveUndone": "ورود {id} برگردانده شد",
 	"migrate.couldnTUndoMove": "ورود برگردانده نشد",

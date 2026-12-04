@@ -800,6 +800,7 @@
 	"server.migrate.announced": "tillkännagiven",
 	"server.migrate.another-app-sends-this-client-folder": "en annan app skickar den här klientmappen någon annanstans; ingen av dem importeras, lägg själv till rätt",
 	"server.migrate.another-backup-is-being-read-try": "en annan säkerhetskopia läses; försök igen när den är klar",
+	"server.migrate.not-enough-free-space-in-the-temp": "det finns inte tillräckligt med ledigt utrymme i den tillfälliga mappen för att kopiera databasen",
 	"server.migrate.app-wide-settings-of-the-old": "appövergripande inställningar i den gamla appen importeras inte; ange standardvalen för förfrågningar under Inställningar > Förfrågningsregler",
 	"server.migrate.applied-only-to-titles-tagged-holyarrs": "gäller bara titlar taggade {tags}; importen tar inte med taggar, så dess väntetider ({values}) importerades inte; ange dem på en kopia av valreglerna om de titlarna behöver dem",
 	"server.migrate.artist-and-album-choices-restored": "artist- och albumval återställdes",
@@ -2501,5 +2502,6 @@
 	"server.library.emptied-from-in-the-holding-folder-2": "Tömde {k} från {day} i väntemappen för {folder}",
 	"server.requests.the-owner-has-not-turned-on-2": "ägaren har inte slagit på tillägg i Plex-bevakningslistor under Förfrågningsregler",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} vägrade ta bort nedladdningen: {why}. HolyArrs slutar fråga: ta bort den igen och behåll filerna, eller avbryt borttagningen",
-	"server.downloads.removal-cancelled-the-download-stays-in": "Borttagningen avbröts; nedladdningen stannar i {name}"
+	"server.downloads.removal-cancelled-the-download-stays-in": "Borttagningen avbröts; nedladdningen stannar i {name}",
+	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} albumval finns inte här än, så de hoppades över: {names}. När de dyker upp kan du ställa in dem på artistsidan"
 }

@@ -41,6 +41,7 @@ type fakeOIDC struct {
 	authTime   *time.Time // auth_time in the ID token; nil leaves it out
 	groups     any        // groups claim in the ID token; nil leaves it out
 	infoGroups any        // groups claim in the userinfo answer
+	email      string     // email claim in the ID token; "" leaves it out
 	discIss    string     // issuer in the discovery document; "" = server URL
 }
 
@@ -104,7 +105,7 @@ func (f *fakeOIDC) token(w http.ResponseWriter, r *http.Request) {
 	}
 	f.mu.Lock()
 	key, kid, nonce, subject, aud, azp, expiry := f.key, f.kid, f.nonce, f.subject, append([]string(nil), f.aud...), f.azp, f.expiry
-	name, iss, tokenErr, authTime, groups := "Synthetic User", f.srv.URL, f.tokenErr, f.authTime, f.groups
+	name, iss, tokenErr, authTime, groups, email := "Synthetic User", f.srv.URL, f.tokenErr, f.authTime, f.groups, f.email
 	if f.name != nil {
 		name = *f.name
 	}
@@ -135,8 +136,9 @@ func (f *fakeOIDC) token(w http.ResponseWriter, r *http.Request) {
 		Aud     []string         `json:"aud"`
 		Auth    *jwt.NumericDate `json:"auth_time,omitempty"`
 		Groups  any              `json:"groups,omitempty"`
+		Email   string           `json:"email,omitempty"`
 	}{Issuer: iss, Subject: subject, Expiry: jwt.NewNumericDate(expiry), Issued: jwt.NewNumericDate(time.Now()),
-		Nonce: nonce, Name: name, AZP: azp, Aud: aud, Groups: groups}
+		Nonce: nonce, Name: name, AZP: azp, Aud: aud, Groups: groups, Email: email}
 	if authTime != nil {
 		claims.Auth = jwt.NewNumericDate(*authTime)
 	}

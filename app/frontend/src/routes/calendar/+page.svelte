@@ -119,15 +119,18 @@
 	const followsWords = $derived<Record<Follows, { label: string; text: string }>>({
 		mine: { label: t('discover.calendar.myFollows'), text: t('discover.calendar.myFollowsText') },
 		everyone: { label: t('discover.calendar.everyoneFollows'), text: t('discover.calendar.everyoneFollowsText') },
-		library: { label: t('discover.calendar.wholeLibrary'), text: t('discover.calendar.wholeLibraryText') }
+		library: { label: t('discover.calendar.wholeLibrary'), text: t('discover.calendar.wholeLibraryText') },
+		kept: { label: t('discover.titleLibrary.keptUpToDate'), text: t('discover.calendar.keptText') }
 	});
 	// Everyone's follows only means something with more than one person on the server.
-	const followsChoices = $derived<Follows[]>(people > 1 ? ['mine', 'everyone', 'library'] : ['mine', 'library']);
+	const followsChoices = $derived<Follows[]>(people > 1 ? ['mine', 'everyone', 'library', 'kept'] : ['mine', 'library', 'kept']);
+	const followsIcon = $derived(follows === 'kept' ? 'check' : follows === 'library' ? 'bell' : 'bellOn');
 	// How many dates each choice shows in the days loaded (for the type picked).
 	const followsCount = $derived({
 		mine: base.filter((e) => followsOk(e, 'mine')).length,
 		everyone: base.filter((e) => followsOk(e, 'everyone')).length,
-		library: base.length
+		library: base.length,
+		kept: base.filter((e) => followsOk(e, 'kept')).length
 	});
 	function pickFollows(f: Follows) {
 		if (f !== follows) keepDay();
@@ -326,7 +329,7 @@
 		}
 	}
 
-	const dotWord = $derived({ have: t('discover.calendar.inTheLibrary'), missing: t('discover.calendar.missing'), getting: t('discover.calendar.downloading'), problem: t('discover.calendar.needsAttention'), upcoming: t('discover.calendar.comingUp') });
+	const dotWord = $derived({ have: t('discover.calendar.inTheLibrary'), missing: t('discover.calendar.missing'), getting: t('discover.calendar.downloading'), problem: t('discover.calendar.needsAttention'), upcoming: t('discover.calendar.comingUp'), notkept: t('discover.titleLibrary.notKeptUpToDate') });
 
 	onMount(() => {
 		const mq = matchMedia('(max-width: 1023px)');
@@ -463,13 +466,13 @@
 {/snippet}
 
 {#snippet followsMenu()}
-	<Popover label={t('discover.calendar.whichDates2', { label: followsWords[follows].label })} variant="button" icon={follows === 'library' ? 'bell' : 'bellOn'} text={followsWords[follows].label} width={320} align="end">
+	<Popover label={t('discover.calendar.whichDates2', { label: followsWords[follows].label })} variant="button" icon={followsIcon} text={followsWords[follows].label} width={320} align="end">
 		{#snippet children()}<div class="pop-chips">{@render followsList()}</div>{/snippet}
 	</Popover>
 {/snippet}
 
 {#snippet followsPhone()}
-	<Button variant="secondary" size="sm" icon={follows === 'library' ? 'bell' : 'bellOn'} iconAfter="chevronDown" aria-haspopup="dialog" aria-label={t('discover.calendar.whichDates2', { label: followsWords[follows].label })} onclick={() => (filtersOpen = true)} data-testid="cal-follows-phone">{followsWords[follows].label}</Button>
+	<Button variant="secondary" size="sm" icon={followsIcon} iconAfter="chevronDown" aria-haspopup="dialog" aria-label={t('discover.calendar.whichDates2', { label: followsWords[follows].label })} onclick={() => (filtersOpen = true)} data-testid="cal-follows-phone">{followsWords[follows].label}</Button>
 {/snippet}
 
 {#snippet viewSeg(primary: boolean)}
@@ -541,7 +544,7 @@
 					{#if filteredOut}
 						<!-- The filters hide every date in these weeks: say so, and offer them all. -->
 						<div class="filtered-out" data-testid="cal-filtered-out">
-							<EmptyState compact icon="calendar" title={follows === 'mine' ? t('discover.calendar.nothingYouFollow') : t('discover.calendar.nothingAnyoneFollows')} text={end < latest || fetching ? t('discover.calendar.lookingFurther') : soonCount === 1 ? t('discover.calendar.soonOne') : soonCount ? t('discover.calendar.soonOther', { n: soonCount }) : t('discover.calendar.soonNone')} action={{ label: t('discover.calendar.showWholeLibrary'), onclick: clearFilters }} />
+							<EmptyState compact icon="calendar" title={follows === 'mine' ? t('discover.calendar.nothingYouFollow') : follows === 'kept' ? t('discover.calendar.nothingKept') : t('discover.calendar.nothingAnyoneFollows')} text={end < latest || fetching ? t('discover.calendar.lookingFurther') : soonCount === 1 ? t('discover.calendar.soonOne') : soonCount ? t('discover.calendar.soonOther', { n: soonCount }) : t('discover.calendar.soonNone')} action={{ label: t('discover.calendar.showWholeLibrary'), onclick: clearFilters }} />
 						</div>
 										{:else if view === 'cards'}
 						<ComingSoon entries={shown} today={todayKey} onlater={scroller.more} mode={follows} {look} onfollow={flipFollow} />

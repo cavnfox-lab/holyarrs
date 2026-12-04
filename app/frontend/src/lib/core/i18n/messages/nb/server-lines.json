@@ -800,6 +800,7 @@
 	"server.migrate.announced": "annonsert",
 	"server.migrate.another-app-sends-this-client-folder": "en annen app sender denne klientmappen et annet sted. Ingen av dem importeres. Legg til den riktige selv",
 	"server.migrate.another-backup-is-being-read-try": "en annen sikkerhetskopi leses. Prøv igjen når den er ferdig",
+	"server.migrate.not-enough-free-space-in-the-temp": "det er ikke nok ledig plass i den midlertidige mappen til å kopiere databasen",
 	"server.migrate.app-wide-settings-of-the-old": "appovergripende innstillinger fra den gamle appen importeres ikke. Sett forespørselsstandardene under Innstillinger > Forespørselsregler",
 	"server.migrate.applied-only-to-titles-tagged-holyarrs": "gjaldt bare titler merket {tags}. importen tar ikke med merker, så ventetidene ({values}) ble ikke importert. Sett dem på en kopi av valgreglene hvis disse titlene trenger dem",
 	"server.migrate.artist-and-album-choices-restored": "artist- og albumvalg gjenopprettet",
@@ -2501,5 +2502,6 @@
 	"server.library.emptied-from-in-the-holding-folder-2": "Tømte {k} fra {day} i oppbevaringsmappen til {folder}",
 	"server.requests.the-owner-has-not-turned-on-2": "eieren har ikke slått på å legge til i Plex-ønskelister i Forespørselsregler",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} nektet å fjerne nedlastingen: {why}. HolyArrs slutter å spørre: fjern den igjen og behold filene, eller avbryt fjerningen",
-	"server.downloads.removal-cancelled-the-download-stays-in": "Fjerningen er avbrutt; nedlastingen blir værende i {name}"
+	"server.downloads.removal-cancelled-the-download-stays-in": "Fjerningen er avbrutt; nedlastingen blir værende i {name}",
+	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} albumvalg er ikke her ennå, så de ble hoppet over: {names}. Når de dukker opp, angir du dem på artistsiden"
 }

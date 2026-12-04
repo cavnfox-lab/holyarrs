@@ -800,6 +800,7 @@
 	"server.migrate.announced": "tilkynnt",
 	"server.migrate.another-app-sends-this-client-folder": "annað forrit sendir þessa forritsmöppu annað; hvorug er flutt inn, bættu réttri við sjálf(ur)",
 	"server.migrate.another-backup-is-being-read-try": "annað afrit er verið að lesa; reyndu aftur þegar því er lokið",
+	"server.migrate.not-enough-free-space-in-the-temp": "ekki nóg laust pláss í tímabundnu möppunni til að afrita gagnagrunninn",
 	"server.migrate.app-wide-settings-of-the-old": "stillingar gamla forritsins sem ná yfir allt forritið eru ekki fluttar inn; stilltu sjálfgildi beiðna undir Stillingar > Beiðnareglur",
 	"server.migrate.applied-only-to-titles-tagged-holyarrs": "gilti aðeins um titla með merkið {tags}; innflutningurinn flytur ekki merki, svo biðir þess ({values}) voru ekki fluttar inn; stilltu þær á afriti af valreglunum ef þeir titlar þurfa þær",
 	"server.migrate.artist-and-album-choices-restored": "val listamanna og platna endurheimt",
@@ -2501,5 +2502,6 @@
 	"server.library.emptied-from-in-the-holding-folder-2": "Tæmdi {k} úr {day} í biðmöppu {folder}",
 	"server.requests.the-owner-has-not-turned-on-2": "eigandinn hefur ekki kveikt á að bæta á Plex-áhorfslista í Beiðnareglum",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} neitaði að fjarlægja niðurhalið: {why}. HolyArrs hættir að biðja um það: fjarlægðu það aftur og haltu skránum, eða hættu við að fjarlægja",
-	"server.downloads.removal-cancelled-the-download-stays-in": "Hætt við að fjarlægja; niðurhalið verður áfram í {name}"
+	"server.downloads.removal-cancelled-the-download-stays-in": "Hætt við að fjarlægja; niðurhalið verður áfram í {name}",
+	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} plötuval eru ekki komin hingað enn, svo þeim var sleppt: {names}. Þegar þau birtast skaltu stilla þau á síðu flytjandans"
 }

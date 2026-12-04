@@ -136,6 +136,7 @@
 			const why = life.reason ? ` ${life.reason.charAt(0).toUpperCase()}${life.reason.slice(1)}${/[.!?]$/.test(life.reason) ? '' : '.'}` : '';
 			return (picked.title_id ? t('requests.window.couldNotDownload') : t('requests.cards.couldNotAdd')) + why;
 		}
+		if (life.status === 'not kept') return t('requests.window.notKept');
 		// Nothing in flight and nothing found yet: say why and when it last looked.
 		if (life.status === 'looking for a release') {
 			// Never looked for: when the search for missing comes round to it.

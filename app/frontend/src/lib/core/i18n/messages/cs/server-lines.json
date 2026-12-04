@@ -800,6 +800,7 @@
 	"server.migrate.announced": "oznámeno",
 	"server.migrate.another-app-sends-this-client-folder": "jiná aplikace posílá složku tohoto klienta jinam; neimportuje se ani jedno, správnou přidejte sami",
 	"server.migrate.another-backup-is-being-read-try": "čte se jiná záloha; zkuste to znovu, až skončí",
+	"server.migrate.not-enough-free-space-in-the-temp": "v dočasné složce není dost volného místa pro zkopírování databáze",
 	"server.migrate.app-wide-settings-of-the-old": "celoaplikační nastavení staré aplikace se neimportují; výchozí hodnoty žádostí nastavte v Nastavení > Pravidla žádostí",
 	"server.migrate.applied-only-to-titles-tagged-holyarrs": "použito jen u titulů se štítky {tags}; import štítky nepřenáší, proto se jeho čekání ({values}) neimportovala; nastavte je na kopii Pravidel výběru, pokud je tyto tituly potřebují",
 	"server.migrate.artist-and-album-choices-restored": "volby interpreta a alba obnoveny",
@@ -2501,5 +2502,6 @@
 	"server.library.emptied-from-in-the-holding-folder-2": "Vyprázdněno: {k} z {day} v odkládací složce {folder}",
 	"server.requests.the-owner-has-not-turned-on-2": "vlastník nezapnul přidávání do seznamů Plex v Pravidlech žádostí",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} odmítl stahování odebrat: {why}. HolyArrs se přestane ptát: odeberte ho znovu a soubory ponechte, nebo odebrání zrušte",
-	"server.downloads.removal-cancelled-the-download-stays-in": "Odebrání zrušeno; stahování zůstává v {name}"
+	"server.downloads.removal-cancelled-the-download-stays-in": "Odebrání zrušeno; stahování zůstává v {name}",
+	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} voleb alb tu zatím není, proto byly přeskočeny: {names}. Až se objeví, nastav je na stránce interpreta"
 }

@@ -20,9 +20,11 @@ import (
 // Library knows of it.
 type ShowResult struct {
 	metadata.Show
-	TitleID  int64 `json:"title_id,omitempty"` // set when already in the Library
-	NeverAdd bool  `json:"never_add,omitempty"`
-	Ask      any   `json:"ask,omitempty"` // the open ask for it, if any
+	// Card is the picked wide card art and logo, as Explore's cards have.
+	Card     *metadata.CardArt `json:"card,omitempty"`
+	TitleID  int64             `json:"title_id,omitempty"` // set when already in the Library
+	NeverAdd bool              `json:"never_add,omitempty"`
+	Ask      any               `json:"ask,omitempty"` // the open ask for it, if any
 	// OwnedOn names the media servers holding it in a library counted as owned.
 	OwnedOn []string `json:"owned_on,omitempty"`
 	// Hidden: hidden from browsing; managers still find it here to add it.
@@ -56,6 +58,8 @@ type AddHandlers struct {
 	// Hidden says whether the person's hides cover a show (hidden) and
 	// whether they should not see it at all (drop); nil hides nothing.
 	Hidden func(ctx context.Context, kind, tmdbID string, genres []string) (hidden, drop bool)
+	// CardArt is the picked card art of search results by TMDB id; nil leaves it out.
+	CardArt func(r *http.Request, kind string, backdrops map[string]string) map[string]metadata.CardArt
 }
 
 // Routes registers the lookup and add routes.
@@ -149,6 +153,20 @@ func (h *AddHandlers) lookupShows(w http.ResponseWriter, r *http.Request) {
 			}
 		}
 		out = append(out, v)
+	}
+	if h.CardArt != nil {
+		ids := map[string]string{}
+		for _, v := range out {
+			if id := v.IDs["tmdb"]; id != "" {
+				ids[id] = v.Backdrop
+			}
+		}
+		picks := h.CardArt(r, "show", ids)
+		for i := range out {
+			if p, ok := picks[out[i].IDs["tmdb"]]; ok {
+				out[i].Card = &p
+			}
+		}
 	}
 	res := map[string]any{"shows": out, "source": source}
 	if source == "tmdb" {

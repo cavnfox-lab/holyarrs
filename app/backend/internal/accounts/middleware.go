@@ -298,6 +298,12 @@ func (a *Auth) behindHTTPS(r *http.Request) bool {
 	if r.TLS != nil {
 		return true
 	}
+	// The browser says its page is plain http: a Secure cookie would be
+	// dropped and every sign-in would land back on the sign-in page, even
+	// when a proxy claims https (#1350).
+	if o := r.Header.Get("Origin"); len(o) >= 7 && strings.EqualFold(o[:7], "http://") {
+		return false
+	}
 	if !strings.EqualFold(r.Header.Get("X-Forwarded-Proto"), "https") {
 		return false
 	}

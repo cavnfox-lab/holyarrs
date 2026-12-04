@@ -177,7 +177,7 @@ func buildHandlers(s services) *handlers {
 	if s.PluginHooks != nil {
 		a.ai.PluginTools = pluginTools{s.PluginHooks}
 	}
-	a.shows = shows.NewHandlers(shows.Deps{Store: s.Store, Library: s.Library, Metadata: s.Metadata, AnimeMap: s.AnimeMap,
+	a.shows = shows.NewHandlers(shows.Deps{CardArt: a.explore.Cards.Lookup, Store: s.Store, Library: s.Library, Metadata: s.Metadata, AnimeMap: s.AnimeMap,
 		PackNext: func(ctx context.Context, titleID int64, season int, by domain.Actor) (int64, int, error) {
 			if a.s.Downloads == nil {
 				return 0, 0, downloads.ErrNoPack

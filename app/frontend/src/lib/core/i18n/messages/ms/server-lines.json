@@ -800,6 +800,7 @@
 	"server.migrate.announced": "diumumkan",
 	"server.migrate.another-app-sends-this-client-folder": "apl lain menghantar folder klien ini ke tempat lain; kedua-duanya tidak diimport, tambah yang betul sendiri",
 	"server.migrate.another-backup-is-being-read-try": "sandaran lain sedang dibaca; cuba lagi apabila ia selesai",
+	"server.migrate.not-enough-free-space-in-the-temp": "ruang kosong dalam folder sementara tidak mencukupi untuk menyalin pangkalan data",
 	"server.migrate.app-wide-settings-of-the-old": "tetapan seluruh apl bagi apl lama tidak diimport; tetapkan lalai Permintaan di bawah Tetapan > Peraturan permintaan",
 	"server.migrate.applied-only-to-titles-tagged-holyarrs": "hanya digunakan pada tajuk yang bertag {tags}; import tidak membawa tag, jadi menunggunya ({values}) tidak diimport; tetapkan pada salinan Peraturan pilihan jika tajuk itu memerlukannya",
 	"server.migrate.artist-and-album-choices-restored": "pilihan artis dan album dipulihkan",
@@ -2501,5 +2502,6 @@
 	"server.library.emptied-from-in-the-holding-folder-2": "{k} dikosongkan daripada {day} dalam folder penahan {folder}",
 	"server.requests.the-owner-has-not-turned-on-2": "pemilik belum menghidupkan penambahan ke senarai tontonan Plex dalam Peraturan permintaan",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} enggan membuang muat turun: {why}. HolyArrs berhenti meminta: buang semula dengan mengekalkan failnya, atau batalkan pembuangan",
-	"server.downloads.removal-cancelled-the-download-stays-in": "Pembuangan dibatalkan; muat turun kekal dalam {name}"
+	"server.downloads.removal-cancelled-the-download-stays-in": "Pembuangan dibatalkan; muat turun kekal dalam {name}",
+	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} pilihan album belum ada di sini, jadi dilangkau: {names}. Apabila ia muncul, tetapkannya di halaman artis"
 }

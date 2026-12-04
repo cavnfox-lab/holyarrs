@@ -105,6 +105,7 @@
 	"migrate.useAtLeastCharacters": "Bruk minst {n} tegn.",
 	"migrate.passwordsDonTMatch": "Passordene er ikke like.",
 	"migrate.passwordSet": "Passord satt",
+	"migrate.stillBeingPlanned": "Endringene dine blir fortsatt planlagt. Prøv igjen om et øyeblikk.",
 	"migrate.somethingChangedSoHolyarrs": "Noe endret seg, så HolyArrs sjekket på nytt.",
 	"migrate.moveUndone": "Import {id} angret",
 	"migrate.couldnTUndoMove": "Kunne ikke angre importen",

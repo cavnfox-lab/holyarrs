@@ -433,7 +433,10 @@
 
 {#snippet card(c: Card)}
 	{@const a = c.artist}
-	{#if a && !a.title_id && !a.never_add && (manage || (session.can('ask') && !a.ask?.mine))}
+	{#if c.type === 'people'}
+		<!-- People look the same as in People browse: a tall photo with the name on it. -->
+		<BrowseTile name={c.name} note={c.subtitle} href={c.href} image={c.image ?? ''} hue="#555b66" plain />
+	{:else if a && !a.title_id && !a.never_add && (manage || (session.can('ask') && !a.ask?.mine))}
 		<WideCard cover title={c.name} image={c.image} kind="artist" subtitle={c.subtitle} owned={c.owned} typed={scope === 'all'}>
 			{#snippet action()}
 				{#if manage}<Button variant="primary" icon="plus" onclick={() => addArtist?.open(a)}>{t('discover.search.add')}</Button>
@@ -443,7 +446,7 @@
 	{:else}
 		{@const e = c.ec && flow ? flow.live(c.ec) : c.ec}
 		{@const act = e ? (flow?.action(e) ?? null) : null}
-		<WideCard cover title={c.name} href={c.href || undefined} image={c.image} kind={c.type === 'music' ? 'artist' : c.type === 'people' ? undefined : c.type} subtitle={c.subtitle} owned={e && e !== c.ec ? ownedMark(e, undefined, who) : c.owned} typed={scope === 'all'} preview={c.preview} followTmdb={!!e && followsByTmdb(e)}>
+		<WideCard cover title={c.name} href={c.href || undefined} image={c.type === 'movie' || c.type === 'show' ? c.wide : c.image} poster={c.type === 'movie' || c.type === 'show' ? c.image : null} logo={c.logo} art={c.art} kind={c.type === 'music' ? 'artist' : c.type} subtitle={c.subtitle} owned={e && e !== c.ec ? ownedMark(e, undefined, who) : c.owned} typed={scope === 'all'} preview={c.preview} followTmdb={!!e && followsByTmdb(e)}>
 			{#snippet growAction()}{#if e && act}{@render plus(e, act)}{/if}{/snippet}
 		</WideCard>
 	{/if}
@@ -500,7 +503,7 @@
 				{#if plainAns.titles.length}
 					<Shelf title={t('discover.search.inYourLibrary')} item="var(--title-item)" placeholder="wide" lines={1}>
 						{#each plainAns.titles as t (t.id)}
-							<WideCard cover title={t.name} href={to(`/library/${t.id}`)} image={t.backdrop ?? t.artwork[0]} kind={t.kind === 'artist' ? 'artist' : t.kind === 'show' ? 'show' : 'movie'} subtitle={t.year ? String(t.year) : undefined} owned={inLibrary} />
+							<WideCard cover title={t.name} href={to(`/library/${t.id}`)} image={t.backdrop} poster={t.artwork[0]} kind={t.kind === 'artist' ? 'artist' : t.kind === 'show' ? 'show' : 'movie'} subtitle={t.year ? String(t.year) : undefined} owned={inLibrary} />
 						{/each}
 					</Shelf>
 				{/if}
@@ -714,7 +717,7 @@
 			{#each order as t (t)}
 				{@const g = wider[t]}
 				{#if g?.length}
-					<Shelf title={labels[t]} item="var(--title-item)" placeholder="wide" lines={1} onseeall={() => setScope(t)}>
+					<Shelf title={labels[t]} item={t === 'people' ? 'calc(var(--title-item) * 0.42 + 34px)' : 'var(--title-item)'} placeholder={t === 'people' ? 'poster' : 'wide'} lines={1} onseeall={() => setScope(t)}>
 						{#each g as c (c.key)}{@render card(c)}{/each}
 					</Shelf>
 				{/if}
@@ -724,7 +727,7 @@
 			{@render libraryRow()}
 			{#if g.length}
 				<h2 class="sec">{labels[scope]}</h2>
-				<ul class="grid">
+				<ul class={scope === 'people' ? 'tiles' : 'grid'}>
 					{#each g as c (c.key)}<li>{@render card(c)}</li>{/each}
 				</ul>
 			{/if}
@@ -756,8 +759,7 @@
 	.results-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; margin-bottom: -12px; }
 	.results-head .count { margin: 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	.results-head :global(.ui-seg) { flex: none; }
-	.results { display: flex; flex-direction: column; gap: 32px; min-width: 0; transition: opacity var(--dur-fast) var(--ease-out); }
-	.results.holding { opacity: 0.6; }
+	.results { display: flex; flex-direction: column; gap: 32px; min-width: 0; transition: opacity var(--dur-fast) var(--ease-out); } .results.holding { opacity: 0.6; }
 	.h2 { margin: 0; font: var(--t-title3); }
 	.sec { margin: 0; font: var(--t-title2); letter-spacing: var(--t-title2-track); }
 	.h1 { margin: 0; font: var(--t-title1); letter-spacing: -0.02em; }
@@ -769,23 +771,20 @@
 	@media (max-width: 899px) { .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; } }
 	@media (max-width: 599px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } }
 	.browse-section { display: flex; flex-direction: column; gap: 16px; margin-top: 16px; }
-	.browse-section:first-of-type { margin-top: 0; }
-	.browse-section h3 { margin: 0; }
+	.browse-section:first-of-type { margin-top: 0; } .browse-section h3 { margin: 0; }
 	/* Ghost tiles use the shared skeleton shimmer (tokens.css .sk), sized like BrowseTile. */
 	.ghost { aspect-ratio: 3 / 4; border-radius: 16px; }
 	.more .tiles { width: 100%; }
 	.grid-sk { min-width: 0; }
 	.results-sk { display: flex; flex-direction: column; gap: 32px; min-width: 0; }
-	.mood-head { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; margin-bottom: 8px; }
-	.mood-head p { margin: 0; }
+	.mood-head { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; margin-bottom: 8px; } .mood-head p { margin: 0; }
 	.mood { display: flex; flex-direction: column; gap: 16px; }
 	.muted { color: var(--text-muted); }
 	.recent { display: flex; flex-direction: column; gap: 12px; }
 	/* The same head as a Shelf row: the name at the left, its action at the right edge like See all. */
 	.recent-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 	.clear-all { display: inline-flex; align-items: center; min-height: 44px; flex: none; padding: 0; border: 0; border-radius: 6px; background: none; color: var(--accent-text); font: var(--t-callout); font-weight: 500; cursor: pointer; }
-	.clear-all:hover { text-decoration: underline; text-underline-offset: 3px; }
-	.clear-all:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+	.clear-all:hover { text-decoration: underline; text-underline-offset: 3px; } .clear-all:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 	.chips { display: flex; flex-wrap: wrap; gap: 8px; }
 	.people-chips { margin: 0 0 16px; }
 	.more { min-height: 40px; display: grid; place-items: center; padding: 16px 0; }

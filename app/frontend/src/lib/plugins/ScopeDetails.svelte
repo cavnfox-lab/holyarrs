@@ -18,7 +18,7 @@
 		{#if scopes.length}
 			<p class="xs muted">{t('plugins.scopeDetails')}</p>
 			<ul class="list xs fit-grid" style:--fit-col="260px" data-testid="plugin-scope-lines">
-				{#each scopes as s (s.scope)}<li><span dir="auto">{s.line}</span></li>{/each}
+				{#each scopes as s (s.scope)}<li><span dir="auto">{s.line}</span> <code class="scope" dir="ltr">{s.scope}</code></li>{/each}
 			</ul>
 		{/if}
 	</div>
@@ -29,5 +29,7 @@
 	.warn { display: flex; gap: var(--s-2); align-items: flex-start; margin: 0; color: var(--fail-text); }
 	.warn :global(svg) { flex: none; margin-top: 2px; }
 	.warn span, .muted { overflow-wrap: anywhere; margin: 0; }
+	.scope { font: inherit; color: var(--muted); overflow-wrap: anywhere; }
+	.scope::before { content: '· '; }
 	.list { margin: var(--s-1) 0 0; padding-inline-start: var(--s-5); max-height: 40vh; overflow-y: auto; }
 </style>

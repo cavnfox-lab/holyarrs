@@ -45,13 +45,28 @@
    ]
   },
   {
+   "id": "pages",
+   "areas": [
+    "pages",
+    "assistant"
+   ]
+  },
+  {
+   "id": "sources",
+   "areas": [
+    "sources"
+   ]
+  },
+  {
+   "id": "system",
+   "areas": [
+    "system"
+   ]
+  },
+  {
    "id": "network",
    "areas": [
-    "network",
-    "pages",
-    "assistant",
-    "sources",
-    "system"
+    "network"
    ]
   }
  ],

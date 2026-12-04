@@ -369,7 +369,7 @@ func (a *Handlers) syncSubtitle(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var fix subtext.Fix
-	if !webserver.Decode(w, r, &fix, `send {"offset_ms": 1500} and/or {"from_fps": 25, "to_fps": 23.976}`) {
+	if !webserver.Decode(w, r, &fix, `send any of {"offset_ms": 1500, "breaks": [{"from_ms": 600000, "offset_ms": 4500}], "from_fps": 25, "to_fps": 23.976}`) {
 		return
 	}
 	row, err := a.svc.Sync(r.Context(), id, fix, actorOf(r))

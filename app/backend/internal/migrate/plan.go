@@ -18,6 +18,7 @@ type builder struct {
 	items    map[string]*Group
 	keys     map[string]bool
 	folders  []FolderPlan      // every folder planned (for title placement)
+	here     []FolderPlan      // Library folders already on this server (Path, Kind)
 	presets  map[string]string // app + profile id -> preset
 	imported map[string]bool   // Pick rules names made from a profile, not ready-made
 	// fourK says, per app profile, whether its cutoff aims for 2160p;
@@ -51,6 +52,10 @@ type builder struct {
 	srcs  []srcSeen // Sources planned, to find the same one from another app
 	// showSource is this server's show details source (Choices.showSource).
 	showSource string
+	// outsideAdded counts folders planned for titles outside root folders.
+	outsideAdded int
+	roots        []FolderPlan // every app's root folders (OldPath, Kind)
+	parents      []string     // the current app's outside parent folders (old paths)
 }
 
 // waitFrom is one app's untagged default wait rule as Pick rules waits.
@@ -172,6 +177,7 @@ func BuildPlan(in []Input, ch Choices) *Plan {
 	for _, s := range ch.Skip {
 		b.skip[s] = true
 	}
+	b.here = ch.Libraries
 	b.leave = map[string]bool{}
 	for _, f := range ch.LeaveFolders {
 		if op := oldPath(f); op != "" {
@@ -199,6 +205,11 @@ func BuildPlan(in []Input, ch Choices) *Plan {
 	copies := map[Kind]map[string]bool{}
 	for _, x := range sorted {
 		if x.Snap != nil {
+			for _, f := range x.Snap.Folders {
+				if op := oldPath(f.Path); op != "" {
+					b.roots = append(b.roots, FolderPlan{OldPath: op, Kind: libraryKind(x.Snap.Kind)})
+				}
+			}
 			if copies[x.Snap.Kind] == nil {
 				copies[x.Snap.Kind] = map[string]bool{}
 			}

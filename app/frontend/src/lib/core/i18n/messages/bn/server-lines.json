@@ -800,6 +800,7 @@
 	"server.migrate.announced": "ঘোষিত",
 	"server.migrate.another-app-sends-this-client-folder": "অন্য একটি অ্যাপ এই ক্লায়েন্ট ফোল্ডার অন্য কোথাও পাঠায়; কোনোটিই ইমপোর্ট হয়নি, সঠিকটি নিজে যোগ করুন",
 	"server.migrate.another-backup-is-being-read-try": "আরেকটি ব্যাকআপ পড়া হচ্ছে; শেষ হলে আবার চেষ্টা করুন",
+	"server.migrate.not-enough-free-space-in-the-temp": "ডাটাবেস কপি করার জন্য অস্থায়ী ফোল্ডারে পর্যাপ্ত ফাঁকা জায়গা নেই",
 	"server.migrate.app-wide-settings-of-the-old": "পুরোনো অ্যাপের অ্যাপ-ব্যাপী সেটিংস ইমপোর্ট হয় না; সেটিংস > রিকোয়েস্টের নিয়মে রিকোয়েস্টের ডিফল্ট সেট করুন",
 	"server.migrate.applied-only-to-titles-tagged-holyarrs": "শুধু {tags} ট্যাগ করা টাইটেলে প্রয়োগ হয়েছিল; ইমপোর্ট ট্যাগ নিয়ে আসে না, তাই এর অপেক্ষা ({values}) ইমপোর্ট হয়নি; ওই টাইটেলে দরকার হলে বাছাইয়ের নিয়মের একটি কপিতে সেট করুন",
 	"server.migrate.artist-and-album-choices-restored": "আর্টিস্ট ও অ্যালবামের পছন্দ ফিরিয়ে আনা হয়েছে",
@@ -2501,5 +2502,6 @@
 	"server.library.emptied-from-in-the-holding-folder-2": "{folder}-এর হোল্ডিং ফোল্ডারে {day} থেকে {k}টি খালি করা হয়েছে",
 	"server.requests.the-owner-has-not-turned-on-2": "ওনার রিকোয়েস্টের নিয়মে Plex ওয়াচলিস্টে যোগ করা চালু করেননি",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} ডাউনলোড সরাতে অস্বীকার করেছে: {why}। HolyArrs আর চাইবে না: ফাইল রেখে আবার সরান, অথবা সরানো বাতিল করুন",
-	"server.downloads.removal-cancelled-the-download-stays-in": "সরানো বাতিল হয়েছে; ডাউনলোডটি {name}-এ থাকছে"
+	"server.downloads.removal-cancelled-the-download-stays-in": "সরানো বাতিল হয়েছে; ডাউনলোডটি {name}-এ থাকছে",
+	"server.migrate.album-choices-are-not-here-yet": "{d}; {n}টি অ্যালবাম পছন্দ এখনো এখানে নেই, তাই বাদ দেওয়া হয়েছে: {names}। সেগুলো এলে শিল্পীর পাতায় সেট করুন"
 }

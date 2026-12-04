@@ -350,6 +350,7 @@
 	"accounts.login.ssoFailed": "シングルサインオンが完了しませんでした。もう一度試すか、別の方法でサインインしてください。",
 	"accounts.login.ssoElsewhere": "このサインインは別のブラウザーで始めたか、時間がかかりすぎました。ここでもう一度試してください。",
 	"accounts.login.tooMany": "サインインの失敗が多すぎます。しばらく待ってから、もう一度お試しください。",
+	"accounts.login.cookieLost": "サインインしましたが、ブラウザーが保持しませんでした。HolyArrs の前にプロキシがある場合は、Cookie を変更せずに渡すよう設定してください。",
 	"accounts.login.useAtLeast": "{n} 文字以上にしてください。",
 	"accounts.login.noMatch": "パスワードが一致しません。",
 	"accounts.login.ownerExists": "オーナーはすでにいます。代わりにサインインしてください。",

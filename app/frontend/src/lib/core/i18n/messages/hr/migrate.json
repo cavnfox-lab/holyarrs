@@ -105,6 +105,7 @@
 	"migrate.useAtLeastCharacters": "Upiši barem znakova: {n}.",
 	"migrate.passwordsDonTMatch": "Lozinke se ne podudaraju.",
 	"migrate.passwordSet": "Lozinka je postavljena",
+	"migrate.stillBeingPlanned": "Vaše se promjene još planiraju. Pokušajte ponovno za trenutak.",
 	"migrate.somethingChangedSoHolyarrs": "Nešto se promijenilo pa je HolyArrs ponovno provjerio.",
 	"migrate.moveUndone": "Uvoz {id} je poništen",
 	"migrate.couldnTUndoMove": "Uvoz se nije mogao poništiti",
