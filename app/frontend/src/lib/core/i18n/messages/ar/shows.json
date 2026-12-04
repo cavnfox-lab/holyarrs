@@ -1,4 +1,6 @@
 {
+	"shows.seasonChoice.pilot": "الحلقة الأولى فقط (S01E01)",
+	"shows.seasonChoice.pilotHelp": "الحلقة الأولى من الموسم الأول فقط. تبقى المواسم الجديدة معطّلة؛ يمكنك تفعيل المزيد من الحلقات لاحقًا.",
 	"shows.seasonChoice.all": "كل المواسم",
 	"shows.seasonChoice.allHelp": "كل حلقة من كل موسم (تبقى الحلقات الخاصة متوقفة).",
 	"shows.seasonChoice.future": "المواسم المستقبلية فقط",

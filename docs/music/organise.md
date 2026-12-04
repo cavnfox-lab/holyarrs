@@ -29,6 +29,8 @@ Lab Lanterns/Lab Lanterns - Night Ferry (2022)/01 - Fog.mp3
 
 Album folders named "Album (Year)", "Year - Album" and "Artist - Album (Year)" all match. HolyArrs picks the pressing whose track count matches your files. If that is not the usual pressing, the album's History says so.
 
+Choosing another edition on the album page removes tracks absent from that edition. Their imported or adopted audio files move to the holding folder, where the normal retention period applies. Protected files, look-only folders, files HolyArrs only found, and files shared with tracks that stay retain the usual deletion safeguards. Automatic metadata refreshes keep file-backed tracks instead of deleting their files.
+
 ## Change how tracks are named
 
 Open **Settings > Naming and files > Music names**. By default an album looks like this:
@@ -115,6 +117,8 @@ Once a day HolyArrs checks the Library on disk:
 Artists land in one of 6 groups: Matched, Unsure, Not matched, Already in the Library, On the Never-add list, No audio file. Each artist folder is looked up at MusicBrainz by name. On adopt, albums and pressings come from MusicBrainz and every matched file becomes the file of its track.
 
 </details>
+
+To include one album or EP without changing the artist's album kinds, open the artist's **Library** tab, choose **Not included**, and press **Include** on that release. This also restores an album you previously removed. HolyArrs keeps it up to date and refreshes its tracks; other excluded releases stay excluded. The album's own Library page has the same **Include** button.
 
 ## Related
 

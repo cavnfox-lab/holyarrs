@@ -2,6 +2,8 @@ package main
 
 import (
 	"context"
+	"fmt"
+	"time"
 
 	setupmod "github.com/HolyArrs/holyarrs/app/backend/internal/setup"
 
@@ -117,6 +119,40 @@ func buildHandlers(s services) *handlers {
 			return t.Name
 		}
 		return ""
+	}
+	// A season that failed is not asked again for a minute, so a rename of
+	// many files never waits on a down TMDB once per file.
+	var failedMu sync.Mutex
+	failed := map[string]time.Time{}
+	mediafiles.EpisodeNamer = func(tmdbID string, season int, lang string) map[int]string {
+		st, ok := metadata.SeasonTexterFor(context.Background(), md)
+		if md == nil || !ok {
+			return nil
+		}
+		key := fmt.Sprint(tmdbID, "|", season, "|", lang)
+		failedMu.Lock()
+		at, bad := failed[key]
+		failedMu.Unlock()
+		if bad && time.Since(at) < time.Minute {
+			return nil
+		}
+		ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+		defer cancel()
+		texts, err := st.SeasonText(ctx, tmdbID, season, lang)
+		if err != nil {
+			failedMu.Lock()
+			if len(failed) > 1000 {
+				failed = map[string]time.Time{}
+			}
+			failed[key] = time.Now()
+			failedMu.Unlock()
+			return nil
+		}
+		out := make(map[int]string, len(texts))
+		for n, x := range texts {
+			out[n] = x.Name
+		}
+		return out
 	}
 	a.mf.AlbumNames = a.albumNames
 	a.mf.TitleView = func(ctx context.Context, t mediafiles.Title) (any, error) { return a.titleView(ctx, t) }

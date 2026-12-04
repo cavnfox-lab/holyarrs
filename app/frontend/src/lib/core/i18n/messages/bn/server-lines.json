@@ -488,7 +488,7 @@
 	"server.metadata.trailer-segment-too-large": "ট্রেলার অংশ অনেক বড়",
 	"server.metadata.trailers-are-turned-off": "ট্রেলার বন্ধ আছে",
 	"server.metadata.trailers-do-not-play-for-kid": "কিড অ্যাকাউন্টে ট্রেলার চলে না",
-	"server.metadata.trakt-refused-the-key-check-the": "Trakt কী প্রত্যাখ্যান করেছে; সেটিংসে ক্লায়েন্ট আইডি ও VIP টোকেন দেখুন",
+	"server.metadata.trakt-refused-the-key-check-the": "Trakt কী প্রত্যাখ্যান করেছে; Trakt ট্যাবের জন্য সেটিংস > বাইরের তালিকা-এ একটি Trakt VIP অ্যাকাউন্টে সাইন ইন থাকতে হবে",
 	"server.metadata.true-crime": "সত্য ক্রাইম",
 	"server.metadata.unknown-source": "অজানা সোর্স",
 	"server.metadata.unknown-title": "অজানা টাইটেল",
@@ -2438,7 +2438,7 @@
 	"server.plugins.the-language-pack-failed-its-safety": "ভাষা প্যাকটি নিরাপত্তা পরীক্ষায় ব্যর্থ হয়েছে, তাই ইনস্টল হয়নি",
 	"server.plugins.this-language-is-not-installed": "এই ভাষাটি ইনস্টল করা নেই",
 	"server.setup.send-on-true-or-on-false": "পাঠান {\"on\": true} অথবা {\"on\": false}",
-	"server.metadata.add-your-trakt-app-s-client": "আগে সেটিংসে আপনার Trakt অ্যাপের ক্লায়েন্ট সিক্রেট যোগ করুন; আপনাকে সাইন ইন রাখতে Trakt-এর এটি লাগে।",
+	"server.metadata.add-your-trakt-app-s-client": "Trakt এই অ্যাপের client secret চাইছে; সেটিংস > বাইরের তালিকা-এ সেটি সংরক্ষণ করে আবার সাইন ইন করুন",
 	"server.accounts.changed-their-account-during-setup": "{name} সেটআপের সময় নিজের অ্যাকাউন্ট বদলেছেন",
 	"server.accounts.linked-the-account": "{name} {kind} অ্যাকাউন্ট {name2} যুক্ত করেছেন",
 	"server.accounts.an-outside-address-needs-https-like": "বাইরের {word} ঠিকানায় https লাগে, যেমন https://{word2}.example.com",
@@ -2499,5 +2499,7 @@
 	"server.mediaservers.the-rule-could-not-be-read": "নিয়মটি পড়া গেল না",
 	"server.health.only-the-owner-may-change-the-2": "শুধু মালিক লগ লেভেল বদলাতে পারেন",
 	"server.library.emptied-from-in-the-holding-folder-2": "{folder}-এর হোল্ডিং ফোল্ডারে {day} থেকে {k}টি খালি করা হয়েছে",
-	"server.requests.the-owner-has-not-turned-on-2": "ওনার রিকোয়েস্টের নিয়মে Plex ওয়াচলিস্টে যোগ করা চালু করেননি"
+	"server.requests.the-owner-has-not-turned-on-2": "ওনার রিকোয়েস্টের নিয়মে Plex ওয়াচলিস্টে যোগ করা চালু করেননি",
+	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} ডাউনলোড সরাতে অস্বীকার করেছে: {why}। HolyArrs আর চাইবে না: ফাইল রেখে আবার সরান, অথবা সরানো বাতিল করুন",
+	"server.downloads.removal-cancelled-the-download-stays-in": "সরানো বাতিল হয়েছে; ডাউনলোডটি {name}-এ থাকছে"
 }

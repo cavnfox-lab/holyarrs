@@ -99,6 +99,7 @@
 	"health.log.noMatch": "Καμία γραμμή δεν ταιριάζει.",
 	"health.log.warning": "Προειδοποίηση",
 	"health.metadata.down": "Η αναζήτηση και τα νέα εξώφυλλα περιμένουν μέχρι να απαντήσει ξανά.",
+	"health.metadata.ownKey": "Οι αναζητήσεις ταινιών και σειρών χρησιμοποιούν το δικό σας κλειδί TMDB μέχρι να απαντήσει ξανά.",
 	"health.metadata.name": "Μεταδεδομένα HolyArrs",
 	"health.one.alert": "ειδοποίηση",
 	"health.one.downloader": "πρόγραμμα λήψης",

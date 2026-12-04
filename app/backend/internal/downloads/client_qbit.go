@@ -27,6 +27,10 @@ var qbitSignInPause = 5 * time.Minute
 // ErrQbitKeyRefused means the client rejected the API key. Only 5.2 and newer know keys.
 var ErrQbitKeyRefused = fmt.Errorf("%w: qBittorrent turned down the API key (it needs qBittorrent 5.2 or newer)", ErrAuth)
 
+// ErrQbitSignInNeeded means qBittorrent asked for a sign-in, but none is set
+// because the Downloader was saved for a client that trusts our address.
+var ErrQbitSignInNeeded = fmt.Errorf("%w: qBittorrent asks for a sign-in, and none is set", ErrAuth)
+
 // ErrQbitBanned means the client banned this address for too many failed sign-ins.
 var ErrQbitBanned = fmt.Errorf("%w: qBittorrent has banned this address after failed sign-ins; wait for the ban to end (an hour by default)", ErrAuth)
 
@@ -379,6 +383,9 @@ func (q *Qbittorrent) call(ctx context.Context, method, path string, form url.Va
 	if errors.Is(err, ErrAuth) && q.key != "" {
 		return nil, ErrQbitKeyRefused
 	}
+	if errors.Is(err, ErrAuth) && q.user == "" {
+		return nil, ErrQbitSignInNeeded
+	}
 	return b, err
 }
 
@@ -399,6 +406,9 @@ func (q *Qbittorrent) callRaw(ctx context.Context, path, ctype string, payload [
 	}
 	if errors.Is(err, ErrAuth) && q.key != "" {
 		return 0, nil, ErrQbitKeyRefused
+	}
+	if errors.Is(err, ErrAuth) && q.user == "" {
+		return 0, nil, ErrQbitSignInNeeded
 	}
 	return code, b, err
 }

@@ -227,9 +227,11 @@ func (s *Service) rescanFolder(ctx context.Context, lf mediafiles.LibraryFolder,
 		_, statErr := os.Stat(filepath.Join(lf.Path, filepath.FromSlash(f.RelativePath)))
 		if lf.Kind != "music" && f.Role == "main" && statErr == nil {
 			backfill := *backfillLeft > 0 && importer.NeedsFacts(f.MediaInfo)
-			if info, changed := InspectLibraryVideo(lf.Path, f.RelativePath, f.MediaInfo, backfill); changed {
+			info, changed := InspectLibraryVideo(lf.Path, f.RelativePath, f.MediaInfo, backfill)
+			replaced := changed && fileReplacedInPlace(f, info) || info != nil && namesOtherResolution(f, info)
+			if changed || replaced {
 				update := s.updateFileInspection
-				if fileReplacedInPlace(f.MediaInfo, info) {
+				if replaced {
 					update = s.updateReplacedFile
 				}
 				if err := update(ctx, f.ID, info, by); err != nil {

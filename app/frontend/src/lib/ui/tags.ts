@@ -41,6 +41,16 @@ export function suggestTags(known: string[], chosen: string[], typed: string): s
 	return [...open.filter((t) => t.startsWith(q)), ...open.filter((t) => !t.startsWith(q) && t.includes(q))];
 }
 
+/** A title's tags once the chosen ones are added (cleaned and capped like typed tags) or taken off; its other tags stay. */
+export function retag(current: string[], chosen: string[], mode: 'add' | 'remove'): string[] {
+	return mode === 'add' ? addTags(current, chosen.join(',')) : current.filter((t) => !chosen.includes(t));
+}
+
+/** Whether two tag lists hold the same tags, in any order. */
+export function sameTags(a: string[], b: string[]): boolean {
+	return a.length === b.length && a.every((t) => b.includes(t));
+}
+
 // A failed fetch clears the cache so the next call retries.
 export function tagsInUse(): Promise<TagUse[]> {
 	known ??= api

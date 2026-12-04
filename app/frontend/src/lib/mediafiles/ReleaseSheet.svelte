@@ -101,22 +101,23 @@
 	// Poll while a search runs so results show as they arrive.
 	$effect(() => {
 		if (!open || !running.length) return;
-		const t = setInterval(load, 3000);
+		const t = setInterval(() => load(true), 3000);
 		return () => clearInterval(t);
 	});
 
 	// Pick rules are often changed in another tab: look again on coming back so the verdicts are not stale.
 	$effect(() => {
 		if (!open) return;
-		const back = () => document.visibilityState === 'visible' && void load();
+		const back = () => document.visibilityState === 'visible' && void load(true);
 		document.addEventListener('visibilitychange', back);
 		return () => document.removeEventListener('visibilitychange', back);
 	});
 
 	// Counts searches started, so a list asked for before one started does not drop its jobs.
 	let searches = 0;
-	async function load() {
-		loading = true;
+	// quiet: a poll or a look-again refreshes in place; only a load that changes the list shows the loading rows.
+	async function load(quiet = false) {
+		if (!quiet) loading = true;
 		const seen = searches;
 		try {
 			// Demo data only shows in dev builds.

@@ -488,7 +488,7 @@
 	"server.metadata.trailer-segment-too-large": "segmento de trailer grande demais",
 	"server.metadata.trailers-are-turned-off": "os trailers estão desativadas",
 	"server.metadata.trailers-do-not-play-for-kid": "os trailers não tocam em contas de Criança",
-	"server.metadata.trakt-refused-the-key-check-the": "O Trakt recusou a chave; veja o client ID e o token VIP em Definições",
+	"server.metadata.trakt-refused-the-key-check-the": "O Trakt recusou a chave; o separador Trakt precisa de uma conta Trakt VIP com sessão iniciada em Definições > Listas externas",
 	"server.metadata.true-crime": "Crimes reais",
 	"server.metadata.unknown-source": "fonte desconhecida",
 	"server.metadata.unknown-title": "título desconhecido",
@@ -2438,7 +2438,7 @@
 	"server.plugins.the-language-pack-failed-its-safety": "o pacote de idioma falhou a verificação de segurança e não foi instalado",
 	"server.plugins.this-language-is-not-installed": "este idioma não está instalado",
 	"server.setup.send-on-true-or-on-false": "send {\"on\": true} ou {\"on\": false}",
-	"server.metadata.add-your-trakt-app-s-client": "Adicione primeiro o client secret da sua app do Trakt nas Definições; o Trakt precisa dele para manter a sessão iniciada.",
+	"server.metadata.add-your-trakt-app-s-client": "O Trakt pede o client secret desta app; guarde-o em Definições > Listas externas e inicie sessão novamente",
 	"server.accounts.changed-their-account-during-setup": "{name} alterou a sua conta durante a configuração",
 	"server.accounts.linked-the-account": "{name} associou a conta {kind} {name2}",
 	"server.accounts.an-outside-address-needs-https-like": "um endereço externo do {word} precisa de https, como https://{word2}.example.com",
@@ -2499,5 +2499,7 @@
 	"server.mediaservers.the-rule-could-not-be-read": "não foi possível ler a regra",
 	"server.health.only-the-owner-may-change-the-2": "só o proprietário pode alterar o nível do registo",
 	"server.library.emptied-from-in-the-holding-folder-2": "{k} esvaziado(s) de {day} na pasta de retenção de {folder}",
-	"server.requests.the-owner-has-not-turned-on-2": "o proprietário não ativou a adição às watchlists do Plex em Regras de pedidos"
+	"server.requests.the-owner-has-not-turned-on-2": "o proprietário não ativou a adição às watchlists do Plex em Regras de pedidos",
+	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} recusou-se a remover o download: {why}. O HolyArrs deixa de pedir: remova-o novamente mantendo os ficheiros, ou cancele a remoção",
+	"server.downloads.removal-cancelled-the-download-stays-in": "Remoção cancelada; o download continua em {name}"
 }

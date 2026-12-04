@@ -488,7 +488,7 @@
 	"server.metadata.trailer-segment-too-large": "stiklubrot of stórt",
 	"server.metadata.trailers-are-turned-off": "stiklur eru óvirkar",
 	"server.metadata.trailers-do-not-play-for-kid": "stiklur spilast ekki fyrir barnaaðganga",
-	"server.metadata.trakt-refused-the-key-check-the": "Trakt hafnaði lyklinum; athugaðu client id og VIP-tákn í Stillingum",
+	"server.metadata.trakt-refused-the-key-check-the": "Trakt hafnaði lyklinum; Trakt-flipinn þarf Trakt VIP-aðgang skráðan inn undir Stillingar > Ytri listar",
 	"server.metadata.true-crime": "Sönn glæpamál",
 	"server.metadata.unknown-source": "óþekkt heimild",
 	"server.metadata.unknown-title": "óþekktur titill",
@@ -2438,7 +2438,7 @@
 	"server.plugins.the-language-pack-failed-its-safety": "tungumálapakkinn stóðst ekki öryggisprófun og var ekki settur upp",
 	"server.plugins.this-language-is-not-installed": "þetta tungumál er ekki uppsett",
 	"server.setup.send-on-true-or-on-false": "sendu {\"on\": true} eða {\"on\": false}",
-	"server.metadata.add-your-trakt-app-s-client": "Bættu fyrst client secret Trakt-forritsins þíns við í Stillingum; Trakt þarf það til að halda þér innskráðum.",
+	"server.metadata.add-your-trakt-app-s-client": "Trakt vill fá client secret þessa forrits; vistaðu það undir Stillingar > Ytri listar og skráðu þig inn aftur",
 	"server.accounts.changed-their-account-during-setup": "{name} breytti aðgangi sínum í uppsetningu",
 	"server.accounts.linked-the-account": "{name} tengdi {kind}-aðganginn {name2}",
 	"server.accounts.an-outside-address-needs-https-like": "ytri {word}-slóð þarf https, t.d. https://{word2}.example.com",
@@ -2499,5 +2499,7 @@
 	"server.mediaservers.the-rule-could-not-be-read": "ekki tókst að lesa regluna",
 	"server.health.only-the-owner-may-change-the-2": "aðeins eigandinn má breyta annálsstigi",
 	"server.library.emptied-from-in-the-holding-folder-2": "Tæmdi {k} úr {day} í biðmöppu {folder}",
-	"server.requests.the-owner-has-not-turned-on-2": "eigandinn hefur ekki kveikt á að bæta á Plex-áhorfslista í Beiðnareglum"
+	"server.requests.the-owner-has-not-turned-on-2": "eigandinn hefur ekki kveikt á að bæta á Plex-áhorfslista í Beiðnareglum",
+	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} neitaði að fjarlægja niðurhalið: {why}. HolyArrs hættir að biðja um það: fjarlægðu það aftur og haltu skránum, eða hættu við að fjarlægja",
+	"server.downloads.removal-cancelled-the-download-stays-in": "Hætt við að fjarlægja; niðurhalið verður áfram í {name}"
 }

@@ -19,3 +19,15 @@ func allLangWords(s string) bool {
 func subTag(t string) bool {
 	return len(t) > 4 && (strings.HasSuffix(t, "sub") || strings.HasSuffix(t, "subs"))
 }
+
+// ReadsLanguage reports whether Release names can show the language code at all.
+func ReadsLanguage(code string) bool {
+	for _, words := range []map[string]string{langWords, moreLangWords} {
+		for _, c := range words {
+			if c == code {
+				return true
+			}
+		}
+	}
+	return false
+}

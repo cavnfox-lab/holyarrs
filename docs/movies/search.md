@@ -42,7 +42,7 @@ A search you start from the movie page skips the wait set in the Pick rules. The
 | --- | --- |
 | Every 15 min | Reads the newest releases from each Source with its feed on. A release that fits a movie you want is judged by its Pick rules, then chosen or held. Releases for other movies are dropped. |
 | Each night | Searches up to 20 missing titles, longest unsearched first. Skips movies not out yet, movies already downloading, and movies with **Keep up to date** off. |
-| Always | A copy below **Good enough** keeps looking. A better release replaces it. |
+| Always | A copy below **Good enough** keeps looking. A better release replaces it. The release your copy came from, found again on another Source or over Usenet instead of torrent, never counts as better. |
 
 To search every missing title now, open **Library**, filter to **Missing** and press **Search all missing**. HolyArrs says how many titles it will search and asks first.
 

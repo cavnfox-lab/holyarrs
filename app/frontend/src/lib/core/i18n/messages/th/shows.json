@@ -1,4 +1,6 @@
 {
+	"shows.seasonChoice.pilot": "เฉพาะตอนแรก (S01E01)",
+	"shows.seasonChoice.pilotHelp": "เฉพาะตอนแรกของซีซัน 1 ซีซันใหม่จะยังปิดอยู่ คุณสามารถเปิดตอนอื่นเพิ่มเติมได้ภายหลัง",
 	"shows.seasonChoice.all": "ทุกซีซัน",
 	"shows.seasonChoice.allHelp": "ทุกตอนของทุกซีซัน (ตอนพิเศษไม่รวม)",
 	"shows.seasonChoice.future": "เฉพาะซีซันในอนาคต",

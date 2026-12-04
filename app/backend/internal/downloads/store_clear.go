@@ -84,7 +84,8 @@ func updateReused(tx *sql.Tx, dl *domain.Download, by domain.Actor) error {
 	if err := database.Update(tx, "downloads", dl, by); err != nil {
 		return err
 	}
-	_, err := tx.Exec("UPDATE downloads SET clear_retry_at = NULL, clear_tries = 0, clear_error = '', removal_pending = NULL WHERE id = ?", dl.ID)
+	_, err := tx.Exec(`UPDATE downloads SET clear_retry_at = NULL, clear_tries = 0, clear_error = '', removal_pending = NULL,
+		removal_retry_at = NULL, removal_tries = 0, removal_refused = '' WHERE id = ?`, dl.ID)
 	return err
 }
 

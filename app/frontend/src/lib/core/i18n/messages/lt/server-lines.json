@@ -488,7 +488,7 @@
 	"server.metadata.trailer-segment-too-large": "anonso segmentas per didelis",
 	"server.metadata.trailers-are-turned-off": "anonsai išjungti",
 	"server.metadata.trailers-do-not-play-for-kid": "anonsai nepaleidžiami Vaikų paskyroms",
-	"server.metadata.trakt-refused-the-key-check-the": "Trakt atmetė raktą; patikrinkite client id ir VIP žetoną Nustatymuose",
+	"server.metadata.trakt-refused-the-key-check-the": "Trakt atmetė raktą; Trakt skirtukui reikia Trakt VIP paskyros, prisijungusios skiltyje Nustatymai > Išoriniai sąrašai",
 	"server.metadata.true-crime": "Tikri nusikaltimai",
 	"server.metadata.unknown-source": "nežinomas šaltinis",
 	"server.metadata.unknown-title": "nežinomas kūrinys",
@@ -2438,7 +2438,7 @@
 	"server.plugins.the-language-pack-failed-its-safety": "kalbos paketas neperėjo saugumo patikros, todėl nebuvo įdiegtas",
 	"server.plugins.this-language-is-not-installed": "ši kalba neįdiegta",
 	"server.setup.send-on-true-or-on-false": "siųskite {\"on\": true} arba {\"on\": false}",
-	"server.metadata.add-your-trakt-app-s-client": "Pirmiausia nustatymuose pridėkite savo Trakt programos client secret; Trakt jo reikia, kad liktumėte prisijungę.",
+	"server.metadata.add-your-trakt-app-s-client": "Trakt prašo šios programėlės client secret; išsaugokite jį skiltyje Nustatymai > Išoriniai sąrašai ir prisijunkite iš naujo",
 	"server.accounts.changed-their-account-during-setup": "{name} sąrankos metu pakeitė savo paskyrą",
 	"server.accounts.linked-the-account": "{name} susiejo {kind} paskyrą {name2}",
 	"server.accounts.an-outside-address-needs-https-like": "išoriniam {word} adresui reikia https, pvz., https://{word2}.example.com",
@@ -2499,5 +2499,7 @@
 	"server.mediaservers.the-rule-could-not-be-read": "taisyklės nepavyko perskaityti",
 	"server.health.only-the-owner-may-change-the-2": "tik savininkas gali keisti žurnalo lygį",
 	"server.library.emptied-from-in-the-holding-folder-2": "Ištuštinta {k} iš {day} {folder} laikymo aplanke",
-	"server.requests.the-owner-has-not-turned-on-2": "savininkas Užsakymų taisyklėse neįjungė pridėjimo į Plex stebėjimo sąrašus"
+	"server.requests.the-owner-has-not-turned-on-2": "savininkas Užsakymų taisyklėse neįjungė pridėjimo į Plex stebėjimo sąrašus",
+	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} atsisakė pašalinti atsisiuntimą: {why}. HolyArrs nebeprašo: pašalinkite jį dar kartą palikdami failus arba atšaukite šalinimą",
+	"server.downloads.removal-cancelled-the-download-stays-in": "Šalinimas atšauktas; atsisiuntimas lieka {name}"
 }

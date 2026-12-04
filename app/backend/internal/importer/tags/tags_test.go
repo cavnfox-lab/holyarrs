@@ -224,3 +224,15 @@ func TestReadFileRegularOnly(t *testing.T) {
 		}
 	}
 }
+
+// A path with a ".." part is refused before it is opened.
+func TestReadFileRefusesDotDot(t *testing.T) {
+	dir := t.TempDir()
+	if err := os.WriteFile(filepath.Join(dir, "a.mp3"), []byte("ID3"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	_ = os.Mkdir(filepath.Join(dir, "sub"), 0o755)
+	if _, err := ReadFile(dir + "/sub/../a.mp3"); err != ErrNotRegular {
+		t.Fatalf("err = %v, want ErrNotRegular", err)
+	}
+}

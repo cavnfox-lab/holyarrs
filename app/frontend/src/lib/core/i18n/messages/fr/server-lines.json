@@ -488,7 +488,7 @@
 	"server.metadata.trailer-segment-too-large": "segment de bande-annonce trop volumineux",
 	"server.metadata.trailers-are-turned-off": "les bandes-annonces sont désactivées",
 	"server.metadata.trailers-do-not-play-for-kid": "les bandes-annonces ne se lisent pas pour les comptes Enfant",
-	"server.metadata.trakt-refused-the-key-check-the": "Trakt a refusé la clé ; vérifiez le client id et le jeton VIP dans les Paramètres",
+	"server.metadata.trakt-refused-the-key-check-the": "Trakt a refusé la clé ; l’onglet Trakt a besoin d’un compte Trakt VIP connecté dans Paramètres > Listes externes",
 	"server.metadata.true-crime": "Faits divers",
 	"server.metadata.unknown-source": "source inconnue",
 	"server.metadata.unknown-title": "titre inconnu",
@@ -2438,7 +2438,7 @@
 	"server.plugins.the-language-pack-failed-its-safety": "le pack de langue a échoué au contrôle de sécurité, il n'a donc pas été installé",
 	"server.plugins.this-language-is-not-installed": "cette langue n'est pas installée",
 	"server.setup.send-on-true-or-on-false": "envoyez {\"on\": true} ou {\"on\": false}",
-	"server.metadata.add-your-trakt-app-s-client": "Ajoutez d'abord le client secret de votre application Trakt dans les Paramètres ; Trakt en a besoin pour vous garder connecté.",
+	"server.metadata.add-your-trakt-app-s-client": "Trakt demande le client secret de cette app ; enregistrez-le dans Paramètres > Listes externes et reconnectez-vous",
 	"server.accounts.changed-their-account-during-setup": "{name} a modifié son compte pendant la configuration",
 	"server.accounts.linked-the-account": "{name} a lié le compte {kind} {name2}",
 	"server.accounts.an-outside-address-needs-https-like": "une adresse externe {word} doit être en https, comme https://{word2}.example.com",
@@ -2499,5 +2499,7 @@
 	"server.mediaservers.the-rule-could-not-be-read": "la règle n'a pas pu être lue",
 	"server.health.only-the-owner-may-change-the-2": "seul le propriétaire peut modifier le niveau du journal",
 	"server.library.emptied-from-in-the-holding-folder-2": "{k} vidé(s) de {day} dans le dossier de rétention de {folder}",
-	"server.requests.the-owner-has-not-turned-on-2": "le propriétaire n'a pas activé l'ajout aux listes à voir Plex dans les règles de demande"
+	"server.requests.the-owner-has-not-turned-on-2": "le propriétaire n'a pas activé l'ajout aux listes à voir Plex dans les règles de demande",
+	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} a refusé de retirer le téléchargement : {why}. HolyArrs arrête de le demander : retirez-le à nouveau en gardant ses fichiers, ou annulez le retrait",
+	"server.downloads.removal-cancelled-the-download-stays-in": "Retrait annulé ; le téléchargement reste dans {name}"
 }

@@ -58,7 +58,7 @@ test('the owner adds a music folder and looks at Settings > Music', async () => 
 	await own.getByRole('button', { name: 'Add a folder' }).first().click();
 	await own.getByLabel('Holds').selectOption('music');
 	await own.getByLabel('Folder path').fill(musicDir);
-	await own.getByLabel(/^Name/).fill('Music');
+	await own.locator('#lf-label').fill('Music');
 	await own.getByRole('button', { name: 'Add', exact: true }).click();
 	await expect(own.getByTestId('folder-kind').filter({ hasText: 'For music' })).toHaveCount(1);
 

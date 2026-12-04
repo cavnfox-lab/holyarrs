@@ -99,6 +99,7 @@
 	"health.log.noMatch": "Няма съвпадащи редове.",
 	"health.log.warning": "Предупреждение",
 	"health.metadata.down": "Търсенето и новите изображения чакат, докато не отговори отново.",
+	"health.metadata.ownKey": "Търсенето на филми и сериали използва вашия собствен TMDB ключ, докато не отговори отново.",
 	"health.metadata.name": "Метаданни на HolyArrs",
 	"health.one.alert": "известие",
 	"health.one.downloader": "програма за изтегляне",

@@ -488,7 +488,7 @@
 	"server.metadata.trailer-segment-too-large": "treileri segment on liiga suur",
 	"server.metadata.trailers-are-turned-off": "treilerid on välja lülitatud",
 	"server.metadata.trailers-do-not-play-for-kid": "treilerid ei esitu lapse kontodele",
-	"server.metadata.trakt-refused-the-key-check-the": "Trakt lükkas võtme tagasi; kontrolli seadetes kliendi ID-d ja VIP tunnust",
+	"server.metadata.trakt-refused-the-key-check-the": "Trakt lükkas võtme tagasi; Trakti vahekaart vajab jaotises Seaded > Välised nimekirjad sisse logitud Trakt VIP kontot",
 	"server.metadata.true-crime": "Tõestisündinud krimi",
 	"server.metadata.unknown-source": "tundmatu allikas",
 	"server.metadata.unknown-title": "tundmatu pealkiri",
@@ -2438,7 +2438,7 @@
 	"server.plugins.the-language-pack-failed-its-safety": "keelepakett ei läbinud turvakontrolli, seega seda ei paigaldatud",
 	"server.plugins.this-language-is-not-installed": "see keel pole paigaldatud",
 	"server.setup.send-on-true-or-on-false": "saada {\"on\": true} või {\"on\": false}",
-	"server.metadata.add-your-trakt-app-s-client": "Lisa kõigepealt oma Trakti rakenduse client secret seadetes; Trakt vajab seda, et sa sisse logituks jääksid.",
+	"server.metadata.add-your-trakt-app-s-client": "Trakt soovib selle rakenduse client secret’it; salvesta see jaotises Seaded > Välised nimekirjad ja logi uuesti sisse",
 	"server.accounts.changed-their-account-during-setup": "{name} muutis seadistamise ajal oma kontot",
 	"server.accounts.linked-the-account": "{name} sidus {kind}-konto {name2}",
 	"server.accounts.an-outside-address-needs-https-like": "väline {word}-aadress vajab https-i, näiteks https://{word2}.example.com",
@@ -2499,5 +2499,7 @@
 	"server.mediaservers.the-rule-could-not-be-read": "reeglit ei saanud lugeda",
 	"server.health.only-the-owner-may-change-the-2": "ainult omanik saab logi taset muuta",
 	"server.library.emptied-from-in-the-holding-folder-2": "{k} tühjendati kaustast {day} kausta {folder} ooteruumis",
-	"server.requests.the-owner-has-not-turned-on-2": "omanik pole taotluste reeglites Plexi vaatamisnimekirjadesse lisamist sisse lülitanud"
+	"server.requests.the-owner-has-not-turned-on-2": "omanik pole taotluste reeglites Plexi vaatamisnimekirjadesse lisamist sisse lülitanud",
+	"server.downloads.refused-to-remove-the-download-holyarrs": "Allalaadija {name} keeldus allalaadimist eemaldamast: {why}. HolyArrs lõpetab küsimise: eemalda see uuesti faile alles jättes või tühista eemaldamine",
+	"server.downloads.removal-cancelled-the-download-stays-in": "Eemaldamine tühistati; allalaadimine jääb allalaadijasse {name}"
 }

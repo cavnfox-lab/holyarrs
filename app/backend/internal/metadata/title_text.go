@@ -186,6 +186,26 @@ func titleTexts(list []tmdbTranslation) map[string]TitleText {
 	return out
 }
 
+// withOriginal fills the name in the title's own language from its original
+// name: TMDB leaves that translation's name empty, so a German film had no
+// German name (#1357).
+func withOriginal(texts map[string]TitleText, origLang, origName string) map[string]TitleText {
+	origName = strings.TrimSpace(origName)
+	if origName == "" || origLang == "" {
+		return texts
+	}
+	for _, lang := range textLanguages {
+		if code, _ := tmdbParts(lang); lang == "en" || code != strings.ToLower(origLang) {
+			continue
+		}
+		if x := texts[lang]; x.Name == "" {
+			x.Name = origName
+			texts[lang] = x
+		}
+	}
+	return texts
+}
+
 func textKey(kind, tmdbID string) string { return "title_text|" + kind + "|" + tmdbID }
 
 // keepTexts keeps a title's texts in memory and on Disk, as long as other

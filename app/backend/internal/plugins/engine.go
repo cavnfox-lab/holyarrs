@@ -761,6 +761,7 @@ func (e *Engine) StartEnabled() {
 		log.Printf("plugins: %v", err)
 		return
 	}
+	cacheOK := e.cacheOK()
 	st, err := e.store.Load()
 	if err != nil {
 		log.Printf("plugins: %v", err)
@@ -777,6 +778,9 @@ func (e *Engine) StartEnabled() {
 		if err := e.start(id); err != nil {
 			log.Printf("plugins: %s not started, disabled: %v", id, err)
 		}
+	}
+	if cacheOK {
+		e.startAfterCheck() // ones an earlier build left off for the cached lists
 	}
 }
 

@@ -99,6 +99,7 @@
 	"health.log.noMatch": "Ingen linjer matcher.",
 	"health.log.warning": "Advarsel",
 	"health.metadata.down": "Søgning og nyt artwork venter, til den svarer igen.",
+	"health.metadata.ownKey": "Opslag af film og serier bruger din egen TMDB-nøgle, indtil den svarer igen.",
 	"health.metadata.name": "HolyArrs-metadata",
 	"health.one.alert": "underretning",
 	"health.one.downloader": "downloader",

@@ -488,7 +488,7 @@
 	"server.metadata.trailer-segment-too-large": "ट्रेलर सेगमेंट बहुत बड़ा है",
 	"server.metadata.trailers-are-turned-off": "ट्रेलर बंद हैं",
 	"server.metadata.trailers-do-not-play-for-kid": "Kid अकाउंट पर ट्रेलर नहीं चलते",
-	"server.metadata.trakt-refused-the-key-check-the": "Trakt ने कुंजी नामंज़ूर कर दी; सेटिंग में क्लाइंट आईडी और VIP टोकन जांचें",
+	"server.metadata.trakt-refused-the-key-check-the": "Trakt ने कुंजी अस्वीकार की; Trakt टैब के लिए सेटिंग > बाहरी सूचियां में साइन इन किया Trakt VIP खाता चाहिए",
 	"server.metadata.true-crime": "ट्रू क्राइम",
 	"server.metadata.unknown-source": "अनजान सोर्स",
 	"server.metadata.unknown-title": "अनजान टाइटल",
@@ -2438,7 +2438,7 @@
 	"server.plugins.the-language-pack-failed-its-safety": "भाषा पैक सुरक्षा जाँच में विफल रहा, इसलिए इंस्टॉल नहीं हुआ",
 	"server.plugins.this-language-is-not-installed": "यह भाषा इंस्टॉल नहीं है",
 	"server.setup.send-on-true-or-on-false": "भेजें {\"on\": true} या {\"on\": false}",
-	"server.metadata.add-your-trakt-app-s-client": "पहले सेटिंग्स में अपने Trakt ऐप का client secret जोड़ें; आपको साइन इन रखने के लिए Trakt को इसकी ज़रूरत है।",
+	"server.metadata.add-your-trakt-app-s-client": "Trakt इस ऐप का client secret मांग रहा है; उसे सेटिंग > बाहरी सूचियां में सहेजें और फिर से साइन इन करें",
 	"server.accounts.changed-their-account-during-setup": "{name} ने सेटअप के दौरान अपना खाता बदला",
 	"server.accounts.linked-the-account": "{name} ने {kind} खाता {name2} जोड़ा",
 	"server.accounts.an-outside-address-needs-https-like": "बाहरी {word} पते के लिए https चाहिए, जैसे https://{word2}.example.com",
@@ -2499,5 +2499,7 @@
 	"server.mediaservers.the-rule-could-not-be-read": "नियम पढ़ा नहीं जा सका",
 	"server.health.only-the-owner-may-change-the-2": "केवल मालिक लॉग स्तर बदल सकता है",
 	"server.library.emptied-from-in-the-holding-folder-2": "{folder} के होल्डिंग फ़ोल्डर में {day} से {k} खाली किए गए",
-	"server.requests.the-owner-has-not-turned-on-2": "ओनर ने रिक्वेस्ट के नियमों में Plex वॉचलिस्ट में जोड़ना चालू नहीं किया है"
+	"server.requests.the-owner-has-not-turned-on-2": "ओनर ने रिक्वेस्ट के नियमों में Plex वॉचलिस्ट में जोड़ना चालू नहीं किया है",
+	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} ने डाउनलोड हटाने से मना कर दिया: {why}। HolyArrs अब नहीं पूछेगा: फ़ाइलें रखते हुए इसे फिर से हटाएं, या हटाना रद्द करें",
+	"server.downloads.removal-cancelled-the-download-stays-in": "हटाना रद्द किया गया; डाउनलोड {name} में ही रहेगा"
 }

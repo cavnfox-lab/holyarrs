@@ -15,6 +15,7 @@
 		deleteWord: string;
 		busy: boolean;
 		missingCount: number;
+		better?: boolean;
 		searchingAll: boolean;
 		confirmDelete: () => void;
 		findCopies: () => void;
@@ -28,7 +29,7 @@
 		audioCount: number;
 		setAudio: () => void;
 	};
-	let { deleteDialog = $bindable(), copyDialog = $bindable(), missingDialog = $bindable(), saveDialog = $bindable(), copyPreview = $bindable(), saveName = $bindable(), deleteIds, deleteWord, busy, missingCount, searchingAll, confirmDelete, findCopies, searchAllMissing, saveCurrent, renameDialog = $bindable(), renameIds = $bindable(), renamed, audioDialog = $bindable(), audioCodes = $bindable(), audioCount, setAudio }: Props = $props();
+	let { deleteDialog = $bindable(), copyDialog = $bindable(), missingDialog = $bindable(), saveDialog = $bindable(), copyPreview = $bindable(), saveName = $bindable(), deleteIds, deleteWord, busy, missingCount, better = false, searchingAll, confirmDelete, findCopies, searchAllMissing, saveCurrent, renameDialog = $bindable(), renameIds = $bindable(), renamed, audioDialog = $bindable(), audioCodes = $bindable(), audioCount, setAudio }: Props = $props();
 </script>
 
 <dialog bind:this={deleteDialog} aria-labelledby="bulk-delete-title" class="modal" data-testid="bulk-delete">
@@ -59,7 +60,7 @@
 </dialog>
 
 <dialog bind:this={missingDialog} aria-labelledby="search-missing-title" class="modal" data-testid="search-missing">
-	<h2 id="search-missing-title" class="h2">{t(missingCount === 1 ? 'mediafiles.dialogs.missingOne' : 'mediafiles.dialogs.missingMany', { n: missingCount })}</h2>
+	<h2 id="search-missing-title" class="h2">{t(better ? (missingCount === 1 ? 'mediafiles.dialogs.betterOne' : 'mediafiles.dialogs.betterMany') : missingCount === 1 ? 'mediafiles.dialogs.missingOne' : 'mediafiles.dialogs.missingMany', { n: missingCount })}</h2>
 	<p class="small muted">{t('mediafiles.dialogs.missingNote')}</p>
 	<div class="modal-actions">
 		<Button onclick={() => missingDialog?.close()} disabled={searchingAll}>{t('mediafiles.dialogs.cancel')}</Button>

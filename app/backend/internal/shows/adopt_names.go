@@ -132,9 +132,12 @@ func (f nameForm) agrees(e nameForm) bool {
 }
 
 // same says two names are one name: equal, or one name with the same part
-// number written two ways. Placing a file by its name alone needs this.
+// number written two ways. Placing a file by its name alone needs this. A
+// name cut short ("Until We Meet Again...") is the same only as a name equal
+// to it, with or without the "..."; byTitle also wants it to start no other
+// episode's name.
 func (f nameForm) same(e nameForm) bool {
-	return f.plain != "" && !f.cut && (f.plain == e.plain || f.part > 0 && f.part == e.part && f.base != "" && f.base == e.base)
+	return f.plain != "" && (f.plain == e.plain || !f.cut && f.part > 0 && f.part == e.part && f.base != "" && f.base == e.base)
 }
 
 // sameAcrossSeasons says a file numbered in season, which its name put on
@@ -165,15 +168,18 @@ func (x *episodeIndex) agree(f nameForm, i int) bool {
 	if !f.agrees(x.names[i]) {
 		return x.close(f, i)
 	}
-	if !f.cut {
-		return true
-	}
+	return !f.cut || !x.startsAnother(f, i)
+}
+
+// startsAnother says the name f, cut short, starts the name of an episode
+// other than i: it may be that one's name cut, not i's.
+func (x *episodeIndex) startsAnother(f nameForm, i int) bool {
 	for k, o := range x.names {
 		if k != i && strings.HasPrefix(o.plain, f.plain) {
-			return false
+			return true
 		}
 	}
-	return true
+	return false
 }
 
 // confirms says a name from the old app's list confirms episode i for the

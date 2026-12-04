@@ -488,7 +488,7 @@
 	"server.metadata.trailer-segment-too-large": "trailersegmentet är för stort",
 	"server.metadata.trailers-are-turned-off": "trailers är avstängda",
 	"server.metadata.trailers-do-not-play-for-kid": "trailers spelas inte för Barn-konton",
-	"server.metadata.trakt-refused-the-key-check-the": "Trakt nekade nyckeln; kontrollera klient-ID och VIP-token under Inställningar",
+	"server.metadata.trakt-refused-the-key-check-the": "Trakt nekade nyckeln; Trakt-fliken behöver ett Trakt VIP-konto inloggat under Inställningar > Externa listor",
 	"server.metadata.true-crime": "True crime",
 	"server.metadata.unknown-source": "okänd källa",
 	"server.metadata.unknown-title": "okänd titel",
@@ -2438,7 +2438,7 @@
 	"server.plugins.the-language-pack-failed-its-safety": "språkpaketet klarade inte säkerhetskontrollen och installerades inte",
 	"server.plugins.this-language-is-not-installed": "det här språket är inte installerat",
 	"server.setup.send-on-true-or-on-false": "skicka {\"on\": true} eller {\"on\": false}",
-	"server.metadata.add-your-trakt-app-s-client": "Lägg först till din Trakt-apps klienthemlighet under Inställningar; Trakt behöver den för att hålla dig inloggad.",
+	"server.metadata.add-your-trakt-app-s-client": "Trakt vill ha appens client secret; spara den under Inställningar > Externa listor och logga in igen",
 	"server.accounts.changed-their-account-during-setup": "{name} ändrade sitt konto under installationen",
 	"server.accounts.linked-the-account": "{name} kopplade {kind}-kontot {name2}",
 	"server.accounts.an-outside-address-needs-https-like": "en extern {word}-adress behöver https, t.ex. https://{word2}.example.com",
@@ -2499,5 +2499,7 @@
 	"server.mediaservers.the-rule-could-not-be-read": "regeln kunde inte läsas",
 	"server.health.only-the-owner-may-change-the-2": "bara ägaren får ändra loggnivån",
 	"server.library.emptied-from-in-the-holding-folder-2": "Tömde {k} från {day} i väntemappen för {folder}",
-	"server.requests.the-owner-has-not-turned-on-2": "ägaren har inte slagit på tillägg i Plex-bevakningslistor under Förfrågningsregler"
+	"server.requests.the-owner-has-not-turned-on-2": "ägaren har inte slagit på tillägg i Plex-bevakningslistor under Förfrågningsregler",
+	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} vägrade ta bort nedladdningen: {why}. HolyArrs slutar fråga: ta bort den igen och behåll filerna, eller avbryt borttagningen",
+	"server.downloads.removal-cancelled-the-download-stays-in": "Borttagningen avbröts; nedladdningen stannar i {name}"
 }

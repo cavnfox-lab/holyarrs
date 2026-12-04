@@ -488,7 +488,7 @@
 	"server.metadata.trailer-segment-too-large": "segmen trailer terlalu besar",
 	"server.metadata.trailers-are-turned-off": "trailer dimatikan",
 	"server.metadata.trailers-do-not-play-for-kid": "trailer tidak diputar untuk akun Anak",
-	"server.metadata.trakt-refused-the-key-check-the": "Trakt menolak kuncinya; periksa client id dan token VIP di Pengaturan",
+	"server.metadata.trakt-refused-the-key-check-the": "Trakt menolak kunci; tab Trakt butuh akun Trakt VIP yang masuk di Pengaturan > Daftar luar",
 	"server.metadata.true-crime": "Kriminal nyata",
 	"server.metadata.unknown-source": "sumber tidak dikenal",
 	"server.metadata.unknown-title": "judul tidak dikenal",
@@ -2438,7 +2438,7 @@
 	"server.plugins.the-language-pack-failed-its-safety": "paket bahasa gagal dalam pemeriksaan keamanan, jadi tidak dipasang",
 	"server.plugins.this-language-is-not-installed": "bahasa ini belum terpasang",
 	"server.setup.send-on-true-or-on-false": "kirim {\"on\": true} atau {\"on\": false}",
-	"server.metadata.add-your-trakt-app-s-client": "Tambahkan dulu client secret aplikasi Trakt Anda di Pengaturan; Trakt memerlukannya agar Anda tetap masuk.",
+	"server.metadata.add-your-trakt-app-s-client": "Trakt meminta client secret aplikasi ini; simpan di Pengaturan > Daftar luar lalu masuk lagi",
 	"server.accounts.changed-their-account-during-setup": "{name} mengubah akunnya saat penyiapan",
 	"server.accounts.linked-the-account": "{name} menautkan akun {kind} {name2}",
 	"server.accounts.an-outside-address-needs-https-like": "alamat luar {word} perlu https, misalnya https://{word2}.example.com",
@@ -2499,5 +2499,7 @@
 	"server.mediaservers.the-rule-could-not-be-read": "aturan tidak bisa dibaca",
 	"server.health.only-the-owner-may-change-the-2": "hanya pemilik yang boleh mengubah tingkat log",
 	"server.library.emptied-from-in-the-holding-folder-2": "{k} dikosongkan dari {day} di folder penampungan {folder}",
-	"server.requests.the-owner-has-not-turned-on-2": "pemilik belum menyalakan penambahan ke watchlist Plex di Aturan permintaan"
+	"server.requests.the-owner-has-not-turned-on-2": "pemilik belum menyalakan penambahan ke watchlist Plex di Aturan permintaan",
+	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} menolak menghapus unduhan: {why}. HolyArrs berhenti meminta: hapus lagi dengan menyimpan filenya, atau batalkan penghapusan",
+	"server.downloads.removal-cancelled-the-download-stays-in": "Penghapusan dibatalkan; unduhan tetap ada di {name}"
 }

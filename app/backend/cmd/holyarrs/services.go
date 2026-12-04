@@ -78,6 +78,9 @@ type services struct {
 	// MetadataUp reports whether the metadata server answers (cached
 	// about a minute); nil counts as up.
 	MetadataUp func(context.Context) bool
+	// MetadataOwnTMDB says TMDB lookups still work with the owner's own TMDB
+	// key while the metadata server is down; nil is false.
+	MetadataOwnTMDB func(context.Context) bool
 	// MetadataModes is where details come from (Settings > Metadata);
 	// MetadataTest checks an own key and MetadataEnvKey says a TMDB key
 	// comes from the Docker settings. nil Modes: the metadata server.

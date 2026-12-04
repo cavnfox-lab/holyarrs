@@ -99,6 +99,7 @@
 	"health.log.noMatch": "Eilučių nerasta.",
 	"health.log.warning": "Įspėjimas",
 	"health.metadata.down": "Paieška ir nauji viršeliai laukia, kol vėl atsakys.",
+	"health.metadata.ownKey": "Filmų ir serialų paieška naudoja jūsų TMDB raktą, kol jis vėl atsakys.",
 	"health.metadata.name": "HolyArrs metaduomenys",
 	"health.one.alert": "pranešimas",
 	"health.one.downloader": "atsisiuntėjas",

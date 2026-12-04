@@ -341,7 +341,8 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 		q = showQuery(ti, ep.ref.Season, ep)
 	}
 	q.other = s.nameAsk(ctx, ti, handSearch)
-	withWanted(&q, wantedNames(ti, c.ver.AudioLanguages, s.titleLanguage(ctx)))
+	wanted, english := wantedNames(ti, c.ver.AudioLanguages, s.titleLanguage(ctx))
+	withWanted(&q, wanted, english)
 	pinWords(&q, words)
 	q.drops = &dropTally{}
 	jobID := r.Job.ID
@@ -399,6 +400,17 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 				return err
 			}
 			all, answered = append(all, more...), max(answered, n)
+		}
+		// A season with a name of its own is also asked for by it ("Some Show Rising").
+		if isShow {
+			if nq, ok := seasonNameQuery(shows, ep.ref.Season); ok {
+				nq.drops = q.drops
+				more, _, n, _, _, err := s.askAll(ctx, r, nq, handSearch, true, ti, c.ver.ID, c.pr.Body.Tags)
+				if err != nil {
+					return err
+				}
+				all, answered = append(all, more...), max(answered, n)
+			}
 		}
 
 		if reason, data, ok, failed := noAnswer(failures, answered, skipped); ok {

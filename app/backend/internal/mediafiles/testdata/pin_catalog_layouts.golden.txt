@@ -98,6 +98,8 @@ Pressings []Pressing `db:"pressings,json"`
 DroppedAt *time.Time `db:"dropped_at"`
 SecondaryTypes []string `db:"secondary_types,json"`
 Included bool `db:"included"`
+UserRemoved bool `db:"user_removed"`
+UserIncluded bool `db:"user_included"`
 Disambiguation *string `db:"disambiguation"`
 == Numbers
 Season *int `json:"season,omitempty"`

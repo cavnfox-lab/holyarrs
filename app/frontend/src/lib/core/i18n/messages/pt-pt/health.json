@@ -99,6 +99,7 @@
 	"health.log.noMatch": "Nenhuma linha corresponde.",
 	"health.log.warning": "Aviso",
 	"health.metadata.down": "A pesquisa e as novas imagens esperam até ele voltar a responder.",
+	"health.metadata.ownKey": "As pesquisas de filmes e séries usam a sua própria chave do TMDB até ele voltar a responder.",
 	"health.metadata.name": "Metadados do HolyArrs",
 	"health.one.alert": "alerta",
 	"health.one.downloader": "gestor de downloads",

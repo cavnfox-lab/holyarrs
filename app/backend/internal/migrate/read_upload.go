@@ -40,6 +40,10 @@ func (h *Handlers) readUpload(w http.ResponseWriter, r *http.Request) {
 	}
 	defer os.RemoveAll(dir)
 	p := filepath.Join(dir, name)
+	if filepath.Dir(p) != filepath.Clean(dir) {
+		webserver.Fail(w, http.StatusBadRequest, "send the app as ?kind= and the backup file's name as ?name=")
+		return
+	}
 	f, err := os.OpenFile(p, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0o600)
 	if err != nil {
 		webserver.Internal(w, "migrate", err)

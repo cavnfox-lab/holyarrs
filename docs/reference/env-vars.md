@@ -104,6 +104,7 @@ Set these before start. If `HOLYARRS_OIDC_ENABLED` is present at all, even as `f
 | `HOLYARRS_FORWARD_AUTH_ENABLED` | Turn on trusted proxy sign-in. | `false` |
 | `HOLYARRS_FORWARD_AUTH_ISSUER` | Stable HTTPS name for the proxy. | none |
 | `HOLYARRS_FORWARD_AUTH_TRUSTED_PEERS` | Proxy addresses or ranges allowed to send identity headers, comma separated. | none |
+| `HOLYARRS_FORWARD_AUTH_MEDIA_ID_HEADER` | Name of a proxy header carrying the person's Jellyfin user id, so one person stays one account. The proxy must fill it only from the person's own signed-in session and strip it from incoming requests. It must be a Jellyfin user id (32 hex characters); a repeated or malformed value refuses the sign-in. Joining must be on to attach a new proxy name to an existing person. Empty ignores it. | none |
 | `HOLYARRS_FORWARD_AUTH_ALLOW_JOIN` | New proxy names join as members with what [new people start with](../users/roles.md#choose-what-new-people-start-with), only asking unless changed. | `false` |
 
 A bad setup stops HolyArrs from starting. Steps are in [Sign-in and passwords](../users/sign-in.md).

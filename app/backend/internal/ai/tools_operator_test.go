@@ -130,6 +130,9 @@ func opTool(t *testing.T, g *rig, name string, args map[string]any) (map[string]
 	b, _ := json.Marshal(args)
 	var sent map[string]any
 	_ = json.Unmarshal(b, &sent)
+	if tok, _ := sent["confirm_token"].(string); tok != "" {
+		g.decide(g.browser(), tok, true) // the person's yes on the approve page, when the token is waiting
+	}
 	_, text, isErr := g.tool(name, sent)
 	var m map[string]any
 	if !isErr {
@@ -383,7 +386,7 @@ func TestOperatorWritesNeedAConfirmToken(t *testing.T) {
 			if isErr || tok == "" || first["will_do"] == nil || s.hits[c.route] != 0 {
 				t.Fatalf("first call: %v %q hits %d", first, text, s.hits[c.route])
 			}
-			if _, text, isErr := opTool(t, g, c.tool, with(c.args, "nope")); !isErr || !strings.Contains(text, "unknown, used or expired") {
+			if _, text, isErr := opTool(t, g, c.tool, with(c.args, "nope")); !isErr || !strings.Contains(text, "unknown, used, denied or expired") {
 				t.Fatalf("made-up token: %q", text)
 			}
 			if _, text, isErr := opTool(t, g, c.tool, with(c.other, tok)); !isErr || !strings.Contains(text, "something else") {
@@ -455,8 +458,9 @@ func TestOperatorWriteBodies(t *testing.T) {
 func TestOperatorActionsCountAgainstTheLimit(t *testing.T) {
 	g, _ := newOpRig(t)
 	for i := range ActsPerHour {
-		if res, wait := g.h.callTool(g.request(), g.who, "retry_import", map[string]any{"download_id": 8.0, "confirm_token": fmt.Sprint(i)}); wait != 0 || res == nil {
-			t.Fatalf("call %d: %v %v", i, res, wait)
+		first, _, _ := opTool(t, g, "retry_import", map[string]any{"download_id": 8})
+		if _, text, isErr := opTool(t, g, "retry_import", map[string]any{"download_id": 8, "confirm_token": first["confirm_token"]}); isErr {
+			t.Fatalf("call %d: %q", i, text)
 		}
 	}
 	if _, wait := g.h.callTool(g.request(), g.who, "approve_ask", map[string]any{"ask_id": 5.0, "confirm_token": "x"}); wait <= 0 {
@@ -690,16 +694,16 @@ func TestConfirmTokenArgumentsDoNotCollide(t *testing.T) {
 	}
 }
 
-// One key holds at most tokensPerKey waiting tokens, so it cannot fill the
+// One key holds at most waitingPerKey waiting tokens, so it cannot fill the
 // shared table and stop other keys.
 func TestConfirmTokensPerKey(t *testing.T) {
 	g, _ := newOpRig(t)
-	for i := range tokensPerKey {
+	for i := range waitingPerKey {
 		if _, text, isErr := opTool(t, g, "retry_import", map[string]any{"download_id": 8}); isErr {
 			t.Fatalf("token %d: %s", i, text)
 		}
 	}
-	if _, text, isErr := opTool(t, g, "retry_import", map[string]any{"download_id": 8}); !isErr || !strings.Contains(text, "too many actions are waiting") {
+	if _, text, isErr := opTool(t, g, "retry_import", map[string]any{"download_id": 8}); !isErr || !strings.Contains(text, "too many actions from this key are waiting") {
 		t.Fatalf("over the share: %q", text)
 	}
 	g.who.KeyID = 4

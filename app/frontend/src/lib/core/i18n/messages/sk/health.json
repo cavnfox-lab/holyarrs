@@ -99,6 +99,7 @@
 	"health.log.noMatch": "Žiadne riadky nezodpovedajú.",
 	"health.log.warning": "Varovanie",
 	"health.metadata.down": "Vyhľadávanie a nové obrázky čakajú, kým znova neodpovie.",
+	"health.metadata.ownKey": "Vyhľadávanie filmov a seriálov používa váš vlastný kľúč TMDB, kým znova neodpovie.",
 	"health.metadata.name": "Metadáta HolyArrs",
 	"health.one.alert": "upozornenie",
 	"health.one.downloader": "sťahovač",

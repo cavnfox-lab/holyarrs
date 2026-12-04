@@ -322,10 +322,15 @@
 		const alias = KIND_ALIASES[kind.toLowerCase()];
 		if (alias && typeof location !== 'undefined') void goto(location.pathname.replace(`/title/${kind}/`, `/title/${alias}/`) + location.search, { replaceState: true });
 	});
+	// The kind and TMDB id as values. The Library page passes them as expressions over its own copy of the title, which a
+	// live update replaces; read directly, the effects below would empty the logo, scores and awards and fetch them again
+	// for the same title, and the logo blinks out for a frame.
+	const sameKind = $derived(kind);
+	const sameTmdb = $derived(tmdb);
 	// The logo and age rating, when the metadata endpoint has them (cached, shared with loadDetails).
 	let rich = $state<RichMeta | null>(null);
 	$effect(() => {
-		const k = kind, id = tmdb;
+		const k = sameKind, id = sameTmdb;
 		rich = null;
 		if (!isDetailKind(k) || !id) return;
 		let live = true;
@@ -370,7 +375,7 @@
 	// The scores sit under the story, not in the hero.
 	let outside = $state<OutsideScore[]>([]);
 	$effect(() => {
-		const k = kind, id = tmdb;
+		const k = sameKind, id = sameTmdb;
 		outside = [];
 		if (!isDetailKind(k) || !id) return;
 		let live = true;
@@ -388,7 +393,7 @@
 	let awards = $state<WikiAward[]>([]);
 	let awardBadges = $state<string[]>([]);
 	$effect(() => {
-		const k = kind, id = tmdb;
+		const k = sameKind, id = sameTmdb;
 		awards = [];
 		awardBadges = [];
 		if (!isDetailKind(k) || !id) return;

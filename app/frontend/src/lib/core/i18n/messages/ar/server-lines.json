@@ -488,7 +488,7 @@
 	"server.metadata.trailer-segment-too-large": "مقطع الإعلان التشويقي كبير جدًا",
 	"server.metadata.trailers-are-turned-off": "الإعلانات التشويقية متوقفة",
 	"server.metadata.trailers-do-not-play-for-kid": "لا تعمل الإعلانات التشويقية لحسابات الأطفال",
-	"server.metadata.trakt-refused-the-key-check-the": "رفض Trakt المفتاح؛ تحقق من معرّف العميل ورمز VIP في الإعدادات",
+	"server.metadata.trakt-refused-the-key-check-the": "رفض Trakt المفتاح؛ تحتاج علامة تبويب Trakt إلى حساب Trakt VIP مسجّل الدخول في الإعدادات > القوائم الخارجية",
 	"server.metadata.true-crime": "جريمة حقيقية",
 	"server.metadata.unknown-source": "مصدر غير معروف",
 	"server.metadata.unknown-title": "عمل غير معروف",
@@ -2438,7 +2438,7 @@
 	"server.plugins.the-language-pack-failed-its-safety": "فشلت حزمة اللغة في فحص الأمان، لذلك لم تُثبّت",
 	"server.plugins.this-language-is-not-installed": "هذه اللغة غير مثبّتة",
 	"server.setup.send-on-true-or-on-false": "أرسل {\"on\": true} أو {\"on\": false}",
-	"server.metadata.add-your-trakt-app-s-client": "أضف Client secret لتطبيق Trakt في الإعدادات أولًا؛ يحتاجه Trakt ليبقيك مسجّل الدخول.",
+	"server.metadata.add-your-trakt-app-s-client": "يطلب Trakt السر الخاص بهذا التطبيق (client secret)؛ احفظه في الإعدادات > القوائم الخارجية ثم سجّل الدخول من جديد",
 	"server.accounts.changed-their-account-during-setup": "غيّر {name} حسابه أثناء الإعداد",
 	"server.accounts.linked-the-account": "ربط {name} حساب {kind} ‏{name2}",
 	"server.accounts.an-outside-address-needs-https-like": "عنوان {word} الخارجي يحتاج إلى https، مثل https://{word2}.example.com",
@@ -2499,5 +2499,7 @@
 	"server.mediaservers.the-rule-could-not-be-read": "تعذّرت قراءة القاعدة",
 	"server.health.only-the-owner-may-change-the-2": "المالك وحده يمكنه تغيير مستوى السجل",
 	"server.library.emptied-from-in-the-holding-folder-2": "أُفرغ {k} من {day} في مجلد الاحتفاظ لـ {folder}",
-	"server.requests.the-owner-has-not-turned-on-2": "لم يفعّل المالك الإضافة إلى قوائم مشاهدة Plex في قواعد الطلبات"
+	"server.requests.the-owner-has-not-turned-on-2": "لم يفعّل المالك الإضافة إلى قوائم مشاهدة Plex في قواعد الطلبات",
+	"server.downloads.refused-to-remove-the-download-holyarrs": "رفض {name} إزالة التنزيل: {why}. يتوقف HolyArrs عن الطلب: أزِله مجددًا مع إبقاء ملفاته، أو ألغِ الإزالة",
+	"server.downloads.removal-cancelled-the-download-stays-in": "أُلغيت الإزالة؛ يبقى التنزيل في {name}"
 }

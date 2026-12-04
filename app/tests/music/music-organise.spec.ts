@@ -217,6 +217,56 @@ test('the album page, import and delete work at phone width', async ({ browser }
 	await ctx.close();
 });
 
+test('delete an album from the Library list without opening its page', async () => {
+	await page.goto('/library?kind=artist');
+	await page.getByRole('link', { name: /Copper Wren/ }).first().click();
+	await openInLibrary(page);
+	await page.getByTestId('artist-tabs').getByRole('tab', { name: 'Library' }).click();
+	const album = page.getByTestId('album').filter({ hasText: 'Low Orbit' });
+	const url = page.url();
+	await expect(album.getByRole('button', { expanded: true })).toHaveCount(0);
+	await album.getByRole('button', { name: 'Delete Low Orbit', exact: true }).click();
+	const dialog = page.getByTestId('show-delete');
+	await expect(dialog.getByTestId('delete-plan')).toContainText('Low Orbit: 2 tracks');
+	await dialog.getByRole('button', { name: 'Cancel' }).click();
+	await expect(album.getByRole('button', { name: 'Keep Low Orbit up to date', exact: true })).toHaveAttribute('aria-pressed', 'true');
+	await album.getByTestId('album-delete').click();
+	await expect(dialog.getByTestId('delete-plan')).toContainText('Low Orbit: 2 tracks');
+	await dialog.getByRole('button', { name: 'Delete Low Orbit', exact: true }).click();
+	await expect(dialog).toBeHidden();
+	await expect(page).toHaveURL(url);
+	await expect(album).toHaveCount(0);
+	await page.reload();
+	await page.getByTestId('artist-tabs').getByRole('tab', { name: 'Library' }).click();
+	await expect(page.getByTestId('artist-library')).toBeVisible();
+	await expect(album).toHaveCount(0);
+	await page.getByRole('group', { name: 'Releases shown' }).getByRole('button', { name: /^All/ }).click();
+	await expect(album.getByRole('button', { name: 'Keep Low Orbit up to date', exact: true })).toHaveAttribute('aria-pressed', 'false');
+	expect(existsSync(wrenFiles.one)).toBe(true);
+	// A successful response can still retain files; keep its reasons visible.
+	const endpoint = '**/api/v1/titles/*/delete';
+	await page.route(endpoint, async (route) => {
+		const body = route.request().postDataJSON();
+		if (!body.apply) return route.continue();
+		const preview = await route.fetch({ postData: JSON.stringify({ ...body, apply: false }) });
+		const plan = await preview.json();
+		await route.fulfill({ json: { ...plan, applied: true, held: [], kept: [{ file_id: 1, path: 'Low Orbit/track.mp3', why: 'kept: the Library folder is look-only' }] } });
+	});
+	await album.getByTestId('album-delete').click();
+	await dialog.getByRole('switch', { name: /Also delete their files/ }).click();
+	await dialog.getByRole('button', { name: 'Delete Low Orbit', exact: true }).click();
+	await expect(dialog.getByRole('alert')).toContainText('Low Orbit/track.mp3: kept: the Library folder is look-only');
+	await expect(dialog.getByRole('button', { name: 'Delete Low Orbit', exact: true })).toBeDisabled();
+	expect(existsSync(wrenFiles.one)).toBe(true);
+	await dialog.getByRole('button', { name: 'Close', exact: true }).click();
+	await page.unroute(endpoint);
+	await album.getByRole('button', { name: 'Include Low Orbit', exact: true }).click();
+	await expect(album.getByTestId('album-include')).toHaveCount(0);
+	await page.getByRole('group', { name: 'Releases shown' }).getByRole('button', { name: 'Included', exact: true }).click();
+	await expect(album).toBeVisible();
+	await expect(album.getByRole('button', { name: 'Keep Low Orbit up to date', exact: true })).toHaveAttribute('aria-pressed', 'true');
+});
+
 test('deleting the whole artist with Never-add keeps files it only found and leaves the Library', async () => {
 	await page.goto('/library?kind=artist');
 	await page.getByRole('link', { name: /Copper Wren/ }).first().click();

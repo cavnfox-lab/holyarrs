@@ -104,6 +104,7 @@
 	"health.log.noMatch": "Keine Zeilen passen.",
 	"health.log.warning": "Warnung",
 	"health.metadata.down": "Suche und neue Bilder warten, bis er wieder antwortet.",
+	"health.metadata.ownKey": "Film- und Serienabfragen nutzen deinen eigenen TMDB-Schlüssel, bis er wieder antwortet.",
 	"health.metadata.name": "HolyArrs-Metadaten",
 	"health.one.alert": "Hinweis",
 	"health.one.downloader": "Downloader",

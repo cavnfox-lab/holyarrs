@@ -84,6 +84,8 @@ var RouteScopes = map[string]string{
 	"POST /mcp":                                                  webserver.ScopeMCP,
 	"GET /mcp":                                                   webserver.ScopeMCP,
 	"GET /api/v1/settings/ai":                                    webserver.ScopeAdmin,
+	"GET /api/v1/ai/approvals":                                   webserver.ScopeAdmin, // browser only; a key never approves
+	"POST /api/v1/ai/approvals/{token}":                          webserver.ScopeAdmin, // browser only; a key never approves
 	"GET /.well-known/oauth-protected-resource":                  webserver.ScopeAdmin, // public; a key never needs it
 	"GET /.well-known/oauth-protected-resource/{path...}":        webserver.ScopeAdmin, // public; a key never needs it
 	"GET /.well-known/oauth-authorization-server":                webserver.ScopeAdmin, // public; a key never needs it

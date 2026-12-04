@@ -38,6 +38,7 @@ func TestPlanTakesShowFromGrabWhenFileShortensItsName(t *testing.T) {
 		"[Judas] - S01E05.mkv",        // no name at all
 		"[Judas] Beerus - S01E05 [1080p][HEVC x265 10bit][Multi-Subs] (Weekly).mkv",
 		"[Judas] Beerus S01E05 [1080p].mkv",
+		"[Judas] Beerus - S01E05v2.mkv", // a second version of the episode
 	} {
 		s := PlanEpisodes([]Candidate{{Path: "/dl/x/" + name, Size: 1}}, beerusTarget(t))
 		if s[0].Method != "hardlink" || len(s[0].TargetSlotIDs) != 1 || s[0].TargetSlotIDs[0] != 15 || !strings.Contains(s[0].TargetPath, "S01E05") {

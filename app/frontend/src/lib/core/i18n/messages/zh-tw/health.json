@@ -99,6 +99,7 @@
 	"health.log.noMatch": "沒有符合的行。",
 	"health.log.warning": "警告",
 	"health.metadata.down": "在它還原回應之前，搜尋和新海報會暫停。",
+	"health.metadata.ownKey": "在它恢復回應之前，電影和節目查詢會使用你自己的 TMDB 金鑰。",
 	"health.metadata.name": "HolyArrs 中繼資料",
 	"health.one.alert": "個通知",
 	"health.one.downloader": "個下載器",

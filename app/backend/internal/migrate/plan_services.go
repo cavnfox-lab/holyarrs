@@ -10,6 +10,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/outbound"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/downloads"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/subtitles"
@@ -75,7 +76,7 @@ func webURL(raw string) string {
 	if i := strings.IndexAny(rest, "/?#"); i >= 0 {
 		host = rest[:i]
 	}
-	if host == "" || strings.Contains(host, "@") || strings.ContainsAny(raw, " \t") {
+	if host == "" || strings.Contains(host, "@") || strings.ContainsAny(raw, " \t") || !outbound.ASCIIHost(host) {
 		return ""
 	}
 	return raw
@@ -555,12 +556,6 @@ func (b *builder) naming(s *Snapshot) {
 				}
 				b.not(GroupNaming, from, k, why)
 				continue
-			}
-			if ours == "folder_pattern" {
-				if err := (mediafiles.NamingSettings{FolderPattern: pat}).CheckMovieFolder(); err != nil {
-					b.not(GroupNaming, from, k, err.Error())
-					continue
-				}
 			}
 			out[ours] = pat
 		}

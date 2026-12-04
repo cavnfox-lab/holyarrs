@@ -1,4 +1,6 @@
 {
+	"shows.seasonChoice.pilot": "Solo el piloto (S01E01)",
+	"shows.seasonChoice.pilotHelp": "Solo el primer episodio de la temporada 1. Las temporadas nuevas quedan desactivadas; puedes activar más episodios después.",
 	"shows.seasonChoice.all": "Todas las temporadas",
 	"shows.seasonChoice.allHelp": "Todos los episodios de todas las temporadas (los especiales quedan fuera).",
 	"shows.seasonChoice.future": "Solo temporadas futuras",

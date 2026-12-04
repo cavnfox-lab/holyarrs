@@ -3,6 +3,7 @@ package importer
 import (
 	"context"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 
@@ -108,5 +109,46 @@ func TestImportGrabbedMovieFileInAnotherAlphabet(t *testing.T) {
 	imp, err := (&Importer{Store: w.s}).Import(context.Background(), w.dlID, false, domain.System)
 	if err != nil || imp.State != "done" {
 		t.Fatalf("import: %v %+v", err, imp)
+	}
+}
+
+// A release grabbed for episodes its name numbers differently (another
+// episode order) imports into the picked episodes when it holds at least as
+// many as were picked, never when more were picked than it holds.
+func TestPlanGrabbedDoubleForOneEpisode(t *testing.T) {
+	ep := func(n int) Episode {
+		return Episode{Ref: mediafiles.EpisodeRef{ItemID: int64(n), Season: 3, Episode: n, Absolute: 100 + n}, SlotID: int64(n), Wanted: true}
+	}
+	for _, c := range []struct {
+		name, rel string
+		picked    []int
+		want      []int64
+	}{
+		{"double for one (#1247)", "Some.Show.S02E40-E41.1080p.WEB-DL.x264-GRP", []int{47}, []int64{47}},
+		{"double for two", "Some.Show.S02E40-E41.1080p.WEB-DL.x264-GRP", []int{47, 48}, []int64{47, 48}},
+		{"double for three", "Some.Show.S02E40-E41.1080p.WEB-DL.x264-GRP", []int{47, 48, 49}, nil},
+		{"single for one", "Some.Show.S02E40.1080p.WEB-DL.x264-GRP", []int{47}, []int64{47}},
+		{"single for two", "Some.Show.S02E40.1080p.WEB-DL.x264-GRP", []int{47, 48}, nil},
+		{"running-number double for one", "[GRP] Some Show - 40-41 [1080p]", []int{47}, []int64{47}},
+	} {
+		tgt := ShowTarget{LibraryPath: "/lib", FolderName: "Some Show (2000)", Show: mediafiles.TitleRef{Name: "Some Show", Year: 2000},
+			Order: mediafiles.OrderAired, ReleaseName: c.rel}
+		for _, n := range c.picked {
+			tgt.Episodes = append(tgt.Episodes, ep(n))
+		}
+		// An episode not grabbed for stays out of the import.
+		other := ep(60)
+		other.Wanted = false
+		tgt.Episodes = append(tgt.Episodes, other)
+		s := PlanEpisodes([]Candidate{{Path: "/dl/" + c.rel + "/" + c.rel + ".mkv", Size: 1}}, tgt)[0]
+		if c.want == nil {
+			if s.Method == "hardlink" {
+				t.Errorf("%s: placed %+v", c.name, s)
+			}
+			continue
+		}
+		if s.Method != "hardlink" || !slices.Equal(s.TargetSlotIDs, c.want) {
+			t.Errorf("%s: %s %v %v", c.name, s.Method, s.TargetSlotIDs, s.Why)
+		}
 	}
 }

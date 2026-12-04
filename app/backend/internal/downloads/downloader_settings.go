@@ -14,6 +14,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/doctor"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/outbound"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/secrets"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/sources"
@@ -31,7 +32,8 @@ var (
 	ErrPathMap     = errors.New("each path map needs both paths, each starting with /, a drive letter or \\\\server\\share")
 	ErrUsername    = errors.New("the sign-in name must be at most 100 characters")
 	ErrKeyNeed     = errors.New("SABnzbd needs its API key (SABnzbd: Config > General)")
-	ErrQbitKey     = errors.New("qBittorrent needs an API key (qBittorrent 5.2 or newer: Options > Web UI > API key) or a user name and password")
+	ErrQbitKey     = errors.New("switching qBittorrent between an API key and a user name needs the new key or password typed, so a password is never sent as a key")
+	ErrQbitPass    = errors.New("a qBittorrent user name needs its password; leave both empty when qBittorrent lets HolyArrs in without signing in")
 	ErrKeyAgain    = errors.New("the address changed to another host; type the key or password again so it is never sent to a new host by itself")
 	ErrNoVault     = errors.New("keys cannot be stored: the secrets vault is not open")
 	// ErrAfterImportCategory means a category after import was asked of a
@@ -93,11 +95,18 @@ func Add(ctx context.Context, s *database.Store, v *secrets.Vault, in Input, by 
 	if err := fill(in, &d, true); err != nil {
 		return d, err
 	}
+	// A key is trimmed, a password never is: only these two adapters keep a key here.
+	if d.Adapter == "sabnzbd" || d.Adapter == "aria2" {
+		in.Secret = strings.TrimSpace(in.Secret)
+	}
 	if d.Adapter == "sabnzbd" && in.Secret == "" {
 		return d, ErrKeyNeed
 	}
-	if d.Adapter == "qbittorrent" && in.Secret == "" {
-		return d, ErrQbitKey
+	// qBittorrent needs no key or password when it trusts HolyArrs' address
+	// (Bypass authentication for whitelisted subnets or localhost); the
+	// engine then sends none, and Health says so if the client does ask.
+	if d.Adapter == "qbittorrent" && d.Username != "" && in.Secret == "" {
+		return d, ErrQbitPass
 	}
 	err := s.Write(ctx, func(tx *sql.Tx) error {
 		if err := nameUsed(tx, d.Name, 0); err != nil {
@@ -140,6 +149,9 @@ func Change(ctx context.Context, s *database.Store, v *secrets.Vault, id int64, 
 		if err := fill(in, &d, false); err != nil {
 			return err
 		}
+		if d.Adapter == "sabnzbd" || d.Adapter == "aria2" {
+			in.Secret = strings.TrimSpace(in.Secret)
+		}
 		if hostOf(d.URL) != oldHost || !sameCategory(strings.Join(mainCategories(d), "/"), oldCat) {
 			n, err := activeCount(tx, id)
 			if err != nil {
@@ -156,14 +168,17 @@ func Change(ctx context.Context, s *database.Store, v *secrets.Vault, id int64, 
 			if d.Adapter == "sabnzbd" && in.Secret == "" {
 				return ErrKeyNeed
 			}
-			if d.Adapter == "qbittorrent" && in.Secret == "" {
-				return ErrQbitKey
-			}
 			if err := dropSecret(tx, &d); err != nil {
 				return err
 			}
 		}
-		if d.Adapter == "qbittorrent" && (d.Username != "") != oldLogin && in.Secret == "" {
+		// A user name needs its password, also when none was stored before.
+		if d.Adapter == "qbittorrent" && d.Username != "" && d.SecretRef == nil && in.Secret == "" {
+			return ErrQbitPass
+		}
+		// Switching between key and user name keeps no stored secret, so a
+		// password is never sent as a key; clearing it means no sign-in.
+		if d.Adapter == "qbittorrent" && (d.Username != "") != oldLogin && in.Secret == "" && !in.ClearSecret {
 			return ErrQbitKey
 		}
 		if hostOf(d.URL) != oldHost && d.SecretRef != nil && in.Secret == "" {
@@ -331,6 +346,9 @@ func fill(in Input, d *domain.Downloader, isNew bool) error {
 		u, err := url.Parse(raw)
 		if err != nil || (u.Scheme != "http" && u.Scheme != "https") || u.Host == "" || u.User != nil || u.RawQuery != "" {
 			return ErrURL
+		}
+		if err := outbound.HostErr(u.Host, ErrURL); err != nil {
+			return err
 		}
 		d.URL = strings.TrimRight(raw, "/")
 	}

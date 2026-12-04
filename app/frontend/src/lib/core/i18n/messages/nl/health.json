@@ -104,6 +104,7 @@
 	"health.log.noMatch": "Geen regels komen overeen.",
 	"health.log.warning": "Waarschuwing",
 	"health.metadata.down": "Zoeken en nieuwe afbeeldingen wachten tot het weer antwoordt.",
+	"health.metadata.ownKey": "Film- en seriezoekopdrachten gebruiken je eigen TMDB-sleutel tot hij weer antwoordt.",
 	"health.metadata.name": "Metadata van HolyArrs",
 	"health.one.alert": "melding",
 	"health.one.downloader": "downloader",

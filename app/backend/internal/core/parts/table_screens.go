@@ -72,6 +72,7 @@ var screenOwners = map[string]Owner{
 	"/settings/api":                  Core,
 	"/settings/ai":                   Core,
 	"/ai":                            Core,
+	"/ai/approve":                    Core,
 	"/settings/tmdb":                 Core,
 	"/settings/remote-access":        Core,
 	"/settings/users":                Core,

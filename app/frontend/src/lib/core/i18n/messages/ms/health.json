@@ -99,6 +99,7 @@
 	"health.log.noMatch": "Tiada baris yang sepadan.",
 	"health.log.warning": "Amaran",
 	"health.metadata.down": "Carian dan karya seni baharu menunggu sehingga ia menjawab semula.",
+	"health.metadata.ownKey": "Carian filem dan rancangan menggunakan kunci TMDB anda sendiri sehingga ia menjawab semula.",
 	"health.metadata.name": "Metadata HolyArrs",
 	"health.one.alert": "makluman",
 	"health.one.downloader": "pemuat turun",

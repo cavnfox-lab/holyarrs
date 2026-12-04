@@ -488,7 +488,7 @@
 	"server.metadata.trailer-segment-too-large": "segment van de trailer te groot",
 	"server.metadata.trailers-are-turned-off": "trailers staan uit",
 	"server.metadata.trailers-do-not-play-for-kid": "trailers worden niet afgespeeld voor accounts Kind",
-	"server.metadata.trakt-refused-the-key-check-the": "Trakt weigerde de sleutel; controleer de client-ID en de VIP-token in Instellingen",
+	"server.metadata.trakt-refused-the-key-check-the": "Trakt weigerde de sleutel; het Trakt-tabblad heeft een Trakt VIP-account nodig dat is ingelogd onder Instellingen > Externe lijsten",
 	"server.metadata.true-crime": "True crime",
 	"server.metadata.unknown-source": "onbekende bron",
 	"server.metadata.unknown-title": "onbekende titel",
@@ -2438,7 +2438,7 @@
 	"server.plugins.the-language-pack-failed-its-safety": "het taalpakket is niet door de veiligheidscontrole gekomen en is niet geïnstalleerd",
 	"server.plugins.this-language-is-not-installed": "deze taal is niet geïnstalleerd",
 	"server.setup.send-on-true-or-on-false": "stuur {\"on\": true} of {\"on\": false}",
-	"server.metadata.add-your-trakt-app-s-client": "Voeg eerst het client secret van je Trakt-app toe bij Instellingen; Trakt heeft het nodig om je ingelogd te houden.",
+	"server.metadata.add-your-trakt-app-s-client": "Trakt wil het client secret van deze app; sla het op onder Instellingen > Externe lijsten en log opnieuw in",
 	"server.accounts.changed-their-account-during-setup": "{name} heeft het eigen account gewijzigd tijdens de installatie",
 	"server.accounts.linked-the-account": "{name} heeft het {kind}-account {name2} gekoppeld",
 	"server.accounts.an-outside-address-needs-https-like": "een extern {word}-adres heeft https nodig, zoals https://{word2}.example.com",
@@ -2499,5 +2499,7 @@
 	"server.mediaservers.the-rule-could-not-be-read": "de regel kon niet worden gelezen",
 	"server.health.only-the-owner-may-change-the-2": "alleen de eigenaar mag het logniveau wijzigen",
 	"server.library.emptied-from-in-the-holding-folder-2": "{k} geleegd uit {day} in de map voor vastgehouden bestanden van {folder}",
-	"server.requests.the-owner-has-not-turned-on-2": "de eigenaar heeft toevoegen aan Plex-watchlists niet aangezet in Aanvraagregels"
+	"server.requests.the-owner-has-not-turned-on-2": "de eigenaar heeft toevoegen aan Plex-watchlists niet aangezet in Aanvraagregels",
+	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} weigerde de download te verwijderen: {why}. HolyArrs vraagt het niet meer: verwijder hem opnieuw en houd de bestanden, of annuleer het verwijderen",
+	"server.downloads.removal-cancelled-the-download-stays-in": "Verwijderen geannuleerd; de download blijft in {name}"
 }

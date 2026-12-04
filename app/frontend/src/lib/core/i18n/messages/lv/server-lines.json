@@ -488,7 +488,7 @@
 	"server.metadata.trailer-segment-too-large": "treilera fragments ir pārāk liels",
 	"server.metadata.trailers-are-turned-off": "treileri ir izslēgti",
 	"server.metadata.trailers-do-not-play-for-kid": "treileri netiek atskaņoti Bērnu kontiem",
-	"server.metadata.trakt-refused-the-key-check-the": "Trakt noraidīja atslēgu; pārbaudi klienta id un VIP marķieri iestatījumos",
+	"server.metadata.trakt-refused-the-key-check-the": "Trakt noraidīja atslēgu; Trakt cilnei vajag Trakt VIP kontu, kas pieteikts sadaļā Iestatījumi > Ārējie saraksti",
 	"server.metadata.true-crime": "Patiesi noziegumi",
 	"server.metadata.unknown-source": "nezināms avots",
 	"server.metadata.unknown-title": "nezināms nosaukums",
@@ -2438,7 +2438,7 @@
 	"server.plugins.the-language-pack-failed-its-safety": "valodas pakotne neizturēja drošības pārbaudi, tāpēc netika instalēta",
 	"server.plugins.this-language-is-not-installed": "šī valoda nav instalēta",
 	"server.setup.send-on-true-or-on-false": "sūti {\"on\": true} vai {\"on\": false}",
-	"server.metadata.add-your-trakt-app-s-client": "Vispirms iestatījumos pievienojiet savas Trakt lietotnes client secret; Trakt tas vajadzīgs, lai jūs paliktu pieteicies.",
+	"server.metadata.add-your-trakt-app-s-client": "Trakt prasa šīs lietotnes client secret; saglabā to sadaļā Iestatījumi > Ārējie saraksti un piesakies vēlreiz",
 	"server.accounts.changed-their-account-during-setup": "{name} iestatīšanas laikā mainīja savu kontu",
 	"server.accounts.linked-the-account": "{name} sasaistīja {kind} kontu {name2}",
 	"server.accounts.an-outside-address-needs-https-like": "ārējai {word} adresei vajag https, piemēram, https://{word2}.example.com",
@@ -2499,5 +2499,7 @@
 	"server.mediaservers.the-rule-could-not-be-read": "noteikumu neizdevās nolasīt",
 	"server.health.only-the-owner-may-change-the-2": "tikai īpašnieks var mainīt žurnāla līmeni",
 	"server.library.emptied-from-in-the-holding-folder-2": "{k} iztukšoti no {day} aizturēšanas mapē: {folder}",
-	"server.requests.the-owner-has-not-turned-on-2": "īpašnieks nav ieslēdzis pievienošanu Plex vēlmju sarakstiem sadaļā Pieprasījumu noteikumi"
+	"server.requests.the-owner-has-not-turned-on-2": "īpašnieks nav ieslēdzis pievienošanu Plex vēlmju sarakstiem sadaļā Pieprasījumu noteikumi",
+	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} atteicās noņemt lejupielādi: {why}. HolyArrs vairs nelūdz: noņemiet to vēlreiz, paturot failus, vai atceliet noņemšanu",
+	"server.downloads.removal-cancelled-the-download-stays-in": "Noņemšana atcelta; lejupielāde paliek {name}"
 }

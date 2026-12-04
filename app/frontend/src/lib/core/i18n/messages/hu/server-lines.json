@@ -488,7 +488,7 @@
 	"server.metadata.trailer-segment-too-large": "az előzetes-szegmens túl nagy",
 	"server.metadata.trailers-are-turned-off": "az előzetesek ki vannak kapcsolva",
 	"server.metadata.trailers-do-not-play-for-kid": "az előzetesek nem játszódnak le a Gyerek fiókoknál",
-	"server.metadata.trakt-refused-the-key-check-the": "A Trakt elutasította a kulcsot; ellenőrizze a kliensazonosítót és a VIP tokent a Beállításokban",
+	"server.metadata.trakt-refused-the-key-check-the": "A Trakt elutasította a kulcsot; a Trakt fülhöz a Beállítások > Külső listák alatt bejelentkezett Trakt VIP-fiók kell",
 	"server.metadata.true-crime": "Igaz bűnügyek",
 	"server.metadata.unknown-source": "ismeretlen forrás",
 	"server.metadata.unknown-title": "ismeretlen cím",
@@ -2438,7 +2438,7 @@
 	"server.plugins.the-language-pack-failed-its-safety": "a nyelvi csomag nem ment át a biztonsági ellenőrzésen, ezért nem lett telepítve",
 	"server.plugins.this-language-is-not-installed": "ez a nyelv nincs telepítve",
 	"server.setup.send-on-true-or-on-false": "küldje: {\"on\": true} vagy {\"on\": false}",
-	"server.metadata.add-your-trakt-app-s-client": "Előbb adja meg a Trakt-alkalmazása client secretjét a Beállításokban; a Traktnak ez kell ahhoz, hogy bejelentkezve maradjon.",
+	"server.metadata.add-your-trakt-app-s-client": "A Trakt kéri az alkalmazás client secretjét; mentse a Beállítások > Külső listák alatt, és jelentkezzen be újra",
 	"server.accounts.changed-their-account-during-setup": "{name} módosította a fiókját a beállítás közben",
 	"server.accounts.linked-the-account": "{name} összekapcsolta a(z) {kind}-fiókot: {name2}",
 	"server.accounts.an-outside-address-needs-https-like": "egy külső {word}-címhez https kell, például https://{word2}.example.com",
@@ -2499,5 +2499,7 @@
 	"server.mediaservers.the-rule-could-not-be-read": "a szabályt nem sikerült beolvasni",
 	"server.health.only-the-owner-may-change-the-2": "csak a tulajdonos módosíthatja a naplószintet",
 	"server.library.emptied-from-in-the-holding-folder-2": "{k} kiürítve a(z) {day} mappából a(z) {folder} megőrzési mappájában",
-	"server.requests.the-owner-has-not-turned-on-2": "a tulajdonos nem kapcsolta be a Plex-figyelőlistákra való felvételt a Kérési szabályokban"
+	"server.requests.the-owner-has-not-turned-on-2": "a tulajdonos nem kapcsolta be a Plex-figyelőlistákra való felvételt a Kérési szabályokban",
+	"server.downloads.refused-to-remove-the-download-holyarrs": "A(z) {name} nem volt hajlandó eltávolítani a letöltést: {why}. A HolyArrs nem kéri többet: távolítsa el újra a fájlok megtartásával, vagy vonja vissza az eltávolítást",
+	"server.downloads.removal-cancelled-the-download-stays-in": "Eltávolítás visszavonva; a letöltés a(z) {name} alkalmazásban marad"
 }

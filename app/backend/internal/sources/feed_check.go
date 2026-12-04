@@ -143,7 +143,7 @@ func (s *Searcher) ProbeFeed(ctx context.Context, now time.Time) (bool, any, err
 			p := releasename.Parse(item.Title, releasename.Hints{Size: item.Size})
 			m := mediafiles.MatchRelease(p, refs)
 			if m.Title == nil && hasShow {
-				m = mediafiles.MatchRelease(releasename.Parse(item.Title, releasename.Hints{Size: item.Size, Show: true}), refs)
+				m = mediafiles.MatchRelease(mediafiles.ParseForLibrary(item.Title, releasename.Hints{Size: item.Size, Show: true}, refs), refs)
 			}
 			if m.Title == nil && hasArtist {
 				m = mediafiles.MatchRelease(releasename.Parse(item.Title, releasename.Hints{Size: item.Size, Music: true}), refs)

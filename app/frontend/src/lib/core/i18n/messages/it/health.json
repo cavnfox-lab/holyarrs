@@ -104,6 +104,7 @@
 	"health.log.noMatch": "Nessuna riga corrisponde.",
 	"health.log.warning": "Avvertenza",
 	"health.metadata.down": "Ricerca e nuove copertine aspettano che risponda di nuovo.",
+	"health.metadata.ownKey": "Le ricerche di film e serie usano la tua chiave TMDB finché non risponde di nuovo.",
 	"health.metadata.name": "Metadati di HolyArrs",
 	"health.one.alert": "avviso",
 	"health.one.downloader": "downloader",

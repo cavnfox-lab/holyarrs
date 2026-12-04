@@ -488,7 +488,7 @@
 	"server.metadata.trailer-segment-too-large": "קטע הטריילר גדול מדי",
 	"server.metadata.trailers-are-turned-off": "טריילרים כבויים",
 	"server.metadata.trailers-do-not-play-for-kid": "טריילרים לא מתנגנים בחשבונות ילד",
-	"server.metadata.trakt-refused-the-key-check-the": "Trakt דחה את המפתח; בדוק את מזהה הלקוח ואת אסימון ה־VIP בהגדרות",
+	"server.metadata.trakt-refused-the-key-check-the": "Trakt דחה את המפתח; לשונית Trakt צריכה חשבון Trakt VIP מחובר תחת הגדרות > רשימות חיצוניות",
 	"server.metadata.true-crime": "פשע אמיתי",
 	"server.metadata.unknown-source": "מקור לא מוכר",
 	"server.metadata.unknown-title": "כותר לא מוכר",
@@ -2438,7 +2438,7 @@
 	"server.plugins.the-language-pack-failed-its-safety": "חבילת השפה נכשלה בבדיקת הבטיחות ולכן לא הותקנה",
 	"server.plugins.this-language-is-not-installed": "השפה הזו לא מותקנת",
 	"server.setup.send-on-true-or-on-false": "שלח {\"on\": true} או {\"on\": false}",
-	"server.metadata.add-your-trakt-app-s-client": "קודם הוסיפו את ה-client secret של אפליקציית Trakt שלכם בהגדרות; Trakt צריך אותו כדי להשאיר אתכם מחוברים.",
+	"server.metadata.add-your-trakt-app-s-client": "Trakt מבקש את ה-client secret של האפליקציה; שמור אותו תחת הגדרות > רשימות חיצוניות והתחבר שוב",
 	"server.accounts.changed-their-account-during-setup": "{name} שינה את החשבון שלו במהלך ההגדרה",
 	"server.accounts.linked-the-account": "{name} קישר את חשבון {kind} ‏{name2}",
 	"server.accounts.an-outside-address-needs-https-like": "כתובת חיצונית של {word} צריכה https, כמו https://{word2}.example.com",
@@ -2499,5 +2499,7 @@
 	"server.mediaservers.the-rule-could-not-be-read": "לא ניתן היה לקרוא את הכלל",
 	"server.health.only-the-owner-may-change-the-2": "רק הבעלים יכול לשנות את רמת היומן",
 	"server.library.emptied-from-in-the-holding-folder-2": "{k} רוקנו מ־{day} בתיקיית ההמתנה של {folder}",
-	"server.requests.the-owner-has-not-turned-on-2": "הבעלים לא הפעיל הוספה לרשימות צפייה של Plex בכללי בקשות"
+	"server.requests.the-owner-has-not-turned-on-2": "הבעלים לא הפעיל הוספה לרשימות צפייה של Plex בכללי בקשות",
+	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} סירב להסיר את ההורדה: {why}. HolyArrs מפסיק לבקש: הסירו אותה שוב תוך שמירת הקבצים, או בטלו את ההסרה",
+	"server.downloads.removal-cancelled-the-download-stays-in": "ההסרה בוטלה; ההורדה נשארת ב־{name}"
 }

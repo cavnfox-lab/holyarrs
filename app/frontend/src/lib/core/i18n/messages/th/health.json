@@ -99,6 +99,7 @@
 	"health.log.noMatch": "ไม่มีบรรทัดที่ตรงกัน",
 	"health.log.warning": "คำเตือน",
 	"health.metadata.down": "การค้นหาและปกใหม่จะรอจนกว่าจะตอบสนองอีกครั้ง",
+	"health.metadata.ownKey": "การค้นหาภาพยนตร์และรายการจะใช้คีย์ TMDB ของคุณเองจนกว่าจะตอบกลับอีกครั้ง",
 	"health.metadata.name": "เมทาดาทา HolyArrs",
 	"health.one.alert": "การแจ้งเตือน",
 	"health.one.downloader": "ตัวดาวน์โหลด",

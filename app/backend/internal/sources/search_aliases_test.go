@@ -381,11 +381,11 @@ func TestOtherNameTextsKeepsWantedNamesInTheirScript(t *testing.T) {
 
 func TestWithWantedMarksScript(t *testing.T) {
 	var q Query
-	withWanted(&q, []string{"Полярный"})
+	withWanted(&q, []string{"Полярный"}, false)
 	if !q.other.script["полярный"] || q.other.wanted != 1 {
 		t.Fatalf("withWanted did not mark the name: %+v", q.other)
 	}
-	withWanted(&q, nil)
+	withWanted(&q, nil, false)
 	if !q.other.script["полярный"] {
 		t.Fatal("an empty wanted list must not clear the marks")
 	}

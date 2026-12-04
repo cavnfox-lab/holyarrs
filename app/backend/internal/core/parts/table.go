@@ -46,12 +46,14 @@ var (
 // whose route is gone.
 var routeOwners = map[string]Owner{
 	// AI connections: core; each tool checks the parts it needs.
-	"POST /api/v1/mcp":        Core,
-	"GET /api/v1/mcp":         Core,
-	"POST /mcp":               Core,
-	"GET /mcp":                Core,
-	"GET /api/v1/settings/ai": Core,
-	"PUT /api/v1/settings/ai": Core,
+	"POST /api/v1/mcp":                                    Core,
+	"GET /api/v1/mcp":                                     Core,
+	"POST /mcp":                                           Core,
+	"GET /mcp":                                            Core,
+	"GET /api/v1/settings/ai":                             Core,
+	"PUT /api/v1/settings/ai":                             Core,
+	"GET /api/v1/ai/approvals":                            Core,
+	"POST /api/v1/ai/approvals/{token}":                   Core,
 	"GET /.well-known/oauth-protected-resource":           Core,
 	"GET /.well-known/oauth-protected-resource/{path...}": Core,
 	"GET /.well-known/oauth-authorization-server":         Core,
@@ -370,6 +372,7 @@ var routeOwners = map[string]Owner{
 	"POST /api/v1/downloads/{id}/remove":                         Core,
 	"POST /api/v1/downloads/{id}/import":                         Core,
 	"POST /api/v1/downloads/clear-now":                           Core,
+	"POST /api/v1/downloads/{id}/cancel-removal":                 Core,
 	"POST /api/v1/downloads/{id}/pause":                          Core,
 	"POST /api/v1/downloads/{id}/resume":                         Core,
 	"POST /api/v1/downloads/{id}/top":                            Core,

@@ -99,6 +99,7 @@
 	"health.log.noMatch": "Cap línia coincideix.",
 	"health.log.warning": "Advertiment",
 	"health.metadata.down": "La cerca i les noves il·lustracions esperen fins que torni a respondre.",
+	"health.metadata.ownKey": "Les cerques de pel·lícules i sèries fan servir la teva pròpia clau de TMDB fins que torni a respondre.",
 	"health.metadata.name": "Metadades de HolyArrs",
 	"health.one.alert": "avís",
 	"health.one.downloader": "gestor de baixades",

@@ -488,7 +488,7 @@
 	"server.metadata.trailer-segment-too-large": "டிரெய்லர் பகுதி மிகப் பெரியது",
 	"server.metadata.trailers-are-turned-off": "டிரெய்லர்கள் அணைக்கப்பட்டுள்ளன",
 	"server.metadata.trailers-do-not-play-for-kid": "Kid கணக்குகளுக்கு டிரெய்லர்கள் இயங்காது",
-	"server.metadata.trakt-refused-the-key-check-the": "Trakt விசையை மறுத்தது; அமைப்புகளில் client id மற்றும் VIP டோக்கனைச் சோதியுங்கள்",
+	"server.metadata.trakt-refused-the-key-check-the": "Trakt விசையை மறுத்தது; Trakt தாவலுக்கு அமைப்புகள் > வெளிப்பட்டியல்கள் இல் உள்நுழைந்த Trakt VIP கணக்கு தேவை",
 	"server.metadata.true-crime": "உண்மைக் குற்றம்",
 	"server.metadata.unknown-source": "தெரியாத மூலம்",
 	"server.metadata.unknown-title": "தெரியாத தலைப்பு",
@@ -2438,7 +2438,7 @@
 	"server.plugins.the-language-pack-failed-its-safety": "மொழிப் பொதி பாதுகாப்புச் சோதனையில் தோல்வியடைந்ததால் நிறுவப்படவில்லை",
 	"server.plugins.this-language-is-not-installed": "இந்த மொழி நிறுவப்படவில்லை",
 	"server.setup.send-on-true-or-on-false": "{\"on\": true} அல்லது {\"on\": false} அனுப்புங்கள்",
-	"server.metadata.add-your-trakt-app-s-client": "முதலில் அமைப்புகளில் உங்கள் Trakt ஆப்பின் client secret-ஐ சேர்க்கவும்; உங்களை உள்நுழைந்த நிலையில் வைக்க Trakt-க்கு இது தேவை.",
+	"server.metadata.add-your-trakt-app-s-client": "Trakt இந்தச் செயலியின் client secret-ஐக் கேட்கிறது; அதை அமைப்புகள் > வெளிப்பட்டியல்கள் இல் சேமித்து மீண்டும் உள்நுழையுங்கள்",
 	"server.accounts.changed-their-account-during-setup": "அமைவின் போது {name} தன் கணக்கை மாற்றினார்",
 	"server.accounts.linked-the-account": "{name} {kind} கணக்கு {name2} ஐ இணைத்தார்",
 	"server.accounts.an-outside-address-needs-https-like": "வெளி {word} முகவரிக்கு https தேவை, உதாரணம் https://{word2}.example.com",
@@ -2499,5 +2499,7 @@
 	"server.mediaservers.the-rule-could-not-be-read": "விதியைப் படிக்க முடியவில்லை",
 	"server.health.only-the-owner-may-change-the-2": "உரிமையாளர் மட்டுமே பதிவு நிலையை மாற்ற முடியும்",
 	"server.library.emptied-from-in-the-holding-folder-2": "{folder} இன் ஒதுக்கீட்டுக் கோப்புறையில் {day} இலிருந்து {k} காலி செய்யப்பட்டது",
-	"server.requests.the-owner-has-not-turned-on-2": "உரிமையாளர் கோரிக்கை விதிகளில் Plex பார்வைப்பட்டியல்களில் சேர்ப்பதை இயக்கவில்லை"
+	"server.requests.the-owner-has-not-turned-on-2": "உரிமையாளர் கோரிக்கை விதிகளில் Plex பார்வைப்பட்டியல்களில் சேர்ப்பதை இயக்கவில்லை",
+	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} பதிவிறக்கத்தை நீக்க மறுத்தது: {why}. HolyArrs இனி கேட்காது: கோப்புகளை வைத்து மீண்டும் நீக்கவும், அல்லது நீக்கத்தை ரத்து செய்யவும்",
+	"server.downloads.removal-cancelled-the-download-stays-in": "நீக்கம் ரத்து செய்யப்பட்டது; பதிவிறக்கம் {name} இல் இருக்கும்"
 }

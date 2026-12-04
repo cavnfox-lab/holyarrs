@@ -94,7 +94,7 @@ func TestWantedCyrillicNameAskedOnWordOnlySite(t *testing.T) {
 	}))
 	c := New(Config{URL: srv.URL, Protocol: "torrent", AllowLocal: true})
 	q := Query{Title: "The Territory", TV: true, Season: 6, TVDB: 371490, Aliases: []string{"Polyarnyy"}}
-	withWanted(&q, []string{"Полярный"})
+	withWanted(&q, []string{"Полярный"}, false)
 	items, _, err := c.searchNamed(context.Background(), q, maxNameSearches)
 	if err != nil {
 		t.Fatal(err)

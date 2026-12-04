@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"fmt"
+	"maps"
 	"path"
 	"strconv"
 	"strings"
@@ -17,14 +18,35 @@ import (
 // fileReplacedInPlace says the file a rescan just read is not the one its
 // stored facts were read from: both reads stamped the file, and its size or
 // modified time changed. A file with no stamp yet (facts from before the
-// stamps) is not taken for replaced.
-func fileReplacedInPlace(old, fresh map[string]any) bool {
+// stamps) is taken for replaced when the resolution it was stored at is
+// not the new header's, so a file swapped before its first stamped read is
+// not left at its old quality for good.
+func fileReplacedInPlace(f mediafiles.File, fresh map[string]any) bool {
+	old := f.MediaInfo
 	oldSize, ok := inspectionSize(old["inspection_size"])
 	newSize, ok2 := inspectionSize(fresh["inspection_size"])
-	if !ok || !ok2 || old["inspection_modified"] == nil {
+	if ok && ok2 && old["inspection_modified"] != nil {
+		return oldSize != newSize || fmt.Sprint(old["inspection_modified"]) != fmt.Sprint(fresh["inspection_modified"])
+	}
+	if ok {
 		return false
 	}
-	return oldSize != newSize || fmt.Sprint(old["inspection_modified"]) != fmt.Sprint(fresh["inspection_modified"])
+	header := headerResolution(fresh)
+	was := headerResolution(old)
+	if was == 0 {
+		was = f.Quality.Resolution
+	}
+	return header > 0 && was > 0 && resolutionClass(header) != resolutionClass(was)
+}
+
+// headerResolution is the height a file's header facts name, or 0.
+func headerResolution(info map[string]any) int {
+	r, _ := info["resolution"].(string)
+	n, err := strconv.Atoi(strings.TrimSuffix(r, "p"))
+	if err != nil || n <= 0 {
+		return 0
+	}
+	return n
 }
 
 // updateReplacedFile stores what a rescan read from a file replaced in
@@ -103,6 +125,17 @@ func dropStaleRelease(f *mediafiles.File, info map[string]any) {
 			f.Group = &g
 		}
 	}
+}
+
+// namesOtherResolution says the File's name facts from before (the old
+// app's quality or a release name other than its own name) name another
+// resolution than the file's header: a file swapped in place whose first
+// read after the swap kept them. A rescan then judges it as the new file,
+// even when its stamps no longer change.
+func namesOtherResolution(f mediafiles.File, info map[string]any) bool {
+	g, facts := f, maps.Clone(info)
+	dropStaleRelease(&g, facts)
+	return len(facts) != len(info) || g.ReleaseName != f.ReleaseName
 }
 
 // resolutionClass puts the SD sizes (480p, 576p) together: an old app's

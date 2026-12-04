@@ -99,7 +99,7 @@ func checkURL(raw string) error {
 	if err != nil || u.Host == "" || u.User != nil || (u.Scheme != "http" && u.Scheme != "https") {
 		return ErrURL
 	}
-	return nil
+	return outbound.HostErr(u.Host, ErrURL)
 }
 
 func fill(in Input, m *domain.MediaServer, isNew bool) error {
@@ -115,8 +115,8 @@ func fill(in Input, m *domain.MediaServer, isNew bool) error {
 		m.Enabled, m.OnImport, m.OnRename, m.OnDelete, m.AllowLocal = true, true, true, true, true
 	}
 	if isNew || in.URL != "" {
-		if checkURL(in.URL) != nil {
-			return ErrURL
+		if err := checkURL(in.URL); err != nil {
+			return err
 		}
 		m.URL = strings.TrimRight(strings.TrimSpace(in.URL), "/")
 	}
@@ -260,13 +260,7 @@ func forgetPeopleCheck(ctx context.Context, s *database.Store, kind string) {
 	}
 }
 
-func originOf(raw string) string {
-	u, err := url.Parse(raw)
-	if err != nil {
-		return ""
-	}
-	return strings.ToLower(u.Scheme + "://" + u.Host)
-}
+func originOf(raw string) string { return outbound.Origin(raw) }
 
 // Linker tells media servers about changed movie, show and music folders.
 type Linker struct {

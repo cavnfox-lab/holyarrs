@@ -29,6 +29,7 @@ export { default as NoDownloaderNote } from './NoDownloaderNote.svelte';
 export { default as OwnTraits } from './OwnTraits.svelte';
 export { default as SteerSheet } from './SteerSheet.svelte';
 export { dlPush } from './push.svelte.ts';
+export { showsReview } from './sections.ts';
 export { dlTop } from './dl-top.svelte.ts';
 export { downloadTone } from './downloaders.ts';
 export { emptyForm } from './downloaders.ts';

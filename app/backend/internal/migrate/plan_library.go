@@ -679,7 +679,7 @@ func (b *builder) titleList(s *Snapshot) {
 			}
 		}
 		key := "title:" + kind + ":" + id
-		if kind == "movie" && b.keys[key] && b.mergeFourK(key, tp, from, t, gateNote, &gated) {
+		if (kind == "movie" || kind == "show") && b.keys[key] && b.mergeFourK(key, tp, from, t, gateNote, &gated) {
 			for k := range t.Extra {
 				if k != "minimum_availability" {
 					extras[k]++
@@ -690,7 +690,7 @@ func (b *builder) titleList(s *Snapshot) {
 		}
 		if tp.Unresolved != "" {
 			b.not(GroupTitles, from, name, "not placed: "+tp.Unresolved+"; add a path rule and plan again")
-			if _, seen := b.unplaced[key]; kind == "movie" && !seen {
+			if _, seen := b.unplaced[key]; (kind == "movie" || kind == "show") && !seen {
 				b.unplaced[key] = unplacedCopy{tp: tp, from: from, snap: b.snapID, fourK: b.fourK[b.presetKey(s.Kind, t.ProfileID)], addr: b.addr,
 					note: b.p.NotMoved[len(b.p.NotMoved)-1]}
 			}

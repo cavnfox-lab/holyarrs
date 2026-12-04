@@ -1,4 +1,6 @@
 {
+	"shows.seasonChoice.pilot": "Chỉ tập đầu tiên (S01E01)",
+	"shows.seasonChoice.pilotHelp": "Chỉ tập đầu tiên của mùa 1. Các mùa mới vẫn tắt; bạn có thể bật thêm các tập khác sau.",
 	"shows.seasonChoice.all": "Tất cả các mùa",
 	"shows.seasonChoice.allHelp": "Mọi tập của mọi mùa (tập đặc biệt vẫn tắt).",
 	"shows.seasonChoice.future": "Chỉ mùa tương lai",

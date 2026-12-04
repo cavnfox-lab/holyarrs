@@ -488,7 +488,7 @@
 	"server.metadata.trailer-segment-too-large": "segmen treler terlalu besar",
 	"server.metadata.trailers-are-turned-off": "treler dimatikan",
 	"server.metadata.trailers-do-not-play-for-kid": "treler tidak dimainkan untuk akaun Kanak-kanak",
-	"server.metadata.trakt-refused-the-key-check-the": "Trakt menolak kunci; semak client id dan token VIP dalam Tetapan",
+	"server.metadata.trakt-refused-the-key-check-the": "Trakt menolak kunci; tab Trakt perlukan akaun Trakt VIP yang log masuk di bawah Tetapan > Senarai luar",
 	"server.metadata.true-crime": "Jenayah benar",
 	"server.metadata.unknown-source": "sumber tidak diketahui",
 	"server.metadata.unknown-title": "tajuk tidak diketahui",
@@ -2438,7 +2438,7 @@
 	"server.plugins.the-language-pack-failed-its-safety": "pek bahasa gagal semakan keselamatan, jadi ia tidak dipasang",
 	"server.plugins.this-language-is-not-installed": "bahasa ini tidak dipasang",
 	"server.setup.send-on-true-or-on-false": "hantar {\"on\": true} atau {\"on\": false}",
-	"server.metadata.add-your-trakt-app-s-client": "Tambah client secret apl Trakt anda dalam Tetapan dahulu; Trakt memerlukannya supaya anda kekal log masuk.",
+	"server.metadata.add-your-trakt-app-s-client": "Trakt mahu client secret apl ini; simpan di bawah Tetapan > Senarai luar dan log masuk semula",
 	"server.accounts.changed-their-account-during-setup": "{name} menukar akaunnya semasa persediaan",
 	"server.accounts.linked-the-account": "{name} memautkan akaun {kind} {name2}",
 	"server.accounts.an-outside-address-needs-https-like": "alamat luar {word} perlukan https, contohnya https://{word2}.example.com",
@@ -2499,5 +2499,7 @@
 	"server.mediaservers.the-rule-could-not-be-read": "peraturan tidak dapat dibaca",
 	"server.health.only-the-owner-may-change-the-2": "hanya pemilik boleh menukar tahap log",
 	"server.library.emptied-from-in-the-holding-folder-2": "{k} dikosongkan daripada {day} dalam folder penahan {folder}",
-	"server.requests.the-owner-has-not-turned-on-2": "pemilik belum menghidupkan penambahan ke senarai tontonan Plex dalam Peraturan permintaan"
+	"server.requests.the-owner-has-not-turned-on-2": "pemilik belum menghidupkan penambahan ke senarai tontonan Plex dalam Peraturan permintaan",
+	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} enggan membuang muat turun: {why}. HolyArrs berhenti meminta: buang semula dengan mengekalkan failnya, atau batalkan pembuangan",
+	"server.downloads.removal-cancelled-the-download-stays-in": "Pembuangan dibatalkan; muat turun kekal dalam {name}"
 }

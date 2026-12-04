@@ -16,7 +16,7 @@ import (
 // checked first, so nobody is asked to agree to what the key may not do.
 // Without a token summary says what would happen and a token is handed out;
 // with a valid token do runs the route.
-func (h *Handlers) act(who webserver.Caller, tool string, args map[string]any, path string, summary func() (map[string]any, error), do func() (any, error)) (any, error) {
+func (h *Handlers) act(r *http.Request, who webserver.Caller, tool string, args map[string]any, path string, summary func() (map[string]any, error), do func() (any, error)) (any, error) {
 	if why := refused(who, http.MethodPost, path); why != "" {
 		return nil, failure{why}
 	}
@@ -27,7 +27,7 @@ func (h *Handlers) act(who webserver.Caller, tool string, args map[string]any, p
 			return nil, err
 		}
 	}
-	out, goAhead, err := h.confirmStep(who, tool, args, s)
+	out, goAhead, err := h.confirmStep(r, who, tool, args, s)
 	if err != nil || !goAhead {
 		return out, err
 	}
@@ -92,7 +92,7 @@ func toolApproveAsk(h *Handlers, r *http.Request, who webserver.Caller, args map
 		return nil, err
 	}
 	path := "/api/v1/asks/" + strconv.FormatInt(id, 10) + "/approve"
-	return h.act(who, "approve_ask", args, path, func() (map[string]any, error) {
+	return h.act(r, who, "approve_ask", args, path, func() (map[string]any, error) {
 		s, err := askTarget(h, r, who, id)
 		if err == nil {
 			s["will_do"] = "Approve this request as " + who.Name + ". HolyArrs adds the title to the Library and starts looking for it."
@@ -114,7 +114,7 @@ func toolTurnDownAsk(h *Handlers, r *http.Request, who webserver.Caller, args ma
 		return nil, failure{"a note can be at most 500 characters"}
 	}
 	path := "/api/v1/asks/" + strconv.FormatInt(id, 10) + "/turn-down"
-	return h.act(who, "turn_down_ask", args, path, func() (map[string]any, error) {
+	return h.act(r, who, "turn_down_ask", args, path, func() (map[string]any, error) {
 		s, err := askTarget(h, r, who, id)
 		if err == nil {
 			s["will_do"] = "Turn this request down as " + who.Name + "."
@@ -150,7 +150,7 @@ func toolSearchTitle(h *Handlers, r *http.Request, who webserver.Caller, args ma
 		return nil, failure{"send season or item_id, not both"}
 	}
 	path := "/api/v1/titles/" + strconv.FormatInt(id, 10) + "/search"
-	return h.act(who, "search_title", args, path, func() (map[string]any, error) {
+	return h.act(r, who, "search_title", args, path, func() (map[string]any, error) {
 		on, kind, err := titleTarget(h, r, who, id)
 		if err != nil {
 			return nil, err
@@ -236,7 +236,7 @@ func toolRetryImport(h *Handlers, r *http.Request, who webserver.Caller, args ma
 		return nil, err
 	}
 	path := "/api/v1/downloads/" + strconv.FormatInt(id, 10) + "/import"
-	return h.act(who, "retry_import", args, path, func() (map[string]any, error) {
+	return h.act(r, who, "retry_import", args, path, func() (map[string]any, error) {
 		s, _ := downloadTarget(h, r, who, id)
 		s["will_do"] = "Read this finished download's folder again and import its files into the Library."
 		return s, nil
@@ -253,7 +253,7 @@ func toolMarkFailed(h *Handlers, r *http.Request, who webserver.Caller, args map
 		return nil, err
 	}
 	path := "/api/v1/downloads/" + strconv.FormatInt(id, 10) + "/mark-failed"
-	return h.act(who, "mark_download_failed", args, path, func() (map[string]any, error) {
+	return h.act(r, who, "mark_download_failed", args, path, func() (map[string]any, error) {
 		s, _ := downloadTarget(h, r, who, id)
 		removes := "If Remove failed downloads from the Downloader is on (it is by default), the download and its unfinished files are removed from the Downloader."
 		if set, err := h.read(r, who, "/api/v1/settings/downloaders"); err == nil {

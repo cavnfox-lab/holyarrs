@@ -608,7 +608,7 @@ func DeleteFolder(ctx context.Context, s *database.Store, id int64) error {
 			return err
 		}
 		for _, rel := range held {
-			if st, err := os.Lstat(filepath.Join(root, filepath.FromSlash(rel))); err == nil && st.Mode().IsRegular() {
+			if st, err := os.Lstat(filepath.Join(root, filepath.FromSlash(rel))); err == nil && (st.Mode().IsRegular() || st.Mode()&os.ModeSymlink != 0) {
 				return ErrFolderHeld
 			}
 		}

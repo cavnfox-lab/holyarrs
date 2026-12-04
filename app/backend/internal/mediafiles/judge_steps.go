@@ -5,6 +5,7 @@ import (
 	"slices"
 	"strings"
 	"time"
+	"unicode"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 )
@@ -51,6 +52,20 @@ func scoreTraits(p releasename.Result, rules PickRulesBody) (int, []traitHit) {
 	}
 	n -= int64(DevicePenalty * len(deviceMisses(p, rules.Devices)))
 	return int(max(-MaxPoints, min(MaxPoints, n))), hits
+}
+
+// sameRelease says two release names are one release, written with other
+// separators or case ("S W A T S01 DDP5 1" and "S.W.A.T.S01.DDP5.1").
+func sameRelease(a, b string) bool {
+	key := func(s string) string {
+		return strings.Map(func(r rune) rune {
+			if unicode.IsLetter(r) || unicode.IsDigit(r) {
+				return unicode.ToLower(r)
+			}
+			return -1
+		}, s)
+	}
+	return key(a) != "" && key(a) == key(b)
 }
 
 // gainOver reports whether points beat cur by at least step, worked out in
@@ -246,6 +261,12 @@ func LanguageCode(v string) string {
 // better applies pick-rules.md section 4. A fix of the same step counts
 // first under take_any, with no time limit, so a proper replaces a copy that is already good enough.
 func (v *Verdict) better(rel ReleaseFacts, rules PickRulesBody, cur *Current, idx, points, runtime int) {
+	if sameRelease(rel.Name, cur.Download) {
+		// The same release from another Source or protocol: its points can
+		// differ only by how the name is written, never by the copy.
+		v.add("better", "same_release", "fail", "the same release as the current file", 0)
+		return
+	}
 	curIdx := stepIndex(rules, cur.Step)
 	if rankStep(rules, idx) >= rankStep(rules, curIdx) && cur.parse != nil && FileUnderMin(rules, cur.Step, cur.parse.Size, runtime) {
 		v.add("better", "under_min", "pass", "the current file is below the smallest size for "+StepWord(cur.Step), 0)

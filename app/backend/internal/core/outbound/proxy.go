@@ -84,7 +84,7 @@ func ParseProxy(s ProxySettings) (*Proxy, error) {
 	if len(s.Username) > 255 || len(s.Password) > 255 {
 		return nil, errors.New("proxy username and password must be 255 characters or fewer")
 	}
-	p := &Proxy{Type: typ, Host: host, Port: strconv.Itoa(port), user: s.Username, pass: s.Password, BypassLocal: s.BypassLocal}
+	p := &Proxy{Type: typ, Host: host, Port: strconv.Itoa(port), user: strings.TrimSpace(s.Username), pass: s.Password, BypassLocal: s.BypassLocal}
 	for _, e := range strings.FieldsFunc(s.Bypass, func(r rune) bool { return r == ',' || r == ';' || r == ' ' || r == '\n' || r == '\t' }) {
 		r, err := parseBypass(e)
 		if err != nil {

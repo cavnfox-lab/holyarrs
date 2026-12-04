@@ -488,7 +488,7 @@
 	"server.metadata.trailer-segment-too-large": "trailersegmentet er for stort",
 	"server.metadata.trailers-are-turned-off": "trailere er slået fra",
 	"server.metadata.trailers-do-not-play-for-kid": "trailere afspilles ikke for Barn-konti",
-	"server.metadata.trakt-refused-the-key-check-the": "Trakt afviste nøglen. Tjek klient-id og VIP-token under Indstillinger",
+	"server.metadata.trakt-refused-the-key-check-the": "Trakt afviste nøglen; Trakt-fanen kræver en Trakt VIP-konto logget ind under Indstillinger > Eksterne lister",
 	"server.metadata.true-crime": "True crime",
 	"server.metadata.unknown-source": "ukendt kilde",
 	"server.metadata.unknown-title": "ukendt titel",
@@ -2438,7 +2438,7 @@
 	"server.plugins.the-language-pack-failed-its-safety": "sprogpakken bestod ikke sikkerhedstjekket og blev ikke installeret",
 	"server.plugins.this-language-is-not-installed": "dette sprog er ikke installeret",
 	"server.setup.send-on-true-or-on-false": "send {\"on\": true} eller {\"on\": false}",
-	"server.metadata.add-your-trakt-app-s-client": "Tilføj først din Trakt-apps klienthemmelighed under Indstillinger; Trakt skal bruge den for at holde dig logget ind.",
+	"server.metadata.add-your-trakt-app-s-client": "Trakt vil have denne apps client secret; gem den under Indstillinger > Eksterne lister og log ind igen",
 	"server.accounts.changed-their-account-during-setup": "{name} ændrede sin konto under opsætningen",
 	"server.accounts.linked-the-account": "{name} tilknyttede {kind}-kontoen {name2}",
 	"server.accounts.an-outside-address-needs-https-like": "en ekstern {word}-adresse kræver https, fx https://{word2}.example.com",
@@ -2499,5 +2499,7 @@
 	"server.mediaservers.the-rule-could-not-be-read": "reglen kunne ikke læses",
 	"server.health.only-the-owner-may-change-the-2": "kun ejeren må ændre logniveauet",
 	"server.library.emptied-from-in-the-holding-folder-2": "Tømte {k} fra {day} i holdemappen for {folder}",
-	"server.requests.the-owner-has-not-turned-on-2": "ejeren har ikke slået tilføjelse til Plex-ønskelister til under Anmodningsregler"
+	"server.requests.the-owner-has-not-turned-on-2": "ejeren har ikke slået tilføjelse til Plex-ønskelister til under Anmodningsregler",
+	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} afviste at fjerne downloaden: {why}. HolyArrs holder op med at spørge: fjern den igen og behold filerne, eller annuller fjernelsen",
+	"server.downloads.removal-cancelled-the-download-stays-in": "Fjernelsen er annulleret; downloaden bliver i {name}"
 }

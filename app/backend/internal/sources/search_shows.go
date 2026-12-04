@@ -77,6 +77,9 @@ type showSet struct {
 	packed map[int64]bool
 	// listing is a search that only lists Releases for a person to pick from.
 	listing bool
+	// seasonNames are the show's real season names by season number, which
+	// Releases may use instead of "S02".
+	seasonNames map[int]string
 }
 
 // packWindow is how many episodes ahead the show takes season packs, or 0
@@ -169,6 +172,7 @@ func (s *Searcher) loadShow(ctx context.Context, ti mediafiles.Title, ver mediaf
 	if err != nil {
 		return set, err
 	}
+	set.seasonNames = mediafiles.SeasonNamesOf(parts)
 	partKept, partLive := map[int64]bool{}, map[int64]bool{}
 	for _, p := range parts {
 		partKept[p.ID] = p.KeepUpToDate && p.DroppedAt == nil
@@ -244,7 +248,7 @@ func (s *Searcher) loadShow(ctx context.Context, ti mediafiles.Title, ver mediaf
 }
 
 func (set showSet) ref() mediafiles.TitleRef {
-	r := mediafiles.TitleRef{ID: set.ti.ID, Name: set.ti.Name, Aliases: set.ti.Aliases, Kind: "show"}
+	r := mediafiles.TitleRef{ID: set.ti.ID, Name: set.ti.Name, Aliases: set.ti.Aliases, Kind: "show", SeasonNames: set.seasonNames}
 	if set.ti.Year != nil {
 		r.Year = *set.ti.Year
 	}
@@ -334,7 +338,7 @@ func (s *Searcher) judgeShow(ctx context.Context, set showSet, all []found, hand
 	rels := make([]mediafiles.ReleaseFacts, len(all))
 	vs := make([]mediafiles.Verdict, len(all))
 	for i, f := range all {
-		p := parseItem(f.item, releasename.Hints{Size: f.item.Size, Show: true, MultiLanguages: f.src.MultiLanguages, NoLanguage: f.src.NoLanguageLanguages})
+		p := parseItem(f.item, releasename.Hints{Size: f.item.Size, Show: true, MultiLanguages: f.src.MultiLanguages, NoLanguage: f.src.NoLanguageLanguages}, tref)
 		rels[i] = mediafiles.ReleaseFacts{Name: f.item.Title, Parse: p, Size: f.item.Size, Protocol: f.item.Protocol, Seeders: f.item.Seeders, ClaimedSeeders: f.item.ClaimedSeeders,
 			PublishedAt: f.item.Published, InfoHash: f.item.InfoHash, SourcePriority: f.src.Priority, Dangerous: bad.has(listingHash(f.item.InfoHash, f.item.Link), f.item.Title)}
 		m := mediafiles.MatchRelease(p, []mediafiles.TitleRef{tref})
@@ -404,6 +408,10 @@ func (set showSet) lines(ss *mediafiles.SlotSet, rel mediafiles.ReleaseFacts, re
 	}
 	ss.MatchReasons = append(ss.MatchReasons, mediafiles.Reason{Step: "match", Rule: "episode", Effect: "pass", Detail: "holds " + coverLabel(covered)})
 	pack := mediafiles.IsPack(p)
+	if !set.listing && set.ti.SeasonChoice != nil && *set.ti.SeasonChoice == "pilot" && (pack || len(found) > 1) && !allKept(covered) {
+		ss.MatchReasons = append(ss.MatchReasons, matchFail("pilot_only", "only the pilot is selected; takes a single episode release"))
+		return
+	}
 	if (p.Kind.Value == releasename.KindMultiSeason || p.Kind.Value == releasename.KindComplete) && !rules.multiSeason {
 		ss.MatchReasons = append(ss.MatchReasons, matchFail("several_seasons", "holds more than one season; Releases with several seasons are not taken (Settings > Search)"))
 		return
@@ -615,4 +623,15 @@ func (set showSet) windowLines(ss *mediafiles.SlotSet, rel mediafiles.ReleaseFac
 		}
 	}
 	ss.GateDetail = "season pack, " + strings.Join(labels, ", ") + " only"
+}
+
+// allKept reports whether every episode a release holds is switched on, so a
+// pilot-only show whose person turned on more episodes takes packs again.
+func allKept(covered []*epSlot) bool {
+	for _, e := range covered {
+		if e == nil || !e.it.KeepUpToDate {
+			return false
+		}
+	}
+	return true
 }

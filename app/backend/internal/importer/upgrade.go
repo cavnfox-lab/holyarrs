@@ -148,6 +148,7 @@ func checkUpgrade(ctx context.Context, db *sql.DB, sl mediafiles.Slot, ver media
 }
 
 func lieOf(name, relName string, hasOld bool, oldName string, rules mediafiles.PickRulesBody, facts map[string]any) string {
+	name = mediafiles.RemuxName(name, relName)
 	fStep, fIdx := mediafiles.StepOf(name, rules)
 	fp := releasename.Parse(name, releasename.Hints{}).Resolution
 	shown := mediafiles.Info{Width: factInt(facts, "width"), Height: factInt(facts, "height"), DisplayWidth: factInt(facts, "display_width")}

@@ -29,9 +29,9 @@ import (
 // kind.
 //
 // Such a Source may reach the local network, since Prowlarr usually lives
-// there. It arrives paused, as any Source does after its address moves,
-// so a person turns it on. Only Sources made here are listed, changed or
-// deleted here.
+// there. It arrives on, with the use flags Prowlarr sends, as the old apps
+// do. A person who pauses it keeps it paused. Only Sources made here are
+// listed, changed or deleted here.
 
 // The extras a Source made here keeps: the side that made it, what
 // Prowlarr last wrote without its key, and the name HolyArrs gave it. The
@@ -643,7 +643,7 @@ func (h *handler) saved(src domain.Source) {
 	}
 }
 
-// addIndexer makes a paused Source from an indexer. Without forceSave it
+// addIndexer makes a Source from an indexer. Without forceSave it
 // is tested first, and a failed test answers 400. Prowlarr then sends it
 // again with forceSave.
 func (h *handler) addIndexer(w http.ResponseWriter, r *http.Request) {
@@ -665,7 +665,7 @@ func (h *handler) addIndexer(w http.ResponseWriter, r *http.Request) {
 	}
 	extra, _ := json.Marshal(h.extras(nil, p, name))
 	src, err := sources.Add(ctx, h.Store, h.Secrets, p.input(h.sourceKind(), name), actor(r), func(tx *sql.Tx, id int64) error {
-		return sources.DisableTx(tx, id, string(extra))
+		return sources.SetExtraTx(tx, id, string(extra))
 	})
 	if err != nil {
 		sourceFailure(w, err)
@@ -694,8 +694,7 @@ func (h *handler) keySame(ctx context.Context, src domain.Source, p push) bool {
 }
 
 // putIndexer changes a Source made here. An unchanged indexer writes
-// nothing. A moved address pauses the Source again, so it reaches the
-// local network only after a person resumes it.
+// nothing. A paused Source stays paused.
 func (h *handler) putIndexer(w http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
 	if !h.mayWriteSources(w, r) {
@@ -739,14 +738,8 @@ func (h *handler) putIndexer(w http.ResponseWriter, r *http.Request) {
 		in.Limits = &l
 	}
 	in.ClearKey = p.key == "" && !p.keepKey
-	// Turning the local network back on after a person turned it off
-	// counts as a move too.
-	moved := p.url != src.URL || !src.AllowLocal
 	out, err := sources.Change(ctx, h.Store, h.Secrets, src.ID, in, actor(r), func(_ *sql.Tx, s *domain.Source) error {
 		s.Extra = h.extras(s.Extra, p, name)
-		if moved {
-			s.State, s.PauseReason, s.PausedUntil = "disabled", nil, nil
-		}
 		return nil
 	})
 	if err != nil {

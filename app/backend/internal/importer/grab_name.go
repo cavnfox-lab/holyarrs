@@ -87,6 +87,9 @@ func grabbedMovie(c Candidate, p releasename.Result, m mediafiles.Match, t Targe
 		return m
 	}
 	names := append([]string{t.TitleName}, t.Aliases...)
+	if rm, ok := grabbedSameName(p, t, ref, names); ok {
+		return rm
+	}
 	if own := strings.TrimSpace(p.Title.Value); own != "" && !gluedMovie(own, t.ReleaseName, names) && !otherScript(own, names) {
 		return m
 	}
@@ -111,4 +114,59 @@ func grabbedMovie(c Candidate, p releasename.Result, m mediafiles.Match, t Targe
 func gluedMovie(title, release string, names []string) bool {
 	w, names := grabWords(title, release, releasename.Hints{}, names)
 	return len(w) == 1 && slices.ContainsFunc(names, func(n string) bool { return gluedOf(mediafiles.FoldWords(n), w[0]) })
+}
+
+// grabbedSameName takes a file named exactly like the grabbed release when
+// the Title's name fits it but the year is off by up to two, or a subtitle
+// follows the name ("I Spit on Your Grave 3 Mein ist die Rache" for "I Spit
+// on Your Grave 3"). The grab ties the release to the Title, so the same name
+// in the file is the grabbed movie, never surer than likely. A subtitle only
+// counts after a name of two words or more, so "Dune" never takes "Dune Part
+// Two", and a number after the name is a sequel, not a subtitle.
+func grabbedSameName(p releasename.Result, t Target, ref mediafiles.TitleRef, names []string) (mediafiles.Match, bool) {
+	rp := releasename.Parse(t.ReleaseName, releasename.Hints{})
+	own := releasename.CleanName(p.Title.Value)
+	if own == "" || own != releasename.CleanName(rp.Title.Value) {
+		return mediafiles.Match{}, false
+	}
+	y := p.Year.Value
+	if y == 0 {
+		y = rp.Year.Value
+	}
+	if d := y - t.Year; y != 0 && t.Year != 0 && (d > 2 || d < -2) {
+		return mediafiles.Match{}, false
+	}
+	q := p
+	q.Year = releasename.Field[int]{}
+	try := func() (mediafiles.Match, bool) {
+		m := mediafiles.MatchTitle(q, []mediafiles.TitleRef{ref})
+		return m, m.Title != nil
+	}
+	m, ok := try()
+	for _, n := range names {
+		for _, f := range releasename.NameForms(n) {
+			if ok {
+				break
+			}
+			if len(strings.Fields(f)) >= 2 && strings.HasPrefix(own, f+" ") && !sequelWord(strings.Fields(own[len(f)+1:])[0]) {
+				q.Title.Value = f
+				m, ok = try()
+			}
+		}
+	}
+	if !ok {
+		return mediafiles.Match{}, false
+	}
+	m.Conf = releasename.Likely
+	m.Detail = "the movie the download was grabbed for (" + ref.Name + ")"
+	return m, true
+}
+
+// sequelWord is a word that starts another part of a series after a name:
+// a number, a roman numeral, or "part"/"chapter" ("I Spit on Your Grave 2").
+func sequelWord(w string) bool {
+	if w == "part" || w == "chapter" || w == "teil" || w == "kapitel" || strings.Trim(w, "ivx") == "" {
+		return true
+	}
+	return strings.IndexFunc(w, func(r rune) bool { return !unicode.IsDigit(r) }) < 0
 }

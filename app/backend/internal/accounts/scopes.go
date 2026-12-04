@@ -265,6 +265,9 @@ var RoutePerms = map[string]webserver.Perm{
 	"GET /mcp":                webserver.NeedSignedIn,
 	"GET /api/v1/settings/ai": webserver.NeedSignedIn,
 	"PUT /api/v1/settings/ai": webserver.NeedOwner,
+	// Approving an AI app's action: the person's own browser only (the handler refuses keys).
+	"GET /api/v1/ai/approvals":          webserver.NeedSignedIn,
+	"POST /api/v1/ai/approvals/{token}": webserver.NeedSignedIn,
 	// AI app sign-in (ai_signin.go): the app's own calls are public; allowing it
 	// needs the person's browser session.
 	"GET /.well-known/oauth-protected-resource":           webserver.NeedPublic,
@@ -506,6 +509,7 @@ var RoutePerms = map[string]webserver.Perm{
 	"POST /api/v1/downloads/{id}/remove":                         webserver.PermManageLibrary,
 	"POST /api/v1/downloads/{id}/import":                         webserver.PermManageLibrary,
 	"POST /api/v1/downloads/clear-now":                           webserver.PermManageLibrary,
+	"POST /api/v1/downloads/{id}/cancel-removal":                 webserver.PermManageLibrary,
 	"POST /api/v1/downloads/{id}/pause":                          webserver.PermManageLibrary,
 	"POST /api/v1/downloads/{id}/resume":                         webserver.PermManageLibrary,
 	"POST /api/v1/downloads/{id}/top":                            webserver.PermManageLibrary,

@@ -24,6 +24,7 @@ export const seasonChoices: [string, string, string][] = [
 	choice('all', 'shows.seasonChoice.all', 'shows.seasonChoice.allHelp'),
 	choice('future', 'shows.seasonChoice.future', 'shows.seasonChoice.futureHelp'),
 	choice('latest', 'shows.seasonChoice.latest', 'shows.seasonChoice.latestHelp'),
+	choice('pilot', 'shows.seasonChoice.pilot', 'shows.seasonChoice.pilotHelp'),
 	choice('none', 'shows.seasonChoice.none', 'shows.seasonChoice.noneHelp')
 ];
 

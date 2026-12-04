@@ -86,7 +86,7 @@ func syncAlbumsTx(ctx context.Context, tx *sql.Tx, t mediafiles.Title, a metadat
 			if err != nil {
 				return out, err
 			}
-			included := (kinds || p.KeepUpToDate) && ok
+			included := !p.UserRemoved && (p.UserIncluded || (kinds || p.KeepUpToDate) && ok)
 			dateMoved := !EqTime(p.ReleaseDate, date)
 			changed := p.Name != al.Name || !EqStr(p.ReleaseType, str(typ)) || !slices.Equal(p.SecondaryTypes, sec) || dateMoved ||
 				!EqStr(p.ReleaseDatePrecision, prec) ||
@@ -300,7 +300,7 @@ func syncPressingsTx(ctx context.Context, tx *sql.Tx, t mediafiles.Title, partID
 	for _, k := range kept {
 		countable = countable || slices.Contains(t.MusicStatuses, k.Status)
 	}
-	if len(kept) > 0 && !countable {
+	if len(kept) > 0 && !countable && !p.UserIncluded {
 		if p.Included {
 			p.Included, p.KeepUpToDate = false, false
 			if err := database.Update(tx, "parts", &p, by); err != nil {

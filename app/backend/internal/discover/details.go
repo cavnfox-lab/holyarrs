@@ -677,6 +677,7 @@ func (h *Handlers) reviewHandlers() *metadata.ReviewHandlers {
 		Provider:      h.Metadata,
 		Secrets:       h.Secrets,
 		TraktBase:     h.TraktBase,
+		Trakt:         h.Trakt,
 		TraktOn:       func() bool { return true },
 		PartOn:        func(kind string) bool { return len(h.KindsOn(kind)) > 0 },
 		KidLimited:    h.KidLimited,

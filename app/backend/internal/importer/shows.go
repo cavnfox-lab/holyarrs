@@ -160,7 +160,8 @@ func labels(eps []Episode) string {
 // grabbed gives the episodes this download was grabbed for when the file
 // carries the same episode numbers as the grabbed release: search matched
 // that release to them, so the file holds them too, whatever numbers its
-// name uses. It gives nothing when the counts differ.
+// name uses. A release may hold more episodes than were picked (a double
+// release picked for one); it gives nothing when more were picked than it holds.
 func (t ShowTarget) grabbed(p releasename.Result) []Episode {
 	if t.ReleaseName == "" || p.Show == nil {
 		return nil
@@ -176,7 +177,7 @@ func (t ShowTarget) grabbed(p releasename.Result) []Episode {
 			want = append(want, e)
 		}
 	}
-	if len(want) == 0 || len(want) != max(len(p.Show.Episodes), len(p.Show.Absolute), 1) {
+	if len(want) == 0 || len(want) > max(len(p.Show.Episodes), len(p.Show.Absolute), 1) {
 		return nil
 	}
 	return want

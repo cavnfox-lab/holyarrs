@@ -488,7 +488,7 @@
 	"server.metadata.trailer-segment-too-large": "segment zwiastuna jest zbyt duży",
 	"server.metadata.trailers-are-turned-off": "zwiastuny są wyłączone",
 	"server.metadata.trailers-do-not-play-for-kid": "zwiastuny nie odtwarzają się dla kont Dziecko",
-	"server.metadata.trakt-refused-the-key-check-the": "Trakt odrzucił klucz; sprawdź client id i token VIP w Ustawieniach",
+	"server.metadata.trakt-refused-the-key-check-the": "Trakt odrzucił klucz; karta Trakt wymaga konta Trakt VIP zalogowanego w Ustawienia > Listy zewnętrzne",
 	"server.metadata.true-crime": "Prawdziwe zbrodnie",
 	"server.metadata.unknown-source": "nieznane źródło",
 	"server.metadata.unknown-title": "nieznany tytuł",
@@ -2438,7 +2438,7 @@
 	"server.plugins.the-language-pack-failed-its-safety": "pakiet językowy nie przeszedł kontroli bezpieczeństwa, więc nie został zainstalowany",
 	"server.plugins.this-language-is-not-installed": "ten język nie jest zainstalowany",
 	"server.setup.send-on-true-or-on-false": "wyślij {\"on\": true} lub {\"on\": false}",
-	"server.metadata.add-your-trakt-app-s-client": "Najpierw dodaj client secret swojej aplikacji Trakt w Ustawieniach; Trakt potrzebuje go, żebyś pozostał zalogowany.",
+	"server.metadata.add-your-trakt-app-s-client": "Trakt wymaga client secret tej aplikacji; zapisz go w Ustawienia > Listy zewnętrzne i zaloguj się ponownie",
 	"server.accounts.changed-their-account-during-setup": "{name} zmienił(a) swoje konto podczas konfiguracji",
 	"server.accounts.linked-the-account": "{name} połączył(a) konto {kind} {name2}",
 	"server.accounts.an-outside-address-needs-https-like": "zewnętrzny adres {word} wymaga https, np. https://{word2}.example.com",
@@ -2499,5 +2499,7 @@
 	"server.mediaservers.the-rule-could-not-be-read": "nie udało się odczytać reguły",
 	"server.health.only-the-owner-may-change-the-2": "tylko właściciel może zmienić poziom dziennika",
 	"server.library.emptied-from-in-the-holding-folder-2": "Opróżniono {k} z {day} w folderze przechowywania: {folder}",
-	"server.requests.the-owner-has-not-turned-on-2": "właściciel nie włączył dodawania do list obserwowanych w Plex w Regułach próśb"
+	"server.requests.the-owner-has-not-turned-on-2": "właściciel nie włączył dodawania do list obserwowanych w Plex w Regułach próśb",
+	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} odmówił usunięcia pobierania: {why}. HolyArrs przestaje prosić: usuń je ponownie, zachowując pliki, albo anuluj usuwanie",
+	"server.downloads.removal-cancelled-the-download-stays-in": "Usuwanie anulowane; pobieranie zostaje w {name}"
 }

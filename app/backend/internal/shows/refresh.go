@@ -72,9 +72,11 @@ func (s *Service) refreshShow(ctx context.Context, titleID int64, switchTo strin
 		}
 		out.Dropped = true
 		first := t.DroppedAt == nil
+		// "Not found" fetched nothing, so the fetch time stays as it was,
+		// as for movies and music: a never-fetched show is asked again.
 		err := s.Store.Write(ctx, func(tx *sql.Tx) error {
-			_, err := tx.Exec("UPDATE titles SET dropped_at = COALESCE(dropped_at, ?), refreshed_at = ?, updated_at = ?, updated_by = ? WHERE id = ?",
-				database.FormatTime(now), database.FormatTime(now), database.FormatTime(now), library.ActorText(by), titleID)
+			_, err := tx.Exec("UPDATE titles SET dropped_at = COALESCE(dropped_at, ?), updated_at = ?, updated_by = ? WHERE id = ?",
+				database.FormatTime(now), database.FormatTime(now), library.ActorText(by), titleID)
 			return err
 		})
 		if err == nil && first {

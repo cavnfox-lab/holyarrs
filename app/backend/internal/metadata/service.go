@@ -89,6 +89,9 @@ type Service struct {
 	regHold serviceHold
 	// local answers music from the packages kept on disk (SetLocalMusic).
 	local atomic.Pointer[localHolder]
+	// PackagesOff, set once at start, says the kept packages are not used
+	// (Your own keys: they no longer sync).
+	PackagesOff func() bool
 }
 
 func NewService(o ServiceOptions) (*Service, error) {

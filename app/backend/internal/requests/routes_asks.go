@@ -130,12 +130,12 @@ func (h *AskHandlers) askViews(r *http.Request, where string, args ...any) ([]Vi
 	return vs, nil
 }
 
-// listAsks lists everyone's asks for people who approve, else only the
-// person's own. ?mine=1 and ?state=<state> narrow the list; ?limit= and
+// listAsks lists everyone's asks for people who approve and for plugins,
+// else only the person's own. ?mine=1 and ?state=<state> narrow the list; ?limit= and
 // ?offset= page it.
 func (h *AskHandlers) listAsks(w http.ResponseWriter, r *http.Request) {
 	where, args := []string{"1=1"}, []any{}
-	if !mayApprove(r) || r.URL.Query().Get("mine") == "1" {
+	if who, _ := webserver.From(r.Context()); !mayApprove(r) && !who.IsPlugin() || r.URL.Query().Get("mine") == "1" {
 		where = append(where, askMineSQL)
 		args = append(args, h.Person(r).UserID)
 	}

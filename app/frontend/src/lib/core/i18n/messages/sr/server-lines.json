@@ -488,7 +488,7 @@
 	"server.metadata.trailer-segment-too-large": "сегмент трејлера је превелик",
 	"server.metadata.trailers-are-turned-off": "трејлери су искључени",
 	"server.metadata.trailers-do-not-play-for-kid": "трејлери се не пуштају за налоге Деце",
-	"server.metadata.trakt-refused-the-key-check-the": "Trakt је одбио кључ; провери client id и VIP токен у Подешавањима",
+	"server.metadata.trakt-refused-the-key-check-the": "Trakt је одбио кључ; картица Trakt тражи Trakt VIP налог пријављен у Подешавања > Спољне листе",
 	"server.metadata.true-crime": "Истинити злочини",
 	"server.metadata.unknown-source": "непознат извор",
 	"server.metadata.unknown-title": "непознат наслов",
@@ -2438,7 +2438,7 @@
 	"server.plugins.the-language-pack-failed-its-safety": "језички пакет није прошао безбедносну проверу, па није инсталиран",
 	"server.plugins.this-language-is-not-installed": "овај језик није инсталиран",
 	"server.setup.send-on-true-or-on-false": "пошаљи {\"on\": true} или {\"on\": false}",
-	"server.metadata.add-your-trakt-app-s-client": "Прво додајте client secret своје Trakt апликације у Подешавањима; Trakt-у је потребан да бисте остали пријављени.",
+	"server.metadata.add-your-trakt-app-s-client": "Trakt тражи client secret ове апликације; сачувај га у Подешавања > Спољне листе и пријави се поново",
 	"server.accounts.changed-their-account-during-setup": "{name} је променио/ла свој налог током подешавања",
 	"server.accounts.linked-the-account": "{name} је повезао/ла {kind} налог {name2}",
 	"server.accounts.an-outside-address-needs-https-like": "спољна адреса за {word} треба https, нпр. https://{word2}.example.com",
@@ -2499,5 +2499,7 @@
 	"server.mediaservers.the-rule-could-not-be-read": "правило није могуће прочитати",
 	"server.health.only-the-owner-may-change-the-2": "само власник може да промени ниво дневника",
 	"server.library.emptied-from-in-the-holding-folder-2": "Испражњено {k} из {day} у фасцикли за задржавање у {folder}",
-	"server.requests.the-owner-has-not-turned-on-2": "власник није укључио додавање на Plex листе за гледање у Правилима захтева"
+	"server.requests.the-owner-has-not-turned-on-2": "власник није укључио додавање на Plex листе за гледање у Правилима захтева",
+	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} је одбио да уклони преузимање: {why}. HolyArrs престаје да тражи: поново га уклоните и задржите датотеке или откажите уклањање",
+	"server.downloads.removal-cancelled-the-download-stays-in": "Уклањање отказано; преузимање остаје у {name}"
 }

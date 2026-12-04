@@ -73,10 +73,11 @@ type AdoptCandidate struct {
 	// Loose says Folder is a video file directly in the Library folder, a
 	// movie kept without a folder of its own; Videos are its cuts.
 	Loose bool `json:"loose,omitempty"`
-	// Status: matched, unsure, unmatched, no_video, in_library, never_add.
+	// Status: matched, unsure, unmatched, no_video, in_library, version (in the Library from another Library folder), never_add.
 	Status  string `json:"status"`
 	Why     string `json:"why"`
-	TitleID int64  `json:"title_id,omitempty"` // set when in_library
+	TitleID int64  `json:"title_id,omitempty"` // set when in_library or version
+	Version string `json:"version,omitempty"`  // the label a version folder's Version gets
 	// A show folder: each video and the episodes its name gives, how many
 	// episodes are found and how many files give none.
 	Files []AdoptEpisodeFile `json:"files,omitempty"`
@@ -478,7 +479,7 @@ func PlanAdoptFrom(ctx context.Context, db Reader, md metadata.Provider, folderI
 			close := len(ms) > 1 && ms[1].Score > c.Match.Score-0.1
 			switch {
 			case id != 0:
-				c.Status, c.Why, c.TitleID = "in_library", "this movie is already in the Library in another folder", id
+				AnotherVersion(ctx, db, &c, lf, id, "movie")
 			case never:
 				c.Status, c.Why = "never_add", "this movie is on the Never-add list"
 			case c.Main == "": // no video, or only extras
@@ -653,10 +654,8 @@ func (s *Service) adoptOne(ctx context.Context, lf mediafiles.LibraryFolder, c A
 	if !fileOnly && collectionName(path.Base(c.Folder)) && possibleCollectionPack(c.Folder, candidateVideos(lf.Path, c.Folder)) {
 		return 0, "", errors.New("possible collection pack; review its contents and import individual movie files")
 	}
-	// A folder already in the Library (an import run again after a restart)
-	// counts as brought in, so its title is followed too.
 	if !fileOnly {
-		if id, err := FolderTaken(ctx, s.Store.Read(), lf, c.Folder); err != nil || id != 0 {
+		if id, err := s.folderInLibrary(ctx, lf, c, by); err != nil || id != 0 {
 			return id, "", err
 		}
 	}

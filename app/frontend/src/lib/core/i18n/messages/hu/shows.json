@@ -1,4 +1,6 @@
 {
+	"shows.seasonChoice.pilot": "Csak a pilotepizód (S01E01)",
+	"shows.seasonChoice.pilotHelp": "Csak az 1. évad első epizódja. Az új évadok kikapcsolva maradnak; később további epizódokat is bekapcsolhatsz.",
 	"shows.seasonChoice.all": "Minden évad",
 	"shows.seasonChoice.allHelp": "Minden évad minden epizódja (a különkiadások kimaradnak).",
 	"shows.seasonChoice.future": "Csak a jövőbeli évadok",

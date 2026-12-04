@@ -488,7 +488,7 @@
 	"server.metadata.trailer-segment-too-large": "segmentul de trailer e prea mare",
 	"server.metadata.trailers-are-turned-off": "trailerele sunt oprite",
 	"server.metadata.trailers-do-not-play-for-kid": "trailerele nu se redau pentru conturile de Copil",
-	"server.metadata.trakt-refused-the-key-check-the": "Trakt a refuzat cheia; verifică ID-ul clientului și tokenul VIP în Setări",
+	"server.metadata.trakt-refused-the-key-check-the": "Trakt a refuzat cheia; fila Trakt are nevoie de un cont Trakt VIP conectat în Setări > Liste externe",
 	"server.metadata.true-crime": "Crime reale",
 	"server.metadata.unknown-source": "sursă necunoscută",
 	"server.metadata.unknown-title": "titlu necunoscut",
@@ -2438,7 +2438,7 @@
 	"server.plugins.the-language-pack-failed-its-safety": "pachetul de limbă nu a trecut verificarea de siguranță, așa că nu a fost instalat",
 	"server.plugins.this-language-is-not-installed": "această limbă nu este instalată",
 	"server.setup.send-on-true-or-on-false": "trimite {\"on\": true} sau {\"on\": false}",
-	"server.metadata.add-your-trakt-app-s-client": "Adăugați mai întâi client secret-ul aplicației Trakt în Setări; Trakt are nevoie de el ca să rămâneți conectat.",
+	"server.metadata.add-your-trakt-app-s-client": "Trakt cere client secret-ul acestei aplicații; salvează-l în Setări > Liste externe și conectează-te din nou",
 	"server.accounts.changed-their-account-during-setup": "{name} și-a schimbat contul în timpul configurării",
 	"server.accounts.linked-the-account": "{name} a conectat contul {kind} {name2}",
 	"server.accounts.an-outside-address-needs-https-like": "o adresă externă {word} are nevoie de https, de exemplu https://{word2}.example.com",
@@ -2499,5 +2499,7 @@
 	"server.mediaservers.the-rule-could-not-be-read": "regula nu a putut fi citită",
 	"server.health.only-the-owner-may-change-the-2": "doar proprietarul poate schimba nivelul jurnalului",
 	"server.library.emptied-from-in-the-holding-folder-2": "{k} golite din {day} în dosarul de păstrare al {folder}",
-	"server.requests.the-owner-has-not-turned-on-2": "proprietarul nu a pornit adăugarea în listele de urmărire Plex în Regulile pentru cereri"
+	"server.requests.the-owner-has-not-turned-on-2": "proprietarul nu a pornit adăugarea în listele de urmărire Plex în Regulile pentru cereri",
+	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} a refuzat să elimine descărcarea: {why}. HolyArrs nu mai cere: elimin-o din nou păstrând fișierele sau anulează eliminarea",
+	"server.downloads.removal-cancelled-the-download-stays-in": "Eliminare anulată; descărcarea rămâne în {name}"
 }

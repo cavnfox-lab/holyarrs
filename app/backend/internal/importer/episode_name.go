@@ -60,6 +60,11 @@ func withReleaseQuality(p, rel releasename.Result) releasename.Result {
 	fill(&p.Codec, rel.Codec, func(v string) bool { return v != "" })
 	fill(&p.HDR, rel.HDR, func(v []string) bool { return len(v) > 0 })
 	fill(&p.Group, rel.Group, func(v string) bool { return v != "" })
+	// A file named BluRay inside a remux release is the remux (mediafiles.RemuxName).
+	if p.Source.Value == "bluray" && rel.Source.Value == "remux" && rel.Source.Conf == releasename.Sure &&
+		(p.Resolution.Value == 0 || rel.Resolution.Value == 0 || p.Resolution.Value == rel.Resolution.Value) {
+		p.Source = rel.Source
+	}
 	return p
 }
 

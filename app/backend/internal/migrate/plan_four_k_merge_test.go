@@ -117,9 +117,9 @@ func TestPlanSameKindRadarrsImportOnce(t *testing.T) {
 	}
 }
 
-// TestPlanSonarrPairKeepsImportedOnce: shows keep today's behaviour even
-// when one Sonarr's profile aims for 2160p.
-func TestPlanSonarrPairKeepsImportedOnce(t *testing.T) {
+// TestPlanMergesFourKSonarrCopy: a show in a 1080p and a 4K Sonarr becomes
+// one title whose FourK plan is the 4K app's folder, as two Radarrs do.
+func TestPlanMergesFourKSonarrCopy(t *testing.T) {
 	show := func(folder, cutoff string) *Snapshot {
 		return &Snapshot{Kind: Sonarr, Via: ViaAPI, Folders: []Folder{{Path: folder}},
 			QualityProfiles: []Profile{{ID: 1, Name: "Profile", Cutoff: cutoff}},
@@ -127,11 +127,11 @@ func TestPlanSonarrPairKeepsImportedOnce(t *testing.T) {
 	}
 	p := BuildPlan([]Input{{1, show("/tv", "Bluray-1080p")}, {2, show("/tv4k", "Remux-2160p")}}, Choices{})
 	titles := p.Group(GroupTitles).Items
-	if len(titles) != 1 || titles[0].Title.FourK != nil || titles[0].Title.Library != "/tv" {
+	if len(titles) != 1 || titles[0].Title.Library != "/tv" || titles[0].Title.FourK == nil || titles[0].Title.FourK.Library != "/tv4k" {
 		t.Fatalf("shows %+v", titles)
 	}
-	if n, ok := notMoved(p, "sonarr titles[0]"); !ok || !strings.Contains(n.Why, "imported once") {
-		t.Fatalf("second show %+v", n)
+	if n, ok := notMoved(p, "sonarr titles[0]"); ok {
+		t.Fatalf("the merged show is listed: %+v", n)
 	}
 }
 

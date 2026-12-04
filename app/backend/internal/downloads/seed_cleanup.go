@@ -281,6 +281,11 @@ func (m *Manager) removeSeeded(ctx context.Context, dr domain.Downloader, e Engi
 	}
 	m.publish("download", next)
 	if err := e.Remove(ctx, d.ExternalID, deleteFiles); err != nil && !errors.Is(err, ErrNotFound) {
+		if why := refusal(err); why != "" {
+			m.removalRefused(ctx, &next, dr, why, deleteFiles)
+			return
+		}
+		m.removalLater(ctx, d.ID, "")
 		m.event(ctx, &next, "download_not_removed", fmt.Sprintf("Could not remove the seeded download from %s: %v; HolyArrs tries again on the next sync", dr.Name, firstLine(err.Error())))
 		return
 	}

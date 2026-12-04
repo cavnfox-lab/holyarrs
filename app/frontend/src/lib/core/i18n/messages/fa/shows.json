@@ -1,4 +1,6 @@
 {
+	"shows.seasonChoice.pilot": "فقط قسمت اول (S01E01)",
+	"shows.seasonChoice.pilotHelp": "فقط قسمت اول فصل ۱. فصل‌های جدید غیرفعال می‌مانند؛ می‌توانید بعداً قسمت‌های بیشتری را فعال کنید.",
 	"shows.seasonChoice.all": "همه فصل‌ها",
 	"shows.seasonChoice.allHelp": "همه قسمت‌های همه فصل‌ها (ویژه‌ها خاموش می‌مانند).",
 	"shows.seasonChoice.future": "فقط فصل‌های آینده",

@@ -66,16 +66,20 @@ type nameAsk struct {
 	shared func(ctx context.Context, name string) (shared, sameYear bool)
 }
 
-// wantedNames are the title's kept names in the Version's wanted audio
-// languages and the title language set in naming, other than English, as
-// the older movie app adds the translations of a profile's wanted languages
-// to every search: a French copy is released under the French name.
-func wantedNames(ti mediafiles.Title, langs []string, titleLang string) []string {
+// wantedNames are the title's English name (when it differs from its own
+// name), then its kept names in the Version's wanted audio languages and the
+// title language set in naming. The older movie app adds the translations of
+// a profile's wanted languages to every search: a French copy is released
+// under the French name. english says the list starts with the English name.
+func wantedNames(ti mediafiles.Title, langs []string, titleLang string) (names []string, english bool) {
 	tmdb := ti.SourceIDs["tmdb"]
 	if mediafiles.TitleNamer == nil || tmdb == "" || (ti.Kind != "movie" && ti.Kind != "show") {
-		return nil
+		return nil, false
 	}
-	var codes []string
+	// The English name first: for a show TMDB names in romaji ("Tengoku no
+	// Hoshi") it is what English releases carry ("Star of Heaven"); when it is
+	// the title's own name, seen below drops it.
+	codes := []string{"en"}
 	for _, l := range append(append([]string{}, langs...), titleLang) {
 		switch l = strings.ToLower(strings.TrimSpace(l)); l {
 		case "", "en", "und":
@@ -89,15 +93,15 @@ func wantedNames(ti mediafiles.Title, langs []string, titleLang string) []string
 			codes = append(codes, l)
 		}
 	}
-	var out []string
 	seen := map[string]bool{strings.ToLower(ti.Name): true}
-	for _, c := range codes {
+	for i, c := range codes {
 		if n := strings.TrimSpace(mediafiles.TitleNamer(ti.Kind, tmdb, c)); n != "" && !seen[strings.ToLower(n)] {
 			seen[strings.ToLower(n)] = true
-			out = append(out, n)
+			names = append(names, n)
+			english = english || i == 0
 		}
 	}
-	return out
+	return names, english
 }
 
 // titleLanguage is the title language set in naming ("" when unset or
@@ -114,8 +118,10 @@ func (s *Searcher) titleLanguage(ctx context.Context) string {
 }
 
 // withWanted puts the wanted-language names first in q's other names and
-// makes sure each is asked, up to maxNameSearches.
-func withWanted(q *Query, wanted []string) {
+// makes sure each is asked, up to maxNameSearches. When english says the
+// first is the English name, it is asked on top of the other names the
+// search would ask anyway: it takes none of their places.
+func withWanted(q *Query, wanted []string, english bool) {
 	if len(wanted) == 0 {
 		return
 	}
@@ -126,6 +132,10 @@ func withWanted(q *Query, wanted []string) {
 	q.other.script = map[string]bool{}
 	for _, n := range wanted {
 		q.other.script[strings.ToLower(n)] = true
+	}
+	if english {
+		q.other.n = max(q.other.n, q.other.wanted-1) + 1
+		return
 	}
 	q.other.n = max(q.other.n, q.other.wanted)
 }
@@ -271,12 +281,34 @@ const searchShare = 0.3
 
 // searchNamed is Search plus what the Source holds under the title's other
 // names, up to max of them. A Source asked by an id names the title however a
-// release is named, also when it holds nothing, so only a word search asks
-// the other names.
+// release is tagged, so only a word search asks the other names, except the
+// wanted-language names, which are asked after an id answer too.
 func (c *Client) searchNamed(ctx context.Context, q Query, max int) (items []Item, slowed, err error) {
 	items, byID, err := c.search(ctx, q)
-	if err != nil || byID {
+	if err != nil {
 		return items, nil, err
+	}
+	if byID {
+		// An id answer holds only releases the Source tagged with the id; a
+		// dubbed release is often not tagged. So the wanted-language names
+		// are also asked by words, and what is new is added.
+		if q.other.wanted <= 0 {
+			return items, nil, nil
+		}
+		wq := q
+		wq.Aliases = q.Aliases[:min(q.other.wanted, len(q.Aliases))] // withWanted puts them first
+		more, slowed := searchOtherNames(ctx, c, wq, nil, min(max, q.other.wanted))
+		have := map[string]bool{}
+		for _, it := range items {
+			have[it.GUID] = true
+		}
+		for _, it := range more {
+			if it.GUID == "" || !have[it.GUID] {
+				have[it.GUID] = true
+				items = append(items, it)
+			}
+		}
+		return items, slowed, nil
 	}
 	items, slowed = searchOtherNames(ctx, c, q, items, max)
 	return items, slowed, nil

@@ -483,7 +483,7 @@
 	"server.metadata.trailer-segment-too-large": "trailer segment too large",
 	"server.metadata.trailers-are-turned-off": "trailers are turned off",
 	"server.metadata.trailers-do-not-play-for-kid": "trailers do not play for Kid accounts",
-	"server.metadata.trakt-refused-the-key-check-the": "Trakt refused the key; check the client id and VIP token in Settings",
+	"server.metadata.trakt-refused-the-key-check-the": "Trakt refused the key; the Trakt tab needs a Trakt VIP account signed in under Settings > Outside lists",
 	"server.metadata.true-crime": "True crime",
 	"server.metadata.unknown-source": "unknown source",
 	"server.metadata.unknown-title": "unknown title",
@@ -1382,7 +1382,7 @@
 	"server.mediaservers.send-enabled-true-label-holyarrs-askers": "send {\"enabled\": true, \"label\": \"holyarrs\", \"askers\": false}",
 	"server.mediaservers.turn-on-label-requested-titles-first": "turn on Label requested titles first",
 	"server.mediaservers.a-label-needs-1-to-64": "a label needs 1 to 64 characters",
-	"server.downloads.the-release-link-went-to-a": "the Release link went to a different address on your home network, which is not allowed: only the Source's own address may be reached there",
+	"server.downloads.the-release-link-went-to-a": "the Release link went to a different address on your home network, which is not allowed: only the Source's own address may be reached there. If it is the Source's own server, save the Source with the same address its links use",
 	"server.core.name-show-not-found": "{name} → not found. HolyArrs can't find this name. Use the IP instead.",
 	"server.core.name-show-refused": "{name} → {ip} → refused on port {port}. The name works, but nothing answers on that port. Check the port.",
 	"server.core.name-show-no-answer": "{name} → {ip} → no answer on port {port}. The name works, but nothing answers in time. Check the port, and that no firewall is in the way.",
@@ -2427,7 +2427,7 @@
 	"server.plugins.the-language-pack-failed-its-safety": "the language pack failed its safety check, so it wasn't installed",
 	"server.plugins.this-language-is-not-installed": "this language is not installed",
 	"server.setup.send-on-true-or-on-false": "send {\"on\": true} or {\"on\": false}",
-	"server.metadata.add-your-trakt-app-s-client": "Add your Trakt app's client secret in Settings first; Trakt needs it to keep you signed in.",
+	"server.metadata.add-your-trakt-app-s-client": "Trakt wants this app's client secret; save it under Settings > Outside lists and sign in again",
 	"server.accounts.changed-their-account-during-setup": "{name} changed their account during setup",
 	"server.accounts.linked-the-account": "{name} linked the {kind} account {name2}",
 	"server.accounts.an-outside-address-needs-https-like": "an outside {word} address needs https, like https://{word2}.example.com",
@@ -2500,5 +2500,7 @@
 	"server.mediaservers.send-keep-true-or-keep-false": "send {\"keep\": true} or {\"keep\": false}",
 	"server.mediaservers.the-rule-could-not-be-read": "the rule could not be read",
 	"server.health.only-the-owner-may-change-the-2": "only the owner may change the log level",
-	"server.library.emptied-from-in-the-holding-folder-2": "Emptied {k} from {day} in the holding folder of {folder}"
+	"server.library.emptied-from-in-the-holding-folder-2": "Emptied {k} from {day} in the holding folder of {folder}",
+	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} refused to remove the download: {why}. HolyArrs stops asking: remove it again keeping its files, or cancel the removal",
+	"server.downloads.removal-cancelled-the-download-stays-in": "Removal cancelled; the download stays in {name}"
 }

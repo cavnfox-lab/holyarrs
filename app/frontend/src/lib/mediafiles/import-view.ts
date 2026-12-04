@@ -13,9 +13,9 @@ export type Picked = { name: string; year?: number; score?: number; poster: stri
 type BannerTitle = Pick<TitleView, 'kind' | 'name' | 'ids' | 'artist' | 'artwork' | 'backdrop' | 'logo'>;
 
 // Folders that need a look come first, then the sure ones, then the ones left alone.
-const listOrder: AdoptStatus[] = ['unsure', 'unmatched', 'not_looked_up', 'matched', 'in_library', 'never_add', 'no_video'];
+const listOrder: AdoptStatus[] = ['unsure', 'unmatched', 'not_looked_up', 'matched', 'version', 'in_library', 'never_add', 'no_video'];
 // The filter keeps the scan's own order of the groups.
-const filterOrder: AdoptStatus[] = ['matched', 'unsure', 'unmatched', 'not_looked_up', 'in_library', 'never_add', 'no_video'];
+const filterOrder: AdoptStatus[] = ['matched', 'version', 'unsure', 'unmatched', 'not_looked_up', 'in_library', 'never_add', 'no_video'];
 
 export function readImportView(v: unknown): ImportView {
 	return v === 'banners' || v === 'posters' || v === 'overview' ? v : 'rows';

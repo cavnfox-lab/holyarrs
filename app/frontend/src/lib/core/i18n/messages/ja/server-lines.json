@@ -488,7 +488,7 @@
 	"server.metadata.trailer-segment-too-large": "予告編のセグメントが大きすぎます",
 	"server.metadata.trailers-are-turned-off": "予告編はオフです",
 	"server.metadata.trailers-do-not-play-for-kid": "キッズのアカウントでは、予告編は再生されません",
-	"server.metadata.trakt-refused-the-key-check-the": "Trakt がキーを拒否しました。設定でクライアント ID と VIP トークンを確認してください",
+	"server.metadata.trakt-refused-the-key-check-the": "Trakt がキーを拒否しました。Trakt タブには 設定 > 外部リスト でサインインした Trakt VIP アカウントが必要です",
 	"server.metadata.true-crime": "実録犯罪",
 	"server.metadata.unknown-source": "不明なソース",
 	"server.metadata.unknown-title": "不明な作品",
@@ -2438,7 +2438,7 @@
 	"server.plugins.the-language-pack-failed-its-safety": "言語パックが安全性チェックに失敗したため、インストールされませんでした",
 	"server.plugins.this-language-is-not-installed": "この言語はインストールされていません",
 	"server.setup.send-on-true-or-on-false": "{\"on\": true} または {\"on\": false} を送信してください",
-	"server.metadata.add-your-trakt-app-s-client": "先に設定で Trakt アプリのクライアントシークレットを追加してください。サインインを保つために Trakt が必要とします。",
+	"server.metadata.add-your-trakt-app-s-client": "Trakt がこのアプリのクライアントシークレットを求めています。設定 > 外部リスト で保存して、もう一度サインインしてください",
 	"server.accounts.changed-their-account-during-setup": "{name} がセットアップ中に自分のアカウントを変更しました",
 	"server.accounts.linked-the-account": "{name} が {kind} アカウント {name2} をリンクしました",
 	"server.accounts.an-outside-address-needs-https-like": "外部の {word} アドレスには https が必要です（例: https://{word2}.example.com）",
@@ -2499,5 +2499,7 @@
 	"server.mediaservers.the-rule-could-not-be-read": "ルールを読み取れませんでした",
 	"server.health.only-the-owner-may-change-the-2": "ログレベルを変更できるのはオーナーだけです",
 	"server.library.emptied-from-in-the-holding-folder-2": "{folder} の保留フォルダー内の {day} から {k} を空にしました",
-	"server.requests.the-owner-has-not-turned-on-2": "リクエストのルールで、オーナーが Plex ウォッチリストへの追加をオンにしていません"
+	"server.requests.the-owner-has-not-turned-on-2": "リクエストのルールで、オーナーが Plex ウォッチリストへの追加をオンにしていません",
+	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} がダウンロードの削除を拒否しました：{why}。HolyArrs は依頼をやめます。ファイルを残して削除し直すか、削除を取り消してください",
+	"server.downloads.removal-cancelled-the-download-stays-in": "削除を取り消しました。ダウンロードは {name} に残ります"
 }

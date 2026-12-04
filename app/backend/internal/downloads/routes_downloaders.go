@@ -161,7 +161,7 @@ func downloaderError(w http.ResponseWriter, err error) {
 		webserver.Fail(w, http.StatusNotFound, "no such Downloader")
 	case errors.Is(err, ErrName), errors.Is(err, ErrAdapter), errors.Is(err, ErrURL), errors.Is(err, ErrCategory), errors.Is(err, ErrDelugeLabel), errors.Is(err, ErrAria2Folder), errors.Is(err, ErrSeedGoal), errors.Is(err, ErrSeedTorrent),
 		errors.Is(err, ErrPriority), errors.Is(err, ErrPathMap), errors.Is(err, ErrUsername), errors.Is(err, ErrKeyNeed),
-		errors.Is(err, ErrQbitKey), errors.Is(err, ErrAfterImportCategory), errors.Is(err, ErrAfterImportSame):
+		errors.Is(err, ErrQbitKey), errors.Is(err, ErrQbitPass), errors.Is(err, ErrAfterImportCategory), errors.Is(err, ErrAfterImportSame):
 		webserver.Fail(w, http.StatusBadRequest, err.Error())
 	default:
 		webserver.Internal(w, "api", err)
@@ -353,6 +353,8 @@ func explainDownloader(err error, rawURL string, allowLocal bool) (doctor.Cause,
 		return doctor.Auth, "qBittorrent has banned this address after too many wrong passwords. Wait for the ban to end (an hour by default), check the password, then test again."
 	case errors.Is(err, ErrQbitKeyRefused):
 		return doctor.Auth, "qBittorrent turned down the API key. Check the key; the API key needs qBittorrent 5.2 or newer, so on an older qBittorrent sign in with user name and password instead."
+	case errors.Is(err, ErrQbitSignInNeeded):
+		return doctor.Auth, "qBittorrent asks for a sign-in. Add its API key or user name and password, or let HolyArrs' address in under Options > Web UI > Bypass authentication."
 	case errors.Is(err, ErrAuth):
 		return doctor.Auth, doctor.Line(doctor.Auth)
 	case errors.Is(err, ErrNoCategory):

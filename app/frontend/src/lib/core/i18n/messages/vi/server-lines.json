@@ -488,7 +488,7 @@
 	"server.metadata.trailer-segment-too-large": "phân đoạn trailer quá lớn",
 	"server.metadata.trailers-are-turned-off": "trailer đang tắt",
 	"server.metadata.trailers-do-not-play-for-kid": "trailer không phát cho tài khoản Trẻ em",
-	"server.metadata.trakt-refused-the-key-check-the": "Trakt từ chối khóa; hãy kiểm tra client id và token VIP trong Cài đặt",
+	"server.metadata.trakt-refused-the-key-check-the": "Trakt đã từ chối khóa; thẻ Trakt cần một tài khoản Trakt VIP đã đăng nhập trong Cài đặt > Danh sách ngoài",
 	"server.metadata.true-crime": "Tội phạm có thật",
 	"server.metadata.unknown-source": "nguồn không rõ",
 	"server.metadata.unknown-title": "tựa không rõ",
@@ -2438,7 +2438,7 @@
 	"server.plugins.the-language-pack-failed-its-safety": "gói ngôn ngữ không qua được kiểm tra an toàn nên không được cài",
 	"server.plugins.this-language-is-not-installed": "ngôn ngữ này chưa được cài",
 	"server.setup.send-on-true-or-on-false": "gửi {\"on\": true} hoặc {\"on\": false}",
-	"server.metadata.add-your-trakt-app-s-client": "Hãy thêm client secret của ứng dụng Trakt trong Cài đặt trước; Trakt cần nó để giữ bạn đăng nhập.",
+	"server.metadata.add-your-trakt-app-s-client": "Trakt cần client secret của ứng dụng này; hãy lưu nó trong Cài đặt > Danh sách ngoài rồi đăng nhập lại",
 	"server.accounts.changed-their-account-during-setup": "{name} đã đổi tài khoản của mình trong lúc thiết lập",
 	"server.accounts.linked-the-account": "{name} đã liên kết tài khoản {kind} {name2}",
 	"server.accounts.an-outside-address-needs-https-like": "địa chỉ {word} từ bên ngoài cần https, ví dụ https://{word2}.example.com",
@@ -2499,5 +2499,7 @@
 	"server.mediaservers.the-rule-could-not-be-read": "không đọc được quy tắc",
 	"server.health.only-the-owner-may-change-the-2": "chỉ chủ sở hữu mới được đổi mức nhật ký",
 	"server.library.emptied-from-in-the-holding-folder-2": "Đã dọn {k} khỏi {day} trong thư mục lưu giữ của {folder}",
-	"server.requests.the-owner-has-not-turned-on-2": "chủ sở hữu chưa bật thêm vào danh sách xem Plex trong Quy tắc yêu cầu"
+	"server.requests.the-owner-has-not-turned-on-2": "chủ sở hữu chưa bật thêm vào danh sách xem Plex trong Quy tắc yêu cầu",
+	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} đã từ chối xóa lượt tải: {why}. HolyArrs ngừng yêu cầu: hãy xóa lại và giữ tệp, hoặc hủy việc xóa",
+	"server.downloads.removal-cancelled-the-download-stays-in": "Đã hủy việc xóa; lượt tải vẫn ở trong {name}"
 }

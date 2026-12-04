@@ -20,6 +20,7 @@ HolyArrs takes over a folder of movies as it is. It moves and renames nothing.
    | Matched | Nothing. These are ticked for you. |
    | Unsure | Check it, or press **Look up** and search by name, name and year, or `tmdb:123`. Then press **Use this**. |
    | Not matched | Press **Look up** and find the movie. |
+   | Another Version | The movie is already in the Library from another Library folder, such as `/movies` when you scan `/movies4k`. Adopting adds this folder as another Version where it is, called 4K when the folder's Pick rules are 4K, otherwise after the Library folder. Ticked for you when it is the 4K one. |
 
    Movies already in the Library, on the Never-add list or without a video file are listed with the reason they are left out.
 5. Tick the movies you want, or use **Select all** in the count bar, and press **Adopt**. The button shows the count, such as **Adopt 3 movies**.

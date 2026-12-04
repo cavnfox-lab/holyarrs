@@ -488,7 +488,7 @@
 	"server.metadata.trailer-segment-too-large": "masyadong malaki ang trailer segment",
 	"server.metadata.trailers-are-turned-off": "naka-off ang mga trailer",
 	"server.metadata.trailers-do-not-play-for-kid": "hindi tumutugtog ang mga trailer para sa mga Kid account",
-	"server.metadata.trakt-refused-the-key-check-the": "Tinanggihan ng Trakt ang key; suriin ang client id at VIP token sa Mga Setting",
+	"server.metadata.trakt-refused-the-key-check-the": "Tinanggihan ng Trakt ang key; kailangan ng Trakt tab ng Trakt VIP account na naka-sign in sa Settings > Mga Panlabas na listahan",
 	"server.metadata.true-crime": "True crime",
 	"server.metadata.unknown-source": "hindi kilalang source",
 	"server.metadata.unknown-title": "hindi kilalang title",
@@ -2438,7 +2438,7 @@
 	"server.plugins.the-language-pack-failed-its-safety": "hindi pumasa sa safety check ang language pack, kaya hindi ito na-install",
 	"server.plugins.this-language-is-not-installed": "hindi naka-install ang wikang ito",
 	"server.setup.send-on-true-or-on-false": "ipadala ang {\"on\": true} o {\"on\": false}",
-	"server.metadata.add-your-trakt-app-s-client": "Idagdag muna ang client secret ng iyong Trakt app sa Settings; kailangan ito ng Trakt para manatili kang naka-sign in.",
+	"server.metadata.add-your-trakt-app-s-client": "Hinihingi ng Trakt ang client secret ng app na ito; i-save ito sa Settings > Mga Panlabas na listahan at mag-sign in ulit",
 	"server.accounts.changed-their-account-during-setup": "Binago ni {name} ang kanyang account habang nagse-setup",
 	"server.accounts.linked-the-account": "Ini-link ni {name} ang {kind} account na {name2}",
 	"server.accounts.an-outside-address-needs-https-like": "kailangan ng https ang panlabas na address ng {word}, gaya ng https://{word2}.example.com",
@@ -2499,5 +2499,7 @@
 	"server.mediaservers.the-rule-could-not-be-read": "hindi mabasa ang panuntunan",
 	"server.health.only-the-owner-may-change-the-2": "ang may-ari lang ang puwedeng magpalit ng antas ng log",
 	"server.library.emptied-from-in-the-holding-folder-2": "Inalis ang {k} mula sa {day} sa holding folder ng {folder}",
-	"server.requests.the-owner-has-not-turned-on-2": "hindi in-on ng owner ang pagdagdag sa mga Plex watchlist sa Mga panuntunan sa request"
+	"server.requests.the-owner-has-not-turned-on-2": "hindi in-on ng owner ang pagdagdag sa mga Plex watchlist sa Mga panuntunan sa request",
+	"server.downloads.refused-to-remove-the-download-holyarrs": "Tumanggi ang {name} na alisin ang download: {why}. Hihinto na ang HolyArrs sa paghiling: alisin ito ulit nang pinapanatili ang mga file, o kanselahin ang pag-alis",
+	"server.downloads.removal-cancelled-the-download-stays-in": "Kinansela ang pag-alis; mananatili ang download sa {name}"
 }

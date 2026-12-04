@@ -1,4 +1,6 @@
 {
+	"shows.seasonChoice.pilot": "仅首集（S01E01）",
+	"shows.seasonChoice.pilotHelp": "仅第 1 季第 1 集。新季保持关闭；之后可以启用更多集。",
 	"shows.seasonChoice.all": "所有季",
 	"shows.seasonChoice.allHelp": "每一季的每一集（特别篇不含）。",
 	"shows.seasonChoice.future": "仅未来的季",

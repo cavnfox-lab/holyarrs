@@ -38,14 +38,14 @@
 
 	let { invites, roleWord, onchange }: { invites: Invite[]; roleWord: Record<string, string>; onchange: () => Promise<void> } = $props();
 
-	async function takeBack(i: Invite) {
+	// An open link people joined through stays in the list, ended; one nobody used, or an ended one, goes. The page reads the list again.
+	async function takeBack(i: Invite, ended = false) {
 		try {
 			await api.del(`/users/invites/${i.id}`);
-			// A link people joined through stays in the list, ended; one nobody used goes. The page reads the list again.
 			await onchange();
-			toasts.push(t('settings.users.takenBack'), 'ok');
+			toasts.push(t(ended ? 'settings.users.inviteRemoved' : 'settings.users.takenBack'), 'ok');
 		} catch (e) {
-			toasts.push(t('settings.users.takeBackFailed'), 'fail', { body: message(e) });
+			toasts.push(t(ended ? 'settings.users.removeInviteFailed' : 'settings.users.takeBackFailed'), 'fail', { body: message(e) });
 		}
 	}
 
@@ -79,6 +79,8 @@
 					</div>
 					{#if !i.used_at && new Date(i.expires_at).getTime() > Date.now()}
 						<Button variant="secondary" type="button" onclick={() => takeBack(i)}>{t('settings.users.revoke')}</Button>
+					{:else}
+						<Button variant="secondary" type="button" onclick={() => takeBack(i, true)}>{t('settings.users.removeInvite')}</Button>
 					{/if}
 				</li>
 			{/each}

@@ -54,7 +54,9 @@ func (im *Importer) ReviewFile(ctx context.Context, downloadID int64) string {
 	if found == "" {
 		return ""
 	}
-	if fi, err := os.Lstat(found); err != nil || !fi.Mode().IsRegular() {
+	if fi, err := os.Lstat(found); err != nil {
+		return ""
+	} else if _, isLink := LinkedFile(found); !fi.Mode().IsRegular() && !isLink {
 		return ""
 	}
 	return found

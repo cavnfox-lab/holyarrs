@@ -159,7 +159,7 @@
 				keep_up_to_date: keep,
 				search_on_add: choose ? false : searchOnAdd,
 				...(pick ? { season_numbers: chosen } : { seasons }),
-				new_seasons: seasons === 'future' ? 'all' : newSeasons,
+				new_seasons: seasons === 'pilot' ? 'none' : seasons === 'future' ? 'all' : newSeasons,
 				episode_order: order,
 				details_source: source,
 				more_versions: more ? [{ label: moreLabel.trim(), pick_rules_id: moreRules, library_folder_id: moreFolder }] : [],
@@ -238,11 +238,11 @@
 				{/if}
 				<div class="field">
 					<label for="show-new">{t('requests.addShow.newSeasons')}</label>
-					<select id="show-new" class="input" bind:value={newSeasons} disabled={seasons === 'future'}>
+					<select id="show-new" class="input" value={seasons === 'pilot' ? 'none' : newSeasons} onchange={(e) => newSeasons = e.currentTarget.value} disabled={seasons === 'future' || seasons === 'pilot'}>
 						<option value="all">{t('requests.addShow.newKeep')}</option>
 						<option value="none">{t('requests.addShow.newOff')}</option>
 					</select>
-					<span class="hint">{seasons === 'future' ? t('requests.addShow.futureHint') : t('requests.addShow.newHint')}</span>
+					<span class="hint">{seasons === 'pilot' ? t('shows.seasonChoice.pilotHelp') : seasons === 'future' ? t('requests.addShow.futureHint') : t('requests.addShow.newHint')}</span>
 				</div>
 				<div class="field">
 					<label for="show-order">{t('requests.addShow.order')}</label>

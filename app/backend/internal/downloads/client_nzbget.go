@@ -655,7 +655,8 @@ func (n *NZBGet) lookup(ctx context.Context, id, category string) (nzbgetMatch, 
 
 // applyStatus reads NZBGet's status once: a paused download queue holds
 // every job waiting or downloading, and the speed is shared among the jobs
-// still moving.
+// still downloading: a job NZBGet is verifying, repairing or unpacking has
+// all its bytes and gets no speed.
 func (n *NZBGet) applyStatus(ctx context.Context, jobs []Job) {
 	ask := false
 	for _, j := range jobs {
@@ -673,7 +674,7 @@ func (n *NZBGet) applyStatus(ctx context.Context, jobs []Job) {
 		if st.DownloadPaused && nzbgetHeld(jobs[i]) {
 			jobs[i].State = StatePaused
 		}
-		if jobs[i].State == StateDownloading {
+		if jobs[i].State == StateDownloading && jobs[i].Progress < 1 {
 			moving++
 		}
 	}
@@ -682,7 +683,7 @@ func (n *NZBGet) applyStatus(ctx context.Context, jobs []Job) {
 		return
 	}
 	for i := range jobs {
-		if jobs[i].State == StateDownloading {
+		if jobs[i].State == StateDownloading && jobs[i].Progress < 1 {
 			jobs[i].Speed = rate / int64(moving)
 		}
 	}

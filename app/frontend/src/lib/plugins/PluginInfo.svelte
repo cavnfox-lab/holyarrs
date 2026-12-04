@@ -95,7 +95,7 @@
 			<div class="devs small" data-testid="plugin-devs">{@render devLinks()}</div>
 			<div class="xs muted meta">
 				<span class="ccat">{categoryLabel(categoryOf(p))}</span>
-				{#if showsSigned(p)}<span class="signed" data-testid="plugin-signed"><Icon name="shield" size={13} />{t('plugins.signed')}</span>{/if}
+				{#if showsSigned(p)}<span class="signed" title={t('plugins.signedHint')} data-testid="plugin-signed"><Icon name="shield" size={13} />{t('plugins.signed')}</span>{/if}
 				{#if pluginState(p) === 'off' && p.disabled_reason}<span class="schip" data-testid="plugin-hint"><Icon name="pause" size={12} /><span>{offReason(p.disabled_reason)}</span></span>{:else if badge}<Badge label={badge} />{/if}
 			</div>
 		</div>

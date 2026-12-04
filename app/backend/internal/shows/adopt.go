@@ -310,7 +310,7 @@ func PlanShowAdoptFrom(ctx context.Context, db library.Reader, shows metadata.Sh
 		}
 		switch {
 		case inLib != 0:
-			c.Status, c.Why, c.TitleID = "in_library", "this show is already in the Library in another folder", inLib
+			library.AnotherVersion(ctx, db, &c, lf, inLib, "show")
 		case never:
 			c.Status, c.Why = "never_add", "this show is on the Never-add list"
 		case len(vids) == 0:
@@ -510,6 +510,11 @@ func (s *Service) adoptShowOne(ctx context.Context, lf mediafiles.LibraryFolder,
 		a.Old, opt.EpisodeOrder = c.Old, c.Old.EpisodeOrder
 	}
 	id, _, err := s.AddShow(ctx, c.ID, opt, by)
+	if dup := (*ShowAlreadyAddedError)(nil); errors.As(err, &dup) {
+		// In the Library from another Library folder: this one is another Version.
+		r.TitleID = dup.TitleID
+		return r, s.AdoptVersion(ctx, lf, dup.TitleID, c.Folder, by)
+	}
 	if err != nil {
 		return r, err
 	}

@@ -9,6 +9,7 @@ import (
 	"os"
 	"path/filepath"
 	"reflect"
+	"strconv"
 	"testing"
 	"time"
 
@@ -160,6 +161,68 @@ func TestRescanKeepsFactsOfSameQualityFile(t *testing.T) {
 		}
 		if !replace && (f.Size != before.Size || !reflect.DeepEqual(f.MediaInfo, before.MediaInfo)) {
 			t.Fatalf("unchanged file was written: %+v, was %+v", f, before)
+		}
+	}
+}
+
+// A file adopted before facts carried a size and time stamp, then replaced
+// by a 2160p one: its first stamped read still judges it as the new file,
+// and the next rescan has nothing left to fix (#1184).
+func TestRescanRereadsReplacedFileWithoutStamp(t *testing.T) {
+	svc, s, full, fid, slotID := replacedEpisode(t)
+	err := s.Write(context.Background(), func(tx *sql.Tx) error {
+		_, err := tx.Exec(`UPDATE files SET media_info = json_remove(media_info, '$.inspection_size', '$.inspection_modified') WHERE id = ?`, fid)
+		return err
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	writeSizedMP4(t, full, 3840, 2160, 500, now.Add(-time.Hour))
+	for i := 0; i < 2; i++ {
+		if _, err := svc.Rescan(context.Background(), domain.System); err != nil {
+			t.Fatal(err)
+		}
+		f := fileRow(t, s, fid)
+		if f.Quality.Resolution != 2160 || f.MediaInfo["resolution"] != "2160p" {
+			t.Fatalf("rescan %d: quality %+v, resolution %v", i+1, f.Quality, f.MediaInfo["resolution"])
+		}
+		if sl := slotRow(t, s, slotID); !sl.GoodEnough {
+			t.Fatalf("rescan %d: slot %+v", i+1, sl)
+		}
+	}
+}
+
+// A file left stuck by an earlier version: the swap was read and stamped
+// (header 2160p) but the quality, release name and old-app quality still
+// say 1080p, so the file looks unchanged. The next rescan heals it (#1184).
+func TestRescanHealsFileStuckAtOldQuality(t *testing.T) {
+	svc, s, full, fid, slotID := replacedEpisode(t)
+	writeSizedMP4(t, full, 3840, 2160, 500, now.Add(-time.Hour))
+	fi, err := os.Stat(full)
+	if err != nil {
+		t.Fatal(err)
+	}
+	err = s.Write(context.Background(), func(tx *sql.Tx) error {
+		_, err := tx.Exec(`UPDATE files SET media_info = json_set(media_info, '$.resolution', '2160p', '$.width', 3840, '$.height', 2160,
+			'$.inspection_size', ?, '$.inspection_modified', ?) WHERE id = ?`, fi.Size(), strconv.FormatInt(fi.ModTime().UnixNano(), 10), fid)
+		return err
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if f := fileRow(t, s, fid); f.Quality.Resolution != 1080 {
+		t.Fatalf("setup: quality %+v", f.Quality)
+	}
+	for i := 0; i < 2; i++ {
+		if _, err := svc.Rescan(context.Background(), domain.System); err != nil {
+			t.Fatal(err)
+		}
+		f := fileRow(t, s, fid)
+		if f.Quality.Resolution != 2160 || *f.ReleaseName != "Lab Show - S01E02 - Second" {
+			t.Fatalf("rescan %d: quality %+v release %q", i+1, f.Quality, *f.ReleaseName)
+		}
+		if sl := slotRow(t, s, slotID); !sl.GoodEnough {
+			t.Fatalf("rescan %d: slot %+v", i+1, sl)
 		}
 	}
 }

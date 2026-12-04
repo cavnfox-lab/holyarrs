@@ -99,6 +99,7 @@
 	"health.log.noMatch": "אין שורות תואמות.",
 	"health.log.warning": "אזהרה",
 	"health.metadata.down": "חיפוש ועטיפות חדשות ממתינים עד שיענה שוב.",
+	"health.metadata.ownKey": "חיפושי סרטים וסדרות משתמשים במפתח TMDB שלך עד שהוא יענה שוב.",
 	"health.metadata.name": "מטא־דאטה של HolyArrs",
 	"health.one.alert": "התראה",
 	"health.one.downloader": "מוריד",

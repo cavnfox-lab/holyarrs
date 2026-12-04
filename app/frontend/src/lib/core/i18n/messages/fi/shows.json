@@ -1,4 +1,6 @@
 {
+	"shows.seasonChoice.pilot": "Vain pilottijakso (S01E01)",
+	"shows.seasonChoice.pilotHelp": "Vain kauden 1 ensimmäinen jakso. Uudet kaudet pysyvät pois käytöstä; voit ottaa lisää jaksoja käyttöön myöhemmin.",
 	"shows.seasonChoice.all": "Kaikki kaudet",
 	"shows.seasonChoice.allHelp": "Kaikkien kausien kaikki jaksot (erikoisjaksot jäävät pois).",
 	"shows.seasonChoice.future": "Vain tulevat kaudet",

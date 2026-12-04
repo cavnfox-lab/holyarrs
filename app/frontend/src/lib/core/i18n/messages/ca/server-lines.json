@@ -488,7 +488,7 @@
 	"server.metadata.trailer-segment-too-large": "segment de tràiler massa gran",
 	"server.metadata.trailers-are-turned-off": "els tràilers estan desactivats",
 	"server.metadata.trailers-do-not-play-for-kid": "els tràilers no es reprodueixen per als comptes de Nen",
-	"server.metadata.trakt-refused-the-key-check-the": "Trakt ha refusat la clau; comprova l'ID de client i el testimoni VIP a Configuració",
+	"server.metadata.trakt-refused-the-key-check-the": "Trakt ha rebutjat la clau; la pestanya Trakt necessita un compte Trakt VIP connectat a Configuració > Llistes externes",
 	"server.metadata.true-crime": "Crims reals",
 	"server.metadata.unknown-source": "font desconeguda",
 	"server.metadata.unknown-title": "títol desconegut",
@@ -2438,7 +2438,7 @@
 	"server.plugins.the-language-pack-failed-its-safety": "el paquet d'idioma no ha superat la comprovació de seguretat i no s'ha instal·lat",
 	"server.plugins.this-language-is-not-installed": "aquest idioma no està instal·lat",
 	"server.setup.send-on-true-or-on-false": "envia {\"on\": true} o {\"on\": false}",
-	"server.metadata.add-your-trakt-app-s-client": "Primer afegeix el secret de client de la teva app de Trakt a Configuració; Trakt el necessita per mantenir la sessió iniciada.",
+	"server.metadata.add-your-trakt-app-s-client": "Trakt demana el client secret d’aquesta app; desa’l a Configuració > Llistes externes i torna a iniciar sessió",
 	"server.accounts.changed-their-account-during-setup": "{name} ha canviat el seu compte durant la configuració",
 	"server.accounts.linked-the-account": "{name} ha enllaçat el compte {kind} {name2}",
 	"server.accounts.an-outside-address-needs-https-like": "una adreça externa de {word} necessita https, com ara https://{word2}.example.com",
@@ -2499,5 +2499,7 @@
 	"server.mediaservers.the-rule-could-not-be-read": "no s'ha pogut llegir la regla",
 	"server.health.only-the-owner-may-change-the-2": "només el propietari pot canviar el nivell del registre",
 	"server.library.emptied-from-in-the-holding-folder-2": "S'han buidat {k} de {day} a la carpeta de retenció de {folder}",
-	"server.requests.the-owner-has-not-turned-on-2": "el propietari no ha activat afegir a les llistes de seguiment de Plex a les Regles de sol·licitud"
+	"server.requests.the-owner-has-not-turned-on-2": "el propietari no ha activat afegir a les llistes de seguiment de Plex a les Regles de sol·licitud",
+	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} s'ha negat a eliminar la baixada: {why}. HolyArrs deixa de demanar-ho: torna-la a eliminar conservant-ne els fitxers, o cancel·la l'eliminació",
+	"server.downloads.removal-cancelled-the-download-stays-in": "S'ha cancel·lat l'eliminació; la baixada es queda a {name}"
 }

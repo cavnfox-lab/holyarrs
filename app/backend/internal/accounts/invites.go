@@ -227,7 +227,7 @@ func (a *Auth) deleteInvite(w http.ResponseWriter, r *http.Request) {
 	err := a.s.WriteCore(r.Context(), func(tx *sql.Tx) error {
 		// Admins may take back only their own invites.
 		var err error
-		n, err = deleteOpenInvite(r.Context(), tx, r.PathValue("id"), database.FormatTime(a.now()), by.Role == webserver.RoleOwner, by.UserID)
+		n, err = deleteInvite(r.Context(), tx, r.PathValue("id"), database.FormatTime(a.now()), by.Role == webserver.RoleOwner, by.UserID)
 		return err
 	})
 	if err != nil {

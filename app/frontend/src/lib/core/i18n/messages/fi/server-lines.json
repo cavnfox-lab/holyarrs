@@ -488,7 +488,7 @@
 	"server.metadata.trailer-segment-too-large": "trailerin osa on liian suuri",
 	"server.metadata.trailers-are-turned-off": "trailerit on poistettu käytöstä",
 	"server.metadata.trailers-do-not-play-for-kid": "trailerit eivät toistu Lapsi-tileillä",
-	"server.metadata.trakt-refused-the-key-check-the": "Trakt hylkäsi avaimen; tarkista asiakastunnus ja VIP-tunniste Asetuksissa",
+	"server.metadata.trakt-refused-the-key-check-the": "Trakt hylkäsi avaimen; Trakt-välilehti tarvitsee kohdassa Asetukset > Ulkoiset listat kirjautuneen Trakt VIP -tilin",
 	"server.metadata.true-crime": "Tositapahtumiin perustuva rikos",
 	"server.metadata.unknown-source": "tuntematon lähde",
 	"server.metadata.unknown-title": "tuntematon nimike",
@@ -2438,7 +2438,7 @@
 	"server.plugins.the-language-pack-failed-its-safety": "kielipaketti ei läpäissyt turvatarkistusta, joten sitä ei asennettu",
 	"server.plugins.this-language-is-not-installed": "tätä kieltä ei ole asennettu",
 	"server.setup.send-on-true-or-on-false": "lähetä {\"on\": true} tai {\"on\": false}",
-	"server.metadata.add-your-trakt-app-s-client": "Lisää ensin Trakt-sovelluksesi client secret asetuksissa; Trakt tarvitsee sen pitääkseen sinut kirjautuneena.",
+	"server.metadata.add-your-trakt-app-s-client": "Trakt haluaa tämän sovelluksen client secretin; tallenna se kohdassa Asetukset > Ulkoiset listat ja kirjaudu uudelleen",
 	"server.accounts.changed-their-account-during-setup": "{name} muutti tiliään käyttöönoton aikana",
 	"server.accounts.linked-the-account": "{name} yhdisti {kind}-tilin {name2}",
 	"server.accounts.an-outside-address-needs-https-like": "ulkoinen {word}-osoite tarvitsee https:n, esim. https://{word2}.example.com",
@@ -2499,5 +2499,7 @@
 	"server.mediaservers.the-rule-could-not-be-read": "sääntöä ei voitu lukea",
 	"server.health.only-the-owner-may-change-the-2": "vain omistaja voi muuttaa lokin tasoa",
 	"server.library.emptied-from-in-the-holding-folder-2": "Tyhjennetty {k} kohteesta {day} kansion {folder} säilytyskansiossa",
-	"server.requests.the-owner-has-not-turned-on-2": "omistaja ei ole ottanut Plex-katselulistoille lisäämistä käyttöön Pyyntösäännöissä"
+	"server.requests.the-owner-has-not-turned-on-2": "omistaja ei ole ottanut Plex-katselulistoille lisäämistä käyttöön Pyyntösäännöissä",
+	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} kieltäytyi poistamasta latausta: {why}. HolyArrs lakkaa pyytämästä: poista se uudelleen ja säilytä tiedostot, tai peru poisto",
+	"server.downloads.removal-cancelled-the-download-stays-in": "Poisto peruttiin; lataus jää kohteeseen {name}"
 }

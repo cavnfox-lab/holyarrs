@@ -32,6 +32,7 @@
 	import { toasts } from '#lib/core/toasts.svelte.ts';
 	import type { AlbumSummary, EventPage, EventRecord, TitleView } from '#lib/core/types.ts';
 	import { t as tr } from '#lib/core/i18n/i18n.svelte.ts';
+	import { refreshArtist } from '#lib/music/index.ts';
 
 	// One album: its tracks with their state, every Pressing MusicBrainz lists, its History, and for the staff Keep up to date, which Pressing is used, Rename files for the album and Delete for the album or a track.
 
@@ -46,6 +47,29 @@
 	let notFound = $state(false);
 	let chosen = $state(0);
 	let busy = $state('');
+	async function include() {
+		busy = 'include';
+		try {
+			await api.put(`/albums/${albumId}`, { include: true });
+			await load();
+		} catch (e) {
+			toasts.push(tr('library.album.updateFailed'), 'fail', { body: message(e) });
+		} finally {
+			busy = '';
+		}
+	}
+	async function refresh() {
+		busy = 'refresh';
+		try {
+			await refreshArtist(titleId);
+			await load();
+			if (!tracks?.length) throw new Error(noSongsLine());
+		} catch (e) {
+			toasts.push(tr('library.page.refreshFailed'), 'fail', { body: message(e) });
+		} finally {
+			busy = '';
+		}
+	}
 
 	const discs = $derived(new Set((tracks ?? []).map((t) => t.disc)).size);
 	const current = $derived(pressings.find((p) => p.chosen));
@@ -166,6 +190,7 @@
 	});
 	const audience = $derived(audienceStatus(album && album.in_library > 0 && !album.missing ? 'in_library' : 'missing', staff ? 'staff' : 'member', { tracked: true, titleKind: 'artist' }));
 	const heroItems = $derived<MenuItem[]>([
+		{ label: tr('music.refreshDetails'), icon: 'refresh', onselect: refresh, disabled: busy === 'refresh' || !album?.included },
 		{ label: album?.state === 'better_wanted' ? tr('shows.search.better') : tr('mediafiles.select.searchNow'), icon: 'search', onselect: () => search(true), disabled: busy === 'search' },
 		{ label: tr('mediafiles.releaseSheet.choose'), icon: 'grid', onselect: () => search(false), disabled: busy === 'list' },
 		{ label: tr('mediafiles.select.keep'), checked: !!album?.keep_up_to_date, disabled: busy === 'keep' || !album?.included, onselect: () => album && setKeep(!album.keep_up_to_date) },
@@ -299,6 +324,7 @@
 				<ol class="tracks" aria-busy="true" aria-label={tr('library.album.loadingTracks')}>{#each Array.from({ length: 8 }, (_, i) => i) as i (i)}<li><SkTrackRow height={52} /></li>{/each}</ol>
 			{:else if !tracks?.length}
 				<p class="small muted">{album.included ? noSongsLine() : tr('library.album.leftOut')}</p>
+				{#if staff && album.included}<Button icon="refresh" busy={busy === 'refresh'} disabled={busy === 'refresh'} onclick={refresh} data-testid="album-refresh">{tr('music.refreshDetails')}</Button>{/if}
 			{:else}
 				<ol class="tracks">
 					{#each tracks as t (t.id)}
@@ -327,6 +353,7 @@
 					<p class="alb-state"><span class="dot {st.tone}" aria-hidden="true"></span><span data-testid="album-state">{st.label}</span></p>
 					<p class="alb-sub">{tr('library.album.haveOf', { have: album.in_library, total: album.tracks })}</p>
 					<div class="alb-acts">
+						{#if !album.included}<Button variant="primary" icon="plus" disabled={busy === 'include'} busy={busy === 'include'} onclick={include} data-testid="album-include">{tr('music.include')}</Button>{/if}
 						<button type="button" class="alb-btn primary" disabled={busy === 'search'} onclick={() => search(true)} data-testid="album-search-now"><Icon name="search" size={15} />{album.state === 'better_wanted' ? tr('shows.search.better') : tr('mediafiles.select.searchNow')}</button>
 						<button type="button" class="alb-btn" disabled={busy === 'list'} onclick={() => search(false)} data-testid="album-choose"><Icon name="grid" size={15} />{tr('mediafiles.releaseSheet.choose')}</button>
 					</div>

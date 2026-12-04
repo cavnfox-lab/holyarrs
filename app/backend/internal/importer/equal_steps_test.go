@@ -10,6 +10,7 @@ import (
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 )
 
 const (
@@ -85,5 +86,32 @@ func TestLieOfRanksEqualSteps(t *testing.T) {
 		if got := strings.Contains(why, "lower than the copy in place"); got != c.lower {
 			t.Errorf("%s: lower %v, want %v (%q)", c.name, got, c.lower, why)
 		}
+	}
+}
+
+// A release named remux whose file name only says BluRay is still the remux the pick chose: it must not be refused as lower than a 4K web copy under rules that rank 1080p remux above it.
+func TestLieOfUsesReleaseNameStep(t *testing.T) {
+	rules := mediafiles.GoodEveryday()
+	facts := map[string]any{"width": 1920, "height": 1080}
+	file := "Harbor.of.Glass.2018.1080p.BluRay.x264-GRP"
+	rel := "Harbor.of.Glass.2018.1080p.BluRay.REMUX.AVC-GRP"
+	old := "Harbor.of.Glass.2018.2160p.WEB-DL.x265-GRP"
+	rules.EqualSteps = [][]string{{"2160p_web", "1080p_remux"}}
+	if why := lieOf(file, rel, true, old, rules, facts); strings.Contains(why, "lower than the copy in place") {
+		t.Errorf("remux release refused: %q", why)
+	}
+	if why := lieOf(file, file, true, old, rules, facts); !strings.Contains(why, "lower than the copy in place") {
+		t.Errorf("plain bluray file not refused: %q", why)
+	}
+}
+
+// The stored quality of a BluRay-named file from a remux release is the remux.
+func TestReleaseQualityKeepsRemux(t *testing.T) {
+	file := releasename.Parse("Harbor.of.Glass.2018.1080p.BluRay.x264-GRP", releasename.Hints{})
+	if p := withReleaseQuality(file, releasename.Parse("Harbor.of.Glass.2018.1080p.BluRay.REMUX.AVC-GRP", releasename.Hints{})); mediafiles.StepFor(p) != "1080p_remux" {
+		t.Errorf("remux release: step %q", mediafiles.StepFor(p))
+	}
+	if p := withReleaseQuality(file, releasename.Parse("Harbor.of.Glass.2018.2160p.BluRay.REMUX-GRP", releasename.Hints{})); mediafiles.StepFor(p) != "1080p_bluray" {
+		t.Errorf("4K remux release over 1080p file: step %q", mediafiles.StepFor(p))
 	}
 }

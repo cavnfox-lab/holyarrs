@@ -453,8 +453,13 @@ func (im *Importer) importOneByHand(ctx context.Context, db *sql.DB, ns mediafil
 		return refuse("mode is copy or move")
 	}
 	sfi, err := os.Lstat(src)
-	if _, isLink := LinkedFile(src); err != nil || !sfi.Mode().IsRegular() && !isLink {
+	linkInfo, isLink := LinkedFile(src)
+	if err != nil || !sfi.Mode().IsRegular() && !isLink {
 		return refuse("not a plain file")
+	}
+	size := sfi.Size()
+	if isLink {
+		size = linkInfo.Size()
 	}
 	ext := strings.ToLower(filepath.Ext(src))
 	if !videoExt[ext] && !audioExt[ext] {
@@ -527,7 +532,7 @@ func (im *Importer) importOneByHand(ctx context.Context, db *sql.DB, ns mediafil
 	if ti.Year != nil {
 		year = *ti.Year
 	}
-	p := releasename.Parse(filepath.Base(src), releasename.Hints{Size: sfi.Size(), Show: item.Kind == "episode"})
+	p := releasename.Parse(filepath.Base(src), releasename.Hints{Size: size, Show: item.Kind == "episode"})
 	folder := safeName(ver.FolderName)
 	var target string
 	switch item.Kind {
@@ -536,7 +541,7 @@ func (im *Importer) importOneByHand(ctx context.Context, db *sql.DB, ns mediafil
 			return refuse(err.Error())
 		}
 	case "movie":
-		folder = movieFolder(ver, lf, ti.Name, year)
+		folder = movieFolder(ns, ver, lf, ti.Name, year)
 		t := Target{TitleName: ti.Name, Year: year, IDs: ti.SourceIDs, Naming: &ns, Edition: ver.Edition}
 		target = filepath.Join(lf.Path, folder, t.fileName(p, src))
 	default:

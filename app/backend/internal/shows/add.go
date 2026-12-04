@@ -150,7 +150,9 @@ func (s *Service) AddShow(ctx context.Context, id string, opt ShowAddOptions, by
 	if opt.Seasons == "" {
 		opt.Seasons = defs.SeasonChoice
 	}
-	if opt.NewSeasons == "" {
+	if opt.Seasons == library.SeasonsPilot {
+		opt.NewSeasons = "none"
+	} else if opt.NewSeasons == "" {
 		opt.NewSeasons = defs.NewSeasons
 	}
 	if opt.EpisodeOrder == "" {

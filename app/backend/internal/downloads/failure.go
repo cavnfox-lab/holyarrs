@@ -135,6 +135,15 @@ func (m *Manager) RemoveSaid(ctx context.Context, downloadID int64, c RemoveChoi
 	if err := database.Get(ctx, m.Store.Read(), "downloads", downloadID, &d); err != nil {
 		return "", err
 	}
+	if d.State == "cleaned" {
+		// Already removed here: only a removal still waiting on the
+		// Downloader is asked again, with the files as now chosen.
+		note, err := m.RetryRemoval(ctx, d.ID, c.DeleteFiles)
+		if errors.Is(err, ErrNoRemoval) {
+			err = ErrNotActive
+		}
+		return note, err
+	}
 	// A finished download whose Downloader was removed may go too: nothing
 	// else can end it. Only HolyArrs' own record changes then.
 	dr, gone, err := m.downloaderGone(ctx, d.DownloaderID)
@@ -199,7 +208,7 @@ func (m *Manager) RemoveSaid(ctx context.Context, downloadID int64, c RemoveChoi
 			} else if c.DeleteFiles {
 				pending = 1
 			}
-			if _, err := tx.Exec("UPDATE downloads SET removal_pending = ? WHERE id = ?", pending, d.ID); err != nil {
+			if _, err := tx.Exec("UPDATE downloads SET removal_pending = ?, removal_retry_at = NULL, removal_tries = 0, removal_refused = '' WHERE id = ?", pending, d.ID); err != nil {
 				return err
 			}
 		}
@@ -295,8 +304,9 @@ func (m *Manager) RemoveSaid(ctx context.Context, downloadID int64, c RemoveChoi
 	return note, nil
 }
 
-// removeFromClient asks the Downloader to drop a removed download; a refusal
-// stays in removal_pending and is asked again on the next sync.
+// removeFromClient asks the Downloader to drop a removed download; a failure
+// stays in removal_pending and is asked again later, unless the Downloader
+// refused it outright (see removalRefused).
 // It returns that refusal in words, or "".
 func (m *Manager) removeFromClient(ctx context.Context, dr domain.Downloader, id int64, next *domain.Download, deleteFiles bool) string {
 	e, err := m.engine(ctx, dr)
@@ -304,6 +314,10 @@ func (m *Manager) removeFromClient(ctx context.Context, dr domain.Downloader, id
 		err = e.Remove(ctx, next.ExternalID, deleteFiles)
 	}
 	if err != nil && !errors.Is(err, ErrNotFound) {
+		if why := refusal(err); why != "" {
+			return m.removalRefused(ctx, next, dr, why, deleteFiles)
+		}
+		m.removalLater(ctx, id, "")
 		summary := fmt.Sprintf("Could not remove the download from %s: %v; HolyArrs tries again on the next sync", dr.Name, firstLine(err.Error()))
 		if errors.Is(err, outbound.ErrSuppressed) {
 			summary = dr.Name + " is not answering right now; HolyArrs tries again on the next sync"
@@ -654,76 +668,6 @@ func underAny(p string, roots []string) bool {
 func mapLocal(p string, maps []domain.PathMap) string {
 	out, _ := domain.MapPath(p, maps)
 	return out
-}
-
-// removalDone clears the pending client removal.
-func (m *Manager) removalDone(ctx context.Context, id int64) {
-	_ = m.Store.Write(ctx, func(tx *sql.Tx) error {
-		_, err := tx.Exec("UPDATE downloads SET removal_pending = NULL WHERE id = ?", id)
-		return err
-	})
-}
-
-// retryRemovals repeats client removals that failed earlier. A missing client row or a download the client no longer has ends the retry.
-func (m *Manager) retryRemovals(ctx context.Context) {
-	type pending struct {
-		id, downloader int64
-		external       string
-		pending        int64
-	}
-	// A torrent marked to go after seeding is Remove after seeding's to remove.
-	rows, err := m.Store.Read().QueryContext(ctx, "SELECT id, downloader_id, external_id, removal_pending FROM downloads WHERE removal_pending IS NOT NULL AND removal_pending != ? ORDER BY id",
-		removalAfterSeeding)
-	if err != nil {
-		return
-	}
-	var list []pending
-	for rows.Next() {
-		var p pending
-		if rows.Scan(&p.id, &p.downloader, &p.external, &p.pending) == nil {
-			list = append(list, p)
-		}
-	}
-	_ = rows.Close()
-	for _, p := range list {
-		var dr domain.Downloader
-		if err := database.Get(ctx, m.Store.Read(), "downloaders", p.downloader, &dr); err != nil {
-			if errors.Is(err, sql.ErrNoRows) {
-				m.removalDone(ctx, p.id)
-			}
-			continue
-		}
-		e, err := m.engine(ctx, dr)
-		if err != nil {
-			continue
-		}
-		deleteFiles, kept := p.pending != 0, ""
-		if p.pending == removalCheckLater {
-			var ok bool
-			if kept, ok = m.laterKeepWhy(ctx, e, dr, p.external); !ok {
-				continue
-			}
-			deleteFiles = kept == ""
-		}
-		// A refusal (a read only Downloader) also ends once the Downloader no
-		// longer has the job, removed there by hand.
-		err = e.Remove(ctx, p.external, deleteFiles)
-		byHand := err != nil && !errors.Is(err, ErrNotFound) && goneFromClient(ctx, e, dr, p.external)
-		if err == nil || errors.Is(err, ErrNotFound) || byHand {
-			m.removalDone(ctx, p.id)
-			var d domain.Download
-			if database.Get(ctx, m.Store.Read(), "downloads", p.id, &d) == nil {
-				said, extra := "Removed from "+dr.Name+" on a later try", map[string]any{"delete_files": deleteFiles, "retried": true}
-				if byHand {
-					said, extra = "No longer in "+dr.Name+"; it was removed there", map[string]any{"retried": true}
-				} else if kept != "" {
-					said += "; its files were kept: " + kept
-					extra["kept"] = kept
-				}
-				m.eventWith(ctx, &d, "download_removed", said, extra)
-			}
-		}
-	}
 }
 
 // goneFromClient reports whether the Downloader answered that it has no job

@@ -2,7 +2,6 @@ package migrate
 
 import (
 	"context"
-	"strings"
 	"testing"
 
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
@@ -121,19 +120,16 @@ func TestNamingWordFromOtherPartListedNotFailed(t *testing.T) {
 	}
 }
 
-// A Radarr movie folder format with file words (older Radarr allowed them)
-// is listed, not moved: a movie folder is named before any file exists (#1077).
-func TestNamingFolderFileWordsNotMoved(t *testing.T) {
+// A Radarr movie folder format with file words moves like any other: the folder
+// is filled in at import and renamed after it (#1254).
+func TestNamingFolderFileWordsMoved(t *testing.T) {
 	p := BuildPlan([]Input{{ID: 1, Snap: &Snapshot{Kind: Radarr, Naming: map[string]any{
 		"movieFolderFormat": "{Movie Title} ({Release Year}) {Edition Tags}", "standardMovieFormat": "{Movie Title} ({Release Year}) {Quality Full}"}}}}, Choices{})
 	got := item(t, p, GroupNaming, "naming:radarr").Naming
-	if _, ok := got["folder_pattern"]; ok {
-		t.Fatalf("folder moved: %v", got)
+	if got["folder_pattern"] != "{title} ({year}) {edition}" {
+		t.Fatalf("folder pattern: %v", got)
 	}
 	if got["file_pattern"] == "" {
 		t.Fatalf("file pattern lost: %v", got)
-	}
-	if n, ok := notMoved(p, "radarr naming.movieFolderFormat"); !ok || !strings.Contains(n.Why, "{edition}") {
-		t.Fatalf("not listed: %+v", p.NotMoved)
 	}
 }

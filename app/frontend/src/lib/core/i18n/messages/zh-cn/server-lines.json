@@ -488,7 +488,7 @@
 	"server.metadata.trailer-segment-too-large": "预告片分段太大",
 	"server.metadata.trailers-are-turned-off": "预告片已关闭",
 	"server.metadata.trailers-do-not-play-for-kid": "儿童账户不播放预告片",
-	"server.metadata.trakt-refused-the-key-check-the": "Trakt 拒绝了该密钥；请在设置中检查 Client ID 和 VIP 令牌",
+	"server.metadata.trakt-refused-the-key-check-the": "Trakt 拒绝了该密钥；Trakt 标签页需要在 设置 > 外部列表 中登录 Trakt VIP 账号",
 	"server.metadata.true-crime": "真实犯罪",
 	"server.metadata.unknown-source": "未知来源",
 	"server.metadata.unknown-title": "未知条目",
@@ -2438,7 +2438,7 @@
 	"server.plugins.the-language-pack-failed-its-safety": "语言包未通过安全检查，因此未安装",
 	"server.plugins.this-language-is-not-installed": "此语言未安装",
 	"server.setup.send-on-true-or-on-false": "请发送 {\"on\": true} 或 {\"on\": false}",
-	"server.metadata.add-your-trakt-app-s-client": "请先在设置中添加你的 Trakt 应用的 client secret；Trakt 需要它来保持你的登录状态。",
+	"server.metadata.add-your-trakt-app-s-client": "Trakt 需要此应用的 client secret；请在 设置 > 外部列表 中保存后重新登录",
 	"server.accounts.changed-their-account-during-setup": "{name} 在设置期间更改了自己的账户",
 	"server.accounts.linked-the-account": "{name} 关联了 {kind} 账户 {name2}",
 	"server.accounts.an-outside-address-needs-https-like": "外部 {word} 地址需要 https，例如 https://{word2}.example.com",
@@ -2499,5 +2499,7 @@
 	"server.mediaservers.the-rule-could-not-be-read": "无法读取该规则",
 	"server.health.only-the-owner-may-change-the-2": "只有所有者可以更改日志级别",
 	"server.library.emptied-from-in-the-holding-folder-2": "已从 {folder} 的暂存文件夹中的 {day} 清空 {k}",
-	"server.requests.the-owner-has-not-turned-on-2": "所有者没有在请求规则中开启加入 Plex 想看清单"
+	"server.requests.the-owner-has-not-turned-on-2": "所有者没有在请求规则中开启加入 Plex 想看清单",
+	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} 拒绝移除该下载：{why}。HolyArrs 不再请求：请保留文件后再次移除，或取消移除",
+	"server.downloads.removal-cancelled-the-download-stays-in": "已取消移除；下载保留在 {name} 中"
 }

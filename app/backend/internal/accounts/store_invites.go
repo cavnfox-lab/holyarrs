@@ -87,20 +87,20 @@ func deleteOpenInvites(ctx context.Context, q conn) (int64, error) {
 	return res.RowsAffected()
 }
 
-// deleteOpenInvite takes back an open invite: any for the owner, else the
-// person's own. A link nobody used is removed. A link people already joined
-// through is ended instead, so the list still names them. It returns how
-// many invites it took back.
-func deleteOpenInvite(ctx context.Context, q conn, hash, now string, all bool, userID int64) (int64, error) {
-	res, err := q.ExecContext(ctx, "UPDATE invites SET used_at = ? WHERE hash = ? AND used_at IS NULL AND uses > 0 AND (? OR created_by = ?)",
-		now, hash, all, userID)
+// deleteInvite takes back an invite: any for the owner, else the person's
+// own. An open link people already joined through is ended, so the list
+// still names them; a link nobody used, or one already used or expired, is
+// removed. It returns how many invites it took back.
+func deleteInvite(ctx context.Context, q conn, hash, now string, all bool, userID int64) (int64, error) {
+	res, err := q.ExecContext(ctx, "UPDATE invites SET used_at = ? WHERE hash = ? AND used_at IS NULL AND uses > 0 AND expires_at > ? AND (? OR created_by = ?)",
+		now, hash, now, all, userID)
 	if err != nil {
 		return 0, err
 	}
 	if n, err := res.RowsAffected(); err != nil || n > 0 {
 		return n, err
 	}
-	res, err = q.ExecContext(ctx, "DELETE FROM invites WHERE hash = ? AND used_at IS NULL AND (? OR created_by = ?)",
+	res, err = q.ExecContext(ctx, "DELETE FROM invites WHERE hash = ? AND (? OR created_by = ?)",
 		hash, all, userID)
 	if err != nil {
 		return 0, err

@@ -1,4 +1,6 @@
 {
+	"shows.seasonChoice.pilot": "Uniquement le pilote (S01E01)",
+	"shows.seasonChoice.pilotHelp": "Uniquement le premier épisode de la saison 1. Les nouvelles saisons restent désactivées ; vous pourrez activer d’autres épisodes plus tard.",
 	"shows.seasonChoice.all": "Toutes les saisons",
 	"shows.seasonChoice.allHelp": "Chaque épisode de chaque saison (les épisodes spéciaux restent désactivés).",
 	"shows.seasonChoice.future": "Saisons futures seulement",

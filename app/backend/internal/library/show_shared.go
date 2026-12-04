@@ -127,7 +127,7 @@ func ValidOrder(o string) bool { return o == OrderAired || o == OrderDaily || o 
 
 // ShowDefaults are the show settings (What to pick).
 type ShowDefaults struct {
-	SeasonChoice string `json:"season_choice"` // all, future, latest, none
+	SeasonChoice string `json:"season_choice"` // all, future, latest, pilot, none
 	NewSeasons   string `json:"new_seasons"`   // all, none
 	EpisodeOrder string `json:"episode_order"` // aired, daily, absolute
 	Source       string `json:"details_source"`
@@ -210,6 +210,7 @@ const (
 	SeasonsFuture = "future"
 	SeasonsLatest = "latest"
 	SeasonsNone   = "none"
+	SeasonsPilot  = "pilot"
 )
 
 // Episode orders a show can follow.
@@ -221,7 +222,7 @@ const (
 
 // Errors about shows.
 var (
-	ErrBadSeasonChoice = errors.New("seasons must be all, future, latest or none")
+	ErrBadSeasonChoice = errors.New("seasons must be all, future, latest, pilot or none")
 	ErrBadNewSeasons   = errors.New("new_seasons must be all or none")
 	ErrBadOrder        = errors.New("episode_order must be aired, daily or absolute")
 	ErrBadWait         = errors.New("episode_wait_minutes must be between 0 and 10080")
@@ -243,7 +244,7 @@ const MaxPackWindow = 10
 
 // ValidSeasonChoice reports whether c is a season choice.
 func ValidSeasonChoice(c string) bool {
-	return c == SeasonsAll || c == SeasonsFuture || c == SeasonsLatest || c == SeasonsNone
+	return c == SeasonsAll || c == SeasonsFuture || c == SeasonsLatest || c == SeasonsNone || c == SeasonsPilot
 }
 
 // activeStates are Slot states where a Download or File holds the episode.

@@ -99,6 +99,7 @@
 	"health.log.noMatch": "Egy sor sem egyezik.",
 	"health.log.warning": "Figyelmeztetés",
 	"health.metadata.down": "A keresés és az új borítók addig várnak, amíg újra nem válaszol.",
+	"health.metadata.ownKey": "A film- és sorozatkeresés a saját TMDB-kulcsodat használja, amíg újra nem válaszol.",
 	"health.metadata.name": "HolyArrs metaadatok",
 	"health.one.alert": "értesítés",
 	"health.one.downloader": "letöltő",

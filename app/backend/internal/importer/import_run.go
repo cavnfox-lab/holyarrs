@@ -129,11 +129,11 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 	if !rootOK {
 		cands, bad = nil, []mediafiles.PlanStep{unpackStep(d.SavePath, "the Downloader reported a folder with \"..\" in it")}
 	}
-	folder := movieFolder(ver, lf, ti.Name, year)
 	ns, err := mediafiles.ReadNaming(ctx, db)
 	if err != nil {
 		return nil, err
 	}
+	folder := movieFolder(ns, ver, lf, ti.Name, year)
 	rules, err := ReadFileRules(ctx, db)
 	if err != nil {
 		return nil, err

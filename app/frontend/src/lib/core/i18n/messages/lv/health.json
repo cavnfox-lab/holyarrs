@@ -99,6 +99,7 @@
 	"health.log.noMatch": "Neviena rinda neatbilst.",
 	"health.log.warning": "Brīdinājums",
 	"health.metadata.down": "Meklēšana un jauni vāki gaida, līdz tas atkal atbild.",
+	"health.metadata.ownKey": "Filmu un seriālu meklēšana izmanto jūsu TMDB atslēgu, līdz tas atkal atbildēs.",
 	"health.metadata.name": "HolyArrs metadati",
 	"health.one.alert": "paziņojums",
 	"health.one.downloader": "lejupielādētājs",

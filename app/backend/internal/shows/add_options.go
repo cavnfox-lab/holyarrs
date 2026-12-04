@@ -12,7 +12,7 @@ type ShowAddOptions struct {
 	LibraryFolderID int64  `json:"library_folder_id"`
 	PickRulesID     int64  `json:"pick_rules_id"`
 	KeepUpToDate    *bool  `json:"keep_up_to_date"`
-	Seasons         string `json:"seasons"`        // all, future, latest, none
+	Seasons         string `json:"seasons"`        // all, future, latest, pilot, none
 	NewSeasons      string `json:"new_seasons"`    // all, none
 	EpisodeOrder    string `json:"episode_order"`  // aired, daily, absolute
 	Source          string `json:"details_source"` // tmdb, tvmaze, tvdb

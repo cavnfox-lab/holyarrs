@@ -105,3 +105,18 @@ func TestUploadName(t *testing.T) {
 		}
 	}
 }
+
+// Whatever name is sent, the upload lands directly inside its own folder.
+func TestUploadNameStaysInFolder(t *testing.T) {
+	dir := t.TempDir()
+	for _, in := range []string{"../../etc/passwd", `..\..\x`, "a/../../b", "/abs/x.db", "..//", "x/..", "..%2f..%2fy", "sub/dir/f.zip"} {
+		name := uploadName(in)
+		if name == "" {
+			continue
+		}
+		p := filepath.Join(dir, name)
+		if filepath.Dir(p) != filepath.Clean(dir) {
+			t.Errorf("uploadName(%q) = %q leaves the folder: %s", in, name, p)
+		}
+	}
+}

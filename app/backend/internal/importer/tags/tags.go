@@ -51,6 +51,9 @@ var ErrNotRegular = errors.New("not a regular file")
 // Anything but a regular file (a folder, a link, a device or pipe) is
 // refused before it is opened.
 func ReadFile(path string) (Tags, error) {
+	if hasDotDot(path) {
+		return Tags{}, ErrNotRegular
+	}
 	fi, err := os.Lstat(path)
 	if err != nil {
 		return Tags{}, err
@@ -64,6 +67,16 @@ func ReadFile(path string) (Tags, error) {
 	}
 	defer f.Close()
 	return Read(f)
+}
+
+// hasDotDot says whether a path has a ".." part (with either separator).
+func hasDotDot(p string) bool {
+	for _, part := range strings.FieldsFunc(p, func(r rune) bool { return r == '/' || r == 0x5c }) {
+		if part == ".." {
+			return true
+		}
+	}
+	return false
 }
 
 // Read reads the tags at the start of r.

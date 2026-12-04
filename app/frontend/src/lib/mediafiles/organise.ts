@@ -48,7 +48,7 @@ export interface AdoptMatch {
 }
 
 // not_looked_up: the metadata server did not answer for this folder, so it is not known whether it matches.
-export type AdoptStatus = 'matched' | 'unsure' | 'unmatched' | 'not_looked_up' | 'no_video' | 'in_library' | 'never_add';
+export type AdoptStatus = 'matched' | 'unsure' | 'unmatched' | 'not_looked_up' | 'no_video' | 'in_library' | 'version' | 'never_add';
 
 export interface AdoptCandidate {
 	folder: string;
@@ -63,6 +63,7 @@ export interface AdoptCandidate {
 	status: AdoptStatus;
 	why: string;
 	title_id?: number;
+	version?: string; // the label a version folder's Version gets
 	files?: AdoptEpisodeFile[];
 	episodes?: number;
 	unknown?: number;
@@ -410,7 +411,7 @@ export function groupPlan(
 }
 
 export function canAdopt(f: AdoptCandidate): boolean {
-	return f.status === 'matched' || f.status === 'unsure' || f.status === 'unmatched';
+	return f.status === 'matched' || f.status === 'version' || f.status === 'unsure' || f.status === 'unmatched';
 }
 
 export function matchKey(m: AdoptMatch): string {
@@ -426,7 +427,8 @@ export function pickedPoster(f: AdoptCandidate, id: string | undefined): string 
 // Only sure matches start picked.
 export function startPicks(folders: AdoptCandidate[]): Record<string, string> {
 	const out: Record<string, string> = {};
-	for (const f of folders) if (f.status === 'matched' && f.match) out[f.folder] = matchKey(f.match);
+	// Another Version is ticked when it is the 4K one.
+	for (const f of folders) if ((f.status === 'matched' || (f.status === 'version' && f.version === '4K')) && f.match) out[f.folder] = matchKey(f.match);
 	return out;
 }
 

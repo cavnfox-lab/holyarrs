@@ -99,6 +99,7 @@
 	"health.log.noMatch": "Engar línur passa.",
 	"health.log.warning": "Viðvörun",
 	"health.metadata.down": "Leit og ný myndskreyting bíða þar til það svarar aftur.",
+	"health.metadata.ownKey": "Leit að kvikmyndum og þáttum notar þinn eigin TMDB-lykil þar til hann svarar aftur.",
 	"health.metadata.name": "HolyArrs-lýsigögn",
 	"health.one.alert": "tilkynning",
 	"health.one.downloader": "niðurhalari",

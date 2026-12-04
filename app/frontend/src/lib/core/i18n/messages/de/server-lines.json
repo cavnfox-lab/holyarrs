@@ -488,7 +488,7 @@
 	"server.metadata.trailer-segment-too-large": "Trailer-Segment zu groß",
 	"server.metadata.trailers-are-turned-off": "Trailer sind ausgeschaltet",
 	"server.metadata.trailers-do-not-play-for-kid": "Trailer werden für Kinderkonten nicht abgespielt",
-	"server.metadata.trakt-refused-the-key-check-the": "Trakt hat den Schlüssel abgelehnt; prüfe Client-ID und VIP-Token in den Einstellungen",
+	"server.metadata.trakt-refused-the-key-check-the": "Trakt hat den Schlüssel abgelehnt; der Trakt-Tab braucht ein unter Einstellungen > Externe Listen angemeldetes Trakt-VIP-Konto",
 	"server.metadata.true-crime": "True Crime",
 	"server.metadata.unknown-source": "unbekannte Quelle",
 	"server.metadata.unknown-title": "unbekannter Titel",
@@ -2438,7 +2438,7 @@
 	"server.plugins.the-language-pack-failed-its-safety": "das Sprachpaket hat die Sicherheitsprüfung nicht bestanden und wurde nicht installiert",
 	"server.plugins.this-language-is-not-installed": "diese Sprache ist nicht installiert",
 	"server.setup.send-on-true-or-on-false": "sende {\"on\": true} oder {\"on\": false}",
-	"server.metadata.add-your-trakt-app-s-client": "Füge zuerst das Client Secret deiner Trakt-App in den Einstellungen hinzu; Trakt braucht es, damit du angemeldet bleibst.",
+	"server.metadata.add-your-trakt-app-s-client": "Trakt möchte das Client Secret dieser App; speichere es unter Einstellungen > Externe Listen und melde dich erneut an",
 	"server.accounts.changed-their-account-during-setup": "{name} hat das eigene Konto während der Einrichtung geändert",
 	"server.accounts.linked-the-account": "{name} hat das {kind}-Konto {name2} verknüpft",
 	"server.accounts.an-outside-address-needs-https-like": "eine Adresse von außen für {word} braucht https, etwa https://{word2}.example.com",
@@ -2499,5 +2499,7 @@
 	"server.mediaservers.the-rule-could-not-be-read": "die Regel konnte nicht gelesen werden",
 	"server.health.only-the-owner-may-change-the-2": "nur der Besitzer darf das Log-Level ändern",
 	"server.library.emptied-from-in-the-holding-folder-2": "{k} aus {day} im Ordner für Zurückgehaltenes von {folder} geleert",
-	"server.requests.the-owner-has-not-turned-on-2": "der Besitzer hat das Hinzufügen zu Plex-Merklisten in den Anfrageregeln nicht eingeschaltet"
+	"server.requests.the-owner-has-not-turned-on-2": "der Besitzer hat das Hinzufügen zu Plex-Merklisten in den Anfrageregeln nicht eingeschaltet",
+	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} hat das Entfernen des Downloads abgelehnt: {why}. HolyArrs fragt nicht mehr nach: Entferne ihn erneut und behalte die Dateien, oder brich das Entfernen ab",
+	"server.downloads.removal-cancelled-the-download-stays-in": "Entfernen abgebrochen; der Download bleibt in {name}"
 }

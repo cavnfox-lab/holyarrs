@@ -43,6 +43,8 @@ export interface StatusInput {
 	alerts?: AlertView[] | null;
 	// Null or missing while the answer is not in.
 	metadataUp?: boolean | null;
+	// The server is down, and movie and show lookups go on with the owner's own TMDB key.
+	metadataOwnKey?: boolean;
 	metadataAt?: string;
 	now?: number;
 }
@@ -243,7 +245,9 @@ export function buildRows(i: StatusInput): StatusRow[] {
 	if (i.metadataUp != null) {
 		const m = i.metadataUp
 			? { tone: 'ok' as const, word: t('health.word.working'), reason: '' }
-			: { tone: 'fail' as const, word: t('health.word.broken'), reason: t('health.metadata.down') };
+			: i.metadataOwnKey
+				? { tone: 'wait' as const, word: t('health.state.warning'), reason: t('health.metadata.ownKey') }
+				: { tone: 'fail' as const, word: t('health.word.broken'), reason: t('health.metadata.down') };
 		rows.push({ group: 'metadata', key: 'metadata', name: t('health.metadata.name'), at: i.metadataAt, ...m });
 	}
 	for (const s of i.schedules ?? []) {

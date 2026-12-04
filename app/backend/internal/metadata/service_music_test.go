@@ -221,6 +221,39 @@ func TestServicePressingsBuildsRelationshipsAndFillsRecording(t *testing.T) {
 	}
 }
 
+func TestServicePressingsPreservesHiddenTrackZero(t *testing.T) {
+	s := testService(t, func(w http.ResponseWriter, r *http.Request) {
+		id := musicRequestID(r)
+		if id == serviceAlbumID {
+			serviceReply(w, "musicbrainz", id, musicItem(id, "release-group", "Reise, Reise", map[string]any{
+				"id": id, "releases": []any{map[string]any{"id": servicePressingID}},
+			}))
+			return
+		}
+		tracks := []any{}
+		for i := 0; i < 2; i++ {
+			tracks = append(tracks, map[string]any{
+				"id": fmt.Sprintf("a1000000-0000-4000-8000-%012d", i), "position": i,
+				"title": []string{"Flugzeuglärm", "Reise, Reise"}[i], "length": 36000,
+				"recording": map[string]any{"id": serviceRecordingID},
+			})
+		}
+		serviceReply(w, "musicbrainz", id, musicItem(id, "release", "Reise, Reise", map[string]any{
+			"id": id, "title": "Reise, Reise", "release-group": map[string]any{"id": serviceAlbumID},
+			"media": []any{map[string]any{"position": 1, "track-count": 2, "tracks": tracks}},
+		}))
+	})
+	ps, err := s.Artists(nil).Pressings(context.Background(), serviceAlbumID)
+	if !errors.Is(err, ErrListCut) || len(ps) != 1 || len(ps[0].Tracks) != 2 {
+		t.Fatalf("hidden track rejected: %+v, %v", ps, err)
+	}
+	for i, track := range ps[0].Tracks {
+		if track.Number != i || track.Position != i+1 {
+			t.Fatalf("track %d: number %d, position %d", i, track.Number, track.Position)
+		}
+	}
+}
+
 func TestServicePressingsRejectsWrongGroupWithoutDirectFallback(t *testing.T) {
 	wrongGroup := "b0000000-0000-4000-8000-000000000099"
 	s := testService(t, func(w http.ResponseWriter, r *http.Request) {
@@ -348,7 +381,7 @@ func TestServiceMusicBoundsRelationshipFanout(t *testing.T) {
 		t.Fatalf("release bound: %d, %v", len(ids), err)
 	}
 
-	tracks := []serviceTrackData{{ID: serviceTrackID, Position: 1, Title: "Track"}}
+	tracks := []serviceTrackData{{ID: serviceTrackID, Position: intPointer(1), Title: "Track"}}
 	tracks[0].Length = new(int)
 	tracks[0].Recording.ID = serviceRecordingID
 	media := []serviceMediumData{{Position: 1, TrackCount: intPointer(1), Tracks: &tracks}}

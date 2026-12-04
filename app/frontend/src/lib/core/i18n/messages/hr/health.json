@@ -99,6 +99,7 @@
 	"health.log.noMatch": "Nijedan redak ne odgovara.",
 	"health.log.warning": "Upozorenje",
 	"health.metadata.down": "Pretraga i nove slike čekaju dok ponovno ne odgovori.",
+	"health.metadata.ownKey": "Pretraživanje filmova i serija koristi vaš vlastiti TMDB ključ dok ponovno ne odgovori.",
 	"health.metadata.name": "HolyArrs metapodaci",
 	"health.one.alert": "obavijest",
 	"health.one.downloader": "preuzimatelj",

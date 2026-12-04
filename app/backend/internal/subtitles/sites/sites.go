@@ -301,13 +301,25 @@ func newClient(cfg Config) (*client, error) {
 	}
 	h := cfg.HTTP
 	if h == nil {
-		allow := outbound.PublicOnly
-		if cfg.AllowLocal {
-			allow = outbound.NotMetadata
-		}
 		t := http.DefaultTransport.(*http.Transport).Clone()
 		t.Proxy = nil // the network rule must see the real address
-		t.DialContext = outbound.PolicyDialer(allow).DialContext
+		t.DialContext = outbound.PolicyDialer(outbound.PublicOnly).DialContext
+		if cfg.AllowLocal {
+			// Only the site's own host and port may be on the local network; a
+			// download link on another host stays public only.
+			port := u.Port()
+			if port == "" {
+				port = map[string]string{"http": "80", "https": "443"}[u.Scheme]
+			}
+			own := net.JoinHostPort(strings.TrimSuffix(u.Hostname(), "."), port)
+			public, home := t.DialContext, outbound.PolicyDialer(outbound.NotMetadata).DialContext
+			t.DialContext = func(ctx context.Context, network, addr string) (net.Conn, error) {
+				if h, p, err := net.SplitHostPort(addr); err == nil && strings.EqualFold(net.JoinHostPort(strings.TrimSuffix(h, "."), p), own) {
+					return home(ctx, network, addr)
+				}
+				return public(ctx, network, addr)
+			}
+		}
 		h = &http.Client{Timeout: cfg.Timeout, Transport: t}
 	} else {
 		cp := *h

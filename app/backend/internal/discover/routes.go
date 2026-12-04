@@ -24,6 +24,7 @@ type Deps struct {
 	ShowSource func(name string) (metadata.ShowProvider, error)
 	Secrets    *secrets.Vault
 	TraktBase  string
+	Trakt      *metadata.TraktAuth // the Trakt sign-in; its token opens the Trakt tab
 	// Modes is where details come from; nil means the metadata server.
 	Modes *metadata.Modes
 	// Cache is the Explore row and details cache shared with the program.

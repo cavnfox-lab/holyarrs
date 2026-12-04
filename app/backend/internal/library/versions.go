@@ -11,7 +11,6 @@ import (
 	"unicode"
 	"unicode/utf8"
 
-	"github.com/HolyArrs/holyarrs/app/backend/internal/importer"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
@@ -172,7 +171,11 @@ func AddVersionTx(ctx context.Context, tx *sql.Tx, t mediafiles.Title, in Versio
 		if t.Year != nil {
 			year = *t.Year
 		}
-		folder = importer.FolderName(t.Name, year)
+		ns, err := mediafiles.ReadNaming(ctx, tx)
+		if err != nil {
+			return v, err
+		}
+		folder = mediafiles.Folder(ns, mediafiles.NameFacts{Title: t.Name, Year: year})
 	}
 	var shared int
 	if err := tx.QueryRow("SELECT count(*) FROM versions WHERE title_id = ? AND library_folder_id = ?", t.ID, in.LibraryFolderID).Scan(&shared); err != nil {

@@ -104,7 +104,7 @@ func (s *Service) setArtistChoices(ctx context.Context, titleID int64, c ArtistC
 // includeUnwantedTx includes the albums the artist's kinds now take in, with
 // Keep up to date off, so the refresh that follows leaves them unwanted.
 func includeUnwantedTx(ctx context.Context, tx *sql.Tx, t mediafiles.Title, by domain.Actor) error {
-	ps, err := database.Select[mediafiles.Part](ctx, tx, "parts", "title_id = ? AND kind = 'album' AND included = 0 AND dropped_at IS NULL", t.ID)
+	ps, err := database.Select[mediafiles.Part](ctx, tx, "parts", "title_id = ? AND kind = 'album' AND included = 0 AND user_removed = 0 AND dropped_at IS NULL", t.ID)
 	if err != nil {
 		return err
 	}

@@ -488,7 +488,7 @@
 	"server.metadata.trailer-segment-too-large": "сегмент трейлера слишком большой",
 	"server.metadata.trailers-are-turned-off": "трейлеры выключены",
 	"server.metadata.trailers-do-not-play-for-kid": "трейлеры не воспроизводятся для учётных записей детей",
-	"server.metadata.trakt-refused-the-key-check-the": "Trakt отклонил ключ; проверьте Client ID и токен VIP в настройках",
+	"server.metadata.trakt-refused-the-key-check-the": "Trakt отклонил ключ; вкладке Trakt нужен аккаунт Trakt VIP, вход в который выполнен в разделе «Настройки > Внешние списки»",
 	"server.metadata.true-crime": "Реальные преступления",
 	"server.metadata.unknown-source": "неизвестный источник",
 	"server.metadata.unknown-title": "неизвестный тайтл",
@@ -2438,7 +2438,7 @@
 	"server.plugins.the-language-pack-failed-its-safety": "языковой пакет не прошёл проверку безопасности и не был установлен",
 	"server.plugins.this-language-is-not-installed": "этот язык не установлен",
 	"server.setup.send-on-true-or-on-false": "отправьте {\"on\": true} или {\"on\": false}",
-	"server.metadata.add-your-trakt-app-s-client": "Сначала добавьте client secret вашего приложения Trakt в Настройках; он нужен Trakt, чтобы вы оставались в системе.",
+	"server.metadata.add-your-trakt-app-s-client": "Trakt требует client secret этого приложения; сохраните его в разделе «Настройки > Внешние списки» и войдите снова",
 	"server.accounts.changed-their-account-during-setup": "{name} изменил(а) свою учётную запись во время настройки",
 	"server.accounts.linked-the-account": "{name} привязал(а) учётную запись {kind} {name2}",
 	"server.accounts.an-outside-address-needs-https-like": "внешнему адресу {word} нужен https, например https://{word2}.example.com",
@@ -2499,5 +2499,7 @@
 	"server.mediaservers.the-rule-could-not-be-read": "не удалось прочитать правило",
 	"server.health.only-the-owner-may-change-the-2": "только владелец может изменить уровень журнала",
 	"server.library.emptied-from-in-the-holding-folder-2": "Очищено {k} из {day} в папке отложенных в {folder}",
-	"server.requests.the-owner-has-not-turned-on-2": "владелец не включил добавление в списки «Смотреть позже» в Plex в правилах запросов"
+	"server.requests.the-owner-has-not-turned-on-2": "владелец не включил добавление в списки «Смотреть позже» в Plex в правилах запросов",
+	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} отказался убрать загрузку: {why}. HolyArrs больше не просит: удалите её снова, сохранив файлы, или отмените удаление",
+	"server.downloads.removal-cancelled-the-download-stays-in": "Удаление отменено; загрузка остаётся в {name}"
 }

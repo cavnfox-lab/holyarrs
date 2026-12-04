@@ -488,7 +488,7 @@
 	"server.metadata.trailer-segment-too-large": "segment upoutávky je příliš velký",
 	"server.metadata.trailers-are-turned-off": "upoutávky jsou vypnuté",
 	"server.metadata.trailers-do-not-play-for-kid": "upoutávky se pro účty Dítěte nepřehrávají",
-	"server.metadata.trakt-refused-the-key-check-the": "Trakt odmítl klíč; zkontrolujte ID klienta a token VIP v Nastavení",
+	"server.metadata.trakt-refused-the-key-check-the": "Trakt odmítl klíč; karta Trakt potřebuje účet Trakt VIP přihlášený v Nastavení > Externí seznamy",
 	"server.metadata.true-crime": "Skutečné zločiny",
 	"server.metadata.unknown-source": "neznámý zdroj",
 	"server.metadata.unknown-title": "neznámý titul",
@@ -2438,7 +2438,7 @@
 	"server.plugins.the-language-pack-failed-its-safety": "jazykový balíček neprošel bezpečnostní kontrolou, a proto nebyl nainstalován",
 	"server.plugins.this-language-is-not-installed": "tento jazyk není nainstalován",
 	"server.setup.send-on-true-or-on-false": "pošlete {\"on\": true} nebo {\"on\": false}",
-	"server.metadata.add-your-trakt-app-s-client": "Nejdřív přidejte client secret své aplikace Trakt v Nastavení; Trakt ho potřebuje, abyste zůstali přihlášeni.",
+	"server.metadata.add-your-trakt-app-s-client": "Trakt chce client secret této aplikace; uložte ho v Nastavení > Externí seznamy a přihlaste se znovu",
 	"server.accounts.changed-their-account-during-setup": "{name} změnil(a) svůj účet během nastavení",
 	"server.accounts.linked-the-account": "{name} propojil(a) účet {kind} {name2}",
 	"server.accounts.an-outside-address-needs-https-like": "vnější adresa {word} potřebuje https, například https://{word2}.example.com",
@@ -2499,5 +2499,7 @@
 	"server.mediaservers.the-rule-could-not-be-read": "pravidlo se nepodařilo přečíst",
 	"server.health.only-the-owner-may-change-the-2": "úroveň logu může změnit jen vlastník",
 	"server.library.emptied-from-in-the-holding-folder-2": "Vyprázdněno: {k} z {day} v odkládací složce {folder}",
-	"server.requests.the-owner-has-not-turned-on-2": "vlastník nezapnul přidávání do seznamů Plex v Pravidlech žádostí"
+	"server.requests.the-owner-has-not-turned-on-2": "vlastník nezapnul přidávání do seznamů Plex v Pravidlech žádostí",
+	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} odmítl stahování odebrat: {why}. HolyArrs se přestane ptát: odeberte ho znovu a soubory ponechte, nebo odebrání zrušte",
+	"server.downloads.removal-cancelled-the-download-stays-in": "Odebrání zrušeno; stahování zůstává v {name}"
 }

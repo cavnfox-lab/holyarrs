@@ -1,4 +1,6 @@
 {
+	"shows.seasonChoice.pilot": "Aðeins fyrsti þáttur (S01E01)",
+	"shows.seasonChoice.pilotHelp": "Aðeins fyrsti þáttur í þáttaröð 1. Nýjar þáttaraðir eru áfram óvirkar; þú getur virkjað fleiri þætti síðar.",
 	"shows.seasonChoice.all": "Allar þáttaraðir",
 	"shows.seasonChoice.allHelp": "Hver þáttur í hverri þáttaröð (sérþættir haldast af).",
 	"shows.seasonChoice.future": "Aðeins framtíðarþáttaraðir",

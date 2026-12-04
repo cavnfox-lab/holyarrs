@@ -363,7 +363,7 @@ func (s *Service) RemoveEpisodes(ctx context.Context, titleID int64, sc RemoveSc
 			}
 		}
 		if sc.AlbumID != nil {
-			if _, err := tx.Exec("UPDATE parts SET keep_up_to_date = 0, updated_at = ?, updated_by = ? WHERE id = ? AND title_id = ? AND kind = 'album'",
+			if _, err := tx.Exec("UPDATE parts SET keep_up_to_date = 0, included = 0, user_removed = 1, user_included = 0, updated_at = ?, updated_by = ? WHERE id = ? AND title_id = ? AND kind = 'album'",
 				ts, who, *sc.AlbumID, t.ID); err != nil {
 				return err
 			}

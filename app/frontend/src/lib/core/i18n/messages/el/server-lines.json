@@ -488,7 +488,7 @@
 	"server.metadata.trailer-segment-too-large": "το τμήμα τρέιλερ είναι πολύ μεγάλο",
 	"server.metadata.trailers-are-turned-off": "τα τρέιλερ είναι απενεργοποιημένα",
 	"server.metadata.trailers-do-not-play-for-kid": "τα τρέιλερ δεν παίζουν για λογαριασμούς Παιδί",
-	"server.metadata.trakt-refused-the-key-check-the": "το Trakt απέρριψε το κλειδί· ελέγξτε το client id και το διακριτικό VIP στις Ρυθμίσεις",
+	"server.metadata.trakt-refused-the-key-check-the": "Το Trakt απέρριψε το κλειδί· η καρτέλα Trakt χρειάζεται λογαριασμό Trakt VIP συνδεδεμένο στις Ρυθμίσεις > Εξωτερικές λίστες",
 	"server.metadata.true-crime": "Αληθινά εγκλήματα",
 	"server.metadata.unknown-source": "άγνωστη πηγή",
 	"server.metadata.unknown-title": "άγνωστος τίτλος",
@@ -2438,7 +2438,7 @@
 	"server.plugins.the-language-pack-failed-its-safety": "το πακέτο γλώσσας απέτυχε στον έλεγχο ασφαλείας και δεν εγκαταστάθηκε",
 	"server.plugins.this-language-is-not-installed": "αυτή η γλώσσα δεν είναι εγκατεστημένη",
 	"server.setup.send-on-true-or-on-false": "στείλτε {\"on\": true} ή {\"on\": false}",
-	"server.metadata.add-your-trakt-app-s-client": "Προσθέστε πρώτα το client secret της εφαρμογής σας στο Trakt στις Ρυθμίσεις· το Trakt το χρειάζεται για να μένετε συνδεδεμένοι.",
+	"server.metadata.add-your-trakt-app-s-client": "Το Trakt ζητά το client secret αυτής της εφαρμογής· αποθηκεύστε το στις Ρυθμίσεις > Εξωτερικές λίστες και συνδεθείτε ξανά",
 	"server.accounts.changed-their-account-during-setup": "Ο/Η {name} άλλαξε τον λογαριασμό του κατά τη ρύθμιση",
 	"server.accounts.linked-the-account": "Ο/Η {name} συνέδεσε τον λογαριασμό {kind} {name2}",
 	"server.accounts.an-outside-address-needs-https-like": "μια εξωτερική διεύθυνση {word} χρειάζεται https, π.χ. https://{word2}.example.com",
@@ -2499,5 +2499,7 @@
 	"server.mediaservers.the-rule-could-not-be-read": "ο κανόνας δεν διαβάστηκε",
 	"server.health.only-the-owner-may-change-the-2": "μόνο ο κάτοχος μπορεί να αλλάξει το επίπεδο καταγραφής",
 	"server.library.emptied-from-in-the-holding-folder-2": "Αδειάστηκαν {k} από {day} στον φάκελο αναμονής του {folder}",
-	"server.requests.the-owner-has-not-turned-on-2": "ο ιδιοκτήτης δεν έχει ενεργοποιήσει την προσθήκη στις λίστες παρακολούθησης Plex στους Κανόνες αιτημάτων"
+	"server.requests.the-owner-has-not-turned-on-2": "ο ιδιοκτήτης δεν έχει ενεργοποιήσει την προσθήκη στις λίστες παρακολούθησης Plex στους Κανόνες αιτημάτων",
+	"server.downloads.refused-to-remove-the-download-holyarrs": "Το «{name}» αρνήθηκε να αφαιρέσει τη λήψη: {why}. Το HolyArrs σταματά να ζητά: αφαιρέστε την ξανά διατηρώντας τα αρχεία της ή ακυρώστε την αφαίρεση",
+	"server.downloads.removal-cancelled-the-download-stays-in": "Η αφαίρεση ακυρώθηκε· η λήψη μένει στο «{name}»"
 }

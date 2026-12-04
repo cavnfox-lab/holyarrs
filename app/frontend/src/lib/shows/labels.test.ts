@@ -41,6 +41,7 @@ describe('show words', () => {
 		expect(episodeLabel({ season: 2, episode: 1, absolute: 27 }, 'absolute')).toBe('27 (S02E01)');
 		expect(episodeLabel({ season: 2, episode: 1 }, 'absolute')).toBe('S02E01');
 		expect(label(seasonChoices, 'latest')).toBe('The latest season');
+		expect(label(seasonChoices, 'pilot')).toBe('Pilot only (S01E01)');
 	});
 	it('sums up a season and a show', () => {
 		expect(seasonLine(season(1, { in_library: 2, missing: 1 }))).toBe('2 of 3 aired in the Library · 1 missing');

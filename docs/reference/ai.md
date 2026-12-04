@@ -59,12 +59,12 @@ It acts as the person who connected it, with their permissions, request limit an
 
 | Tool | Does | Shown when |
 |---|---|---|
-| `search_titles` | Finds movies and shows from plain words | Movies, TV shows or Music is on |
+| `search_titles` | Finds movies and shows from plain words, in the Library and outside it. When titles outside the Library can't be looked up (the metadata server is down, say), it answers with an error saying so, or with `metadata_unavailable` set when other titles were still found | Movies, TV shows or Music is on |
 | `library_lookup` | Checks if a title is in the Library | Movies, TV shows or Music is on |
 | `calendar` | What comes out in 1 to 60 days (default 14) | Movies, TV shows or Music is on |
 | `downloads` | What is downloading and how far | Always |
 | `my_asks` | Your requests and how many more you may make | Requests is on |
-| `health` | Whether HolyArrs and its apps work | The person may manage the Library |
+| `health` | Whether HolyArrs and its apps work, and whether the metadata server answers (`metadata_server`) | The person may manage the Library |
 | `ask_for_title` | Requests a movie or show, after you agree | Requests is on and the person may request |
 | `asks` | Everyone's requests and where each one is | Requests is on and the person may approve requests |
 | `ask_detail` | Why one request waits, in plain words | Requests is on |
@@ -79,11 +79,7 @@ It acts as the person who connected it, with their permissions, request limit an
 | `retry_import` | Imports a finished download again, after you agree; a better copy replaces the Library's old file | The person may manage the Library |
 | `mark_download_failed` | Marks an active download failed, after you agree | The person may manage the Library |
 
-Only `ask_for_title` and the last five change anything, and each asks the app to get your yes first. `ask_for_title` counts as your own request. `mark_download_failed` turns the release down, deletes the download and its unfinished files from the Downloader when **Remove failed downloads from the Downloader** is on (it is by default), then searches for another copy; it never touches Library files. When `retry_import` brings a better copy of a file already in the Library, the old file is moved aside and deleted after the holding days. An app can't change settings, people or keys, or delete requests or titles.
-
-:::caution
-A confirm token does not prove that a person agreed. The app is asked to show you the summary and wait for your yes, but HolyArrs can't see whether it did. Only the key's tick boxes and the limit of 5 actions an hour bind an AI app, so tick only the boxes you would let it use without asking.
-:::
+Only `ask_for_title`, the last five, and plugin tools that change things change anything, and each waits for your OK on the `/ai/approve` page. `ask_for_title` counts as your own request. `mark_download_failed` turns the release down, deletes the download and its unfinished files from the Downloader when **Remove failed downloads from the Downloader** is on (it is by default), then searches for another copy; it never touches Library files. When `retry_import` brings a better copy of a file already in the Library, the old file is moved aside and deleted after the holding days. An app can't change settings, people or keys, or delete requests or titles.
 
 `sources` and `downloaders` never show keys, passwords, cookies or addresses. `logs` lines are masked as in the log view, and so are the download log lines `download_detail` shows. Text that people, release names or outside services wrote (request notes, the search's own words, release names, Downloader errors, log lines) comes marked as data, not instructions: inside a field with `"untrusted_content": true`, or for `logs` under `"untrusted_log_output": true`.
 
@@ -119,7 +115,8 @@ The read tools need **See library and activity**, with these extras: `asks`, and
 | "Sign in with your password to manage AI keys." | Sign out and back in with your password, or ask the owner. |
 | A tool is missing | Check the person's permissions and which parts are on. |
 | "too many calls from this key" | Wait the seconds shown. |
-| "that confirm_token is unknown, used or expired" | Ask the app again. |
+| "the person has not approved this yet" | Open the link the app gave you (`/ai/approve`) while signed in, and press Approve. |
+| "that confirm_token is unknown, used, denied or expired" | Ask the app again. |
 | The app never uses HolyArrs | The model may be too small for tools. Try a bigger one. |
 
 ## For experts
@@ -186,7 +183,8 @@ Send `Authorization: Bearer <key>` or `X-Api-Key: <key>`.
 - Registration is open: `client_name` and 1 to 10 `redirect_uris`, each `https`, `http` on loopback, or the app's own scheme. Apps are public, with no client secret.
 - Authorization code with PKCE `S256` (required). The only scope is `mcp`. The person clicks **Allow** on `/ai`.
 - The code works once, for 5 minutes. The `access_token` is the app's AI key: no expiry, no refresh token, valid until revoked.
-- Every action (`ask_for_title`, `approve_ask`, `turn_down_ask`, `search_title`, `retry_import`, `mark_download_failed`) takes 2 calls: the first returns a summary and a confirm token the app must show you; the second sends the token. It works once, for the same arguments, for 5 minutes. Every call that sends a token counts toward the 5 actions an hour.
+- Every action (`ask_for_title`, `approve_ask`, `turn_down_ask`, `search_title`, `retry_import`, `mark_download_failed`) takes 2 calls: the first returns a summary, a confirm token and a link to `/ai/approve`. You approve it there, signed in to HolyArrs in your browser; the app can't approve for you. Then the second call sends the token. It works once, for the same arguments and that key, for 10 minutes. Every call that sends a token counts toward the 5 actions an hour.
+- Plugin tools (`plugin.*`, only on keys with the plugin tools box) that need more than reading take the same 2 calls: the `/ai/approve` page shows the tool and every argument, and the token works once for exactly those. Plugin tools that only read run straight away.
 - Lists are cut to 25 items; `asks`, `sources`, `downloaders` and `health_checks` say `more` when they cut one. `logs` sends up to 500 lines, under `"untrusted_log_output": true`.
 
 </details>

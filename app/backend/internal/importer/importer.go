@@ -113,13 +113,13 @@ func showFolder(ns mediafiles.NamingSettings, stored, name string, year int, ids
 // movieFolder is the folder a movie's file goes in, relative to its
 // Library folder: none for a movie kept flat (the file sits at the top of
 // a flat Library folder), else the Version's folder or a new one.
-func movieFolder(ver mediafiles.Version, lf mediafiles.LibraryFolder, title string, year int) string {
+func movieFolder(ns mediafiles.NamingSettings, ver mediafiles.Version, lf mediafiles.LibraryFolder, title string, year int) string {
 	folder := safeFolder(ver.FolderName)
 	if folder == "" && lf.Flat {
 		return ""
 	}
 	if folder == "" || folder == "." || folder == ".." {
-		folder = FolderName(title, year)
+		folder = mediafiles.Folder(ns, mediafiles.NameFacts{Title: title, Year: year})
 	}
 	return folder
 }

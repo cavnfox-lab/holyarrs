@@ -488,7 +488,7 @@
 	"server.metadata.trailer-segment-too-large": "сегмент трейлера завеликий",
 	"server.metadata.trailers-are-turned-off": "трейлери вимкнено",
 	"server.metadata.trailers-do-not-play-for-kid": "трейлери не відтворюються для облікових записів Дитини",
-	"server.metadata.trakt-refused-the-key-check-the": "Trakt відхилив ключ; перевір ідентифікатор клієнта й токен VIP у налаштуваннях",
+	"server.metadata.trakt-refused-the-key-check-the": "Trakt відхилив ключ; вкладці Trakt потрібен обліковий запис Trakt VIP, у який увійшли в Налаштування > Зовнішні списки",
 	"server.metadata.true-crime": "Справжні злочини",
 	"server.metadata.unknown-source": "невідоме джерело",
 	"server.metadata.unknown-title": "невідомий тайтл",
@@ -2438,7 +2438,7 @@
 	"server.plugins.the-language-pack-failed-its-safety": "мовний пакет не пройшов перевірку безпеки, тому його не встановлено",
 	"server.plugins.this-language-is-not-installed": "цю мову не встановлено",
 	"server.setup.send-on-true-or-on-false": "надішли {\"on\": true} або {\"on\": false}",
-	"server.metadata.add-your-trakt-app-s-client": "Спершу додайте client secret свого застосунку Trakt у Налаштуваннях; він потрібен Trakt, щоб ви залишалися в системі.",
+	"server.metadata.add-your-trakt-app-s-client": "Trakt вимагає client secret цього застосунку; збережи його в Налаштування > Зовнішні списки і увійди знову",
 	"server.accounts.changed-their-account-during-setup": "{name} змінив(ла) свій обліковий запис під час налаштування",
 	"server.accounts.linked-the-account": "{name} прив’язав(ла) обліковий запис {kind} {name2}",
 	"server.accounts.an-outside-address-needs-https-like": "зовнішній адресі {word} потрібен https, наприклад https://{word2}.example.com",
@@ -2499,5 +2499,7 @@
 	"server.mediaservers.the-rule-could-not-be-read": "не вдалося прочитати правило",
 	"server.health.only-the-owner-may-change-the-2": "лише власник може змінити рівень журналу",
 	"server.library.emptied-from-in-the-holding-folder-2": "Очищено {k} з {day} у теці очікування: {folder}",
-	"server.requests.the-owner-has-not-turned-on-2": "власник не ввімкнув додавання до списків перегляду Plex у правилах запитів"
+	"server.requests.the-owner-has-not-turned-on-2": "власник не ввімкнув додавання до списків перегляду Plex у правилах запитів",
+	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} відмовився прибрати завантаження: {why}. HolyArrs більше не просить: видаліть його знову, зберігши файли, або скасуйте видалення",
+	"server.downloads.removal-cancelled-the-download-stays-in": "Видалення скасовано; завантаження залишається в {name}"
 }

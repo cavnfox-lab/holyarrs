@@ -11,6 +11,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/sources"
 )
 
@@ -113,6 +114,8 @@ func (v *EpisodeView) byOrder(it mediafiles.Item) {
 type EpisodeHandlers struct {
 	Store *database.Store
 	Lib   *library.Service
+	// Metadata gives episode names in the page language (TMDB shows).
+	Metadata metadata.Provider
 	// TitleID reads the {id} Title, answering 404 itself.
 	TitleID func(w http.ResponseWriter, r *http.Request) (mediafiles.Title, bool)
 	// Fail answers a show or library error.
@@ -221,6 +224,11 @@ func (h *EpisodeHandlers) listEpisodes(w http.ResponseWriter, r *http.Request) {
 			v.Slots = sl
 		}
 		out = append(out, v)
+	}
+	// Names in the page language. Seasons are asked a few at a time and the
+	// page waits at most seasonWait; a late season is cached for next time.
+	if t.MetadataSource == "tmdb" {
+		localizeEpisodes(r.Context(), h.Metadata, r, t.SourceIDs["tmdb"], out)
 	}
 	webserver.WriteJSON(w, http.StatusOK, map[string]any{"episodes": out, "episode_order": t.EpisodeOrder})
 }

@@ -1,4 +1,6 @@
 {
+	"shows.seasonChoice.pilot": "Yalnızca pilot bölüm (S01E01)",
+	"shows.seasonChoice.pilotHelp": "Yalnızca 1. sezonun ilk bölümü. Yeni sezonlar kapalı kalır; daha sonra başka bölümleri açabilirsiniz.",
 	"shows.seasonChoice.all": "Tüm sezonlar",
 	"shows.seasonChoice.allHelp": "Her sezonun her bölümü (özel bölümler kapalı kalır).",
 	"shows.seasonChoice.future": "Yalnızca gelecek sezonlar",

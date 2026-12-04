@@ -126,7 +126,7 @@ Anyone can set one in **My account > Profile picture**: JPEG, PNG or WebP, up to
 
 **Symptom:** an invite link does not work.
 **Cause:** it was used, expired or taken back, a shared link is full, or its maker is no longer an active owner or admin.
-**Fix:** make a new one. The **Invite links** list shows each link's state; the owner can take back any open link, an admin only their own.
+**Fix:** make a new one. The **Invite links** list shows each link's state; the owner can take back any open link, an admin only their own. A used or expired link has **Remove** to clear it from the list; the people who joined through it stay under People.
 
 **Symptom:** an admin cannot tick a permission.
 **Cause:** admins grant only permissions they hold.

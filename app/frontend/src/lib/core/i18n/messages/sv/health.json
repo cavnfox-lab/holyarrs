@@ -99,6 +99,7 @@
 	"health.log.noMatch": "Inga rader matchar.",
 	"health.log.warning": "Varning",
 	"health.metadata.down": "Sök och ny grafik väntar tills den svarar igen.",
+	"health.metadata.ownKey": "Sökningar efter filmer och serier använder din egen TMDB-nyckel tills den svarar igen.",
 	"health.metadata.name": "HolyArrs metadata",
 	"health.one.alert": "avisering",
 	"health.one.downloader": "nedladdare",

@@ -129,7 +129,12 @@
 		bind:value={text}
 		onkeydown={key}
 		oninput={() => {
-			if (text.includes(',')) commit();
+			// A comma ends the tag like Enter does, and the list closes so it does not cover what comes next.
+			if (text.includes(',')) {
+				commit();
+				close();
+				return;
+			}
 			open = true;
 			active = -1;
 		}}

@@ -488,7 +488,7 @@
 	"server.metadata.trailer-segment-too-large": "fragman parçası çok büyük",
 	"server.metadata.trailers-are-turned-off": "fragmanlar kapalı",
 	"server.metadata.trailers-do-not-play-for-kid": "fragmanlar Çocuk hesaplarında oynatılmaz",
-	"server.metadata.trakt-refused-the-key-check-the": "Trakt anahtarı reddetti; Ayarlar'da client id'yi ve VIP token'ını denetle",
+	"server.metadata.trakt-refused-the-key-check-the": "Trakt anahtarı reddetti; Trakt sekmesi için Ayarlar > Dış listeler altında oturum açmış bir Trakt VIP hesabı gerekir",
 	"server.metadata.true-crime": "Gerçek suç",
 	"server.metadata.unknown-source": "bilinmeyen kaynak",
 	"server.metadata.unknown-title": "bilinmeyen başlık",
@@ -2438,7 +2438,7 @@
 	"server.plugins.the-language-pack-failed-its-safety": "dil paketi güvenlik denetiminden geçemedi, bu yüzden yüklenmedi",
 	"server.plugins.this-language-is-not-installed": "bu dil yüklü değil",
 	"server.setup.send-on-true-or-on-false": "şunu gönder: {\"on\": true} veya {\"on\": false}",
-	"server.metadata.add-your-trakt-app-s-client": "Önce Ayarlar'da Trakt uygulamanızın client secret değerini ekleyin; Trakt oturumunuzu açık tutmak için buna ihtiyaç duyar.",
+	"server.metadata.add-your-trakt-app-s-client": "Trakt bu uygulamanın client secret değerini istiyor; Ayarlar > Dış listeler altına kaydet ve yeniden oturum aç",
 	"server.accounts.changed-their-account-during-setup": "{name} kurulum sırasında kendi hesabını değiştirdi",
 	"server.accounts.linked-the-account": "{name}, {kind} hesabı {name2} ile bağlantı kurdu",
 	"server.accounts.an-outside-address-needs-https-like": "dışarıdan bir {word} adresi https gerektirir, örneğin https://{word2}.example.com",
@@ -2499,5 +2499,7 @@
 	"server.mediaservers.the-rule-could-not-be-read": "kural okunamadı",
 	"server.health.only-the-owner-may-change-the-2": "günlük düzeyini yalnızca sahip değiştirebilir",
 	"server.library.emptied-from-in-the-holding-folder-2": "{k}, {folder} bekletme klasöründeki {day} içinden boşaltıldı",
-	"server.requests.the-owner-has-not-turned-on-2": "sahip İstek kurallarında Plex izleme listelerine eklemeyi açmamış"
+	"server.requests.the-owner-has-not-turned-on-2": "sahip İstek kurallarında Plex izleme listelerine eklemeyi açmamış",
+	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} indirmeyi kaldırmayı reddetti: {why}. HolyArrs istemeyi bırakıyor: dosyaları tutarak yeniden kaldırın ya da kaldırmayı iptal edin",
+	"server.downloads.removal-cancelled-the-download-stays-in": "Kaldırma iptal edildi; indirme {name} içinde kalıyor"
 }

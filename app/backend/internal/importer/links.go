@@ -5,6 +5,7 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
+	"strings"
 	"sync/atomic"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
@@ -25,7 +26,7 @@ func LinksFollowed() bool { return FollowLinks || linkPairsOn.Load() }
 // LinkedFile returns the target's info when p is a symlink to a plain file
 // and links are followed.
 func LinkedFile(p string) (os.FileInfo, bool) {
-	if !LinksFollowed() {
+	if !LinksFollowed() || hasDotDot(p) {
 		return nil, false
 	}
 	if fi, err := os.Lstat(p); err != nil || fi.Mode()&os.ModeSymlink == 0 {
@@ -35,7 +36,35 @@ func LinkedFile(p string) (os.FileInfo, bool) {
 	if err != nil || !fi.Mode().IsRegular() {
 		return nil, false
 	}
+	// A link into the data folder (database, keys) or straight into a
+	// filesystem root is never a media file, nor is one whose target is
+	// another kind of file than its name says (a .mkv link to a database).
+	if real, err := filepath.EvalSymlinks(p); err != nil || UnsafeFolder(filepath.Dir(real), dataDir()) ||
+		!strings.EqualFold(filepath.Ext(real), filepath.Ext(p)) {
+		return nil, false
+	}
 	return fi, true
+}
+
+// hasDotDot says whether a path has a ".." part (with either separator).
+func hasDotDot(p string) bool {
+	for _, part := range strings.FieldsFunc(p, func(r rune) bool { return r == '/' || r == 0x5c }) {
+		if part == ".." {
+			return true
+		}
+	}
+	return false
+}
+
+var linkDataDir atomic.Value
+
+// SetDataDir tells the importer where HolyArrs keeps its own data, so a link
+// into it is not taken for a media file.
+func SetDataDir(dir string) { linkDataDir.Store(dir) }
+
+func dataDir() string {
+	d, _ := linkDataDir.Load().(string)
+	return d
 }
 
 // DeadLink says whether p is a symlink whose target is not there, while
