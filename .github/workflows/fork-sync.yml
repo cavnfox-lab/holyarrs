@@ -1,0 +1,146 @@
+# Deployment fork: bring upstream's latest stable release into the homelab branch by itself.
+# Once a day (and on demand) it compares VERSION with upstream's latest release. When upstream
+# is newer it merges that release into homelab, runs the quick checks on the result (compile,
+# vet, image build) and, when they pass, pushes the merge and starts the image build.
+#
+# It never rebases and never force-pushes. This fork's own files under .github/workflows and
+# .github/CODEOWNERS are kept exactly as they are in every merge: upstream's workflows stay
+# disabled here, and the built-in token is not allowed to change workflow files anyway.
+# A real conflict (upstream changed something our patches touch) stops the run with the list of
+# files; a maintainer then merges that release by hand.
+#
+# No secrets: only the built-in token. A push made with it starts no workflows, which is why
+# the last step starts fork-image itself.
+name: fork-sync
+
+on:
+  schedule:
+    - cron: "23 9 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: fork-sync
+  cancel-in-progress: false
+
+env:
+  UPSTREAM: HolyArrs/HolyArrs
+  BASE: homelab
+
+jobs:
+  sync:
+    if: github.repository == 'cavnfox-lab/holyarrs'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: write   # push the merge to homelab
+      actions: write    # start fork-image afterwards
+    steps:
+      # Full history: a merge needs the common ancestor. The token stays in git config for the push.
+      - name: Checkout homelab
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: homelab
+          fetch-depth: 0
+
+      - name: Find upstream's latest stable release
+        id: find
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="$(gh api "repos/$UPSTREAM/releases/latest" -q .tag_name)"
+          [[ "$tag" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::unexpected upstream tag: $tag"; exit 1; }
+          have="$(tr -d '[:space:]' < VERSION)"
+          [[ "$have" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::bad VERSION: $have"; exit 1; }
+          newest="$(printf '%s\n%s\n' "$have" "$tag" | sort -V | tail -n 1)"
+          echo "homelab is based on $have; upstream's latest stable release is $tag"
+          if [[ "$have" == "$tag" || "$newest" != "$tag" ]]; then
+            echo "Nothing to do."
+            echo "todo=no" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git fetch --no-tags "https://github.com/$UPSTREAM.git" "refs/tags/$tag:refs/tags/upstream-$tag"
+          if git merge-base --is-ancestor "upstream-$tag" HEAD; then
+            echo "Upstream $tag is already merged."
+            echo "todo=no" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          { echo "todo=yes"; echo "tag=$tag"; echo "have=$have"; } >> "$GITHUB_OUTPUT"
+
+      - name: Merge the release
+        if: steps.find.outputs.todo == 'yes'
+        env:
+          TAG: ${{ steps.find.outputs.tag }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git merge --no-ff --no-commit "upstream-$TAG" || true
+          # Keep this fork's workflows and code owners exactly as they are.
+          git checkout HEAD -- .github/workflows .github/CODEOWNERS
+          while IFS= read -r f; do
+            [[ -n "$f" ]] && git rm -q -f -- "$f"
+          done < <(git diff --cached --name-only --diff-filter=A HEAD -- .github/workflows)
+          conflicts="$(git diff --name-only --diff-filter=U)"
+          if [[ -n "$conflicts" ]]; then
+            {
+              echo "### Upstream $TAG does not merge cleanly into homelab"
+              echo
+              echo "Merge it by hand (\`git merge $TAG\` on a branch from homelab). Files in conflict:"
+              echo
+              printf '%s\n' "$conflicts" | sed 's/^/- /'
+            } >> "$GITHUB_STEP_SUMMARY"
+            echo "::error::upstream $TAG conflicts with homelab in: $(printf '%s' "$conflicts" | tr '\n' ' ')"
+            exit 1
+          fi
+          if ! git diff --cached --quiet HEAD -- .github/workflows; then
+            echo "::error::the merge would change workflow files; stopping"
+            exit 1
+          fi
+          git commit -q -m "merge: upstream $TAG into homelab"
+          [[ "$(tr -d '[:space:]' < VERSION)" == "$TAG" ]] || { echo "::error::VERSION is not $TAG after the merge"; exit 1; }
+          git log --oneline -1
+
+      - name: Set up Go
+        if: steps.find.outputs.todo == 'yes'
+        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: go.mod
+
+      - name: Compile and vet the merged code
+        if: steps.find.outputs.todo == 'yes'
+        run: |
+          set -euo pipefail
+          go build -trimpath -o /dev/null ./app/backend/cmd/holyarrs
+          go vet ./...
+
+      - name: Set up Docker Buildx
+        if: steps.find.outputs.todo == 'yes'
+        uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3.12.0
+
+      # Same Dockerfile and platform as fork-image.yml; nothing is pushed.
+      - name: Build the image from the merged code
+        if: steps.find.outputs.todo == 'yes'
+        uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6.19.2
+        with:
+          context: .
+          file: deploy/Dockerfile
+          platforms: linux/amd64
+          push: false
+          build-args: VERSION=${{ steps.find.outputs.tag }}-sync.${{ github.run_number }}
+          cache-from: type=gha
+
+      - name: Push the merge and start the image build
+        if: steps.find.outputs.todo == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.find.outputs.tag }}
+          HAVE: ${{ steps.find.outputs.have }}
+        run: |
+          set -euo pipefail
+          git push origin "HEAD:refs/heads/$BASE"
+          gh workflow run fork-image.yml --repo "$GITHUB_REPOSITORY" --ref "$BASE"
+          echo "### homelab moved from upstream $HAVE to $TAG" >> "$GITHUB_STEP_SUMMARY"
+          echo "The image build was started. The homelab runs it once its pinned digest is moved." >> "$GITHUB_STEP_SUMMARY"
