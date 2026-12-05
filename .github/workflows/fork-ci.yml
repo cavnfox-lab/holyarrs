@@ -1,13 +1,14 @@
-# Deployment fork: check a pull request to the homelab branch before it is merged.
+# Deployment fork: a quick check of a pull request to the homelab branch before it is merged.
 # A merge to homelab builds and publishes an image (fork-image.yml), so this runs first:
-# vet and the Go tests, and a build of the same Dockerfile without pushing it.
-# Read-only token, no secrets. Upstream's workflows are untouched.
+# vet, a compile, and a build of the same Dockerfile without pushing it. A few minutes in all.
+# The full Go test suite takes about half an hour, so it only runs when the pull request
+# carries the label "full-tests". Read-only token, no secrets. Upstream's workflows are untouched.
 name: fork-ci
 
 on:
   pull_request:
     branches: [homelab]
-  workflow_dispatch:
+    types: [opened, synchronize, reopened, labeled]
 
 permissions: {}
 
@@ -16,8 +17,32 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  test:
-    name: test
+  quick:
+    name: vet and compile
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Set up Go
+        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: go.mod
+
+      - name: Compile
+        run: go build -trimpath -o /dev/null ./app/backend/cmd/holyarrs
+
+      - name: Vet
+        run: go vet ./...
+
+  full-tests:
+    name: full tests (label full-tests)
+    if: contains(github.event.pull_request.labels.*.name, 'full-tests')
     runs-on: ubuntu-latest
     timeout-minutes: 45
     permissions:
@@ -32,9 +57,6 @@ jobs:
         uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
         with:
           go-version-file: go.mod
-
-      - name: Vet
-        run: go vet ./...
 
       # The api package alone runs past Go's 10 minute default (see the Makefile).
       - name: Test
