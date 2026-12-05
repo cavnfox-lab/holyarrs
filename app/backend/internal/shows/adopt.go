@@ -505,9 +505,13 @@ func (s *Service) adoptShowOne(ctx context.Context, lf mediafiles.LibraryFolder,
 		return r, err
 	}
 	a := &ShowAdoption{FolderName: c.Folder, LibraryPath: lf.Path}
-	opt := ShowAddOptions{LibraryFolderID: lf.ID, WhyAdded: "import", Adopt: a, SeasonsDiffer: c.SeasonsDiffer}
+	opt := ShowAddOptions{LibraryFolderID: lf.ID, WhyAdded: "import", Adopt: a, SeasonsDiffer: c.SeasonsDiffer,
+		EpisodeOrder: c.EpisodeOrder, NewSeasons: c.NewSeasons}
 	if c.Old != nil {
-		a.Old, opt.EpisodeOrder = c.Old, c.Old.EpisodeOrder
+		a.Old = c.Old
+		if opt.EpisodeOrder == "" {
+			opt.EpisodeOrder = c.Old.EpisodeOrder
+		}
 	}
 	id, _, err := s.AddShow(ctx, c.ID, opt, by)
 	if dup := (*ShowAlreadyAddedError)(nil); errors.As(err, &dup) {

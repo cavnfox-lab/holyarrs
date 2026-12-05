@@ -551,6 +551,7 @@
 	"downloads.hp.subTrimmed.one": "{count} rida lühendatud",
 	"downloads.hp.subTrimmed.other": "{count} rida lühendatud",
 	"downloads.hp.subFps": "{from} asemel {to} kaadrit/s",
+	"downloads.hp.subUndone": "Sünkroonimise parandus tühistatud",
 	"downloads.hp.fromList": "Nimekirjast",
 	"downloads.hp.fromListNamed": "Nimekirjast {list}",
 	"downloads.hp.fromRequest": "Taotlusest",

@@ -551,6 +551,7 @@
 	"downloads.hp.subTrimmed.one": "{count} पंक्ति छोटी की गई",
 	"downloads.hp.subTrimmed.other": "{count} पंक्तियाँ छोटी की गईं",
 	"downloads.hp.subFps": "{from} से {to} fps",
+	"downloads.hp.subUndone": "सिंक ठीक करना पूर्ववत किया गया",
 	"downloads.hp.fromList": "एक सूची से",
 	"downloads.hp.fromListNamed": "सूची {list} से",
 	"downloads.hp.fromRequest": "एक रिक्वेस्ट से",

@@ -829,6 +829,7 @@
 	"server.migrate.holyarrs-can-t-tell-if-this": "HolyArrs kan ikke avgjøre om dette er den samme personen. Velg Samme person eller Utelat.",
 	"server.migrate.holyarrs-can-t-tell-who-asked": "HolyArrs kan ikke se hvem som ba om dette. Velg Samme person eller Utelat for den personen, og importer så igjen.",
 	"server.migrate.holyarrs-has-no-subtitle-site-of": "HolyArrs har ingen undertekstside av denne typen ennå",
+	"server.migrate.holyarrs-has-this-site-but-it": "HolyArrs har dette nettstedet, men det trenger din egen konto, som en import ikke tar med. Legg det til under Innstillinger > Undertekster",
 	"server.migrate.holyarrs-has-no-tags": "importen tar ikke med merker",
 	"server.migrate.holyarrs-has-no-tags-check-it": "importen tar ikke med merker. Sjekk den før du gjenopptar den",
 	"server.migrate.holyarrs-has-no-tags-check-it-2": "importen tar ikke med merker. Sjekk den før du slår den på",
@@ -1057,6 +1058,7 @@
 	"server.migrate.trakt-list": "Trakt-liste",
 	"server.migrate.type-the-keys-and-passwords-listed": "Skriv inn nøklene og passordene som er listet under «trenger din input»: kilder, nedlastere, varsler og undertekstsider forblir på pause til da.",
 	"server.migrate.unknown-release-stage-the-title-takes": "ukjent utgivelsesstadium {v}. Tittelen tar denne serverens standard",
+	"server.migrate.unknown-value-the-show-takes-this": "ukjent verdi {v}. Serien tar denne serverens standard",
 	"server.migrate.usenet-and-torrent-off": "Usenet og torrent av",
 	"server.migrate.usenet-off": "Usenet av",
 	"server.migrate.usenet-servers-stay-set-up-in": "Usenet-servere blir satt opp i SABnzbd",
@@ -2503,5 +2505,6 @@
 	"server.requests.the-owner-has-not-turned-on-2": "eieren har ikke slått på å legge til i Plex-ønskelister i Forespørselsregler",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} nektet å fjerne nedlastingen: {why}. HolyArrs slutter å spørre: fjern den igjen og behold filene, eller avbryt fjerningen",
 	"server.downloads.removal-cancelled-the-download-stays-in": "Fjerningen er avbrutt; nedlastingen blir værende i {name}",
-	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} albumvalg er ikke her ennå, så de ble hoppet over: {names}. Når de dukker opp, angir du dem på artistsiden"
+	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} albumvalg er ikke her ennå, så de ble hoppet over: {names}. Når de dukker opp, angir du dem på artistsiden",
+	"server.subtitles.put-back-the-timing-of-from": "Satte timingen til {rel} tilbake til før synkfiksen"
 }

@@ -833,6 +833,7 @@
 	"server.migrate.holyarrs-can-t-tell-if-this": "HolyArrs नहीं बता सकता कि यह वही व्यक्ति है या नहीं। \"वही व्यक्ति\" या \"छोड़ दें\" चुनें।",
 	"server.migrate.holyarrs-can-t-tell-who-asked": "HolyArrs नहीं बता सकता कि यह रिक्वेस्ट किसने की। उस व्यक्ति के लिए \"वही व्यक्ति\" या \"छोड़ दें\" चुनें, फिर दोबारा इंपोर्ट करें।",
 	"server.migrate.holyarrs-has-no-subtitle-site-of": "HolyArrs में अभी इस प्रकार की सबटाइटल साइट नहीं है",
+	"server.migrate.holyarrs-has-this-site-but-it": "HolyArrs में यह साइट है, पर इसके लिए आपका अपना अकाउंट चाहिए, जो इम्पोर्ट से नहीं आता; इसे सेटिंग > सबटाइटल में जोड़ें",
 	"server.migrate.holyarrs-has-no-tags": "इंपोर्ट टैग साथ नहीं लाता",
 	"server.migrate.holyarrs-has-no-tags-check-it": "इंपोर्ट टैग साथ नहीं लाता; दोबारा चालू करने से पहले इसे जांचें",
 	"server.migrate.holyarrs-has-no-tags-check-it-2": "इंपोर्ट टैग साथ नहीं लाता; चालू करने से पहले इसे जांचें",
@@ -1061,6 +1062,7 @@
 	"server.migrate.trakt-list": "Trakt सूची",
 	"server.migrate.type-the-keys-and-passwords-listed": "\"आपकी ज़रूरत है\" के नीचे लिखी कुंजियां और पासवर्ड भरें: तब तक सोर्स, डाउनलोडर, अलर्ट और सबटाइटल साइट रुके रहते हैं।",
 	"server.migrate.unknown-release-stage-the-title-takes": "रिलीज़ का चरण {v} पता नहीं; टाइटल इस सर्वर का डिफ़ॉल्ट लेता है",
+	"server.migrate.unknown-value-the-show-takes-this": "मान {v} पता नहीं; शो इस सर्वर का डिफ़ॉल्ट लेता है",
 	"server.migrate.usenet-and-torrent-off": "Usenet और टोरेंट बंद",
 	"server.migrate.usenet-off": "Usenet बंद",
 	"server.migrate.usenet-servers-stay-set-up-in": "Usenet सर्वर SABnzbd में ही सेट रहते हैं",
@@ -2503,5 +2505,6 @@
 	"server.requests.the-owner-has-not-turned-on-2": "ओनर ने रिक्वेस्ट के नियमों में Plex वॉचलिस्ट में जोड़ना चालू नहीं किया है",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} ने डाउनलोड हटाने से मना कर दिया: {why}। HolyArrs अब नहीं पूछेगा: फ़ाइलें रखते हुए इसे फिर से हटाएं, या हटाना रद्द करें",
 	"server.downloads.removal-cancelled-the-download-stays-in": "हटाना रद्द किया गया; डाउनलोड {name} में ही रहेगा",
-	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} एल्बम विकल्प अभी यहाँ नहीं हैं, इसलिए छोड़े गए: {names}। जब वे दिखें, उन्हें कलाकार के पेज पर सेट करें"
+	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} एल्बम विकल्प अभी यहाँ नहीं हैं, इसलिए छोड़े गए: {names}। जब वे दिखें, उन्हें कलाकार के पेज पर सेट करें",
+	"server.subtitles.put-back-the-timing-of-from": "{rel} की टाइमिंग सिंक ठीक करने से पहले जैसी वापस की गई"
 }

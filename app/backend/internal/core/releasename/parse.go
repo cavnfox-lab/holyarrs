@@ -460,8 +460,9 @@ func Parse(name string, h Hints) Result {
 		// ("Show Name 1984"), unless brackets ("Show Name (2003).avi") or a
 		// dash ("Title - 2003.avi") set it apart.
 		last := i+1 == len(toks)
-		if reYear.MatchString(toks[i]) && (!last || parenYear && i == titleUpTo || toks[i-1] == "-") {
-			if y, _ := strconv.Atoi(toks[i]); y <= nextYear {
+		// "*2005*": some anime names star the year.
+		if t := strings.Trim(toks[i], "*"); reYear.MatchString(t) && (!last || parenYear && i == titleUpTo || toks[i-1] == "-") {
+			if y, _ := strconv.Atoi(t); y <= nextYear {
 				yearAt = i
 			}
 		}
@@ -473,7 +474,7 @@ func Parse(name string, h Hints) Result {
 		for end > 1 && toks[end-1] == "-" {
 			end--
 		}
-		y, _ := strconv.Atoi(toks[yearAt])
+		y, _ := strconv.Atoi(strings.Trim(toks[yearAt], "*"))
 		r.Year = sure(y)
 	} else if r.Year.Value == 0 {
 		r.Year.Conf = Unknown

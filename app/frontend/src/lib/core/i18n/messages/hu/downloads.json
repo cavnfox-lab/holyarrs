@@ -551,6 +551,7 @@
 	"downloads.hp.subTrimmed.one": "{count} sor rövidítve",
 	"downloads.hp.subTrimmed.other": "{count} sor rövidítve",
 	"downloads.hp.subFps": "{from} helyett {to} fps",
+	"downloads.hp.subUndone": "Szinkronjavítás visszavonva",
 	"downloads.hp.fromList": "Listáról",
 	"downloads.hp.fromListNamed": "A(z) {list} listáról",
 	"downloads.hp.fromRequest": "Kérésből",

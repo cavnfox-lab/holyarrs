@@ -100,7 +100,7 @@ export const searchSteps: { key: string; label: string; kinds: string[] }[] = [
 	{ key: 'approved', get label() { return W('Approved'); }, kinds: ['ask_approved', 'ai_ask_approved'] },
 	{ key: 'added', get label() { return W('Added'); }, kinds: ['title_added', 'list_synced', 'version_changed', 'gate_opened'] },
 	// Subtitled counts only a subtitle file written beside the video; searches that found nothing keep their own word.
-	{ key: 'subtitles', get label() { return W('Subtitled'); }, kinds: ['subtitle_saved', 'subtitle_upgraded', 'subtitle_synced', 'subtitle_translated', 'subtitle_cleaned'] },
+	{ key: 'subtitles', get label() { return W('Subtitled'); }, kinds: ['subtitle_saved', 'subtitle_upgraded', 'subtitle_synced', 'subtitle_sync_undone', 'subtitle_translated', 'subtitle_cleaned'] },
 	{ key: 'reported', get label() { return W('Reported'); }, kinds: ['report_*'] },
 	{ key: 'decide', get label() { return W('Needs you'); }, kinds: decideKinds },
 	{ key: 'system', get label() { return W('System'); }, kinds: tabKinds('changes', 'system') ?? [] }

@@ -551,6 +551,7 @@
 	"downloads.hp.subTrimmed.one": "{count} строка сокращена",
 	"downloads.hp.subTrimmed.other": "Строк сокращено: {count}",
 	"downloads.hp.subFps": "С {from} на {to} кадр/с",
+	"downloads.hp.subUndone": "Исправление синхронизации отменено",
 	"downloads.hp.fromList": "Из списка",
 	"downloads.hp.fromListNamed": "Из списка {list}",
 	"downloads.hp.fromRequest": "Из запроса",

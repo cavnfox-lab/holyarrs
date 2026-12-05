@@ -152,6 +152,13 @@ describe('panelView', () => {
 		expect([v.long, v.full]).toEqual([true, true]);
 		expect(facts(v)).toContainEqual(['File', 'The Matrix (1999)/The Matrix (1999).en.srt']);
 	});
+	it('an undone Sync fix says so, then the fix it took back', () => {
+		const v = panelView(one(ev('subtitle_sync_undone', { TitleID: 2, title_name: 'The Matrix', Data: { language: 'en', path: 'The Matrix (1999)/The Matrix (1999).en.srt', offset_ms: 1500, from_fps: 0, to_fps: 0 } })), ctx);
+		expect(v.line).toBe('en · Sync fix undone · 1.5 seconds later');
+		expect(facts(v)).toContainEqual(['File', 'The Matrix (1999)/The Matrix (1999).en.srt']);
+		const b = panelView(one(ev('subtitle_sync_undone', { TitleID: 2, title_name: 'The Matrix', Data: { language: 'en', offset_ms: 500, breaks: [{ from_ms: 0, offset_ms: 500 }, { from_ms: 754000, offset_ms: 4500 }] } })), ctx);
+		expect(b.line).toBe('en · Sync fix undone · 0.5 seconds later from 0:00 · 4.5 seconds later from 12:34');
+	});
 	it('a missing file: File missing, the file', () => {
 		const v = panelView(one(ev('file_missing', { TitleID: 1, title_name: "Grey's Anatomy", episode: 'S23E04 Love on the Brain', Actor: { kind: 'job', id: 1 }, Data: { path: "Grey's Anatomy/Season 23/x.mkv" } })), ctx);
 		expect([v.verb.word, v.line]).toEqual(['Failed', 'x · Missing']);

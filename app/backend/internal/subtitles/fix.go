@@ -10,6 +10,7 @@ import (
 	"os"
 	"path"
 	"path/filepath"
+	"strings"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
@@ -86,26 +87,128 @@ func (s *Service) Sync(ctx context.Context, id int64, fix subtext.Fix, by domain
 	summary := fmt.Sprintf("Moved the timing of %s", path.Base(rel))
 	if len(plan) > 1 {
 		done["breaks"] = rep.Breaks
-		summary += fmt.Sprintf(" at %d breaks", len(plan))
+		// plan[0] is the shift from the start, not a break.
+		summary += " at " + plural(len(plan)-1, "break")
 		if n := rep.Dropped(); n > 0 {
-			summary += fmt.Sprintf(", leaving out %d lines the video does not have", n)
+			summary += ", leaving out " + plural(n, "line") + " the video does not have"
 		}
 	}
 	nr := row
 	nr.ID = 0
 	nr.Sync = map[string]any{"from_subtitle_id": row.ID}
 	maps.Copy(nr.Sync, done)
-	if _, err := s.writeAt(ctx, fc, &nr, out, rel, &row, by); err != nil {
+	// original is where the text from before waits, so UndoSync can put it back.
+	if _, err := s.writeHeld(ctx, fc, &nr, out, rel, &row, by, func(held []heldSubtitle) {
+		for _, h := range held {
+			if filepath.Clean(h.From) == filepath.Clean(full) {
+				nr.Sync["original"] = libRel(fc.lib, h.To)
+			}
+		}
+	}); err != nil {
 		return row, err
 	}
 	titleID, slotID := fc.title.ID, fc.file.SlotIDs[0]
 	data := map[string]any{"file_id": row.FileID, "subtitle_id": nr.ID, "language": row.Language, "path": rel}
 	maps.Copy(data, done)
+	if o, ok := nr.Sync["original"]; ok {
+		data["original"] = o
+	}
 	s.event(ctx, &domain.Event{Actor: by, Kind: EventSynced, TitleID: &titleID, SlotID: &slotID,
 		Summary:  summary,
 		Data:     data,
 		GroupKey: "subtitles:" + itoa(row.FileID)})
 	return nr, nil
+}
+
+// ErrNoUndo means a subtitle has no Sync fix that can be undone: it was not
+// synced, or the text from before was emptied from the holding folder.
+var ErrNoUndo = errors.New("there is no Sync fix to undo for this subtitle")
+
+// UndoSync puts back the text a Sync fix replaced, from the holding folder,
+// under the same name. The synced text is held aside in its place, so the
+// undo loses nothing, and the row before the fix comes back with its own
+// sync, so an earlier fix can be undone in turn.
+func (s *Service) UndoSync(ctx context.Context, id int64, by domain.Actor) (Subtitle, error) {
+	row, fc, err := s.besideRow(ctx, id)
+	if err != nil {
+		return row, err
+	}
+	orig, _ := row.Sync["original"].(string)
+	var fromID int64
+	switch v := row.Sync["from_subtitle_id"].(type) {
+	case float64:
+		fromID = int64(v)
+	case int64:
+		fromID = v
+	}
+	if orig == "" || fromID <= 0 {
+		return row, ErrNoUndo
+	}
+	held := filepath.Join(fc.lib, filepath.FromSlash(orig))
+	holding := filepath.Join(fc.lib, importer.HoldingDir)
+	if !strings.HasPrefix(filepath.Clean(held), holding+string(filepath.Separator)) || !importer.InsideReal(holding, filepath.Dir(held)) {
+		return row, ErrNoUndo
+	}
+	fi, err := os.Lstat(held)
+	if errors.Is(err, os.ErrNotExist) {
+		return row, fmt.Errorf("%w: the subtitle from before it is no longer in the holding folder", ErrNoUndo)
+	}
+	if err != nil {
+		return row, err
+	}
+	if !fi.Mode().IsRegular() || fi.Size() > subtext.MaxText {
+		return row, errors.New("the held subtitle is not a regular file under 5 MB")
+	}
+	b, err := os.ReadFile(held)
+	if err != nil {
+		return row, err
+	}
+	// The row from before the fix, as it was; the file keeps its current name.
+	var prev Subtitle
+	if err := database.Get(ctx, s.Store.Read(), "subtitles", fromID, &prev); err != nil || prev.FileID != row.FileID {
+		prev = row
+		prev.Sync = nil
+	}
+	nr := prev
+	nr.ID = 0
+	nr.Place, nr.State = "beside", "present"
+	rel := *row.RelativePath
+	var movedTo string
+	full := filepath.Join(fc.lib, filepath.FromSlash(rel))
+	if _, err := s.writeHeld(ctx, fc, &nr, string(b), rel, &row, by, func(hs []heldSubtitle) {
+		for _, h := range hs {
+			if filepath.Clean(h.From) == filepath.Clean(full) {
+				movedTo = libRel(fc.lib, h.To)
+			}
+		}
+	}); err != nil {
+		return row, err
+	}
+	// It is back in place; the copy in the holding folder is no longer needed.
+	_ = os.Remove(held)
+	titleID, slotID := fc.title.ID, fc.file.SlotIDs[0]
+	data := map[string]any{"file_id": row.FileID, "subtitle_id": nr.ID, "undone_subtitle_id": row.ID, "language": row.Language, "path": rel}
+	for _, k := range []string{"offset_ms", "from_fps", "to_fps", "breaks"} {
+		if v, ok := row.Sync[k]; ok {
+			data[k] = v
+		}
+	}
+	if movedTo != "" {
+		data["moved_to"] = movedTo
+	}
+	s.event(ctx, &domain.Event{Actor: by, Kind: EventSyncUndone, TitleID: &titleID, SlotID: &slotID,
+		Summary:  fmt.Sprintf("Put back the timing of %s from before the Sync fix", path.Base(rel)),
+		Data:     data,
+		GroupKey: "subtitles:" + itoa(row.FileID)})
+	return nr, nil
+}
+
+// plural is n and the noun, with an s unless n is 1.
+func plural(n int, noun string) string {
+	if n == 1 {
+		return "1 " + noun
+	}
+	return itoa(int64(n)) + " " + noun + "s"
 }
 
 // TurnDown moves a fetched subtitle to the holding folder and blocks that

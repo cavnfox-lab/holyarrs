@@ -334,7 +334,7 @@ func TestService_SyncAndTurnDown(t *testing.T) {
 			last = e
 		}
 	}
-	if len(evs) != 2 || !strings.Contains(last.Summary, "at 2 breaks") || last.Data["breaks"] == nil || last.Data["offset_ms"] == nil {
+	if len(evs) != 2 || !strings.HasSuffix(last.Summary, " at 1 break") || last.Data["breaks"] == nil || last.Data["offset_ms"] == nil {
 		t.Fatalf("%+v", last)
 	}
 	if _, err := s.Sync(ctx, nr.ID, subtext.Fix{Breaks: []subtext.Break{{FromMS: 5000, OffsetMS: 100}, {FromMS: 5000, OffsetMS: 200}}}, domain.System); !errors.Is(err, subtext.ErrBadFix) {

@@ -382,6 +382,8 @@ function lineOf(row: HistoryRow, ctx: PanelContext, failedAt: StepKey | '', fall
 			if (skipped.length) bits.push(say('downloads.hp.subSkipped', { list: skipped.join('; ') }));
 		}
 		if (k === 'subtitle_synced') bits.push(...syncBits(d));
+		// An undo says so, then names the fix it took back in the same words.
+		if (k === 'subtitle_sync_undone') bits.push(say('downloads.hp.subUndone'), ...syncBits(d));
 		const line = bits.filter(Boolean).join(' · ');
 		// A cleanup line lists every step, and a sync line every break: shown in full, never cut.
 		return { line: line || fallback, long: bits.length > 2, full: bits.length > 2 };

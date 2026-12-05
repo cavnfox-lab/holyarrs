@@ -829,6 +829,7 @@
 	"server.migrate.holyarrs-can-t-tell-if-this": "HolyArrs не може да познае дали това е същият човек. Изберете „Същият човек“ или „Пропускане“.",
 	"server.migrate.holyarrs-can-t-tell-who-asked": "HolyArrs не може да познае кой е заявил това. Изберете „Същият човек“ или „Пропускане“ за този човек, после импортирайте отново.",
 	"server.migrate.holyarrs-has-no-subtitle-site-of": "HolyArrs още няма сайт за субтитри от този вид",
+	"server.migrate.holyarrs-has-this-site-but-it": "HolyArrs има този сайт, но той изисква ваш собствен акаунт, който импортирането не пренася; добавете го в Настройки > Субтитри",
 	"server.migrate.holyarrs-has-no-tags": "импортът не пренася таговете",
 	"server.migrate.holyarrs-has-no-tags-check-it": "импортът не пренася таговете; проверете го, преди да го продължите",
 	"server.migrate.holyarrs-has-no-tags-check-it-2": "импортът не пренася таговете; проверете го, преди да го включите",
@@ -1057,6 +1058,7 @@
 	"server.migrate.trakt-list": "Списък от Trakt",
 	"server.migrate.type-the-keys-and-passwords-listed": "Въведете ключовете и паролите, изброени под „изисква вашето въвеждане“: източниците, програмите за изтегляне, известията и сайтовете за субтитри остават на пауза дотогава.",
 	"server.migrate.unknown-release-stage-the-title-takes": "непознат етап на излизане {v}; заглавието взема стойността по подразбиране на този сървър",
+	"server.migrate.unknown-value-the-show-takes-this": "непозната стойност {v}; сериалът взема стойността по подразбиране на този сървър",
 	"server.migrate.usenet-and-torrent-off": "Usenet и торент са изключени",
 	"server.migrate.usenet-off": "Usenet е изключен",
 	"server.migrate.usenet-servers-stay-set-up-in": "usenet сървърите остават настроени в SABnzbd",
@@ -2503,5 +2505,6 @@
 	"server.requests.the-owner-has-not-turned-on-2": "собственикът не е включил добавянето в списъците за гледане в Plex в „Правила за заявки“",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} отказа да премахне изтеглянето: {why}. HolyArrs спира да пита: премахнете го пак, като запазите файловете, или отменете премахването",
 	"server.downloads.removal-cancelled-the-download-stays-in": "Премахването е отменено; изтеглянето остава в {name}",
-	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} избора за албуми още ги няма тук, затова са пропуснати: {names}. Когато се появят, задай ги от страницата на изпълнителя"
+	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} избора за албуми още ги няма тук, затова са пропуснати: {names}. Когато се появят, задай ги от страницата на изпълнителя",
+	"server.subtitles.put-back-the-timing-of-from": "Времето на {rel} е върнато както беше преди корекцията на синхрона"
 }

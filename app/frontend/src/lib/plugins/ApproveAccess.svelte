@@ -2,13 +2,14 @@
 	// What an installed plugin may reach that the owner chooses: a real folder for each folder it asks for, hosts of the owner's own
 	// (Tailscale: a self-hosted Headscale; a bot-check plugin: their FlareSolverr; a subtitle site plugin: their Whisper server), and the OK for an update
 	// that asks for more. Nothing is granted until saved.
+	import { untrack } from 'svelte';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import Button from '#lib/ui/Button.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
 	import { api } from '#lib/core/api.ts';
 	import { plainMessage as message } from '#lib/core/settings.ts';
 	import { toasts } from '#lib/core/toasts.svelte.ts';
-	import { folderChoices, folderLabel, needLabel, scopeWarnings, takesOwnerHosts } from './view.ts';
+	import { approveSnapshot, folderChoices, folderLabel, needLabel, scopeWarnings, takesOwnerHosts } from './view.ts';
 	import type { Plugin, PluginResources } from './types.ts';
 
 	let { p, reload }: { p: Plugin; reload: () => Promise<void> } = $props();
@@ -29,6 +30,8 @@
 	let library = $state<{ label?: string; path: string }[]>([]);
 	let hosts = $state('');
 	let busy = $state(false);
+	// What was loaded or last saved, so Save turns red only once something changed, as on the pages with a save bar.
+	let saved = $state('');
 	// The owner's caps for this plugin; an empty box keeps what it asks for.
 	const limitKeys = [['memory_mib', 'plugins.limitMemory'], ['cpus', 'plugins.limitCpus'], ['processes', 'plugins.limitProcesses'], ['open_files', 'plugins.limitOpenFiles']] as const;
 	let limits = $state<Record<string, string>>({});
@@ -59,8 +62,11 @@
 		hosts = (p.owner_hosts ?? []).join(', ');
 		hold = !!p.import_check_hold;
 		limits = Object.fromEntries(limitKeys.map(([k]) => [k, String(p.owner_limits?.[k] ?? '')]));
+		saved = untrack(snapshot);
 	});
 	const value = (name: string) => (picks[name] === other ? (typed[name] ?? '') : (picks[name] ?? ''));
+	const snapshot = () => approveSnapshot(folders.map((f) => value(f.name)), ownHosts ? hosts : '', checksImports && hold, limitKeys.map(([k]) => limits[k] ?? ''));
+	const dirty = $derived(saved !== '' && snapshot() !== saved);
 	const missing = $derived(folders.some((f) => f.required && !value(f.name).trim()));
 	// Required folders and folders that already have a grant stay on screen; optional ones wait behind Add folder.
 	const open = $derived(folders.filter((f) => f.required || p.grants?.[f.name]?.path || added[f.name]));
@@ -73,6 +79,8 @@
 	async function save() {
 		if (busy || missing) return;
 		busy = true;
+		// What this save sends; a box changed while it is on the way stays unsaved.
+		const sent = snapshot();
 		try {
 			// Every folder is sent, so a cleared one is cleared on the server rather than left as it was.
 			const chosen = Object.fromEntries(folders.map((f) => [f.name, value(f.name)]));
@@ -86,6 +94,7 @@
 			}
 			body.limits = own;
 			await api.post(`/plugins/${encodeURIComponent(p.id)}/approve`, body);
+			saved = sent;
 			toasts.push(t('plugins.accessSaved'), 'ok');
 		} catch (e) {
 			toasts.push(t('plugins.accessFailed'), 'fail', { body: message(e) });
@@ -128,7 +137,7 @@
 			</div>
 		{/each}
 		{#if spare.length}
-			<div class="row add"><Button variant="plain" size="sm" onclick={addAll} data-testid="plugin-folder-add">{t('plugins.folderAdd')}</Button></div>
+			<div class="row add"><Button icon="plus" onclick={addAll} data-testid="plugin-folder-add">{t('plugins.folderAdd')}</Button></div>
 		{/if}
 		{#if ownHosts}
 			<label class="row wide">
@@ -154,7 +163,7 @@
 			{/each}
 			{#if p.installed}
 			<div class="acts">
-				<Button variant={needs.length ? 'primary' : 'plain'} busy={busy} disabled={busy || missing} onclick={save} data-testid="plugin-approve-save">{missing ? t('plugins.chooseFolders') : needs.length ? t('plugins.accessApprove') : t('plugins.accessSave')}</Button>
+				<Button variant={needs.length || dirty ? 'primary' : 'secondary'} busy={busy} disabled={busy || missing} onclick={save} data-testid="plugin-approve-save">{missing ? t('plugins.chooseFolders') : needs.length ? t('plugins.accessApprove') : t('plugins.accessSave')}</Button>
 			</div>
 		{/if}
 		</fieldset>

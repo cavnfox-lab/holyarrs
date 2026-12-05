@@ -551,6 +551,7 @@
 	"downloads.hp.subTrimmed.one": "{count} saīsināta rinda",
 	"downloads.hp.subTrimmed.other": "Saīsinātās rindas: {count}",
 	"downloads.hp.subFps": "No {from} uz {to} kadri/s",
+	"downloads.hp.subUndone": "Sinhronizācijas labojums atsaukts",
 	"downloads.hp.fromList": "No saraksta",
 	"downloads.hp.fromListNamed": "No saraksta {list}",
 	"downloads.hp.fromRequest": "No pieprasījuma",

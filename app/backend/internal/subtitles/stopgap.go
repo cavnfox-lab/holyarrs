@@ -2,6 +2,7 @@ package subtitles
 
 import (
 	"context"
+	"errors"
 	"path"
 	"sort"
 	"strings"
@@ -121,6 +122,12 @@ func (s *Service) stopgap(ctx context.Context, sc *searchCtx, t target, choices 
 			}
 			if err := s.QueueMake(ctx, sc.fc.file.ID, makeRequest(t.want, c, r, false)); err != nil {
 				out.Reason = err.Error()
+				// Too many makes are queued: this one waits for a later
+				// search, rather than a lower-ranked file taking its place.
+				var full *errMakesFull
+				if errors.As(err, &full) {
+					return
+				}
 				continue
 			}
 			out.Result, out.Site, out.Made, out.Reason = "making", c.Site, c.MachineMade, ""

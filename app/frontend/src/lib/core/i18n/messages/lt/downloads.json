@@ -551,6 +551,7 @@
 	"downloads.hp.subTrimmed.one": "{count} sutrumpinta eilutė",
 	"downloads.hp.subTrimmed.other": "Sutrumpintos eilutės: {count}",
 	"downloads.hp.subFps": "Iš {from} į {to} kadr./s",
+	"downloads.hp.subUndone": "Sinchronizavimo taisymas atšauktas",
 	"downloads.hp.fromList": "Iš sąrašo",
 	"downloads.hp.fromListNamed": "Iš sąrašo {list}",
 	"downloads.hp.fromRequest": "Iš užsakymo",

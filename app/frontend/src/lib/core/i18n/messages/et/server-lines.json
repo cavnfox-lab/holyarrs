@@ -829,6 +829,7 @@
 	"server.migrate.holyarrs-can-t-tell-if-this": "HolyArrs ei oska öelda, kas see on sama inimene. Vali Sama inimene või Jäta välja.",
 	"server.migrate.holyarrs-can-t-tell-who-asked": "HolyArrs ei oska öelda, kes seda taotles. Vali selle inimese jaoks Sama inimene või Jäta välja ja impordi siis uuesti.",
 	"server.migrate.holyarrs-has-no-subtitle-site-of": "HolyArrsil pole veel selle liigi subtiitrisaiti",
+	"server.migrate.holyarrs-has-this-site-but-it": "HolyArrsil on see sait olemas, kuid see vajab sinu enda kontot, mida import kaasa ei too; lisa see jaotises Seaded > Subtiitrid",
 	"server.migrate.holyarrs-has-no-tags": "import silte üle ei too",
 	"server.migrate.holyarrs-has-no-tags-check-it": "import silte üle ei too; kontrolli seda enne jätkamist",
 	"server.migrate.holyarrs-has-no-tags-check-it-2": "import silte üle ei too; kontrolli seda enne sisselülitamist",
@@ -1057,6 +1058,7 @@
 	"server.migrate.trakt-list": "Trakti nimekiri",
 	"server.migrate.type-the-keys-and-passwords-listed": "Sisesta võtmed ja paroolid, mis on loetletud jaotises „vajab sinu sisendit“: allikad, allalaadijad, teavitused ja subtiitrisaidid jäävad seni peatatuks.",
 	"server.migrate.unknown-release-stage-the-title-takes": "tundmatu väljalaske etapp {v}; pealkiri saab selle serveri vaikeväärtuse",
+	"server.migrate.unknown-value-the-show-takes-this": "tundmatu väärtus {v}; sari saab selle serveri vaikeväärtuse",
 	"server.migrate.usenet-and-torrent-off": "Usenet ja torrent väljas",
 	"server.migrate.usenet-off": "Usenet väljas",
 	"server.migrate.usenet-servers-stay-set-up-in": "Usenet-serverid jäävad SABnzbdis seadistatuks",
@@ -2503,5 +2505,6 @@
 	"server.requests.the-owner-has-not-turned-on-2": "omanik pole taotluste reeglites Plexi vaatamisnimekirjadesse lisamist sisse lülitanud",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "Allalaadija {name} keeldus allalaadimist eemaldamast: {why}. HolyArrs lõpetab küsimise: eemalda see uuesti faile alles jättes või tühista eemaldamine",
 	"server.downloads.removal-cancelled-the-download-stays-in": "Eemaldamine tühistati; allalaadimine jääb allalaadijasse {name}",
-	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} albumivalikut pole veel siin, seega jäeti need vahele: {names}. Kui need ilmuvad, määra need esitaja lehel"
+	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} albumivalikut pole veel siin, seega jäeti need vahele: {names}. Kui need ilmuvad, määra need esitaja lehel",
+	"server.subtitles.put-back-the-timing-of-from": "Taastati ajastus enne sünkroonimise parandust: {rel}"
 }

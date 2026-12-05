@@ -829,6 +829,7 @@
 	"server.migrate.holyarrs-can-t-tell-if-this": "HolyArrs kan inte avgöra om det här är samma person. Välj Samma person eller Utelämna.",
 	"server.migrate.holyarrs-can-t-tell-who-asked": "HolyArrs kan inte avgöra vem som efterfrågade det här. Välj Samma person eller Utelämna för den personen och importera sedan igen.",
 	"server.migrate.holyarrs-has-no-subtitle-site-of": "HolyArrs har ännu ingen undertextsajt av den här typen",
+	"server.migrate.holyarrs-has-this-site-but-it": "HolyArrs har den här webbplatsen, men den behöver ditt eget konto, som en import inte tar med; lägg till den under Inställningar > Undertexter",
 	"server.migrate.holyarrs-has-no-tags": "importen tar inte med taggar",
 	"server.migrate.holyarrs-has-no-tags-check-it": "importen tar inte med taggar; kontrollera den innan du återupptar den",
 	"server.migrate.holyarrs-has-no-tags-check-it-2": "importen tar inte med taggar; kontrollera den innan du slår på den",
@@ -1057,6 +1058,7 @@
 	"server.migrate.trakt-list": "Trakt-lista",
 	"server.migrate.type-the-keys-and-passwords-listed": "Skriv in nycklarna och lösenorden som listas under \"behöver din inmatning\": källor, nedladdare, aviseringar och undertextsajter förblir pausade tills dess.",
 	"server.migrate.unknown-release-stage-the-title-takes": "okänt utgivningssteg {v}; titeln får den här serverns standard",
+	"server.migrate.unknown-value-the-show-takes-this": "okänt värde {v}; serien får den här serverns standard",
 	"server.migrate.usenet-and-torrent-off": "Usenet och torrent av",
 	"server.migrate.usenet-off": "Usenet av",
 	"server.migrate.usenet-servers-stay-set-up-in": "usenet-servrar förblir konfigurerade i SABnzbd",
@@ -2503,5 +2505,6 @@
 	"server.requests.the-owner-has-not-turned-on-2": "ägaren har inte slagit på tillägg i Plex-bevakningslistor under Förfrågningsregler",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} vägrade ta bort nedladdningen: {why}. HolyArrs slutar fråga: ta bort den igen och behåll filerna, eller avbryt borttagningen",
 	"server.downloads.removal-cancelled-the-download-stays-in": "Borttagningen avbröts; nedladdningen stannar i {name}",
-	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} albumval finns inte här än, så de hoppades över: {names}. När de dyker upp kan du ställa in dem på artistsidan"
+	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} albumval finns inte här än, så de hoppades över: {names}. När de dyker upp kan du ställa in dem på artistsidan",
+	"server.subtitles.put-back-the-timing-of-from": "Återställde tajmingen för {rel} till före synkjusteringen"
 }

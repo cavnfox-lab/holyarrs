@@ -119,10 +119,11 @@ async function decideNode(github, owner, repo, node, now, opts = {}) {
 async function apply(github, owner, repo, node, issue, d, dry, log) {
   const deskMove = deskChanges(issue, d);
   const roadmapMove = roadmapChanges(issue, d);
-  if (!deskMove && !roadmapMove && !d.add.length && !d.remove.length) return false;
+  if (!deskMove && !roadmapMove && !d.add.length && !d.remove.length && !d.assign?.length) return false;
   const parts = [];
   if (deskMove) parts.push(`${issue.currentDesk} -> ${d.desk}`);
   if (roadmapMove) parts.push(`Roadmap ${issue.currentRoadmap} -> ${d.roadmap}`);
+  if (d.assign?.length) parts.push(`assign ${d.assign.join(', ')}`);
   if (d.add.length) parts.push(`+${d.add.join(', +')}`);
   if (d.remove.length) parts.push(`-${d.remove.join(', -')}`);
   log(`#${node.number}: ${parts.join(' | ')}`);
@@ -142,6 +143,7 @@ async function apply(github, owner, repo, node, issue, d, dry, log) {
       throw e;
     }
   }
+  if (d.assign?.length) await github.request('POST /repos/{owner}/{repo}/issues/{number}/assignees', { owner, repo, number: node.number, assignees: d.assign });
   if (d.add.length) await github.request('POST /repos/{owner}/{repo}/issues/{number}/labels', { owner, repo, number: node.number, labels: d.add });
   for (const name of d.remove) {
     await github.request('DELETE /repos/{owner}/{repo}/issues/{number}/labels/{name}', { owner, repo, number: node.number, name }).catch((e) => {

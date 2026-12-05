@@ -194,6 +194,14 @@ func MatchTitle(p releasename.Result, lib []TitleRef) Match {
 	if w := releasename.AmpReading(name); w != "" {
 		sides = append(sides, w)
 	}
+	// "[Group] Title (2005)": an anime movie name puts its group first. The
+	// parse keeps that bracket in the title, as a title may be bracketed
+	// itself ("[REC]"), so the name without the group is a second name to try.
+	if g := releasename.CleanName(p.Group.Value); g != "" {
+		if rest, ok := strings.CutPrefix(name, g+" "); ok {
+			sides = append(sides, rest)
+		}
+	}
 	var cands []*TitleRef
 	for i := range lib {
 		t := &lib[i]

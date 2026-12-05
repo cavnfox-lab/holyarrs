@@ -829,6 +829,7 @@
 	"server.migrate.holyarrs-can-t-tell-if-this": "HolyArrs বলতে পারছে না এটি একই ব্যক্তি কি না। একই ব্যক্তি বা বাদ দিন বাছুন।",
 	"server.migrate.holyarrs-can-t-tell-who-asked": "HolyArrs বলতে পারছে না এটি কে রিকোয়েস্ট করেছে। ওই ব্যক্তির জন্য একই ব্যক্তি বা বাদ দিন বাছুন, তারপর আবার ইমপোর্ট করুন।",
 	"server.migrate.holyarrs-has-no-subtitle-site-of": "HolyArrs-এর এই ধরনের কোনো সাবটাইটেল সাইট এখনো নেই",
+	"server.migrate.holyarrs-has-this-site-but-it": "HolyArrs-এ এই সাইটটি আছে, তবে এর জন্য আপনার নিজের অ্যাকাউন্ট লাগে, যা ইমপোর্টে আসে না; সেটিংস > সাবটাইটেলে এটি যোগ করুন",
 	"server.migrate.holyarrs-has-no-tags": "ইমপোর্ট ট্যাগ নিয়ে আসে না",
 	"server.migrate.holyarrs-has-no-tags-check-it": "ইমপোর্ট ট্যাগ নিয়ে আসে না; আবার চালু করার আগে এটি দেখে নিন",
 	"server.migrate.holyarrs-has-no-tags-check-it-2": "ইমপোর্ট ট্যাগ নিয়ে আসে না; চালু করার আগে এটি দেখে নিন",
@@ -1057,6 +1058,7 @@
 	"server.migrate.trakt-list": "Trakt তালিকা",
 	"server.migrate.type-the-keys-and-passwords-listed": "“আপনার ইনপুট দরকার”-এ তালিকাভুক্ত কী ও পাসওয়ার্ড লিখুন: তার আগ পর্যন্ত সোর্স, ডাউনলোডার, অ্যালার্ট ও সাবটাইটেল সাইট থামানো থাকে।",
 	"server.migrate.unknown-release-stage-the-title-takes": "অজানা রিলিজ ধাপ {v}; টাইটেল এই সার্ভারের ডিফল্ট নেয়",
+	"server.migrate.unknown-value-the-show-takes-this": "অজানা মান {v}; শো এই সার্ভারের ডিফল্ট নেয়",
 	"server.migrate.usenet-and-torrent-off": "ইউজনেট ও টরেন্ট বন্ধ",
 	"server.migrate.usenet-off": "ইউজনেট বন্ধ",
 	"server.migrate.usenet-servers-stay-set-up-in": "ইউজনেট সার্ভার SABnzbd-এ সেট করাই থাকে",
@@ -2503,5 +2505,6 @@
 	"server.requests.the-owner-has-not-turned-on-2": "ওনার রিকোয়েস্টের নিয়মে Plex ওয়াচলিস্টে যোগ করা চালু করেননি",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} ডাউনলোড সরাতে অস্বীকার করেছে: {why}। HolyArrs আর চাইবে না: ফাইল রেখে আবার সরান, অথবা সরানো বাতিল করুন",
 	"server.downloads.removal-cancelled-the-download-stays-in": "সরানো বাতিল হয়েছে; ডাউনলোডটি {name}-এ থাকছে",
-	"server.migrate.album-choices-are-not-here-yet": "{d}; {n}টি অ্যালবাম পছন্দ এখনো এখানে নেই, তাই বাদ দেওয়া হয়েছে: {names}। সেগুলো এলে শিল্পীর পাতায় সেট করুন"
+	"server.migrate.album-choices-are-not-here-yet": "{d}; {n}টি অ্যালবাম পছন্দ এখনো এখানে নেই, তাই বাদ দেওয়া হয়েছে: {names}। সেগুলো এলে শিল্পীর পাতায় সেট করুন",
+	"server.subtitles.put-back-the-timing-of-from": "সিঙ্ক ঠিক করার আগের মতো {rel}-এর টাইমিং ফিরিয়ে আনা হয়েছে"
 }

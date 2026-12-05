@@ -551,6 +551,7 @@
 	"downloads.hp.subTrimmed.one": "{count}줄 단축",
 	"downloads.hp.subTrimmed.other": "{count}줄 단축",
 	"downloads.hp.subFps": "{from} → {to} fps",
+	"downloads.hp.subUndone": "싱크 보정을 취소했습니다",
 	"downloads.hp.fromList": "목록에서",
 	"downloads.hp.fromListNamed": "{list} 목록에서",
 	"downloads.hp.fromRequest": "요청",

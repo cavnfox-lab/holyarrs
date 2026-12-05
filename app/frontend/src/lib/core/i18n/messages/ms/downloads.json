@@ -551,6 +551,7 @@
 	"downloads.hp.subTrimmed.one": "{count} baris dipendekkan",
 	"downloads.hp.subTrimmed.other": "{count} baris dipendekkan",
 	"downloads.hp.subFps": "Dari {from} ke {to} fps",
+	"downloads.hp.subUndone": "Pembetulan penyegerakan dibuat asal",
 	"downloads.hp.fromList": "Daripada senarai",
 	"downloads.hp.fromListNamed": "Daripada senarai {list}",
 	"downloads.hp.fromRequest": "Daripada permintaan",

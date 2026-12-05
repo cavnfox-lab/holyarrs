@@ -833,6 +833,7 @@
 	"server.migrate.holyarrs-can-t-tell-if-this": "HolyArrs 无法判断这是不是同一个人。请选择“是同一个人”或“排除”。",
 	"server.migrate.holyarrs-can-t-tell-who-asked": "HolyArrs 无法判断是谁提出了这个请求。请为该成员选择“是同一个人”或“排除”，然后再次导入。",
 	"server.migrate.holyarrs-has-no-subtitle-site-of": "HolyArrs 暂时还没有这种字幕站",
+	"server.migrate.holyarrs-has-this-site-but-it": "HolyArrs 有这个站点，但需要你自己的账号，导入不会带过来；请在 设置 > 字幕 中添加",
 	"server.migrate.holyarrs-has-no-tags": "导入不会带过来标签",
 	"server.migrate.holyarrs-has-no-tags-check-it": "导入不会带过来标签；请先检查它，再恢复",
 	"server.migrate.holyarrs-has-no-tags-check-it-2": "导入不会带过来标签；请先检查它，再开启",
@@ -1061,6 +1062,7 @@
 	"server.migrate.trakt-list": "Trakt 列表",
 	"server.migrate.type-the-keys-and-passwords-listed": "请输入“需要你处理”下列出的密钥和密码：在此之前，来源、下载器、通知和字幕站会保持暂停。",
 	"server.migrate.unknown-release-stage-the-title-takes": "未知的发行阶段 {v}；该条目沿用这台服务器的默认值",
+	"server.migrate.unknown-value-the-show-takes-this": "未知的值 {v}；该剧集沿用这台服务器的默认值",
 	"server.migrate.usenet-and-torrent-off": "Usenet 和种子已关闭",
 	"server.migrate.usenet-off": "Usenet 已关闭",
 	"server.migrate.usenet-servers-stay-set-up-in": "Usenet 服务器仍在 SABnzbd 中设置",
@@ -2503,5 +2505,6 @@
 	"server.requests.the-owner-has-not-turned-on-2": "所有者没有在请求规则中开启加入 Plex 想看清单",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} 拒绝移除该下载：{why}。HolyArrs 不再请求：请保留文件后再次移除，或取消移除",
 	"server.downloads.removal-cancelled-the-download-stays-in": "已取消移除；下载保留在 {name} 中",
-	"server.migrate.album-choices-are-not-here-yet": "{d}；有 {n} 个专辑选择暂时不在这里，已跳过：{names}。出现后，请在艺术家页面设置"
+	"server.migrate.album-choices-are-not-here-yet": "{d}；有 {n} 个专辑选择暂时不在这里，已跳过：{names}。出现后，请在艺术家页面设置",
+	"server.subtitles.put-back-the-timing-of-from": "已将 {rel} 的时间轴恢复为同步修正之前"
 }

@@ -551,6 +551,7 @@
 	"downloads.hp.subTrimmed.one": "{count}টি লাইন ছোট করা হয়েছে",
 	"downloads.hp.subTrimmed.other": "{count}টি লাইন ছোট করা হয়েছে",
 	"downloads.hp.subFps": "{from} থেকে {to} fps",
+	"downloads.hp.subUndone": "সিঙ্ক ঠিক করা পূর্বাবস্থায় ফেরানো হয়েছে",
 	"downloads.hp.fromList": "একটি তালিকা থেকে",
 	"downloads.hp.fromListNamed": "{list} তালিকা থেকে",
 	"downloads.hp.fromRequest": "একটি রিকোয়েস্ট থেকে",

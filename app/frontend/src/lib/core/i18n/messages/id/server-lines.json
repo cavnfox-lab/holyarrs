@@ -829,6 +829,7 @@
 	"server.migrate.holyarrs-can-t-tell-if-this": "HolyArrs tidak bisa memastikan apakah ini orang yang sama. Pilih Orang yang sama atau Lewatkan.",
 	"server.migrate.holyarrs-can-t-tell-who-asked": "HolyArrs tidak bisa tahu siapa yang meminta ini. Pilih Orang yang sama atau Lewatkan untuk orang itu, lalu impor lagi.",
 	"server.migrate.holyarrs-has-no-subtitle-site-of": "HolyArrs belum punya situs subtitel jenis ini",
+	"server.migrate.holyarrs-has-this-site-but-it": "HolyArrs punya situs ini, tetapi butuh akun Anda sendiri, yang tidak ikut terbawa saat impor; tambahkan di Pengaturan > Subtitel",
 	"server.migrate.holyarrs-has-no-tags": "impor tidak membawa tag",
 	"server.migrate.holyarrs-has-no-tags-check-it": "impor tidak membawa tag; periksa sebelum melanjutkannya",
 	"server.migrate.holyarrs-has-no-tags-check-it-2": "impor tidak membawa tag; periksa sebelum menyalakannya",
@@ -1057,6 +1058,7 @@
 	"server.migrate.trakt-list": "Daftar Trakt",
 	"server.migrate.type-the-keys-and-passwords-listed": "Ketik kunci dan kata sandi yang tercantum di bawah \"butuh masukanmu\": Sumber, Pengunduh, Peringatan, dan situs subtitel tetap dijeda sampai itu.",
 	"server.migrate.unknown-release-stage-the-title-takes": "tahap rilis tidak dikenal {v}; judul memakai bawaan server ini",
+	"server.migrate.unknown-value-the-show-takes-this": "nilai tidak dikenal {v}; serial memakai bawaan server ini",
 	"server.migrate.usenet-and-torrent-off": "Usenet dan torrent mati",
 	"server.migrate.usenet-off": "Usenet mati",
 	"server.migrate.usenet-servers-stay-set-up-in": "server usenet tetap diatur di SABnzbd",
@@ -2503,5 +2505,6 @@
 	"server.requests.the-owner-has-not-turned-on-2": "pemilik belum menyalakan penambahan ke watchlist Plex di Aturan permintaan",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} menolak menghapus unduhan: {why}. HolyArrs berhenti meminta: hapus lagi dengan menyimpan filenya, atau batalkan penghapusan",
 	"server.downloads.removal-cancelled-the-download-stays-in": "Penghapusan dibatalkan; unduhan tetap ada di {name}",
-	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} pilihan album belum ada di sini, jadi dilewati: {names}. Setelah muncul, atur di halaman artis"
+	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} pilihan album belum ada di sini, jadi dilewati: {names}. Setelah muncul, atur di halaman artis",
+	"server.subtitles.put-back-the-timing-of-from": "Waktu {rel} dikembalikan seperti sebelum perbaikan sinkron"
 }

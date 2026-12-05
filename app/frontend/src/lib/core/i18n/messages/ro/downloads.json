@@ -551,6 +551,7 @@
 	"downloads.hp.subTrimmed.one": "{count} rând scurtat",
 	"downloads.hp.subTrimmed.other": "{count} rânduri scurtate",
 	"downloads.hp.subFps": "De la {from} la {to} cadre/s",
+	"downloads.hp.subUndone": "Repararea sincronizării a fost anulată",
 	"downloads.hp.fromList": "Dintr-o listă",
 	"downloads.hp.fromListNamed": "Din lista {list}",
 	"downloads.hp.fromRequest": "Dintr-o cerere",

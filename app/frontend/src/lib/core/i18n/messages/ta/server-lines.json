@@ -829,6 +829,7 @@
 	"server.migrate.holyarrs-can-t-tell-if-this": "இது அதே நபரா என HolyArrs ஆல் சொல்ல முடியாது. அதே நபர் அல்லது விடு என்பதைத் தேர்ந்தெடுங்கள்.",
 	"server.migrate.holyarrs-can-t-tell-who-asked": "இதை யார் கோரினார் என HolyArrs ஆல் சொல்ல முடியாது. அந்த நபருக்கு அதே நபர் அல்லது விடு என்பதைத் தேர்ந்தெடுத்து, மீண்டும் இறக்குமதி செய்யுங்கள்.",
 	"server.migrate.holyarrs-has-no-subtitle-site-of": "இந்த வகையின் வசனத் தளம் HolyArrs இல் இன்னும் இல்லை",
+	"server.migrate.holyarrs-has-this-site-but-it": "HolyArrs இல் இந்தத் தளம் உள்ளது, ஆனால் இதற்கு உங்கள் சொந்தக் கணக்கு தேவை, அதை இறக்குமதி கொண்டுவராது; அமைப்புகள் > வசனங்கள் இல் இதைச் சேருங்கள்",
 	"server.migrate.holyarrs-has-no-tags": "இறக்குமதி குறிச்சொற்களைக் கொண்டு வருவதில்லை",
 	"server.migrate.holyarrs-has-no-tags-check-it": "இறக்குமதி குறிச்சொற்களைக் கொண்டு வருவதில்லை; தொடரும் முன் சோதியுங்கள்",
 	"server.migrate.holyarrs-has-no-tags-check-it-2": "இறக்குமதி குறிச்சொற்களைக் கொண்டு வருவதில்லை; இயக்கும் முன் சோதியுங்கள்",
@@ -1057,6 +1058,7 @@
 	"server.migrate.trakt-list": "Trakt பட்டியல்",
 	"server.migrate.type-the-keys-and-passwords-listed": "\"உங்கள் உள்ளீடு தேவை\" என்பதன் கீழ் பட்டியலிடப்பட்ட விசைகளையும் கடவுச்சொற்களையும் உள்ளிடுங்கள்: அதுவரை மூலங்கள், பதிவிறக்கிகள், அறிவிப்புகள், வசனத் தளங்கள் இடைநிறுத்தத்திலேயே இருக்கும்.",
 	"server.migrate.unknown-release-stage-the-title-takes": "தெரியாத வெளியீட்டு நிலை {v}; தலைப்பு இந்தச் சேவையகத்தின் இயல்புநிலையை எடுக்கும்",
+	"server.migrate.unknown-value-the-show-takes-this": "தெரியாத மதிப்பு {v}; தொடர் இந்தச் சேவையகத்தின் இயல்புநிலையை எடுக்கும்",
 	"server.migrate.usenet-and-torrent-off": "Usenet, டொரண்ட் அணைப்பு",
 	"server.migrate.usenet-off": "Usenet அணைப்பு",
 	"server.migrate.usenet-servers-stay-set-up-in": "Usenet சேவையகங்கள் SABnzbd இலேயே அமைக்கப்பட்டிருக்கும்",
@@ -2503,5 +2505,6 @@
 	"server.requests.the-owner-has-not-turned-on-2": "உரிமையாளர் கோரிக்கை விதிகளில் Plex பார்வைப்பட்டியல்களில் சேர்ப்பதை இயக்கவில்லை",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} பதிவிறக்கத்தை நீக்க மறுத்தது: {why}. HolyArrs இனி கேட்காது: கோப்புகளை வைத்து மீண்டும் நீக்கவும், அல்லது நீக்கத்தை ரத்து செய்யவும்",
 	"server.downloads.removal-cancelled-the-download-stays-in": "நீக்கம் ரத்து செய்யப்பட்டது; பதிவிறக்கம் {name} இல் இருக்கும்",
-	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} ஆல்பம் தேர்வுகள் இன்னும் இங்கே இல்லை, எனவே தவிர்க்கப்பட்டன: {names}. அவை தோன்றியதும், கலைஞர் பக்கத்தில் அமைக்கவும்"
+	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} ஆல்பம் தேர்வுகள் இன்னும் இங்கே இல்லை, எனவே தவிர்க்கப்பட்டன: {names}. அவை தோன்றியதும், கலைஞர் பக்கத்தில் அமைக்கவும்",
+	"server.subtitles.put-back-the-timing-of-from": "ஒத்திசைவுத் திருத்தத்திற்கு முந்தைய நேரத்திற்கு {rel} ஐத் திருப்பியது"
 }

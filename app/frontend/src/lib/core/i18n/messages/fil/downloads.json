@@ -551,6 +551,7 @@
 	"downloads.hp.subTrimmed.one": "{count} linyang pinaikli",
 	"downloads.hp.subTrimmed.other": "{count} linyang pinaikli",
 	"downloads.hp.subFps": "Mula {from} hanggang {to} fps",
+	"downloads.hp.subUndone": "Binawi ang ayos ng sync",
 	"downloads.hp.fromList": "Mula sa listahan",
 	"downloads.hp.fromListNamed": "Mula sa listahang {list}",
 	"downloads.hp.fromRequest": "Mula sa request",

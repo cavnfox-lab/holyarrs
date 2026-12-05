@@ -829,6 +829,7 @@
 	"server.migrate.holyarrs-can-t-tell-if-this": "A HolyArrs nem tudja eldönteni, hogy ugyanaz a személy-e. Válassza az Ugyanaz a személy vagy a Kihagyás lehetőséget.",
 	"server.migrate.holyarrs-can-t-tell-who-asked": "A HolyArrs nem tudja, ki kérte ezt. Válassza az Ugyanaz a személy vagy a Kihagyás lehetőséget annál a személynél, majd importáljon újra.",
 	"server.migrate.holyarrs-has-no-subtitle-site-of": "a HolyArrsnak még nincs ilyen fajtájú felirat-oldala",
+	"server.migrate.holyarrs-has-this-site-but-it": "a HolyArrs ismeri ezt az oldalt, de a saját fiókja kell hozzá, amit az importálás nem hoz át; adja hozzá a Beállítások > Feliratok alatt",
 	"server.migrate.holyarrs-has-no-tags": "az importálás nem hozza át a címkéket",
 	"server.migrate.holyarrs-has-no-tags-check-it": "az importálás nem hozza át a címkéket; a folytatás előtt ellenőrizze",
 	"server.migrate.holyarrs-has-no-tags-check-it-2": "az importálás nem hozza át a címkéket; a bekapcsolás előtt ellenőrizze",
@@ -1057,6 +1058,7 @@
 	"server.migrate.trakt-list": "Trakt-lista",
 	"server.migrate.type-the-keys-and-passwords-listed": "Írja be a „az Ön közreműködése szükséges” alatt felsorolt kulcsokat és jelszavakat: a Források, Letöltők, Értesítések és felirat-oldalak addig szüneteltetve maradnak.",
 	"server.migrate.unknown-release-stage-the-title-takes": "ismeretlen megjelenési szakasz: {v}; a cím ennek a szervernek az alapértékét veszi át",
+	"server.migrate.unknown-value-the-show-takes-this": "ismeretlen érték: {v}; a sorozat ennek a szervernek az alapértékét veszi át",
 	"server.migrate.usenet-and-torrent-off": "Usenet és torrent ki",
 	"server.migrate.usenet-off": "Usenet ki",
 	"server.migrate.usenet-servers-stay-set-up-in": "a usenet-szerverek a SABnzbdban maradnak beállítva",
@@ -2503,5 +2505,6 @@
 	"server.requests.the-owner-has-not-turned-on-2": "a tulajdonos nem kapcsolta be a Plex-figyelőlistákra való felvételt a Kérési szabályokban",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "A(z) {name} nem volt hajlandó eltávolítani a letöltést: {why}. A HolyArrs nem kéri többet: távolítsa el újra a fájlok megtartásával, vagy vonja vissza az eltávolítást",
 	"server.downloads.removal-cancelled-the-download-stays-in": "Eltávolítás visszavonva; a letöltés a(z) {name} alkalmazásban marad",
-	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} albumválasztás még nincs itt, ezért kimaradt: {names}. Amikor megjelennek, állítsd be őket az előadó oldalán"
+	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} albumválasztás még nincs itt, ezért kimaradt: {names}. Amikor megjelennek, állítsd be őket az előadó oldalán",
+	"server.subtitles.put-back-the-timing-of-from": "A(z) {rel} időzítése visszaállítva a szinkronjavítás előttire"
 }

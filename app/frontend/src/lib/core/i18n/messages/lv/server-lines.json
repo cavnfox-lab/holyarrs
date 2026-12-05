@@ -829,6 +829,7 @@
 	"server.migrate.holyarrs-can-t-tell-if-this": "HolyArrs nevar noteikt, vai tas ir tas pats cilvēks. Izvēlies Tas pats cilvēks vai Izlaist.",
 	"server.migrate.holyarrs-can-t-tell-who-asked": "HolyArrs nevar noteikt, kas to pieprasīja. Šim cilvēkam izvēlies Tas pats cilvēks vai Izlaist, tad importē vēlreiz.",
 	"server.migrate.holyarrs-has-no-subtitle-site-of": "HolyArrs vēl nav šāda veida subtitru vietnes",
+	"server.migrate.holyarrs-has-this-site-but-it": "HolyArrs ir šī vietne, bet tai vajag tavu kontu, ko imports nepārnes; pievieno to sadaļā Iestatījumi > Subtitri",
 	"server.migrate.holyarrs-has-no-tags": "imports birkas nepārnes",
 	"server.migrate.holyarrs-has-no-tags-check-it": "imports birkas nepārnes; pārbaudi to, pirms atsāc",
 	"server.migrate.holyarrs-has-no-tags-check-it-2": "imports birkas nepārnes; pārbaudi to, pirms ieslēdz",
@@ -1057,6 +1058,7 @@
 	"server.migrate.trakt-list": "Trakt saraksts",
 	"server.migrate.type-the-keys-and-passwords-listed": "Ieraksti atslēgas un paroles, kas uzskaitītas sadaļā \"needs your input\": Avoti, Lejupielādētāji, paziņojumi un subtitru vietnes paliek apturēti līdz tam.",
 	"server.migrate.unknown-release-stage-the-title-takes": "nezināms izlaiduma posms {v}; nosaukums ņem šī servera noklusējumu",
+	"server.migrate.unknown-value-the-show-takes-this": "nezināma vērtība {v}; seriāls ņem šī servera noklusējumu",
 	"server.migrate.usenet-and-torrent-off": "Usenet un torrents izslēgti",
 	"server.migrate.usenet-off": "Usenet izslēgts",
 	"server.migrate.usenet-servers-stay-set-up-in": "usenet serveri paliek iestatīti SABnzbd",
@@ -2503,5 +2505,6 @@
 	"server.requests.the-owner-has-not-turned-on-2": "īpašnieks nav ieslēdzis pievienošanu Plex vēlmju sarakstiem sadaļā Pieprasījumu noteikumi",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} atteicās noņemt lejupielādi: {why}. HolyArrs vairs nelūdz: noņemiet to vēlreiz, paturot failus, vai atceliet noņemšanu",
 	"server.downloads.removal-cancelled-the-download-stays-in": "Noņemšana atcelta; lejupielāde paliek {name}",
-	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} albumu izvēles šeit vēl nav, tāpēc tās izlaistas: {names}. Kad tās parādās, iestati tās izpildītāja lapā"
+	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} albumu izvēles šeit vēl nav, tāpēc tās izlaistas: {names}. Kad tās parādās, iestati tās izpildītāja lapā",
+	"server.subtitles.put-back-the-timing-of-from": "Atjaunots laiks pirms sinhronizācijas labojuma: {rel}"
 }

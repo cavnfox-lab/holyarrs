@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
 	accountMissing,
+	canUndoSync,
 	fromWords,
 	jobsDone,
 	kindCovers,
@@ -196,5 +197,15 @@ describe('translation', () => {
 	it('sends the machine-made switch with a site', () => {
 		const k: SiteKind = { kind: 'opensubtitles', name: 'OpenSubtitles', movies: true, shows: true, needs_account: false };
 		expect(siteBody({ ...siteForm(k), machine_made: true }).machine_made).toBe(true);
+	});
+});
+
+describe('canUndoSync', () => {
+	it('offers Undo only while a Sync fix noted where the text from before waits', () => {
+		expect(canUndoSync({ sync: { from_subtitle_id: 4, offset_ms: 1500, original: '.holyarrs-replaced/2026-12-04/The Lantern (2010)/x.en.srt' } })).toBe(true);
+		expect(canUndoSync({ sync: { from_subtitle_id: 4, offset_ms: 1500 } })).toBe(false); // synced before Undo existed
+		expect(canUndoSync({ sync: { original: '' } })).toBe(false);
+		expect(canUndoSync({ sync: { original: 7 } })).toBe(false);
+		expect(canUndoSync({ sync: null as unknown as Record<string, unknown> })).toBe(false);
 	});
 });

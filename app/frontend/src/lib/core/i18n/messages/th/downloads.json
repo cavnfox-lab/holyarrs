@@ -551,6 +551,7 @@
 	"downloads.hp.subTrimmed.one": "ย่อ {count} บรรทัด",
 	"downloads.hp.subTrimmed.other": "ย่อ {count} บรรทัด",
 	"downloads.hp.subFps": "จาก {from} เป็น {to} fps",
+	"downloads.hp.subUndone": "เลิกทำการแก้การซิงก์แล้ว",
 	"downloads.hp.fromList": "จากรายการ",
 	"downloads.hp.fromListNamed": "จากรายการ {list}",
 	"downloads.hp.fromRequest": "จากคำขอ",

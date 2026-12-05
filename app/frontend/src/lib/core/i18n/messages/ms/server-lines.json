@@ -829,6 +829,7 @@
 	"server.migrate.holyarrs-can-t-tell-if-this": "HolyArrs tidak dapat memastikan sama ada ini orang yang sama. Pilih Orang yang sama atau Tinggalkan.",
 	"server.migrate.holyarrs-can-t-tell-who-asked": "HolyArrs tidak dapat memastikan siapa yang meminta ini. Pilih Orang yang sama atau Tinggalkan untuk orang itu, kemudian import semula.",
 	"server.migrate.holyarrs-has-no-subtitle-site-of": "HolyArrs belum mempunyai laman sari kata jenis ini",
+	"server.migrate.holyarrs-has-this-site-but-it": "HolyArrs ada laman ini, tetapi ia memerlukan akaun anda sendiri, yang tidak dibawa oleh import; tambahkannya di bawah Tetapan > Sari kata",
 	"server.migrate.holyarrs-has-no-tags": "import tidak membawa tag",
 	"server.migrate.holyarrs-has-no-tags-check-it": "import tidak membawa tag; semaknya sebelum anda menyambungnya semula",
 	"server.migrate.holyarrs-has-no-tags-check-it-2": "import tidak membawa tag; semaknya sebelum anda menghidupkannya",
@@ -1057,6 +1058,7 @@
 	"server.migrate.trakt-list": "Senarai Trakt",
 	"server.migrate.type-the-keys-and-passwords-listed": "Taip kunci dan kata laluan yang disenaraikan di bawah \"memerlukan input anda\": Sumber, Pemuat turun, Makluman dan laman sari kata kekal dijeda sehingga itu.",
 	"server.migrate.unknown-release-stage-the-title-takes": "peringkat keluaran tidak diketahui {v}; tajuk mengambil lalai pelayan ini",
+	"server.migrate.unknown-value-the-show-takes-this": "nilai tidak diketahui {v}; rancangan mengambil lalai pelayan ini",
 	"server.migrate.usenet-and-torrent-off": "Usenet dan torrent dimatikan",
 	"server.migrate.usenet-off": "Usenet dimatikan",
 	"server.migrate.usenet-servers-stay-set-up-in": "pelayan usenet kekal disediakan dalam SABnzbd",
@@ -2503,5 +2505,6 @@
 	"server.requests.the-owner-has-not-turned-on-2": "pemilik belum menghidupkan penambahan ke senarai tontonan Plex dalam Peraturan permintaan",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} enggan membuang muat turun: {why}. HolyArrs berhenti meminta: buang semula dengan mengekalkan failnya, atau batalkan pembuangan",
 	"server.downloads.removal-cancelled-the-download-stays-in": "Pembuangan dibatalkan; muat turun kekal dalam {name}",
-	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} pilihan album belum ada di sini, jadi dilangkau: {names}. Apabila ia muncul, tetapkannya di halaman artis"
+	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} pilihan album belum ada di sini, jadi dilangkau: {names}. Apabila ia muncul, tetapkannya di halaman artis",
+	"server.subtitles.put-back-the-timing-of-from": "Masa {rel} dikembalikan seperti sebelum pembetulan penyegerakan"
 }

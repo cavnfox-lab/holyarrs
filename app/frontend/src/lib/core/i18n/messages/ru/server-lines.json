@@ -833,6 +833,7 @@
 	"server.migrate.holyarrs-can-t-tell-if-this": "HolyArrs не может определить, тот ли это человек. Выберите «Тот же человек» или «Исключить».",
 	"server.migrate.holyarrs-can-t-tell-who-asked": "HolyArrs не может определить, кто это запросил. Выберите для этого человека «Тот же человек» или «Исключить», затем импортируйте снова.",
 	"server.migrate.holyarrs-has-no-subtitle-site-of": "в HolyArrs пока нет сайта субтитров такого вида",
+	"server.migrate.holyarrs-has-this-site-but-it": "В HolyArrs есть этот сайт, но ему нужна ваша учётная запись, которую импорт не переносит; добавьте его в разделе «Настройки > Субтитры»",
 	"server.migrate.holyarrs-has-no-tags": "импорт не переносит теги",
 	"server.migrate.holyarrs-has-no-tags-check-it": "импорт не переносит теги; проверьте его, прежде чем возобновлять",
 	"server.migrate.holyarrs-has-no-tags-check-it-2": "импорт не переносит теги; проверьте его, прежде чем включать",
@@ -1061,6 +1062,7 @@
 	"server.migrate.trakt-list": "список Trakt",
 	"server.migrate.type-the-keys-and-passwords-listed": "Введите ключи и пароли из раздела «Нужны вы»: источники, загрузчики, оповещения и сайты субтитров остаются приостановленными, пока вы этого не сделаете.",
 	"server.migrate.unknown-release-stage-the-title-takes": "неизвестная стадия выхода {v}; тайтл берёт значение по умолчанию этого сервера",
+	"server.migrate.unknown-value-the-show-takes-this": "неизвестное значение {v}; сериал берёт значение по умолчанию этого сервера",
 	"server.migrate.usenet-and-torrent-off": "Usenet и торренты выключены",
 	"server.migrate.usenet-off": "Usenet выключен",
 	"server.migrate.usenet-servers-stay-set-up-in": "серверы Usenet остаются настроенными в SABnzbd",
@@ -2503,5 +2505,6 @@
 	"server.requests.the-owner-has-not-turned-on-2": "владелец не включил добавление в списки «Смотреть позже» в Plex в правилах запросов",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} отказался убрать загрузку: {why}. HolyArrs больше не просит: удалите её снова, сохранив файлы, или отмените удаление",
 	"server.downloads.removal-cancelled-the-download-stays-in": "Удаление отменено; загрузка остаётся в {name}",
-	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} выборов альбомов здесь пока нет, поэтому они пропущены: {names}. Когда они появятся, задайте их на странице исполнителя"
+	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} выборов альбомов здесь пока нет, поэтому они пропущены: {names}. Когда они появятся, задайте их на странице исполнителя",
+	"server.subtitles.put-back-the-timing-of-from": "Синхронизация возвращена к состоянию до исправления: {rel}"
 }

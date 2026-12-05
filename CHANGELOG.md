@@ -4,6 +4,36 @@ All notable changes to HolyArrs are listed here. The format follows [Keep a Chan
 
 ## [Unreleased]
 
+## [1.3.27] - 2026-12-04
+### Added
+- Library stats lists the files behind every count, with sizes and links to each title. ([#1478](https://github.com/HolyArrs/HolyArrs/issues/1478))
+- Subtitles: undo a Sync fix, and plugin subtitle jobs can be capped and paused. ([#1484](https://github.com/HolyArrs/HolyArrs/pull/1484))
+
+### Fixed
+- A plugin that stopped on its own can be started again, and Logs shows why it stopped. ([#1473](https://github.com/HolyArrs/HolyArrs/issues/1473))
+- Choose a release filters by source across every page, for albums and episodes too. ([#1476](https://github.com/HolyArrs/HolyArrs/issues/1476))
+- Downloads from streaming mounts import again; HOLYARRS_LINK_TARGETS trusts the folders links point into. ([#1471](https://github.com/HolyArrs/HolyArrs/issues/1471))
+- A video with an embedded cover no longer shows as unreadable. ([#1467](https://github.com/HolyArrs/HolyArrs/issues/1467))
+- Mono audio shows in file names, and the bracket around it stays closed. ([#1455](https://github.com/HolyArrs/HolyArrs/issues/1455))
+- Import keeps both HDR kinds from the release name, like [DV HDR10Plus]. ([#1451](https://github.com/HolyArrs/HolyArrs/issues/1451))
+
+### Plugins
+- Whisper Subtitles 1.2.0, Jemplex 1.6.1 and Soulseek (slskd) 0.2.3 are in the plugin list.
+
+### Thanks
+Thanks to @mbartsch, @maaximal, @NotCavnfox, @mandopatriot, @KasperHonore and @jwiese997 for the fixes, plugins and reports.
+
+## [1.3.26] - 2026-12-04
+### Fixed
+- Import from Bazarr says why OpenSubtitles.com and other sites that need an account stay behind. ([#1457](https://github.com/HolyArrs/HolyArrs/issues/1457))
+- Import from Sonarr brings each show's series type and its new-seasons choice over. ([#1456](https://github.com/HolyArrs/HolyArrs/issues/1456))
+- Anime movies whose release names start with a [Group] tag are matched. ([#1461](https://github.com/HolyArrs/HolyArrs/issues/1461))
+- Subtitle batches leave out files a search would skip. ([#1463](https://github.com/HolyArrs/HolyArrs/issues/1463))
+- Downloads: Held files sits next to the speeds on wide screens and shows on an empty Downloads page. ([#1465](https://github.com/HolyArrs/HolyArrs/issues/1465))
+
+### Thanks
+Thanks to @baptiste-gislot and @Sekaiji for the fixes and the reports.
+
 ## [1.3.25] - 2026-12-04
 ### Fixed
 - Library title pages open from the stored record while the metadata server is down, and fill in again without a reload. ([#1319](https://github.com/HolyArrs/HolyArrs/issues/1319))
