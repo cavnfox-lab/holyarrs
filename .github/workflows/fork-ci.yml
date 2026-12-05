@@ -44,7 +44,7 @@ jobs:
     name: full tests (label full-tests)
     if: contains(github.event.pull_request.labels.*.name, 'full-tests')
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     permissions:
       contents: read
     steps:
@@ -57,6 +57,17 @@ jobs:
         uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
         with:
           go-version-file: go.mod
+
+      - name: Set up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.22.1
+          cache: npm
+          cache-dependency-path: app/frontend/package-lock.json
+
+      # Several tests serve the web app, which the program embeds from app/frontend/dist.
+      - name: Build the web app
+        run: make ui
 
       # The api package alone runs past Go's 10 minute default (see the Makefile).
       - name: Test

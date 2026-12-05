@@ -560,8 +560,7 @@ type AdoptChoice struct {
 	// place: the old app numbers the show's seasons differently.
 	SeasonsDiffer bool `json:"-"`
 	// File names the movie's video in Folder an old app recorded, by its path there with forward
-	// slashes (RecordedMovieVideo); it becomes the File instead of the biggest video when there.
-	// Only the move from other apps sets it.
+	// slashes (RecordedMovieVideo); it is the File instead of the biggest video. Only the move sets it.
 	File string   `json:"-"`
 	Old  *OldShow `json:"-"` // what the old app knew of a show folder; only the move sets it
 }
