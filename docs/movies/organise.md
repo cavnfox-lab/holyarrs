@@ -148,6 +148,7 @@ Fix: add it again. If you deleted its files, take them back from `.holyarrs-repl
 | `{tmdb}`, `{imdb}` | The ids | `693134`, `tt15239678` |
 
 A bracket whose words are all empty drops out: `[imdbid-{imdb}]` without an IMDb id leaves nothing.
+A bracket shared by two words, as in Radarr's `{[Mediainfo AudioCodec}{ Mediainfo AudioChannels]}`, stays closed when one is empty: `[FLAC]`. When the release name has no audio codec, channels or HDR kind, the import and **Rename files** read them from the file, so a mono file is named `[FLAC 1.0]`.
 With `{title} ({year}) - [{audio}.{resolution}.{hdr}.{source}-{group}]`:
 
 - `Dune - Part Two (2024) - [EAC3.2160p.DolbyVision.WEB-GRP].mkv`

@@ -480,6 +480,15 @@ func renderVals(s NamingSettings, pat string, vals map[string]string) string {
 		t := parseTok(rest[open+1 : open+end])
 		lit, v := rest[:open], tokValue(t, vals)
 		rest = rest[open+end+1:]
+		if v == "" {
+			// An empty word keeps a bracket it shares with its neighbour, so
+			// {[Mediainfo AudioCodec}{ Mediainfo AudioChannels]} without
+			// channels still closes: [FLAC]. Its own pair ({[Quality Full]})
+			// goes with it.
+			if v = strings.Trim(t.pre, "-._ ") + strings.Trim(t.suf, "-._ "); v == "[]" || v == "()" {
+				v = ""
+			}
+		}
 		if v == "" && t.pre == "" && t.suf == "" {
 			// A word with no value takes one dot, dash or underscore the
 			// pattern wrote beside it, never a character of another word's
@@ -493,6 +502,9 @@ func renderVals(s NamingSettings, pat string, vals map[string]string) string {
 			}
 		}
 		b.WriteString(lit)
+		if opensName(b.String()) {
+			v = strings.TrimLeft(v, " ") // [ 1.0] when the codec before it is empty
+		}
 		b.WriteString(strings.NewReplacer(string(litOpen), "", string(litShut), "").Replace(v))
 	}
 	out := b.String()

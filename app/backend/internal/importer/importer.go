@@ -66,6 +66,9 @@ func (t Target) fileName(p releasename.Result, source string) string {
 	if t.Edition != "" {
 		facts.Edition = t.Edition
 	}
+	if facts.NeedsMedia(ns.FilePattern) {
+		facts.AddMedia(InspectFacts(source)) // as Rename files does later, so both agree
+	}
 	name := mediafiles.FileName(ns, facts)
 	return EditionFileName(name, t.Edition)
 }
