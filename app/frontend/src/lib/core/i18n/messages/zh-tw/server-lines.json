@@ -829,6 +829,7 @@
 	"server.migrate.holyarrs-can-t-tell-if-this": "HolyArrs 無法判斷這是不是同一個人。請選擇「是同一個人」或「排除」。",
 	"server.migrate.holyarrs-can-t-tell-who-asked": "HolyArrs 無法判斷是誰提出了這個請求。請為該成員選擇「是同一個人」或「排除」，然後再次匯入。",
 	"server.migrate.holyarrs-has-no-subtitle-site-of": "HolyArrs 暫時還沒有這種字幕站",
+	"server.migrate.holyarrs-has-this-site-but-it": "HolyArrs 有這個網站，但需要你自己的帳號，匯入不會帶過來；請在 設定 > 字幕 中新增",
 	"server.migrate.holyarrs-has-no-tags": "匯入不會帶過來標籤",
 	"server.migrate.holyarrs-has-no-tags-check-it": "匯入不會帶過來標籤；請先檢查它，再還原",
 	"server.migrate.holyarrs-has-no-tags-check-it-2": "匯入不會帶過來標籤；請先檢查它，再開啟",
@@ -1057,6 +1058,7 @@
 	"server.migrate.trakt-list": "Trakt 清單",
 	"server.migrate.type-the-keys-and-passwords-listed": "請輸入「需要你處理」下列出的金鑰和密碼：在此之前，來源、下載器、通知和字幕站會保持暫停。",
 	"server.migrate.unknown-release-stage-the-title-takes": "未知的發行階段 {v}；該項目沿用這台伺服器的預設值",
+	"server.migrate.unknown-value-the-show-takes-this": "未知的值 {v}；該影集沿用這台伺服器的預設值",
 	"server.migrate.usenet-and-torrent-off": "Usenet 和種子已關閉",
 	"server.migrate.usenet-off": "Usenet 已關閉",
 	"server.migrate.usenet-servers-stay-set-up-in": "Usenet 伺服器仍在 SABnzbd 中設定",
@@ -2503,5 +2505,6 @@
 	"server.requests.the-owner-has-not-turned-on-2": "擁有者沒有在請求規則中開啟加入 Plex 想看清單",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} 拒絕移除該下載：{why}。HolyArrs 不再請求：請保留檔案後再次移除，或取消移除",
 	"server.downloads.removal-cancelled-the-download-stays-in": "已取消移除；下載保留在 {name} 中",
-	"server.migrate.album-choices-are-not-here-yet": "{d}；有 {n} 個專輯選擇暫時不在這裡，已略過：{names}。出現後，請在藝人頁面設定"
+	"server.migrate.album-choices-are-not-here-yet": "{d}；有 {n} 個專輯選擇暫時不在這裡，已略過：{names}。出現後，請在藝人頁面設定",
+	"server.subtitles.put-back-the-timing-of-from": "已將 {rel} 的時間軸恢復為同步修正之前"
 }

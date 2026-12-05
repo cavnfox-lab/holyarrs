@@ -85,6 +85,7 @@
 	}
 
 	onMount(() => {
+		filter.q = new URLSearchParams(location.search).get('q') ?? '';
 		void loadLevel();
 		void load();
 	});

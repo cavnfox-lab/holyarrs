@@ -137,6 +137,47 @@ func samePath(a, b string) bool {
 var releaseGates = map[string]string{"tba": "announced", "0": "announced", "announced": "announced", "1": "announced",
 	"incinemas": "in_cinemas", "2": "in_cinemas", "released": "released", "3": "released"}
 
+// showOrders are Sonarr's series types (words or the backup's numbers) as
+// episode orders, as the old-app API adds them (arrapi episodeOrder).
+var showOrders = map[string]string{"standard": library.OrderAired, "0": library.OrderAired, "daily": library.OrderDaily, "1": library.OrderDaily,
+	"anime": library.OrderAbsolute, "2": library.OrderAbsolute}
+
+// newSeasonChoices are Sonarr's choices for seasons it has not seen yet
+// (words or the backup's numbers).
+var newSeasonChoices = map[string]string{"all": "all", "0": "all", "none": "none", "1": "none"}
+
+// showSettings sets a Sonarr show's episode order and new seasons choice
+// from its series type and new items choice; an unknown value is not moved
+// and the show takes this server's default. It returns the plan detail's note.
+func (b *builder) showSettings(tp *TitlePlan, extra map[string]any, from, name string) string {
+	for _, f := range []struct {
+		key  string
+		in   map[string]string
+		into *string
+	}{{"show_type", showOrders, &tp.EpisodeOrder}, {"new_seasons", newSeasonChoices, &tp.NewSeasons}} {
+		if v := str(anyKey(extra, f.key)); v != "" {
+			if c, ok := f.in[strings.ToLower(v)]; ok {
+				*f.into = c
+			} else {
+				b.not(GroupTitles, from+"."+f.key, clip(name, 140)+": "+f.key+" "+clip(v, 40), "unknown value "+clip(v, 40)+"; the show takes this server's default")
+			}
+		}
+	}
+	if tp.EpisodeOrder == library.OrderAbsolute && b.showSource != "tvdb" {
+		// Running numbers are TheTVDB's; another source's are counted by place.
+		tp.EpisodeOrder = ""
+		b.not(GroupTitles, from+".show_type", clip(name, 140)+": Sonarr's anime type", "absolute order needs TheTVDB as the show details source here; the show keeps this server's default episode order")
+	}
+	note := ""
+	if tp.EpisodeOrder == library.OrderAbsolute || tp.EpisodeOrder == library.OrderDaily {
+		note += "; episode order: " + tp.EpisodeOrder
+	}
+	if tp.NewSeasons == "none" {
+		note += "; new seasons: none"
+	}
+	return note
+}
+
 // gateWords say a Release gate choice in the plan's details.
 var gateWords = map[string]string{"announced": "announced", "in_cinemas": "in cinemas", "released": "released", "": "this server's default"}
 

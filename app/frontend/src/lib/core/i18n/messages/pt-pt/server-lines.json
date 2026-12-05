@@ -829,6 +829,7 @@
 	"server.migrate.holyarrs-can-t-tell-if-this": "O HolyArrs não sabe dizer se é a mesma pessoa. Escolha Mesma pessoa ou Deixar de fora.",
 	"server.migrate.holyarrs-can-t-tell-who-asked": "O HolyArrs não sabe dizer quem fez este pedido. Escolha Mesma pessoa ou Deixar de fora para essa pessoa e importe novamente.",
 	"server.migrate.holyarrs-has-no-subtitle-site-of": "o HolyArrs ainda não tem um site de legendas deste tipo",
+	"server.migrate.holyarrs-has-this-site-but-it": "o HolyArrs tem este site, mas precisa da sua própria conta, que a importação não traz; adicione-o em Definições > Legendas",
 	"server.migrate.holyarrs-has-no-tags": "a importação não traz as tags",
 	"server.migrate.holyarrs-has-no-tags-check-it": "a importação não traz as tags; veja antes de retomar",
 	"server.migrate.holyarrs-has-no-tags-check-it-2": "a importação não traz as tags; veja antes de ativar",
@@ -1057,6 +1058,7 @@
 	"server.migrate.trakt-list": "lista do Trakt",
 	"server.migrate.type-the-keys-and-passwords-listed": "Introduza as chaves e palavras-passe listadas em \"precisa de si\": Fontes, Gestores de downloads, Alertas e sites de legendas ficam pausados até lá.",
 	"server.migrate.unknown-release-stage-the-title-takes": "fase de lançamento desconhecida {v}; o título usa a predefinição deste servidor",
+	"server.migrate.unknown-value-the-show-takes-this": "valor desconhecido {v}; a série usa a predefinição deste servidor",
 	"server.migrate.usenet-and-torrent-off": "Usenet e torrent desativadas",
 	"server.migrate.usenet-off": "Usenet desativado",
 	"server.migrate.usenet-servers-stay-set-up-in": "os servidores Usenet continuam configurados no SABnzbd",
@@ -2503,5 +2505,6 @@
 	"server.requests.the-owner-has-not-turned-on-2": "o proprietário não ativou a adição às watchlists do Plex em Regras de pedidos",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} recusou-se a remover o download: {why}. O HolyArrs deixa de pedir: remova-o novamente mantendo os ficheiros, ou cancele a remoção",
 	"server.downloads.removal-cancelled-the-download-stays-in": "Remoção cancelada; o download continua em {name}",
-	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} escolhas de álbum ainda não estão aqui, por isso foram ignoradas: {names}. Quando aparecerem, defina-as na página do artista"
+	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} escolhas de álbum ainda não estão aqui, por isso foram ignoradas: {names}. Quando aparecerem, defina-as na página do artista",
+	"server.subtitles.put-back-the-timing-of-from": "Tempo de {rel} reposto como antes da correção de sincronia"
 }

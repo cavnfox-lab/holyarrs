@@ -829,6 +829,7 @@
 	"server.migrate.holyarrs-can-t-tell-if-this": "HolyArrs negali pasakyti, ar tai tas pats žmogus. Pasirinkite Tas pats žmogus arba Praleisti.",
 	"server.migrate.holyarrs-can-t-tell-who-asked": "HolyArrs negali pasakyti, kas tai užsakė. To žmogaus atžvilgiu pasirinkite Tas pats žmogus arba Praleisti, tada importuokite dar kartą.",
 	"server.migrate.holyarrs-has-no-subtitle-site-of": "HolyArrs dar neturi tokios rūšies subtitrų svetainės",
+	"server.migrate.holyarrs-has-this-site-but-it": "HolyArrs turi šią svetainę, bet jai reikia jūsų paskyros, kurios importas neperkelia; pridėkite ją skiltyje Nustatymai > Subtitrai",
 	"server.migrate.holyarrs-has-no-tags": "importas neperkelia žymų",
 	"server.migrate.holyarrs-has-no-tags-check-it": "importas neperkelia žymų; patikrinkite prieš tęsdami",
 	"server.migrate.holyarrs-has-no-tags-check-it-2": "importas neperkelia žymų; patikrinkite prieš įjungdami",
@@ -1057,6 +1058,7 @@
 	"server.migrate.trakt-list": "Trakt sąrašas",
 	"server.migrate.type-the-keys-and-passwords-listed": "Įveskite raktus ir slaptažodžius, išvardytus skiltyje „reikia jūsų įvesties“: Šaltiniai, Atsisiuntėjai, Pranešimai ir subtitrų svetainės lieka pristabdyti iki tol.",
 	"server.migrate.unknown-release-stage-the-title-takes": "nežinomas leidimo etapas {v}; kūrinys naudoja šio serverio numatytąjį",
+	"server.migrate.unknown-value-the-show-takes-this": "nežinoma reikšmė {v}; serialas naudoja šio serverio numatytąją",
 	"server.migrate.usenet-and-torrent-off": "Usenet ir torentai išjungti",
 	"server.migrate.usenet-off": "Usenet išjungtas",
 	"server.migrate.usenet-servers-stay-set-up-in": "usenet serveriai lieka nustatyti SABnzbd",
@@ -2503,5 +2505,6 @@
 	"server.requests.the-owner-has-not-turned-on-2": "savininkas Užsakymų taisyklėse neįjungė pridėjimo į Plex stebėjimo sąrašus",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} atsisakė pašalinti atsisiuntimą: {why}. HolyArrs nebeprašo: pašalinkite jį dar kartą palikdami failus arba atšaukite šalinimą",
 	"server.downloads.removal-cancelled-the-download-stays-in": "Šalinimas atšauktas; atsisiuntimas lieka {name}",
-	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} albumų pasirinkimų čia dar nėra, todėl jie praleisti: {names}. Kai jie atsiras, nustatyk juos atlikėjo puslapyje"
+	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} albumų pasirinkimų čia dar nėra, todėl jie praleisti: {names}. Kai jie atsiras, nustatyk juos atlikėjo puslapyje",
+	"server.subtitles.put-back-the-timing-of-from": "{rel} laikas grąžintas į buvusį prieš sinchronizavimo taisymą"
 }

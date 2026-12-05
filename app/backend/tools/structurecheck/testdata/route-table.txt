@@ -629,6 +629,7 @@ POST /api/v1/subtitles/missing/search auth=manage_library scope=write assurance=
 POST /api/v1/subtitles/search auth=manage_library scope=write assurance=false part=subtitles
 POST /api/v1/subtitles/{id}/clean auth=manage_library scope=write assurance=false part=subtitles
 POST /api/v1/subtitles/{id}/sync auth=manage_library scope=write assurance=false part=subtitles
+POST /api/v1/subtitles/{id}/sync/undo auth=manage_library scope=write assurance=false part=subtitles
 POST /api/v1/subtitles/{id}/turn-down auth=manage_library scope=write assurance=false part=subtitles
 POST /api/v1/system/key-kit auth=owner scope=admin assurance=true part=core
 POST /api/v1/titles auth=manage_library scope=write assurance=false part=movies

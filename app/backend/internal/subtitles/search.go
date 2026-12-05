@@ -423,22 +423,9 @@ func (s *Service) save(ctx context.Context, fc *fileCtx, row *Subtitle, text, fo
 	return s.saveClean(ctx, fc, row, text, format, rel, set, old, by)
 }
 
-type heldSubtitle struct {
-	From string `json:"from"`
-	To   string `json:"to"`
-}
-
-// saveNote adds the exact held-aside files to the saved subtitle row, so an
-// interrupted save can be undone. Notes without them still decode.
-type saveNote struct {
-	Subtitle
-	Held     []heldSubtitle `json:"_held,omitempty"`
-	NewProof string         `json:"_new_proof,omitempty"`
-}
-
-// writeAt is save at a path relative to the Library folder. A file already at
-// rel must belong to old or be one the app saved, and it is held aside.
-func (s *Service) writeAt(ctx context.Context, fc *fileCtx, row *Subtitle, text, rel string, old *Subtitle, by domain.Actor) (string, error) {
+// writeHeld is writeAt that tells onHeld where each replaced file will be
+// held, before row is recorded, so row can note it.
+func (s *Service) writeHeld(ctx context.Context, fc *fileCtx, row *Subtitle, text, rel string, old *Subtitle, by domain.Actor, onHeld func([]heldSubtitle)) (string, error) {
 	full := filepath.Join(fc.lib, filepath.FromSlash(rel))
 	dir := filepath.Dir(full)
 	if !strings.HasPrefix(full, filepath.Clean(fc.lib)+string(filepath.Separator)) || !importer.InsideReal(fc.lib, dir) {
@@ -516,6 +503,9 @@ func (s *Service) writeAt(ctx context.Context, fc *fileCtx, row *Subtitle, text,
 			return "", err
 		}
 		held = append(held, heldSubtitle{From: from, To: to})
+	}
+	if onHeld != nil {
+		onHeld(held)
 	}
 	rowJSON, err := json.Marshal(saveNote{Subtitle: *row, Held: held, NewProof: bytesProof([]byte(text))})
 	if err != nil {

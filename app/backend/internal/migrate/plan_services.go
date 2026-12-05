@@ -617,6 +617,10 @@ func musicPatterns(key, p string) (map[string]string, string) {
 var subtitleSiteKinds = map[string]string{"podnapisi": "podnapisi", "gestdown": "gestdown", "yifysubtitles": "yifysubtitles",
 	"tvsubtitles": "tvsubtitles", "bsplayer": "bsplayer", "napiprojekt": "napiprojekt", "titlovi": "titlovi"}
 
+// subtitleSitesWithAccount are their names for the sites we have that need
+// the person's own account, which an import does not bring.
+var subtitleSitesWithAccount = map[string]bool{"opensubtitlescom": true, "subdl": true, "napisy24": true, "assrt": true}
+
 func (b *builder) subtitles(s *Snapshot) {
 	b.cover("subtitles")
 	sub := s.Subtitles
@@ -678,6 +682,8 @@ func (b *builder) subtitles(s *Snapshot) {
 			why := "HolyArrs has no subtitle site of this kind yet"
 			if strings.EqualFold(pr.Kind, "addic7ed") {
 				why = "HolyArrs reaches Addic7ed subtitles through Gestdown, with no account; add Gestdown under Settings > Subtitles"
+			} else if subtitleSitesWithAccount[strings.ToLower(pr.Kind)] {
+				why = "HolyArrs has this site, but it needs your own account, which an import does not bring; add it under Settings > Subtitles"
 			}
 			b.not(GroupSubtitles, from, pr.Name, why)
 			continue

@@ -551,6 +551,7 @@
 	"downloads.hp.subTrimmed.one": "{count} zkrácený řádek",
 	"downloads.hp.subTrimmed.other": "Zkrácené řádky: {count}",
 	"downloads.hp.subFps": "Z {from} na {to} snímků/s",
+	"downloads.hp.subUndone": "Oprava synchronizace vrácena",
 	"downloads.hp.fromList": "Ze seznamu",
 	"downloads.hp.fromListNamed": "Ze seznamu {list}",
 	"downloads.hp.fromRequest": "Ze žádosti",

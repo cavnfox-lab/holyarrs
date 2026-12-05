@@ -551,6 +551,7 @@
 	"downloads.hp.subTrimmed.one": "Rút ngắn {count} dòng",
 	"downloads.hp.subTrimmed.other": "Rút ngắn {count} dòng",
 	"downloads.hp.subFps": "Từ {from} sang {to} fps",
+	"downloads.hp.subUndone": "Đã hoàn tác sửa đồng bộ",
 	"downloads.hp.fromList": "Từ một danh sách",
 	"downloads.hp.fromListNamed": "Từ danh sách {list}",
 	"downloads.hp.fromRequest": "Từ một yêu cầu",

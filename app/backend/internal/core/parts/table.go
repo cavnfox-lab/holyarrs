@@ -709,6 +709,7 @@ var routeOwners = map[string]Owner{
 	"POST /api/v1/files/{id}/subtitles/choices": subtitles,
 	"POST /api/v1/files/{id}/subtitles/choose":  subtitles,
 	"POST /api/v1/subtitles/{id}/sync":          subtitles,
+	"POST /api/v1/subtitles/{id}/sync/undo":     subtitles,
 	"POST /api/v1/subtitles/{id}/turn-down":     subtitles,
 	"POST /api/v1/subtitles/{id}/clean":         subtitles,
 	"POST /api/v1/titles/{id}/subtitles/clean":  subtitles,

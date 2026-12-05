@@ -833,6 +833,7 @@
 	"server.migrate.holyarrs-can-t-tell-if-this": "HolyArrs ne peut pas savoir si c'est la même personne. Choisissez Même personne ou Laisser de côté.",
 	"server.migrate.holyarrs-can-t-tell-who-asked": "HolyArrs ne peut pas savoir qui a fait cette demande. Choisissez Même personne ou Laisser de côté pour cette personne, puis importez de nouveau.",
 	"server.migrate.holyarrs-has-no-subtitle-site-of": "HolyArrs n'a pas encore de site de sous-titres de ce type",
+	"server.migrate.holyarrs-has-this-site-but-it": "HolyArrs a ce site, mais il faut votre propre compte, qu'une importation n'apporte pas ; ajoutez-le dans Paramètres > Sous-titres",
 	"server.migrate.holyarrs-has-no-tags": "l'import ne reprend pas les étiquettes",
 	"server.migrate.holyarrs-has-no-tags-check-it": "l'import ne reprend pas les étiquettes ; vérifiez-le avant de le reprendre",
 	"server.migrate.holyarrs-has-no-tags-check-it-2": "l'import ne reprend pas les étiquettes ; vérifiez-le avant de l'activer",
@@ -1061,6 +1062,7 @@
 	"server.migrate.trakt-list": "liste Trakt",
 	"server.migrate.type-the-keys-and-passwords-listed": "Saisissez les clés et mots de passe listés sous « Vous êtes attendu » : les sources, clients de téléchargement, alertes et sites de sous-titres restent en pause jusque-là.",
 	"server.migrate.unknown-release-stage-the-title-takes": "étape de sortie inconnue {v} ; le titre prend la valeur par défaut de ce serveur",
+	"server.migrate.unknown-value-the-show-takes-this": "valeur inconnue {v} ; la série prend la valeur par défaut de ce serveur",
 	"server.migrate.usenet-and-torrent-off": "Usenet et torrent désactivés",
 	"server.migrate.usenet-off": "Usenet désactivé",
 	"server.migrate.usenet-servers-stay-set-up-in": "les serveurs Usenet restent configurés dans SABnzbd",
@@ -2503,5 +2505,6 @@
 	"server.requests.the-owner-has-not-turned-on-2": "le propriétaire n'a pas activé l'ajout aux listes à voir Plex dans les règles de demande",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} a refusé de retirer le téléchargement : {why}. HolyArrs arrête de le demander : retirez-le à nouveau en gardant ses fichiers, ou annulez le retrait",
 	"server.downloads.removal-cancelled-the-download-stays-in": "Retrait annulé ; le téléchargement reste dans {name}",
-	"server.migrate.album-choices-are-not-here-yet": "{d} ; {n} choix d'albums ne sont pas encore ici, ils ont donc été ignorés : {names}. Quand ils apparaissent, réglez-les sur la page de l'artiste"
+	"server.migrate.album-choices-are-not-here-yet": "{d} ; {n} choix d'albums ne sont pas encore ici, ils ont donc été ignorés : {names}. Quand ils apparaissent, réglez-les sur la page de l'artiste",
+	"server.subtitles.put-back-the-timing-of-from": "Minutage de {rel} rétabli tel qu'avant la correction de synchronisation"
 }

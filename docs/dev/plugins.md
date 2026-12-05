@@ -205,8 +205,9 @@ What HolyArrs does with it:
 - An `error` answer, or no answer within the hour, ends the Job for good: HolyArrs searches again without the plugin and leaves that language for a day. A plugin that stops or restarts mid-make (saving its settings restarts it), or isn't polling yet, is asked again about once a minute until it's back. After a day, HolyArrs stops asking for that make.
 - If HolyArrs restarts mid-make, the Job runs again by itself and the plugin is asked for the same `key` once it polls again. Keep finished files in the data folder by `key` and `file_id` for a while, so a second ask answers at once.
 - The site's **Downloads per day** caps how many made files HolyArrs takes. A make that found the plugin not running doesn't count.
+- Searches queue at most 3 makes at a time, so a large backlog doesn't line up in front of one GPU; the rest wait for a later search. While the scheduled search for missing subtitles runs, the makes it queued wait until it's done. An offer the owner picks in **Choose** is never held back.
 
-To line up a saved subtitle with the audio, a plugin with `files.subtitles.change` calls `POST /api/v1/subtitles/{id}/sync` with one `offset_ms`, or with `breaks` when the offset changes partway through, as it does for an extended cut or a recording with ad gaps. See [Subtitles](../library/subtitles.md#for-experts) for the rules.
+To line up a saved subtitle with the audio, a plugin with `files.subtitles.change` calls `POST /api/v1/subtitles/{id}/sync` with one `offset_ms`, or with `breaks` when the offset changes partway through, as it does for an extended cut or a recording with ad gaps. See [Subtitles](../library/subtitles.md#for-experts) for the rules. `POST /api/v1/subtitles/{id}/sync/undo` takes a fix back.
 
 ## The sandbox
 

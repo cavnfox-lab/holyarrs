@@ -829,6 +829,7 @@
 	"server.migrate.holyarrs-can-t-tell-if-this": "Hindi matukoy ng HolyArrs kung iisang tao ito. Piliin ang Iisang tao o Huwag isama.",
 	"server.migrate.holyarrs-can-t-tell-who-asked": "Hindi matukoy ng HolyArrs kung sino ang humiling nito. Piliin ang Iisang tao o Huwag isama para sa taong iyon, pagkatapos mag-import ulit.",
 	"server.migrate.holyarrs-has-no-subtitle-site-of": "wala pang subtitle site ang HolyArrs na ganitong uri",
+	"server.migrate.holyarrs-has-this-site-but-it": "May ganitong site ang HolyArrs, pero kailangan nito ang sarili mong account, na hindi dinadala ng import; idagdag ito sa Settings > Mga Subtitle",
 	"server.migrate.holyarrs-has-no-tags": "hindi dinadala ng import ang mga tag",
 	"server.migrate.holyarrs-has-no-tags-check-it": "hindi dinadala ng import ang mga tag; suriin ito bago mo ituloy",
 	"server.migrate.holyarrs-has-no-tags-check-it-2": "hindi dinadala ng import ang mga tag; suriin ito bago mo i-on",
@@ -1057,6 +1058,7 @@
 	"server.migrate.trakt-list": "Listahan ng Trakt",
 	"server.migrate.type-the-keys-and-passwords-listed": "I-type ang mga key at password na nakalista sa \"kailangan ng input mo\": mananatiling naka-pause ang mga Source, Downloader, Alerto at subtitle site hanggang doon.",
 	"server.migrate.unknown-release-stage-the-title-takes": "hindi kilalang release stage {v}; kinukuha ng title ang default ng server na ito",
+	"server.migrate.unknown-value-the-show-takes-this": "hindi kilalang value {v}; kinukuha ng palabas ang default ng server na ito",
 	"server.migrate.usenet-and-torrent-off": "naka-off ang Usenet at torrent",
 	"server.migrate.usenet-off": "naka-off ang Usenet",
 	"server.migrate.usenet-servers-stay-set-up-in": "nananatiling naka-set up sa SABnzbd ang mga usenet server",
@@ -2503,5 +2505,6 @@
 	"server.requests.the-owner-has-not-turned-on-2": "hindi in-on ng owner ang pagdagdag sa mga Plex watchlist sa Mga panuntunan sa request",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "Tumanggi ang {name} na alisin ang download: {why}. Hihinto na ang HolyArrs sa paghiling: alisin ito ulit nang pinapanatili ang mga file, o kanselahin ang pag-alis",
 	"server.downloads.removal-cancelled-the-download-stays-in": "Kinansela ang pag-alis; mananatili ang download sa {name}",
-	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} pinili sa album ang wala pa rito, kaya nilaktawan: {names}. Kapag lumabas na ang mga ito, itakda sa pahina ng artist"
+	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} pinili sa album ang wala pa rito, kaya nilaktawan: {names}. Kapag lumabas na ang mga ito, itakda sa pahina ng artist",
+	"server.subtitles.put-back-the-timing-of-from": "Ibinalik ang timing ng {rel} mula bago ang ayos ng sync"
 }

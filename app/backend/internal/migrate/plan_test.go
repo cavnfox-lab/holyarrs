@@ -342,6 +342,9 @@ func TestPlanMapsEachGroup(t *testing.T) {
 	if n, ok := notMoved(p, "bazarr subtitles.providers[2]"); !ok || !strings.Contains(n.Why, "Gestdown") {
 		t.Fatalf("addic7ed %+v", n)
 	}
+	if n, ok := notMoved(p, "bazarr subtitles.providers[1]"); !ok || !strings.Contains(n.Why, "needs your own account") {
+		t.Fatalf("opensubtitlescom %+v", n)
+	}
 	for _, k := range []string{"yifysubtitles", "tvsubtitles", "bsplayer", "napiprojekt", "titlovi"} {
 		if it := item(t, p, GroupSubtitles, "subtitle_site:"+k); it.Subtitles.SiteKind != k {
 			t.Fatalf("%s %+v", k, it)

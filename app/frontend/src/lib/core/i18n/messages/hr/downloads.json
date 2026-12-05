@@ -551,6 +551,7 @@
 	"downloads.hp.subTrimmed.one": "{count} skraćeni redak",
 	"downloads.hp.subTrimmed.other": "Skraćeni retci: {count}",
 	"downloads.hp.subFps": "S {from} na {to} sličica/s",
+	"downloads.hp.subUndone": "Ispravak sinkronizacije poništen",
 	"downloads.hp.fromList": "S popisa",
 	"downloads.hp.fromListNamed": "S popisa {list}",
 	"downloads.hp.fromRequest": "Iz zahtjeva",

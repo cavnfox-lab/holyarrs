@@ -551,6 +551,7 @@
 	"downloads.hp.subTrimmed.one": "缩短 {count} 行",
 	"downloads.hp.subTrimmed.other": "缩短 {count} 行",
 	"downloads.hp.subFps": "{from} → {to} 帧/秒",
+	"downloads.hp.subUndone": "已撤销同步修正",
 	"downloads.hp.fromList": "来自列表",
 	"downloads.hp.fromListNamed": "来自列表“{list}”",
 	"downloads.hp.fromRequest": "来自请求",

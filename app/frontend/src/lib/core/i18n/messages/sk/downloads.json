@@ -551,6 +551,7 @@
 	"downloads.hp.subTrimmed.one": "{count} skrátený riadok",
 	"downloads.hp.subTrimmed.other": "Skrátené riadky: {count}",
 	"downloads.hp.subFps": "Z {from} na {to} snímok/s",
+	"downloads.hp.subUndone": "Oprava synchronizácie vrátená",
 	"downloads.hp.fromList": "Zo zoznamu",
 	"downloads.hp.fromListNamed": "Zo zoznamu {list}",
 	"downloads.hp.fromRequest": "Zo žiadosti",

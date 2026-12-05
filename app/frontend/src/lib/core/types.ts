@@ -453,6 +453,7 @@ export interface ReleasePage {
 	limit: number;
 	offset: number;
 	running_job_ids?: number[];
+	sources?: { id: number; name: string }[];
 	// The Pick rules changed after the listed search, so its verdicts may be out of date.
 	rules_changed?: boolean;
 	// Only with no releases: the newest finished search and what came of it.

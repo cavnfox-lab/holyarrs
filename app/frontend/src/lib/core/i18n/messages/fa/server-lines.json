@@ -829,6 +829,7 @@
 	"server.migrate.holyarrs-can-t-tell-if-this": "HolyArrs نمی‌تواند بفهمد این همان فرد است یا نه. «همان فرد» یا «کنار بگذار» را انتخاب کن.",
 	"server.migrate.holyarrs-can-t-tell-who-asked": "HolyArrs نمی‌تواند بفهمد چه کسی این را درخواست کرده. برای آن فرد «همان فرد» یا «کنار بگذار» را انتخاب کن، بعد دوباره وارد کن.",
 	"server.migrate.holyarrs-has-no-subtitle-site-of": "HolyArrs هنوز سایت زیرنویسی از این نوع ندارد",
+	"server.migrate.holyarrs-has-this-site-but-it": "HolyArrs این سایت را دارد، اما به حساب خودت نیاز دارد که درون‌ریزی آن را نمی‌آورد؛ آن را زیر تنظیمات > زیرنویس اضافه کن",
 	"server.migrate.holyarrs-has-no-tags": "وارد کردن برچسب‌ها را منتقل نمی‌کند",
 	"server.migrate.holyarrs-has-no-tags-check-it": "وارد کردن برچسب‌ها را منتقل نمی‌کند؛ پیش از ادامه دادنش بررسی‌اش کن",
 	"server.migrate.holyarrs-has-no-tags-check-it-2": "وارد کردن برچسب‌ها را منتقل نمی‌کند؛ پیش از روشن کردنش بررسی‌اش کن",
@@ -1057,6 +1058,7 @@
 	"server.migrate.trakt-list": "فهرست Trakt",
 	"server.migrate.type-the-keys-and-passwords-listed": "کلیدها و رمزهای عبور فهرست‌شده زیر «نیاز به ورودی تو» را بنویس: منبع‌ها، دانلودرها، هشدارها و سایت‌های زیرنویس تا آن موقع متوقف می‌مانند.",
 	"server.migrate.unknown-release-stage-the-title-takes": "مرحله انتشار ناشناخته {v}؛ عنوان پیش‌فرض این سرور را می‌گیرد",
+	"server.migrate.unknown-value-the-show-takes-this": "مقدار ناشناخته {v}؛ سریال پیش‌فرض این سرور را می‌گیرد",
 	"server.migrate.usenet-and-torrent-off": "Usenet و تورنت خاموش",
 	"server.migrate.usenet-off": "Usenet خاموش",
 	"server.migrate.usenet-servers-stay-set-up-in": "سرورهای Usenet در SABnzbd راه‌اندازی می‌مانند",
@@ -2503,5 +2505,6 @@
 	"server.requests.the-owner-has-not-turned-on-2": "مالک افزودن به فهرست‌های تماشای Plex را در قوانین درخواست روشن نکرده",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} حذف دانلود را نپذیرفت: {why}. HolyArrs دیگر درخواست نمی‌کند: آن را دوباره با نگه داشتن فایل‌ها حذف کنید، یا حذف را لغو کنید",
 	"server.downloads.removal-cancelled-the-download-stays-in": "حذف لغو شد؛ دانلود در {name} می‌ماند",
-	"server.migrate.album-choices-are-not-here-yet": "{d}؛ {n} انتخاب آلبوم هنوز اینجا نیست، پس رد شد: {names}. وقتی ظاهر شدند، آن‌ها را در صفحهٔ هنرمند تنظیم کن"
+	"server.migrate.album-choices-are-not-here-yet": "{d}؛ {n} انتخاب آلبوم هنوز اینجا نیست، پس رد شد: {names}. وقتی ظاهر شدند، آن‌ها را در صفحهٔ هنرمند تنظیم کن",
+	"server.subtitles.put-back-the-timing-of-from": "زمان‌بندی {rel} به پیش از اصلاح همگامی برگردانده شد"
 }

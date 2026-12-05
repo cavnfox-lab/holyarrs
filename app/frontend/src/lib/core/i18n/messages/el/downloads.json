@@ -551,6 +551,7 @@
 	"downloads.hp.subTrimmed.one": "{count} γραμμή συντομεύτηκε",
 	"downloads.hp.subTrimmed.other": "{count} γραμμές συντομεύτηκαν",
 	"downloads.hp.subFps": "Από {from} σε {to} fps",
+	"downloads.hp.subUndone": "Η διόρθωση συγχρονισμού αναιρέθηκε",
 	"downloads.hp.fromList": "Από λίστα",
 	"downloads.hp.fromListNamed": "Από τη λίστα {list}",
 	"downloads.hp.fromRequest": "Από αίτημα",

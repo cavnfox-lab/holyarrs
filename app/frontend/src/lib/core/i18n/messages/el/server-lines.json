@@ -829,6 +829,7 @@
 	"server.migrate.holyarrs-can-t-tell-if-this": "Το HolyArrs δεν μπορεί να καταλάβει αν πρόκειται για το ίδιο άτομο. Επιλέξτε Το ίδιο άτομο ή Εξαίρεση.",
 	"server.migrate.holyarrs-can-t-tell-who-asked": "Το HolyArrs δεν μπορεί να καταλάβει ποιος το ζήτησε. Επιλέξτε Το ίδιο άτομο ή Εξαίρεση για αυτό το άτομο και μετά εισαγάγετε ξανά.",
 	"server.migrate.holyarrs-has-no-subtitle-site-of": "Το HolyArrs δεν έχει ακόμη ιστότοπο υποτίτλων αυτού του είδους",
+	"server.migrate.holyarrs-has-this-site-but-it": "Το HolyArrs έχει αυτόν τον ιστότοπο, αλλά χρειάζεται τον δικό σας λογαριασμό, που η εισαγωγή δεν μεταφέρει· προσθέστε τον στις Ρυθμίσεις > Υπότιτλοι",
 	"server.migrate.holyarrs-has-no-tags": "η εισαγωγή δεν μεταφέρει τις ετικέτες",
 	"server.migrate.holyarrs-has-no-tags-check-it": "η εισαγωγή δεν μεταφέρει τις ετικέτες· ελέγξτε το πριν το συνεχίσετε",
 	"server.migrate.holyarrs-has-no-tags-check-it-2": "η εισαγωγή δεν μεταφέρει τις ετικέτες· ελέγξτε το πριν το ενεργοποιήσετε",
@@ -1057,6 +1058,7 @@
 	"server.migrate.trakt-list": "λίστα Trakt",
 	"server.migrate.type-the-keys-and-passwords-listed": "Πληκτρολογήστε τα κλειδιά και τους κωδικούς που αναφέρονται στο «χρειάζεται τη συμμετοχή σας»: οι Πηγές, τα Προγράμματα λήψης, οι Ειδοποιήσεις και οι ιστότοποι υποτίτλων μένουν σε παύση μέχρι τότε.",
 	"server.migrate.unknown-release-stage-the-title-takes": "άγνωστο στάδιο κυκλοφορίας {v}· ο τίτλος παίρνει την προεπιλογή αυτού του διακομιστή",
+	"server.migrate.unknown-value-the-show-takes-this": "άγνωστη τιμή {v}· η σειρά παίρνει την προεπιλογή αυτού του διακομιστή",
 	"server.migrate.usenet-and-torrent-off": "Usenet και torrent ανενεργά",
 	"server.migrate.usenet-off": "Usenet ανενεργό",
 	"server.migrate.usenet-servers-stay-set-up-in": "οι διακομιστές usenet μένουν ρυθμισμένοι στο SABnzbd",
@@ -2503,5 +2505,6 @@
 	"server.requests.the-owner-has-not-turned-on-2": "ο ιδιοκτήτης δεν έχει ενεργοποιήσει την προσθήκη στις λίστες παρακολούθησης Plex στους Κανόνες αιτημάτων",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "Το «{name}» αρνήθηκε να αφαιρέσει τη λήψη: {why}. Το HolyArrs σταματά να ζητά: αφαιρέστε την ξανά διατηρώντας τα αρχεία της ή ακυρώστε την αφαίρεση",
 	"server.downloads.removal-cancelled-the-download-stays-in": "Η αφαίρεση ακυρώθηκε· η λήψη μένει στο «{name}»",
-	"server.migrate.album-choices-are-not-here-yet": "{d}· {n} επιλογές άλμπουμ δεν υπάρχουν ακόμα εδώ, οπότε παραλείφθηκαν: {names}. Μόλις εμφανιστούν, όρισέ τες στη σελίδα του καλλιτέχνη"
+	"server.migrate.album-choices-are-not-here-yet": "{d}· {n} επιλογές άλμπουμ δεν υπάρχουν ακόμα εδώ, οπότε παραλείφθηκαν: {names}. Μόλις εμφανιστούν, όρισέ τες στη σελίδα του καλλιτέχνη",
+	"server.subtitles.put-back-the-timing-of-from": "Ο χρονισμός του {rel} επανήλθε όπως ήταν πριν από τη διόρθωση συγχρονισμού"
 }

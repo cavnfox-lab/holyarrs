@@ -829,6 +829,7 @@
 	"server.migrate.holyarrs-can-t-tell-if-this": "HolyArrs บอกไม่ได้ว่าเป็นคนเดียวกันหรือไม่ เลือกคนเดียวกันหรือข้ามไว้",
 	"server.migrate.holyarrs-can-t-tell-who-asked": "HolyArrs บอกไม่ได้ว่าใครขอเรื่องนี้ เลือกคนเดียวกันหรือข้ามไว้สำหรับคนนั้น แล้วนำเข้าอีกครั้ง",
 	"server.migrate.holyarrs-has-no-subtitle-site-of": "HolyArrs ยังไม่มีเว็บไซต์คำบรรยายชนิดนี้",
+	"server.migrate.holyarrs-has-this-site-but-it": "HolyArrs มีเว็บไซต์นี้ แต่ต้องใช้บัญชีของคุณเอง ซึ่งการนำเข้าไม่ได้นำมาด้วย เพิ่มได้ในการตั้งค่า > คำบรรยาย",
 	"server.migrate.holyarrs-has-no-tags": "การนำเข้าไม่ได้นำแท็กมาด้วย",
 	"server.migrate.holyarrs-has-no-tags-check-it": "การนำเข้าไม่ได้นำแท็กมาด้วย ตรวจก่อนทำต่อ",
 	"server.migrate.holyarrs-has-no-tags-check-it-2": "การนำเข้าไม่ได้นำแท็กมาด้วย ตรวจก่อนเปิด",
@@ -1057,6 +1058,7 @@
 	"server.migrate.trakt-list": "รายการ Trakt",
 	"server.migrate.type-the-keys-and-passwords-listed": "พิมพ์คีย์และรหัสผ่านที่ระบุใน \"ต้องการข้อมูลจากคุณ\" แหล่งที่มา ตัวดาวน์โหลด การแจ้งเตือน และเว็บไซต์คำบรรยายจะหยุดชั่วคราวจนกว่าจะพิมพ์",
 	"server.migrate.unknown-release-stage-the-title-takes": "ไม่รู้จักขั้นรีลีส {v} เรื่องนี้ใช้ค่าเริ่มต้นของเซิร์ฟเวอร์นี้",
+	"server.migrate.unknown-value-the-show-takes-this": "ไม่รู้จักค่า {v} ซีรีส์นี้ใช้ค่าเริ่มต้นของเซิร์ฟเวอร์นี้",
 	"server.migrate.usenet-and-torrent-off": "ปิด Usenet และทอร์เรนต์",
 	"server.migrate.usenet-off": "ปิด Usenet",
 	"server.migrate.usenet-servers-stay-set-up-in": "เซิร์ฟเวอร์ Usenet ยังตั้งค่าอยู่ใน SABnzbd",
@@ -2503,5 +2505,6 @@
 	"server.requests.the-owner-has-not-turned-on-2": "เจ้าของยังไม่ได้เปิดการเพิ่มลงในรายการที่ต้องการดูของ Plex ในกฎการขอ",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} ปฏิเสธการลบการดาวน์โหลด: {why} HolyArrs จะหยุดขอ: ลบอีกครั้งโดยเก็บไฟล์ไว้ หรือยกเลิกการลบ",
 	"server.downloads.removal-cancelled-the-download-stays-in": "ยกเลิกการลบแล้ว การดาวน์โหลดยังอยู่ใน {name}",
-	"server.migrate.album-choices-are-not-here-yet": "{d}; ตัวเลือกอัลบั้ม {n} รายการยังไม่อยู่ที่นี่ จึงข้ามไป: {names} เมื่อปรากฏแล้ว ให้ตั้งค่าในหน้าศิลปิน"
+	"server.migrate.album-choices-are-not-here-yet": "{d}; ตัวเลือกอัลบั้ม {n} รายการยังไม่อยู่ที่นี่ จึงข้ามไป: {names} เมื่อปรากฏแล้ว ให้ตั้งค่าในหน้าศิลปิน",
+	"server.subtitles.put-back-the-timing-of-from": "คืนเวลาของ {rel} กลับไปเป็นก่อนการแก้การซิงก์แล้ว"
 }

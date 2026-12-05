@@ -833,6 +833,7 @@
 	"server.migrate.holyarrs-can-t-tell-if-this": "لا يستطيع HolyArrs معرفة ما إذا كان هذا الشخص نفسه. اختر الشخص نفسه أو استبعد.",
 	"server.migrate.holyarrs-can-t-tell-who-asked": "لا يستطيع HolyArrs معرفة من طلب هذا. اختر الشخص نفسه أو استبعد لهذا الشخص، ثم استورد من جديد.",
 	"server.migrate.holyarrs-has-no-subtitle-site-of": "لا يملك HolyArrs موقع ترجمات من هذا النوع بعد",
+	"server.migrate.holyarrs-has-this-site-but-it": "لدى HolyArrs هذا الموقع، لكنه يحتاج إلى حسابك الخاص، والاستيراد لا ينقله؛ أضفه في الإعدادات > الترجمات",
 	"server.migrate.holyarrs-has-no-tags": "الاستيراد لا ينقل الوسوم",
 	"server.migrate.holyarrs-has-no-tags-check-it": "الاستيراد لا ينقل الوسوم؛ تحقق منه قبل استئنافه",
 	"server.migrate.holyarrs-has-no-tags-check-it-2": "الاستيراد لا ينقل الوسوم؛ تحقق منه قبل تفعيله",
@@ -1061,6 +1062,7 @@
 	"server.migrate.trakt-list": "قائمة Trakt",
 	"server.migrate.type-the-keys-and-passwords-listed": "اكتب المفاتيح وكلمات المرور المدرجة تحت \"يحتاج إلى إدخالك\": تبقى المصادر وبرامج التنزيل والتنبيهات ومواقع الترجمات متوقفة حتى ذلك الحين.",
 	"server.migrate.unknown-release-stage-the-title-takes": "مرحلة إصدار غير معروفة {v}؛ يأخذ العمل الافتراضي في هذا الخادم",
+	"server.migrate.unknown-value-the-show-takes-this": "قيمة غير معروفة {v}؛ يأخذ المسلسل الافتراضي في هذا الخادم",
 	"server.migrate.usenet-and-torrent-off": "Usenet والتورنت متوقفان",
 	"server.migrate.usenet-off": "Usenet متوقف",
 	"server.migrate.usenet-servers-stay-set-up-in": "تبقى خوادم Usenet معدّة في SABnzbd",
@@ -2503,5 +2505,6 @@
 	"server.requests.the-owner-has-not-turned-on-2": "لم يفعّل المالك الإضافة إلى قوائم مشاهدة Plex في قواعد الطلبات",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "رفض {name} إزالة التنزيل: {why}. يتوقف HolyArrs عن الطلب: أزِله مجددًا مع إبقاء ملفاته، أو ألغِ الإزالة",
 	"server.downloads.removal-cancelled-the-download-stays-in": "أُلغيت الإزالة؛ يبقى التنزيل في {name}",
-	"server.migrate.album-choices-are-not-here-yet": "{d}؛ {n} من اختيارات الألبومات غير موجودة هنا بعد، لذا تم تخطيها: {names}. عندما تظهر، اضبطها من صفحة الفنان"
+	"server.migrate.album-choices-are-not-here-yet": "{d}؛ {n} من اختيارات الألبومات غير موجودة هنا بعد، لذا تم تخطيها: {names}. عندما تظهر، اضبطها من صفحة الفنان",
+	"server.subtitles.put-back-the-timing-of-from": "أُعيد توقيت {rel} إلى ما كان عليه قبل إصلاح التزامن"
 }

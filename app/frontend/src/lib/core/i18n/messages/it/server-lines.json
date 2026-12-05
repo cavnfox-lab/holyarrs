@@ -833,6 +833,7 @@
 	"server.migrate.holyarrs-can-t-tell-if-this": "HolyArrs non sa dire se è la stessa persona. Scegli Stessa persona o Escludi.",
 	"server.migrate.holyarrs-can-t-tell-who-asked": "HolyArrs non sa dire chi l'ha richiesto. Scegli Stessa persona o Escludi per quella persona, poi importa di nuovo.",
 	"server.migrate.holyarrs-has-no-subtitle-site-of": "HolyArrs non ha ancora un sito di sottotitoli di questo tipo",
+	"server.migrate.holyarrs-has-this-site-but-it": "HolyArrs ha questo sito, ma serve il tuo account, che un'importazione non porta con sé; aggiungilo in Impostazioni > Sottotitoli",
 	"server.migrate.holyarrs-has-no-tags": "l'importazione non porta i tag",
 	"server.migrate.holyarrs-has-no-tags-check-it": "l'importazione non porta i tag; controllalo prima di riprenderlo",
 	"server.migrate.holyarrs-has-no-tags-check-it-2": "l'importazione non porta i tag; controllalo prima di attivarlo",
@@ -1061,6 +1062,7 @@
 	"server.migrate.trakt-list": "lista Trakt",
 	"server.migrate.type-the-keys-and-passwords-listed": "Scrivi le chiavi e le password elencate sotto \"Serve il tuo intervento\": Fonti, downloader, avvisi e siti di sottotitoli restano in pausa fino ad allora.",
 	"server.migrate.unknown-release-stage-the-title-takes": "fase di uscita {v} sconosciuta; il titolo usa il predefinito di questo server",
+	"server.migrate.unknown-value-the-show-takes-this": "valore {v} sconosciuto; la serie usa il predefinito di questo server",
 	"server.migrate.usenet-and-torrent-off": "Usenet e torrent spenti",
 	"server.migrate.usenet-off": "Usenet spento",
 	"server.migrate.usenet-servers-stay-set-up-in": "i server Usenet restano configurati in SABnzbd",
@@ -2503,5 +2505,6 @@
 	"server.requests.the-owner-has-not-turned-on-2": "il proprietario non ha attivato l'aggiunta alle watchlist di Plex nelle Regole delle richieste",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} si è rifiutato di rimuovere il download: {why}. HolyArrs smette di chiederlo: rimuovilo di nuovo tenendo i file, oppure annulla la rimozione",
 	"server.downloads.removal-cancelled-the-download-stays-in": "Rimozione annullata; il download resta in {name}",
-	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} scelte di album non sono ancora qui, quindi sono state saltate: {names}. Quando compaiono, impostale nella pagina dell'artista"
+	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} scelte di album non sono ancora qui, quindi sono state saltate: {names}. Quando compaiono, impostale nella pagina dell'artista",
+	"server.subtitles.put-back-the-timing-of-from": "Ripristinata la sincronia di {rel} da prima della correzione della sincronia"
 }

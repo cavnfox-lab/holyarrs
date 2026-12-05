@@ -551,6 +551,7 @@
 	"downloads.hp.subTrimmed.one": "{count} Zeile gekürzt",
 	"downloads.hp.subTrimmed.other": "{count} Zeilen gekürzt",
 	"downloads.hp.subFps": "Von {from} auf {to} fps",
+	"downloads.hp.subUndone": "Synchronisationskorrektur rückgängig gemacht",
 	"downloads.hp.fromList": "Aus einer Liste",
 	"downloads.hp.fromListNamed": "Aus der Liste {list}",
 	"downloads.hp.fromRequest": "Aus einer Anfrage",

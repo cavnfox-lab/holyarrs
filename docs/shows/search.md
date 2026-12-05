@@ -82,7 +82,7 @@ A show kept in HD and 4K is searched once per Version, each with its own Pick ru
 
 ### Held and Turned down
 
-Open **Library**, then **Held** or **Turned down**. Each row names the show and episode, like "Copper Valley S01E02".
+On **Downloads**, click **Held files** next to the speeds (on a phone, open the **⋯** menu, then **Held files**). **Turned down** is the tab next to **Held**. Each row names the show and episode, like "Copper Valley S01E02".
 
 - **Stop holding** sends the episode back to looking.
 - **Take off the list** allows a turned-down release again.

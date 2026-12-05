@@ -551,6 +551,7 @@
 	"downloads.hp.subTrimmed.one": "{count} рядок скорочено",
 	"downloads.hp.subTrimmed.other": "Скорочено рядків: {count}",
 	"downloads.hp.subFps": "З {from} на {to} кадр/с",
+	"downloads.hp.subUndone": "Виправлення синхронізації скасовано",
 	"downloads.hp.fromList": "Зі списку",
 	"downloads.hp.fromListNamed": "Зі списку {list}",
 	"downloads.hp.fromRequest": "Із запиту",

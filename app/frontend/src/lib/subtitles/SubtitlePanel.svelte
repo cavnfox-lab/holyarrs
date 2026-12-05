@@ -19,6 +19,7 @@
 		scoreLines,
 		sourceLabel,
 		syncBody,
+		canUndoSync,
 		translateBody,
 		translateSources,
 		wantLabel,
@@ -59,6 +60,7 @@
 	let error = $state('');
 	let searching = $state(false);
 	let cleaning = $state(0); // a subtitle id, or -1 for the whole title
+	let undoing = $state(0);
 
 	let editing = $state(false);
 	let own = $state(false);
@@ -271,6 +273,20 @@
 		}
 	}
 
+	// Puts back the text from before the Sync fix; the synced one goes to the holding folder.
+	async function undoSync(id: number) {
+		undoing = id;
+		try {
+			await api.post(`/subtitles/${id}/sync/undo`, {});
+			toasts.push(t('subtitles.panel.syncUndone'), 'ok', { body: t('subtitles.panel.oldInHolding') });
+			await load();
+		} catch (e) {
+			toasts.push(t('subtitles.panel.undoFailed'), 'fail', { body: message(e) });
+		} finally {
+			undoing = 0;
+		}
+	}
+
 	function openTurn(s: SubtitleRow) {
 		closeForms();
 		turning = s.ID;
@@ -394,6 +410,7 @@
 										{#if ours(s)}
 											<span class="row sub-actions">
 												<Button variant="plain" size="sm" onclick={() => openSync(s)} aria-label={t('subtitles.panel.syncFor', { name: langName(s.language, langs) })} data-testid="subtitle-sync">{t('subtitles.panel.syncFix')}</Button>
+												{#if canUndoSync(s)}<Button variant="plain" size="sm" onclick={() => undoSync(s.ID)} disabled={undoing !== 0} busy={undoing === s.ID} aria-label={t('subtitles.panel.undoSyncFor', { name: langName(s.language, langs) })} data-testid="subtitle-undo-sync">{t('subtitles.panel.undoSync')}</Button>{/if}
 												{#if s.relative_path?.endsWith('.srt')}<Button variant="plain" size="sm" onclick={() => clean(s.ID)} disabled={cleaning !== 0} busy={cleaning === s.ID} aria-label={t('subtitles.panel.cleanFor', { name: langName(s.language, langs) })} data-testid="subtitle-clean">{t('subtitles.panel.clean')}</Button>{/if}
 												<Button variant="plain" size="sm" onclick={() => openTurn(s)} aria-label={t('subtitles.panel.turnDownFor', { name: langName(s.language, langs) })} data-testid="subtitle-turn-down">{t('subtitles.panel.turnDown')}</Button>
 											</span>

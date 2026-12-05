@@ -551,6 +551,7 @@
 	"downloads.hp.subTrimmed.one": "{count} வரி சுருக்கப்பட்டது",
 	"downloads.hp.subTrimmed.other": "{count} வரிகள் சுருக்கப்பட்டன",
 	"downloads.hp.subFps": "{from} முதல் {to} fps வரை",
+	"downloads.hp.subUndone": "ஒத்திசைவுத் திருத்தம் செயல்தவிர்க்கப்பட்டது",
 	"downloads.hp.fromList": "ஒரு பட்டியலிலிருந்து",
 	"downloads.hp.fromListNamed": "{list} பட்டியலிலிருந்து",
 	"downloads.hp.fromRequest": "ஒரு கோரிக்கையிலிருந்து",

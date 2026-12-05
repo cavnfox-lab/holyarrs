@@ -300,6 +300,7 @@ describe('subtitle outcomes in History', () => {
 		['subtitle_saved', 'Subtitled', true, false],
 		['subtitle_upgraded', 'Subtitled', true, false],
 		['subtitle_synced', 'Subtitled', true, false],
+		['subtitle_sync_undone', 'Subtitled', true, false],
 		['subtitle_translated', 'Subtitled', true, false],
 		['subtitle_cleaned', 'Subtitled', true, false],
 		['subtitle_none_good_enough', 'None passed', false, false],

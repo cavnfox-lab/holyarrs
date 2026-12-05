@@ -551,6 +551,7 @@
 	"downloads.hp.subTrimmed.one": "{count} regel ingekort",
 	"downloads.hp.subTrimmed.other": "{count} regels ingekort",
 	"downloads.hp.subFps": "Van {from} naar {to} fps",
+	"downloads.hp.subUndone": "Synchronisatiecorrectie ongedaan gemaakt",
 	"downloads.hp.fromList": "Van een lijst",
 	"downloads.hp.fromListNamed": "Van de lijst {list}",
 	"downloads.hp.fromRequest": "Van een aanvraag",

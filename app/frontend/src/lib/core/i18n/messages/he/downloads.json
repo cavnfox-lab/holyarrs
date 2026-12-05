@@ -551,6 +551,7 @@
 	"downloads.hp.subTrimmed.one": "{count} שורה קוצרה",
 	"downloads.hp.subTrimmed.other": "{count} שורות קוצרו",
 	"downloads.hp.subFps": "מ־{from} ל־{to} פריימים לשנייה",
+	"downloads.hp.subUndone": "תיקון הסנכרון בוטל",
 	"downloads.hp.fromList": "מרשימה",
 	"downloads.hp.fromListNamed": "מהרשימה {list}",
 	"downloads.hp.fromRequest": "מבקשה",

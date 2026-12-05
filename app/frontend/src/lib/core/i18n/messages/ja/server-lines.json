@@ -833,6 +833,7 @@
 	"server.migrate.holyarrs-can-t-tell-if-this": "HolyArrs では同じ人かどうか判断できません。「同じ人」か「対象外にする」を選んでください。",
 	"server.migrate.holyarrs-can-t-tell-who-asked": "HolyArrs では誰がリクエストしたか判断できません。そのユーザーについて「同じ人」か「対象外にする」を選んでから、もう一度インポートしてください。",
 	"server.migrate.holyarrs-has-no-subtitle-site-of": "HolyArrs には、この種類の字幕サイトはまだありません",
+	"server.migrate.holyarrs-has-this-site-but-it": "HolyArrs にはこのサイトがありますが、ご自身のアカウントが必要で、インポートでは引き継がれません。設定 > 字幕 で追加してください",
 	"server.migrate.holyarrs-has-no-tags": "インポートではタグを引き継ぎません",
 	"server.migrate.holyarrs-has-no-tags-check-it": "インポートではタグを引き継ぎません。再開する前に確認してください",
 	"server.migrate.holyarrs-has-no-tags-check-it-2": "インポートではタグを引き継ぎません。オンにする前に確認してください",
@@ -1061,6 +1062,7 @@
 	"server.migrate.trakt-list": "Trakt のリスト",
 	"server.migrate.type-the-keys-and-passwords-listed": "「対応が必要」に表示されているキーとパスワードを入力してください。それまで、ソース、ダウンローダー、通知、字幕サイトは一時停止のままです。",
 	"server.migrate.unknown-release-stage-the-title-takes": "不明な公開段階 {v}。作品にはこのサーバーの初期値が使われます",
+	"server.migrate.unknown-value-the-show-takes-this": "不明な値 {v}。番組にはこのサーバーの初期値が使われます",
 	"server.migrate.usenet-and-torrent-off": "Usenet と torrent オフ",
 	"server.migrate.usenet-off": "Usenet オフ",
 	"server.migrate.usenet-servers-stay-set-up-in": "Usenet サーバーは SABnzbd に設定したまま残ります",
@@ -2503,5 +2505,6 @@
 	"server.requests.the-owner-has-not-turned-on-2": "リクエストのルールで、オーナーが Plex ウォッチリストへの追加をオンにしていません",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} がダウンロードの削除を拒否しました：{why}。HolyArrs は依頼をやめます。ファイルを残して削除し直すか、削除を取り消してください",
 	"server.downloads.removal-cancelled-the-download-stays-in": "削除を取り消しました。ダウンロードは {name} に残ります",
-	"server.migrate.album-choices-are-not-here-yet": "{d}。アルバムの選択 {n} 件はまだここにないためスキップしました: {names}。表示されたら、アーティストのページで設定してください"
+	"server.migrate.album-choices-are-not-here-yet": "{d}。アルバムの選択 {n} 件はまだここにないためスキップしました: {names}。表示されたら、アーティストのページで設定してください",
+	"server.subtitles.put-back-the-timing-of-from": "{rel} のタイミングを同期の修正前に戻しました"
 }

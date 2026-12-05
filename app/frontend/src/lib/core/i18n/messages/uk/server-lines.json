@@ -833,6 +833,7 @@
 	"server.migrate.holyarrs-can-t-tell-if-this": "HolyArrs не може визначити, чи це та сама людина. Обери «Та сама людина» або «Пропустити».",
 	"server.migrate.holyarrs-can-t-tell-who-asked": "HolyArrs не може визначити, хто це запитував. Обери «Та сама людина» або «Пропустити» для цієї людини, потім імпортуй знову.",
 	"server.migrate.holyarrs-has-no-subtitle-site-of": "у HolyArrs поки немає сайту субтитрів такого виду",
+	"server.migrate.holyarrs-has-this-site-but-it": "HolyArrs має цей сайт, але йому потрібен твій власний обліковий запис, який імпорт не переносить; додай його в Налаштування > Субтитри",
 	"server.migrate.holyarrs-has-no-tags": "імпорт не переносить теги",
 	"server.migrate.holyarrs-has-no-tags-check-it": "імпорт не переносить теги; перевір його, перш ніж відновлювати",
 	"server.migrate.holyarrs-has-no-tags-check-it-2": "імпорт не переносить теги; перевір його, перш ніж вмикати",
@@ -1061,6 +1062,7 @@
 	"server.migrate.trakt-list": "список Trakt",
 	"server.migrate.type-the-keys-and-passwords-listed": "Введи ключі й паролі зі списку «потребує твого введення»: джерела, завантажувачі, сповіщення та сайти субтитрів лишаються на паузі до того часу.",
 	"server.migrate.unknown-release-stage-the-title-takes": "невідома стадія випуску {v}; тайтл бере типове значення цього сервера",
+	"server.migrate.unknown-value-the-show-takes-this": "невідоме значення {v}; серіал бере типове значення цього сервера",
 	"server.migrate.usenet-and-torrent-off": "Usenet і торент вимкнено",
 	"server.migrate.usenet-off": "Usenet вимкнено",
 	"server.migrate.usenet-servers-stay-set-up-in": "сервери Usenet лишаються налаштованими в SABnzbd",
@@ -2503,5 +2505,6 @@
 	"server.requests.the-owner-has-not-turned-on-2": "власник не ввімкнув додавання до списків перегляду Plex у правилах запитів",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} відмовився прибрати завантаження: {why}. HolyArrs більше не просить: видаліть його знову, зберігши файли, або скасуйте видалення",
 	"server.downloads.removal-cancelled-the-download-stays-in": "Видалення скасовано; завантаження залишається в {name}",
-	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} виборів альбомів тут ще немає, тому їх пропущено: {names}. Коли вони з'являться, задайте їх на сторінці виконавця"
+	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} виборів альбомів тут ще немає, тому їх пропущено: {names}. Коли вони з'являться, задайте їх на сторінці виконавця",
+	"server.subtitles.put-back-the-timing-of-from": "Повернуто таймінг {rel} до виправлення синхронізації"
 }

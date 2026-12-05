@@ -65,13 +65,64 @@ func makeRequest(w Want, c Scored, r SiteRow, byHand bool) MakeRequest {
 	return MakeRequest{Want: w, SiteID: r.ID, SiteKey: c.Key, SiteLanguage: c.Language, SiteHI: c.HearingImpaired, SiteForced: c.Forced, SiteFormat: c.Format, ByHand: byHand}
 }
 
+// makeCap is how many makes the searches may have queued or running at once.
+// One plugin usually has one GPU behind it, so a big backlog waits for the
+// next search instead of queueing in front of it. A person's pick is never
+// counted or held back.
+const makeCap = 3
+
+// errMakesFull is a search's make refused by makeCap.
+type errMakesFull struct{ live int }
+
+func (e *errMakesFull) Error() string {
+	return fmt.Sprintf("%d subtitles are already being made; this one waits for a later search", e.live)
+}
+
 // QueueMake asks for one plugin site subtitle. Each File and language has at
-// most one live make Job.
+// most one live make Job. A make a search asks for is refused with
+// errMakesFull while makeCap are live, unless this one is already live.
 func (s *Service) QueueMake(ctx context.Context, fileID int64, req MakeRequest) error {
 	if s.Enqueue == nil {
 		return errors.New("no job queue")
 	}
-	return s.Enqueue(ctx, KindMake, &domain.Subject{Type: "file", ID: fileID}, makeParams(req), makeKey(fileID, req.Want))
+	key := makeKey(fileID, req.Want)
+	s.makeMu.Lock()
+	defer s.makeMu.Unlock()
+	live, err := jobs.LiveOf(ctx, s.Store.Read(), KindMake)
+	if err != nil {
+		return err
+	}
+	n := 0
+	for _, j := range live {
+		// Already live, under either of its two keys: the queue keeps the
+		// one there is, and a second would make the same subtitle twice.
+		if j.DedupeKey == key || j.DedupeKey == key+":wait" {
+			return nil
+		}
+		if by, _ := j.Params["by_hand"].(bool); !by {
+			n++
+		}
+	}
+	if !req.ByHand && n >= makeCap {
+		return &errMakesFull{live: n}
+	}
+	return s.Enqueue(ctx, KindMake, &domain.Subject{Type: "file", ID: fileID}, makeParams(req), key)
+}
+
+// sweepRunning reports whether the scheduled search for missing subtitles is
+// running: its own Job, or a File search it queued, is still live.
+func (s *Service) sweepRunning(ctx context.Context) (bool, error) {
+	own, err := jobs.LiveOf(ctx, s.Store.Read(), KindMissing)
+	if err != nil || len(own) > 0 {
+		return len(own) > 0, err
+	}
+	searches, err := jobs.LiveOf(ctx, s.Store.Read(), KindSearch)
+	for _, j := range searches {
+		if sweep, _ := j.Params["sweep"].(bool); sweep {
+			return true, nil
+		}
+	}
+	return false, err
 }
 
 func makeKey(fileID int64, w Want) string {
@@ -95,6 +146,17 @@ func (s *Service) handleMake(ctx context.Context, r *jobs.Run) error {
 		return &makeFailed{why: "the request cannot be read"}
 	}
 	fileID, by := r.Job.Subject.ID, jobActor(r)
+	// A make a search asked for waits while the scheduled search runs, and
+	// starts once it is done. A person's pick never waits.
+	if !req.ByHand {
+		on, err := s.sweepRunning(ctx)
+		if err != nil {
+			return err // the queue tries this Job again
+		}
+		if on {
+			return s.makeLater(ctx, r, req, "the scheduled subtitle search is running")
+		}
+	}
 	res, err := s.Make(ctx, fileID, req, by)
 	if errors.Is(err, ErrNotFound) || errors.Is(err, ErrNotMain) || errors.Is(err, ErrMusic) || errors.Is(err, mediafiles.ErrLookOnly) {
 		r.SetResult(map[string]any{"skipped": err.Error()})
@@ -127,6 +189,16 @@ func (s *Service) waitForPlugin(ctx context.Context, r *jobs.Run, req MakeReques
 		return s.makeGaveUp(ctx, fileID, req, jobActor(r), fmt.Errorf("the plugin did not come back within a day: %w", gone))
 	}
 	req.WaitSince = database.FormatTime(since)
+	return s.makeLater(ctx, r, req, gone.Error())
+}
+
+// makeLater queues the make again a minute on and ends this Job, which
+// reports why. The new Job takes the other of the two keys.
+func (s *Service) makeLater(ctx context.Context, r *jobs.Run, req MakeRequest, why string) error {
+	if s.EnqueueAt == nil {
+		return errors.New("no job queue")
+	}
+	fileID := r.Job.Subject.ID
 	key := makeKey(fileID, req.Want)
 	if r.Job.DedupeKey != nil && *r.Job.DedupeKey == key {
 		key += ":wait"
@@ -135,7 +207,7 @@ func (s *Service) waitForPlugin(ctx context.Context, r *jobs.Run, req MakeReques
 	if err := s.EnqueueAt(ctx, KindMake, r.Job.Subject, makeParams(req), key, at); err != nil {
 		return err // the queue tries this Job again
 	}
-	r.SetResult(map[string]any{"waiting": gone.Error(), "next_try": database.FormatTime(at)})
+	r.SetResult(map[string]any{"waiting": why, "next_try": database.FormatTime(at)})
 	return nil
 }
 

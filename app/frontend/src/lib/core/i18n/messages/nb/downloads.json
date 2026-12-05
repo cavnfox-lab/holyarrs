@@ -551,6 +551,7 @@
 	"downloads.hp.subTrimmed.one": "{count} linje forkortet",
 	"downloads.hp.subTrimmed.other": "{count} linjer forkortet",
 	"downloads.hp.subFps": "Fra {from} til {to} fps",
+	"downloads.hp.subUndone": "Synkfiks angret",
 	"downloads.hp.fromList": "Fra en liste",
 	"downloads.hp.fromListNamed": "Fra listen {list}",
 	"downloads.hp.fromRequest": "Fra en forespørsel",

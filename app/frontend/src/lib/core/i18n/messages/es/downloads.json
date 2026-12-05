@@ -551,6 +551,7 @@
 	"downloads.hp.subTrimmed.one": "{count} línea acortada",
 	"downloads.hp.subTrimmed.other": "{count} líneas acortadas",
 	"downloads.hp.subFps": "De {from} a {to} fps",
+	"downloads.hp.subUndone": "Corrección de sincronía deshecha",
 	"downloads.hp.fromList": "De una lista",
 	"downloads.hp.fromListNamed": "De la lista {list}",
 	"downloads.hp.fromRequest": "De una solicitud",

@@ -337,6 +337,7 @@ var RoutePerms = map[string]webserver.Perm{
 	"POST /api/v1/files/{id}/subtitles/choices":      webserver.PermManageLibrary,
 	"POST /api/v1/files/{id}/subtitles/choose":       webserver.PermManageLibrary,
 	"POST /api/v1/subtitles/{id}/sync":               webserver.PermManageLibrary,
+	"POST /api/v1/subtitles/{id}/sync/undo":          webserver.PermManageLibrary,
 	"POST /api/v1/subtitles/{id}/turn-down":          webserver.PermManageLibrary,
 	"POST /api/v1/subtitles/{id}/clean":              webserver.PermManageLibrary,
 	"POST /api/v1/titles/{id}/subtitles/clean":       webserver.PermManageLibrary,
