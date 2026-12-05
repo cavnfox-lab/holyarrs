@@ -643,12 +643,6 @@ func (b *builder) titleList(s *Snapshot) {
 		}
 		tp.Qualities, tp.OldEpisodes = fileFacts(t.Files)
 		tp.OldSeasons = t.EpisodeDays
-		tp.EpisodeOrder = showOrder(str(anyKey(t.Extra, "show_type")))
-		if tp.EpisodeOrder == library.OrderAbsolute && b.showSource != "tvdb" {
-			// Running numbers are TheTVDB's; another source's are counted by place.
-			tp.EpisodeOrder = ""
-			b.not(GroupTitles, from+".show_type", clip(name, 140)+": Sonarr's anime type", "absolute order needs TheTVDB as the show details source here; the show keeps this server's default episode order")
-		}
 		if kind == "movie" && len(t.Files) == 1 {
 			tp.File = t.Files[0].Name
 			if t.Files[0].Path != "" {
@@ -680,6 +674,9 @@ func (b *builder) titleList(s *Snapshot) {
 					gateNote += fmt.Sprintf(" (+%d days%s)", *delay, delayNote)
 				}
 			}
+		}
+		if kind == "show" {
+			gateNote += b.showSettings(tp, t.Extra, from, name)
 		}
 		tp.Library, tp.Folder, tp.Unresolved = b.place(t)
 		b.titles[kind+":"+id] = name
@@ -756,7 +753,8 @@ func (b *builder) titleList(s *Snapshot) {
 			}
 		}
 		for k := range t.Extra {
-			if s.Kind == Lidarr && (k == "new_albums" || k == "metadata_profile_id") || s.Kind == Radarr && k == "minimum_availability" {
+			if s.Kind == Lidarr && (k == "new_albums" || k == "metadata_profile_id") || s.Kind == Radarr && k == "minimum_availability" ||
+				s.Kind == Sonarr && (k == "show_type" || k == "new_seasons") {
 				continue
 			}
 			extras[k]++

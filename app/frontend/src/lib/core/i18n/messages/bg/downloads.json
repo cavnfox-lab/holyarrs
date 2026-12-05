@@ -551,6 +551,7 @@
 	"downloads.hp.subTrimmed.one": "{count} съкратен ред",
 	"downloads.hp.subTrimmed.other": "Съкратени редове: {count}",
 	"downloads.hp.subFps": "От {from} на {to} кадъра/с",
+	"downloads.hp.subUndone": "Корекцията на синхрона е отменена",
 	"downloads.hp.fromList": "От списък",
 	"downloads.hp.fromListNamed": "От списъка {list}",
 	"downloads.hp.fromRequest": "От заявка",

@@ -833,6 +833,7 @@
 	"server.migrate.holyarrs-can-t-tell-if-this": "HolyArrs bunun aynı kişi olup olmadığını anlayamıyor. Aynı kişi ya da Dışarıda bırak seç.",
 	"server.migrate.holyarrs-can-t-tell-who-asked": "HolyArrs bunu kimin istediğini anlayamıyor. O kişi için Aynı kişi ya da Dışarıda bırak seç, sonra yeniden içe aktar.",
 	"server.migrate.holyarrs-has-no-subtitle-site-of": "HolyArrs'ta henüz bu türde bir altyazı sitesi yok",
+	"server.migrate.holyarrs-has-this-site-but-it": "HolyArrs bu siteye sahip, ancak içe aktarmanın getirmediği kendi hesabın gerekir; Ayarlar > Altyazı altına ekle",
 	"server.migrate.holyarrs-has-no-tags": "içe aktarma etiketleri getirmez",
 	"server.migrate.holyarrs-has-no-tags-check-it": "içe aktarma etiketleri getirmez; devam ettirmeden önce denetle",
 	"server.migrate.holyarrs-has-no-tags-check-it-2": "içe aktarma etiketleri getirmez; açmadan önce denetle",
@@ -1061,6 +1062,7 @@
 	"server.migrate.trakt-list": "Trakt listesi",
 	"server.migrate.type-the-keys-and-passwords-listed": "\"Seni bekliyor\" altında listelenen anahtarları ve parolaları yaz: Kaynaklar, İndiriciler, Uyarılar ve altyazı siteleri o zamana kadar duraklatılmış kalır.",
 	"server.migrate.unknown-release-stage-the-title-takes": "bilinmeyen çıkış aşaması {v}; başlık bu sunucunun varsayılanını alır",
+	"server.migrate.unknown-value-the-show-takes-this": "bilinmeyen değer {v}; dizi bu sunucunun varsayılanını alır",
 	"server.migrate.usenet-and-torrent-off": "Usenet ve torrent kapalı",
 	"server.migrate.usenet-off": "Usenet kapalı",
 	"server.migrate.usenet-servers-stay-set-up-in": "usenet sunucuları SABnzbd'de kurulu kalır",
@@ -2503,5 +2505,6 @@
 	"server.requests.the-owner-has-not-turned-on-2": "sahip İstek kurallarında Plex izleme listelerine eklemeyi açmamış",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} indirmeyi kaldırmayı reddetti: {why}. HolyArrs istemeyi bırakıyor: dosyaları tutarak yeniden kaldırın ya da kaldırmayı iptal edin",
 	"server.downloads.removal-cancelled-the-download-stays-in": "Kaldırma iptal edildi; indirme {name} içinde kalıyor",
-	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} albüm seçimi henüz burada değil, bu yüzden atlandı: {names}. Göründüklerinde sanatçı sayfasından ayarla"
+	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} albüm seçimi henüz burada değil, bu yüzden atlandı: {names}. Göründüklerinde sanatçı sayfasından ayarla",
+	"server.subtitles.put-back-the-timing-of-from": "{rel} zamanlaması senkron düzeltmeden önceki haline döndürüldü"
 }

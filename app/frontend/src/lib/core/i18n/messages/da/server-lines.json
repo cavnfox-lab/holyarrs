@@ -829,6 +829,7 @@
 	"server.migrate.holyarrs-can-t-tell-if-this": "HolyArrs kan ikke se, om det er den samme person. Vælg Samme person eller Udelad.",
 	"server.migrate.holyarrs-can-t-tell-who-asked": "HolyArrs kan ikke se, hvem der anmodede om dette. Vælg Samme person eller Udelad for den person, og importér så igen.",
 	"server.migrate.holyarrs-has-no-subtitle-site-of": "HolyArrs har endnu ikke noget undertekstsite af denne slags",
+	"server.migrate.holyarrs-has-this-site-but-it": "HolyArrs har dette websted, men det kræver din egen konto, som en import ikke tager med. Tilføj det under Indstillinger > Undertekster",
 	"server.migrate.holyarrs-has-no-tags": "importen tager ikke tags med",
 	"server.migrate.holyarrs-has-no-tags-check-it": "importen tager ikke tags med. Tjek den, før du genoptager den",
 	"server.migrate.holyarrs-has-no-tags-check-it-2": "importen tager ikke tags med. Tjek den, før du slår den til",
@@ -1057,6 +1058,7 @@
 	"server.migrate.trakt-list": "Trakt-liste",
 	"server.migrate.type-the-keys-and-passwords-listed": "Skriv de nøgler og adgangskoder, der står under \"kræver dit input\": Kilder, Downloadere, Underretninger og undertekstsites forbliver på pause, til det er gjort.",
 	"server.migrate.unknown-release-stage-the-title-takes": "ukendt udgivelsesfase {v}. Titlen tager denne servers standard",
+	"server.migrate.unknown-value-the-show-takes-this": "ukendt værdi {v}. Serien tager denne servers standard",
 	"server.migrate.usenet-and-torrent-off": "Usenet og torrent fra",
 	"server.migrate.usenet-off": "Usenet fra",
 	"server.migrate.usenet-servers-stay-set-up-in": "usenetservere forbliver sat op i SABnzbd",
@@ -2503,5 +2505,6 @@
 	"server.requests.the-owner-has-not-turned-on-2": "ejeren har ikke slået tilføjelse til Plex-ønskelister til under Anmodningsregler",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} afviste at fjerne downloaden: {why}. HolyArrs holder op med at spørge: fjern den igen og behold filerne, eller annuller fjernelsen",
 	"server.downloads.removal-cancelled-the-download-stays-in": "Fjernelsen er annulleret; downloaden bliver i {name}",
-	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} albumvalg er her ikke endnu, så de blev sprunget over: {names}. Når de dukker op, så indstil dem på kunstnerens side"
+	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} albumvalg er her ikke endnu, så de blev sprunget over: {names}. Når de dukker op, så indstil dem på kunstnerens side",
+	"server.subtitles.put-back-the-timing-of-from": "Satte timingen for {rel} tilbage til før synkroniseringsrettelsen"
 }

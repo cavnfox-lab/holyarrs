@@ -36,7 +36,7 @@ A movie page has a **Subtitles** card. A show page has one for the whole show. E
 | **Languages** | Shows what this title wants and where it comes from: the default languages, the show, or its own. **Change** switches to its own list. An empty own list means no subtitles. |
 | **Look for subtitles** | Searches for what is missing now. |
 | **Choose a subtitle** | Lists every result from every site with its score out of 100 and what matched. **Choose** saves it, whatever its score. |
-| **Sync fix** | For subtitles HolyArrs saved. Shifts every line by up to 10 minutes, changes the frame rate (such as 25 to 23.976), or both. Through the API it can also shift by a different amount from set points on, for a cut that adds or removes scenes. The old file goes to the holding folder. |
+| **Sync fix** | For subtitles HolyArrs saved. Shifts every line by up to 10 minutes, changes the frame rate (such as 25 to 23.976), or both. Through the API it can also shift by a different amount from set points on, for a cut that adds or removes scenes. The old file goes to the holding folder. **Undo sync** shows next to it after a fix and puts the old file back, while it's still in the holding folder. The synced file then goes to the holding folder, so nothing is lost, and an earlier fix can be undone in turn. History shows the undo. |
 | **Clean** | For SRT subtitles HolyArrs saved. Runs the cleanup steps again with today's settings. **Clean all** does every subtitle of the title. The text before goes to the holding folder. |
 | **Translate** | Next to a missing language, when a translator is set up. Pick a text subtitle beside the video or inside it, and your translator makes the missing one. |
 | **Turn down** | For subtitles HolyArrs saved. The file goes to the holding folder, that subtitle is never picked again for this file, and HolyArrs looks for another. |
@@ -118,7 +118,7 @@ A plugin can be a subtitle site too, for example one that writes a subtitle from
 
 Its file is made from that exact video, so it matches it fully, but it's saved with a score of 45, under any pass mark. In **Choose**, its offer shows and sorts at that same 45, below every passing subtitle made by a person.
 
-A plugin can take an hour on one film, so its file is made in a Job of its own and the subtitle shows as being made until it is saved. If a subtitle arrives meanwhile, the plugin's file is dropped. If HolyArrs or the plugin restarts partway through, the make carries on by itself once the plugin is back. If the plugin fails, HolyArrs searches again without it and leaves that language for a day.
+A plugin can take an hour on one film, so its file is made in a Job of its own and the subtitle shows as being made until it is saved. Searches queue at most 3 makes at a time; past that, the language waits for a later search. While the scheduled search for missing subtitles runs, makes it asked for wait until it's done, then start. A subtitle you pick in **Choose** is never held back by either. If a subtitle arrives meanwhile, the plugin's file is dropped. If HolyArrs or the plugin restarts partway through, the make carries on by itself once the plugin is back. If the plugin fails, HolyArrs searches again without it and leaves that language for a day.
 
 How scoring works, when HolyArrs searches, and the sites it uses are in [Subtitle scoring and sites](subtitle-scoring.md).
 
@@ -168,6 +168,7 @@ Every subtitle route is in `http://your-server:6262/api/v1/openapi.json`, under 
 - Where the shift grows, a gap opens and nothing else changes. Where it shrinks, the subtitle has a part the video does not: lines before the break that would start at or after 84 ms before the first line after it are left out, and a line that starts earlier but would run past that point is cut short, so 84 ms stay between them. The lines after a break always stay.
 - Limits: up to 50 breaks, rising `from_ms`, a shift at 0 and each jump of at most 10 minutes, and at most an hour in all. A break at 0 can't be sent with a non-zero top-level `offset_ms`. A break with the same shift as the one before is merged into it. Anything else out of range is refused with `409`.
 - The saved subtitle's `sync` keeps `offset_ms` as the shift at 0, and adds `breaks` when there is more than one: each holds `from_ms`, `offset_ms`, and `dropped` and `trimmed`, the number of lines left out and cut short there. History lists every break.
+- `sync` also holds `original`, where the text from before waits in the holding folder. `POST /api/v1/subtitles/{id}/sync/undo` puts that text back and answers the row from before the fix. It answers `409` when there is no fix to undo or the holding folder was emptied. Subtitles synced before Undo existed have no `original` and can't be undone.
 
 </details>
 

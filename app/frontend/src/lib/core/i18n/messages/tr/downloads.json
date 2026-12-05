@@ -551,6 +551,7 @@
 	"downloads.hp.subTrimmed.one": "{count} satır kısaltıldı",
 	"downloads.hp.subTrimmed.other": "{count} satır kısaltıldı",
 	"downloads.hp.subFps": "{from} yerine {to} fps",
+	"downloads.hp.subUndone": "Senkron düzeltme geri alındı",
 	"downloads.hp.fromList": "Bir listeden",
 	"downloads.hp.fromListNamed": "{list} listesinden",
 	"downloads.hp.fromRequest": "Bir istekten",

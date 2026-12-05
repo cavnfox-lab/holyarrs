@@ -44,10 +44,10 @@ test('DESK_OPTIONS match the brief', () => {
 test('test_row_1 PR is untouched', () => check(base({ isPR: true, lastComment: them() }), { desk: undefined, add: [], remove: [] }));
 test('test_row_1 deleted issue is untouched', () => check(base({ gone: true }), { desk: undefined, add: [], remove: [] }));
 
-test('test_row_2 no assignee is New', () => check(base({ assignees: [] }), { desk: 'New', add: [], remove: [] }));
+test('test_row_2 no assignee is New', () => check(base({ assignees: [], labels: ['📺 Shows'] }), { desk: 'New', add: [], remove: [] }));
 test('test_row_2 no type is New', () => check(base({ type: null }), { desk: 'New', add: [], remove: [] }));
 test('test_row_2 no stage label is New', () => check(base({ labels: ['📺 Shows'] }), { desk: 'New', add: [], remove: [] }));
-test('test_row_2 New beats Reply', () => check(base({ assignees: [], lastComment: them() }), { desk: 'New', add: [], remove: [] }));
+test('test_row_2 New beats Reply', () => check(base({ assignees: [], labels: ['📺 Shows'], lastComment: them() }), { desk: 'New', add: [], remove: [] }));
 
 test('test_row_3 someone else spoke last', () => check(base({ lastComment: them() }), { desk: 'Reply', add: [], remove: [] }));
 test('test_row_3 deleted account counts as someone else', () =>
@@ -249,3 +249,17 @@ test('test_roadmap_unknown_value_untouched', () => {
 test('test_roadmap_pr_untouched', () => assert.equal(roadmap(base({ isPR: true })), undefined));
 test('test_roadmap_reopened_done_becomes_confirmed_bug', () =>
   assert.equal(roadmap(base({ justReopened: true, labels: ['✅ Done'] })), 'Bugs'));
+
+// Auto-assign: an open issue with nobody assigned gets CoderLuii.
+test('test_assign_open_unassigned', () => {
+  const d = decide(base({ assignees: [] }), NOW);
+  assert.deepEqual(d.assign, ['CoderLuii']);
+  assert.equal(d.desk, 'Bugs'); // decided as if already assigned
+});
+test('test_assign_not_when_assigned', () => assert.deepEqual(decide(base({ assignees: ['someone'] }), NOW).assign, []));
+test('test_assign_not_on_closed', () => assert.deepEqual(decide(closed('COMPLETED', { assignees: [] }), NOW).assign, []));
+test('test_assign_not_on_pr', () => assert.deepEqual(decide(base({ isPR: true, assignees: [] }), NOW).assign, []));
+test('test_assign_still_new_without_type', () => {
+  const d = decide(base({ assignees: [], type: null }), NOW);
+  assert.deepEqual([d.assign, d.desk], [['CoderLuii'], 'New']);
+});

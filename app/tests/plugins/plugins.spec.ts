@@ -430,8 +430,7 @@ for (const [width, height] of [[1366, 768], [1280, 800], [375, 844]]) {
 			await expect(row('needs-newer').getByTestId('plugin-card-update')).toHaveCount(0);
 			await expect(row('needs-newer').getByTestId('plugin-card-stop')).toBeVisible();
 			await expect(row('not-yet')).toContainText('Needs HolyArrs 9.9.0 or newer');
-			await expect(row('failed-start').getByTestId('plugin-card-start')).toBeDisabled();
-			await expect(row('failed-start').getByTestId('plugin-card-start')).toHaveAttribute('title', /stopped on its own/);
+			await expect(row('failed-start').getByTestId('plugin-card-start')).toBeEnabled();
 			await expect(row('stopped').getByTestId('plugin-card-start')).toBeEnabled();
 			// Just installed, its required folder not chosen: the server refuses to start it, so Start says why.
 			await expect(row('needs-folder').getByTestId('plugin-card-start')).toBeDisabled();
@@ -484,8 +483,9 @@ for (const [width, height] of [[1366, 768], [1280, 800], [375, 844]]) {
 		await expect(panel.getByTestId('plugin-main-update')).toBeEnabled();
 		await page.evaluate(() => (location.hash = 'failed-start'));
 		await expect(panel).toHaveAttribute('data-id', 'failed-start');
-		await expect(panel.getByTestId('plugin-main-start')).toBeDisabled();
+		await expect(panel.getByTestId('plugin-main-start')).toBeEnabled();
 		await expect(panel.getByTestId('plugin-hint')).toContainText('stopped on its own');
+		await expect(panel.getByRole('link', { name: 'Logs' })).toHaveAttribute('href', '/settings/logs?q=failed-start');
 		await noSidewaysScroll(page);
 		await page.screenshot({ path: test.info().outputPath(`states-dialog-${width}.png`) });
 		// Folders: Start waits for the required one, which offers the Library's folders, and the why sits on its own line.
@@ -1100,6 +1100,18 @@ for (const [width, height, fits] of [[1440, 900, true], [1280, 800, true], [390,
 		await page.context().close();
 	});
 }
+
+// The plugin window's Logs button opens Settings > Logs filtered on the plugin id (#1473): the id matches both the
+// plugin's own output (plugin <id>: ...) and the app's note on why it stopped (plugins: <id> stopped on its own ...).
+test('plugins: Logs opens filtered on the plugin id', async ({ browser }) => {
+	const page = await (await browser.newContext({ viewport: { width: 390, height: 844 } })).newPage();
+	await signIn(page, owner());
+	const asked = page.waitForRequest((r) => r.url().includes('/api/v1/logs?') && new URL(r.url()).searchParams.get('q') === 'failed-start');
+	await page.goto('/settings/logs?q=failed-start');
+	await asked;
+	await expect(page.locator('#lg-q')).toHaveValue('failed-start');
+	await page.context().close();
+});
 
 // Guard: every plugin window fits one desktop screen. A heavy plugin (long description, many scopes, folders,
 // approvals and settings) opens each window at 1440x900 and 1280x800; nothing in the open window may scroll.

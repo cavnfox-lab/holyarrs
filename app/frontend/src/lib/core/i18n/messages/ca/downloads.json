@@ -551,6 +551,7 @@
 	"downloads.hp.subTrimmed.one": "{count} línia escurçada",
 	"downloads.hp.subTrimmed.other": "{count} línies escurçades",
 	"downloads.hp.subFps": "De {from} a {to} fps",
+	"downloads.hp.subUndone": "Correcció de sincronia desfeta",
 	"downloads.hp.fromList": "D'una llista",
 	"downloads.hp.fromListNamed": "De la llista {list}",
 	"downloads.hp.fromRequest": "D'una sol·licitud",

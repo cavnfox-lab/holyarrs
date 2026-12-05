@@ -551,6 +551,7 @@
 	"downloads.hp.subTrimmed.one": "{count} line shortened",
 	"downloads.hp.subTrimmed.other": "{count} lines shortened",
 	"downloads.hp.subFps": "{from} to {to} fps",
+	"downloads.hp.subUndone": "Sync fix undone",
 	"downloads.hp.fromList": "From a list",
 	"downloads.hp.fromListNamed": "From the list {list}",
 	"downloads.hp.fromRequest": "From a request",

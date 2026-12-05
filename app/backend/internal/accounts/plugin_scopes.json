@@ -352,6 +352,7 @@
   "POST /api/v1/subtitles/search": "files.subtitles.change",
   "POST /api/v1/subtitles/{id}/clean": "files.subtitles.change",
   "POST /api/v1/subtitles/{id}/sync": "files.subtitles.change",
+  "POST /api/v1/subtitles/{id}/sync/undo": "files.subtitles.change",
   "POST /api/v1/subtitles/{id}/turn-down": "files.subtitles.change",
   "POST /api/v1/titles": "library.change",
   "POST /api/v1/titles/refresh": "library.change",

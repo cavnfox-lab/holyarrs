@@ -553,13 +553,14 @@ type AdoptChoice struct {
 	ID string `json:"id,omitempty"`
 	// ReleaseGate and GateDelayDays set a movie's Release gate ("" and
 	// nil: this server's defaults); the move brings them from Radarr.
-	ReleaseGate   string `json:"release_gate,omitempty"`
-	GateDelayDays *int   `json:"gate_delay_days,omitempty"`
-	// SeasonsDiffer: the old app numbers the seasons differently; every file waits for the person.
+	ReleaseGate              string `json:"release_gate,omitempty"`
+	GateDelayDays            *int   `json:"gate_delay_days,omitempty"`
+	EpisodeOrder, NewSeasons string `json:"-"` // a show's, from Sonarr by the move ("": this server's defaults)
+	// SeasonsDiffer leaves every file of a show folder for the person to
+	// place: the old app numbers the show's seasons differently.
 	SeasonsDiffer bool `json:"-"`
 	// File names the movie's video in Folder an old app recorded, by its path there with forward
-	// slashes (RecordedMovieVideo); it becomes the File instead of the biggest video when there.
-	// Only the move from other apps sets it.
+	// slashes (RecordedMovieVideo); it is the File instead of the biggest video. Only the move sets it.
 	File string   `json:"-"`
 	Old  *OldShow `json:"-"` // what the old app knew of a show folder; only the move sets it
 }

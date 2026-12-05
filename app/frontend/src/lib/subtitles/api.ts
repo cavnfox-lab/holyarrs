@@ -452,6 +452,12 @@ export function syncBody(offsetMs: number, fps: { on: boolean; from: number; to:
 	return b;
 }
 
+// A Sync fix can be undone while the text from before waits in the holding folder; the server checks it is still there.
+export function canUndoSync(s: Pick<SubtitleRow, 'sync'>): boolean {
+	const o = s.sync?.original;
+	return typeof o === 'string' && o !== '';
+}
+
 export function offsetWords(ms: number): string {
 	if (!ms) return t('subtitles.offset.none');
 	const s = Math.abs(ms) / 1000;

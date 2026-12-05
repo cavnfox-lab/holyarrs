@@ -551,6 +551,7 @@
 	"downloads.hp.subTrimmed.one": "{count} سطر مختصر",
 	"downloads.hp.subTrimmed.other": "أسطر مختصرة: {count}",
 	"downloads.hp.subFps": "من {from} إلى {to} إطارًا/ث",
+	"downloads.hp.subUndone": "أُلغي إصلاح التزامن",
 	"downloads.hp.fromList": "من قائمة",
 	"downloads.hp.fromListNamed": "من القائمة {list}",
 	"downloads.hp.fromRequest": "من طلب",

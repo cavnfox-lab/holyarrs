@@ -97,7 +97,7 @@ function stageColumn(issue, labels) {
  *   desk: undefined = leave the field alone, null = clear it.
  */
 export function decide(issue, now = new Date()) {
-  const out = { desk: undefined, roadmap: undefined, add: [], remove: [] };
+  const out = { desk: undefined, roadmap: undefined, add: [], remove: [], assign: [] };
   if (issue.isPR || issue.gone) return out; // rows 1, 23
   // Row 21 first: a Desk value we don't know is never overwritten, whatever else applies.
   const unknown = issue.currentDesk && !(issue.currentDesk in DESK_OPTIONS);
@@ -117,6 +117,11 @@ export function decide(issue, now = new Date()) {
     out.roadmap = null;
   } else {
     want = openStageLabels(issue);
+    // Auto-assign: nobody on it yet means CoderLuii; decide as if that's done.
+    if (!issue.assignees?.length) {
+      out.assign = [OWNER_LOGIN];
+      issue = { ...issue, assignees: [OWNER_LOGIN] };
+    }
     const labels = issue.labels.filter((l) => !STAGES.has(l)).concat(want);
     out.desk = openDesk(issue, labels);
     out.roadmap = stageColumn(issue, labels); // never held by a hand move

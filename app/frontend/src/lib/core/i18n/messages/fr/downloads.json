@@ -551,6 +551,7 @@
 	"downloads.hp.subTrimmed.one": "{count} ligne raccourcie",
 	"downloads.hp.subTrimmed.other": "{count} lignes raccourcies",
 	"downloads.hp.subFps": "De {from} à {to} i/s",
+	"downloads.hp.subUndone": "Correction de synchronisation annulée",
 	"downloads.hp.fromList": "Depuis une liste",
 	"downloads.hp.fromListNamed": "Depuis la liste {list}",
 	"downloads.hp.fromRequest": "Depuis une demande",

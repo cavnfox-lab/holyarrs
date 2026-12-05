@@ -551,6 +551,7 @@
 	"downloads.hp.subTrimmed.one": "{count} 行を短縮",
 	"downloads.hp.subTrimmed.other": "{count} 行を短縮",
 	"downloads.hp.subFps": "{from} → {to} fps",
+	"downloads.hp.subUndone": "同期の修正を元に戻しました",
 	"downloads.hp.fromList": "リストから",
 	"downloads.hp.fromListNamed": "リスト「{list}」から",
 	"downloads.hp.fromRequest": "リクエストから",

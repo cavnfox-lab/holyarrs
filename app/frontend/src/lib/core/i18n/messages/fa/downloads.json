@@ -551,6 +551,7 @@
 	"downloads.hp.subTrimmed.one": "{count} خط کوتاه شد",
 	"downloads.hp.subTrimmed.other": "{count} خط کوتاه شد",
 	"downloads.hp.subFps": "از {from} به {to} فریم بر ثانیه",
+	"downloads.hp.subUndone": "اصلاح همگامی واگردانی شد",
 	"downloads.hp.fromList": "از یک فهرست",
 	"downloads.hp.fromListNamed": "از فهرست {list}",
 	"downloads.hp.fromRequest": "از یک درخواست",

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { abilities, categories, categoryLabel, developers, findPlugins, inTab, notices, platformLabel, safeLink, shownName, sortPlugins, reaches, pluginName, pluginState, shownVersion, noLockNotice, showsNoLockCard, showsNoLockTag, stateLabel } from './view.ts';
 import { eventLabel, needLabel, newAbilities } from './view.ts';
 import { isNew, freshUpdate, trendingIds, shortDate, pluginIcon, devPicture, takesOwnerHosts, showsSigned } from './view.ts';
-import { folderChoices } from './view.ts';
+import { approveSnapshot, folderChoices } from './view.ts';
 import type { Plugin } from './types.ts';
 
 const base: Plugin = { id: 'tailscale', version: '1.2.0', installed: false, running: false, enabled: false, access: null };
@@ -233,5 +233,26 @@ describe('folders a plugin can be pointed at', () => {
 	it('offers nothing but a typed path when there are no Library folders', () => {
 		expect(folderChoices([], '')).toEqual([]);
 		expect(folderChoices([], '/data/media')).toEqual([{ path: '/data/media', label: '/data/media' }]);
+	});
+});
+
+describe('approveSnapshot', () => {
+	const snap = (over: Partial<{ f: string[]; h: string; hold: boolean; l: string[] }> = {}) => approveSnapshot(over.f ?? ['/data/movies', ''], over.h ?? 'whisper:9000', over.hold ?? false, over.l ?? ['', '2', '', '']);
+	it('is the same when nothing that would be saved changed', () => {
+		expect(snap()).toBe(snap());
+		// Spaces and how hosts are split are not changes.
+		expect(snap({ f: [' /data/movies ', ''], h: ' whisper:9000 ,', l: ['', ' 2', '', ''] })).toBe(snap());
+	});
+	it('differs when a folder, a host, the hold switch or a limit changed', () => {
+		expect(snap({ f: ['/data/tv', ''] })).not.toBe(snap());
+		expect(snap({ f: ['/data/movies', '/data/cache'] })).not.toBe(snap());
+		expect(snap({ h: 'whisper:9000, other:1' })).not.toBe(snap());
+		expect(snap({ hold: true })).not.toBe(snap());
+		expect(snap({ l: ['512', '2', '', ''] })).not.toBe(snap());
+	});
+	it('reads a limit typed in a number box, which comes back as a number or null', () => {
+		const typed = approveSnapshot(['/data/movies', ''], 'whisper:9000', false, [null, 2, undefined, '']);
+		expect(typed).toBe(snap());
+		expect(approveSnapshot(['/data/movies', ''], 'whisper:9000', false, [512, 2, null, null])).not.toBe(snap());
 	});
 });

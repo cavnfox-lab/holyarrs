@@ -829,6 +829,7 @@
 	"server.migrate.holyarrs-can-t-tell-if-this": "HolyArrs nevie určiť, či ide o tú istú osobu. Vyberte Tá istá osoba alebo Vynechať.",
 	"server.migrate.holyarrs-can-t-tell-who-asked": "HolyArrs nevie určiť, kto o toto požiadal. Pre túto osobu vyberte Tá istá osoba alebo Vynechať a potom importujte znova.",
 	"server.migrate.holyarrs-has-no-subtitle-site-of": "HolyArrs zatiaľ nemá web titulkov tohto druhu",
+	"server.migrate.holyarrs-has-this-site-but-it": "HolyArrs túto stránku má, ale potrebuje váš vlastný účet, ktorý import neprenesie; pridajte ju v Nastavenia > Titulky",
 	"server.migrate.holyarrs-has-no-tags": "import štítky neprenáša",
 	"server.migrate.holyarrs-has-no-tags-check-it": "import štítky neprenáša; skontrolujte to, kým ho obnovíte",
 	"server.migrate.holyarrs-has-no-tags-check-it-2": "import štítky neprenáša; skontrolujte to, kým ho zapnete",
@@ -1057,6 +1058,7 @@
 	"server.migrate.trakt-list": "zoznam Trakt",
 	"server.migrate.type-the-keys-and-passwords-listed": "Zadajte kľúče a heslá uvedené v časti „vyžaduje váš vstup“: Zdroje, Sťahovače, Upozornenia a weby titulkov zostanú dovtedy pozastavené.",
 	"server.migrate.unknown-release-stage-the-title-takes": "neznáma fáza vydania {v}; titul berie predvolené tohto servera",
+	"server.migrate.unknown-value-the-show-takes-this": "neznáma hodnota {v}; seriál berie predvolené tohto servera",
 	"server.migrate.usenet-and-torrent-off": "Usenet a torrent vypnuté",
 	"server.migrate.usenet-off": "Usenet vypnutý",
 	"server.migrate.usenet-servers-stay-set-up-in": "servery usenet zostávajú nastavené v SABnzbd",
@@ -2503,5 +2505,6 @@
 	"server.requests.the-owner-has-not-turned-on-2": "vlastník nezapol pridávanie do zoznamov Plex na pozeranie v Pravidlách žiadostí",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} odmietol sťahovanie odstrániť: {why}. HolyArrs sa prestane pýtať: odstráňte ho znova a súbory ponechajte, alebo odstránenie zrušte",
 	"server.downloads.removal-cancelled-the-download-stays-in": "Odstránenie zrušené; sťahovanie zostáva v {name}",
-	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} volieb albumov tu zatiaľ nie je, preto boli preskočené: {names}. Keď sa objavia, nastav ich na stránke interpreta"
+	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} volieb albumov tu zatiaľ nie je, preto boli preskočené: {names}. Keď sa objavia, nastav ich na stránke interpreta",
+	"server.subtitles.put-back-the-timing-of-from": "Vrátené časovanie pred opravou synchronizácie: {rel}"
 }

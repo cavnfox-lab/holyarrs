@@ -146,7 +146,7 @@ func (h *Handlers) named(ctx context.Context, vs []ReleaseView) {
 
 // titleReleases lists the Releases of the newest search of each Slot of
 // the Title (or of slot_id), winners first, then passed over, then
-// refused; paged with limit and offset.
+// refused; paged with limit and offset. source_id keeps one Source's.
 func (h *Handlers) titleReleases(w http.ResponseWriter, r *http.Request) {
 	t, ok := h.Catalog.TitleFromPath(w, r)
 	if !ok {
@@ -170,12 +170,22 @@ func (h *Handlers) titleReleases(w http.ResponseWriter, r *http.Request) {
 		filters = append(filters, slotFilter{cond: f.cond, id: id})
 		oneEpisode = oneEpisode || f.param == "slot_id" || f.param == "item_id"
 	}
+	var sourceID int64
+	if v := r.URL.Query().Get("source_id"); v != "" {
+		id, err := strconv.ParseInt(v, 10, 64)
+		if err != nil {
+			webserver.Fail(w, http.StatusBadRequest, "source_id must be a number")
+			return
+		}
+		sourceID = id
+	}
 	jobIDs, err := latestSearchJobs(r.Context(), db, t.ID, filters)
 	if err != nil {
 		webserver.Internal(w, "sources", err)
 		return
 	}
 	out := []ReleaseView{}
+	from := []ReleaseSource{}
 	total := 0
 	if len(jobIDs) > 0 {
 		// One episode lists only its own Releases, not those a wider
@@ -188,8 +198,12 @@ func (h *Handlers) titleReleases(w http.ResponseWriter, r *http.Request) {
 			}
 		}
 		var rels []domain.Release
-		rels, total, err = releasesOfJobs(r.Context(), db, jobIDs, only, n, off)
+		rels, total, err = releasesOfJobs(r.Context(), db, jobIDs, only, sourceID, n, off)
 		if err != nil {
+			webserver.Internal(w, "sources", err)
+			return
+		}
+		if from, err = sourcesOfJobs(r.Context(), db, jobIDs, only); err != nil {
 			webserver.Internal(w, "sources", err)
 			return
 		}
@@ -201,9 +215,9 @@ func (h *Handlers) titleReleases(w http.ResponseWriter, r *http.Request) {
 	stale := len(jobIDs) > 0 && rulesChangedSince(r.Context(), db, t.ID, jobIDs)
 	// Searches of this Title still running, so a screen can wait for them.
 	running := runningSearchJobs(r.Context(), db, t.ID)
-	body := map[string]any{"releases": out, "total": total, "limit": n, "offset": off, "running_job_ids": running, "rules_changed": stale}
+	body := map[string]any{"releases": out, "total": total, "limit": n, "offset": off, "running_job_ids": running, "rules_changed": stale, "sources": from}
 	// With nothing to list, say whether a search ran and what came of it.
-	if total == 0 {
+	if total == 0 && sourceID == 0 {
 		if ls := lastSearch(r.Context(), db, t.ID, filters); ls != nil {
 			body["last_search"] = ls
 		}

@@ -55,7 +55,18 @@ test('test_token_scoped_and_pinned', () => {
   assert.match(yml, /^permissions: \{\}$/m);
   assert.match(yml, /create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510/);
   for (const m of yml.matchAll(/uses: ([^\s]+)/g)) assert.match(m[1], /@[0-9a-f]{40}$/, `${m[1]} is pinned`);
-  assert.doesNotMatch(yml, /permission-contents|permission-administration|permission-organization/);
+  assert.doesNotMatch(yml, /permission-contents|permission-administration|permission-organization-(?!projects)/);
+  // Only the projects job may write org projects, and it writes nothing else.
+  assert.doesNotMatch(job('issue') + job('pr'), /permission-organization/);
+  assert.doesNotMatch(job('projects'), /permission-(issues|pull-requests): write/);
+});
+
+test('test_projects_job_runs_after_desk_and_never_runs_pr_code', () => {
+  const j = job('projects');
+  assert.match(j, /needs: \[issue, pr\]/);
+  assert.match(j, /!cancelled\(\)/);
+  assert.doesNotMatch(j, /actions\/checkout/);
+  assert.match(j, /ref: context\.sha/);
 });
 
 test('test_event_action_and_old_body_reach_the_scripts', () => {

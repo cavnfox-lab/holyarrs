@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
@@ -147,4 +148,20 @@ func deref(s *string) string {
 		return "<nil>"
 	}
 	return *s
+}
+
+// A one-episode release is named for its HDR kinds like a movie; a season
+// pack keeps each file's own name, so its file keeps the file's HDR kind.
+func TestEpisodeImportReleaseHDR(t *testing.T) {
+	src := "/dl/Show.S01E01.2160p.WEB-DL.DV.H265-GRP.mkv"
+	p := releasename.Parse(filepath.Base(src), releasename.Hints{Show: true})
+	for rel, want := range map[string]string{
+		"Show.S01E01.2160p.WEB-DL.DV.HDR10+.H265-GRP": "dv hdr10plus",
+		"Show.S01.2160p.WEB-DL.DV.HDR10+.H265-GRP":    "dv",
+	} {
+		_, got := ShowTarget{ReleaseName: rel, oneVideo: true}.episodeName(src, p)
+		if g := strings.Join(got.HDR.Value, " "); g != want {
+			t.Errorf("%s: hdr %q, want %q", rel, g, want)
+		}
+	}
 }

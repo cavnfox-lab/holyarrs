@@ -551,6 +551,7 @@
 	"downloads.hp.subTrimmed.one": "{count} lína stytt",
 	"downloads.hp.subTrimmed.other": "{count} línur styttar",
 	"downloads.hp.subFps": "Úr {from} í {to} rammar/s",
+	"downloads.hp.subUndone": "Samstillingarlagfæring afturkölluð",
 	"downloads.hp.fromList": "Af lista",
 	"downloads.hp.fromListNamed": "Af listanum {list}",
 	"downloads.hp.fromRequest": "Úr beiðni",

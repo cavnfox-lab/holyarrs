@@ -629,6 +629,7 @@ POST /api/v1/subtitles/missing/search control
 POST /api/v1/subtitles/search control
 POST /api/v1/subtitles/{id}/clean delete
 POST /api/v1/subtitles/{id}/sync control
+POST /api/v1/subtitles/{id}/sync/undo control
 POST /api/v1/subtitles/{id}/turn-down control
 POST /api/v1/system/key-kit admin
 POST /api/v1/titles add

@@ -551,6 +551,7 @@
 	"downloads.hp.subTrimmed.one": "{count} skrócony wiersz",
 	"downloads.hp.subTrimmed.other": "Skrócone wiersze: {count}",
 	"downloads.hp.subFps": "Z {from} na {to} kl./s",
+	"downloads.hp.subUndone": "Korekta synchronizacji cofnięta",
 	"downloads.hp.fromList": "Z listy",
 	"downloads.hp.fromListNamed": "Z listy {list}",
 	"downloads.hp.fromRequest": "Z prośby",

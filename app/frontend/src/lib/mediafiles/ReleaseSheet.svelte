@@ -13,7 +13,7 @@
 	import { serverWords } from '#lib/core/i18n/server-words.ts';
 	import { chosenToast } from './chosen-toast.ts';
 	import { releasePage } from './release-link.ts';
-	import type { ReleaseCheck } from './releases.ts';
+	import type { ReleaseSource, ReleaseCheck } from './releases.ts';
 	import type { Snippet } from 'svelte';
 
 	// check: releases of a movie not in the Library yet; it loads, searches and picks in place of the title's own list, and head holds its choices.
@@ -36,7 +36,9 @@
 	let sortBy = $state<ReleaseSort>(remembered());
 	let res = $state(0);
 	let q = $state('');
-	let src = $state('');
+	let src = $state(0);
+	// Every Source with a release, also those past the rows loaded so far.
+	let sources = $state<ReleaseSource[]>([]);
 	let lang = $state('');
 	let whyId = $state(0);
 	let limit = $state(100);
@@ -80,17 +82,16 @@
 	// Good view hides failed and turned down ones; the resolution chip and name text narrow it further.
 	const sorted = $derived(
 		sortReleases(
-			releases.filter((r) => (filter === 'all' || (r.passed && r.state !== 'turned_down')) && (!res || r.read?.resolution === res) && (!src || r.source_name === src) && (!lang || !!r.read?.languages?.includes(lang)) && (!q.trim() || nameMatches(r.name, q))),
+			releases.filter((r) => (filter === 'all' || (r.passed && r.state !== 'turned_down')) && (!res || r.read?.resolution === res) && (!src || r.source_id === src) && (!lang || !!r.read?.languages?.includes(lang)) && (!q.trim() || nameMatches(r.name, q))),
 			sortBy
 		)
 	);
 	const resolutions = $derived(resolutionsOf(releases));
-	const sources = $derived(sourcesOf(releases));
 	const languages = $derived(languagesOf(releases));
 	// A filter for a resolution, Source or language the list no longer has would hide every row with no chip left to clear it: drop it.
 	$effect(() => {
 		if (res && !resolutions.includes(res)) res = 0;
-		if (src && !sources.includes(src)) src = '';
+		if (src && !sources.some((s) => s.id === src)) src = 0;
 		if (lang && !languages.includes(lang)) lang = '';
 	});
 	const hidden = $derived(releases.length - releases.filter((r) => r.passed && r.state !== 'turned_down').length);
@@ -119,10 +120,14 @@
 	async function load(quiet = false) {
 		if (!quiet) loading = true;
 		const seen = searches;
+		const from = src;
 		try {
 			// Demo data only shows in dev builds.
-			const p = check ? await check.load() : import.meta.env.DEV && new URLSearchParams(location.search).get('releases') === 'demo' ? demoPage(name) : await api.get<ReleasePage>(`/titles/${titleId}/releases?${scope ? scope.query + '&' : ''}limit=${limit}&offset=0`);
+			const p = check ? await check.load() : import.meta.env.DEV && new URLSearchParams(location.search).get('releases') === 'demo' ? demoPage(name) : await api.get<ReleasePage>(`/titles/${titleId}/releases?${scope ? scope.query + '&' : ''}limit=${limit}&offset=0${from ? `&source_id=${from}` : ''}`);
+			// Another Source was picked while this list was on its way.
+			if (from !== src) return;
 			releases = p.releases;
+			sources = p.sources ?? sourcesOf(p.releases);
 			total = p.total;
 			last = p.last_search ?? null;
 			rulesChanged = !!p.rules_changed;
@@ -204,7 +209,7 @@
 		const n = t.replace(/[^A-Za-z0-9]+/g, '.');
 		const day = 864e5;
 		const mk = (id: number, name: string, gb: number, seeders: number, src: string, days: number, o: Partial<ReleaseView>, why: { effect: string; text: string }[] = []): ReleaseView =>
-			({ id: -id, name, size: gb * 1024 ** 3, seeders, protocol: 'torrent', state: 'judged', found_by: 'search', source_id: 1, source_name: src, published_at: new Date(Date.now() - days * day).toISOString(), outcome: 'passed_over', passed: true, rank: id, points: 100 - id * 7, good_enough: true, needs_force: false, reasons: why, ...o }) as ReleaseView;
+			({ id: -id, name, size: gb * 1024 ** 3, seeders, protocol: 'torrent', state: 'judged', found_by: 'search', source_id: src === 'Usenet One' ? 2 : 1, source_name: src, published_at: new Date(Date.now() - days * day).toISOString(), outcome: 'passed_over', passed: true, rank: id, points: 100 - id * 7, good_enough: true, needs_force: false, reasons: why, ...o }) as ReleaseView;
 		const releases = [
 			mk(1, `${n}.1979.2160p.UHD.BluRay.REMUX.DV.HDR.HEVC.Atmos-FGT`, 68.4, 41, 'Torrent Hub', 210, { outcome: 'chosen' }, [{ effect: 'rank', text: 'Best match for your quality: 4K Remux with Dolby Vision' }]),
 			mk(2, `${n}.1979.2160p.BluRay.x265.10bit.HDR.DTS-HD.MA-SWTYBLZ`, 22.1, 118, 'Torrent Hub', 340, {}, [{ effect: 'rank', text: 'Smaller 4K copy, ranked second' }]),
@@ -272,8 +277,8 @@
 				{#if sources.length > 1}
 					<label class="rs-sort"><span class="sr-only">{t('mediafiles.releaseSheet.sourceLabel')}</span>
 						<select bind:value={src} data-testid="release-source">
-							<option value="">{t('mediafiles.releaseSheet.anySource')}</option>
-							{#each sources as n (n)}<option value={n}>{n}</option>{/each}
+							<option value={0}>{t('mediafiles.releaseSheet.anySource')}</option>
+							{#each sources as s (s.id)}<option value={s.id}>{s.name}</option>{/each}
 						</select>
 					</label>
 				{/if}

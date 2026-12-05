@@ -20198,9 +20198,61 @@
     "/api/v1/library/stats": {
       "get": {
         "description": "Counts present main files per kind (movies, shows, music; only kinds whose part is on): titles, files and bytes split by video codec, resolution, HDR, container, audio codec and audio channels. Values outside the known list come back as \"other\", files not read yet as \"unchecked\", files that could not be read as \"unknown\". Music has no video facts.",
+        "parameters": [
+          {
+            "description": "File ID from the previous page's next field. Omit for the first page.",
+            "in": "query",
+            "name": "after",
+            "schema": {
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "List the files of this bucket: any value the stats give for the fact, such as flac or 1.0. Requires kind and fact.",
+            "in": "query",
+            "name": "bucket",
+            "schema": {
+              "pattern": "^[a-z0-9.+]+$",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Fact whose bucket to list.",
+            "in": "query",
+            "name": "fact",
+            "schema": {
+              "enum": [
+                "video_codec",
+                "resolution",
+                "hdr",
+                "container",
+                "audio_codec",
+                "audio_channels"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Library kind whose bucket to list.",
+            "in": "query",
+            "name": "kind",
+            "schema": {
+              "enum": [
+                "movies",
+                "shows",
+                "music"
+              ],
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
-            "description": "The counts per kind and fact."
+            "description": "Counts per kind and fact, or a page of matching files with title, title ID, path and size when a bucket is requested. The next field is supplied when more files remain."
+          },
+          "400": {
+            "description": "The file list filter is invalid or unavailable."
           }
         },
         "summary": "Library files by fact",
@@ -33183,6 +33235,61 @@
         "x-holyarrs-scope": "write"
       }
     },
+    "/api/v1/subtitles/{id}/sync/undo": {
+      "post": {
+        "description": "Puts back the text a Sync fix replaced, from the holding folder, under the same name. The synced text goes to the holding folder in its place, and the row from before the fix comes back with its own sync, so an earlier fix can be undone in turn. Only a subtitle whose sync notes an original can be undone; subtitles synced before this route existed cannot.",
+        "operationId": "undoSyncSubtitle",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Subtitle"
+                }
+              }
+            },
+            "description": "The subtitle row as it was before the Sync fix, now present again."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "No such subtitle."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Not a subtitle file beside the video, no Sync fix to undo, or the text from before is no longer in the holding folder."
+          }
+        },
+        "summary": "Undo a subtitle timing fix",
+        "tags": [
+          "Subtitles"
+        ],
+        "x-holyarrs-part": "subtitles",
+        "x-holyarrs-permission": "manage_library",
+        "x-holyarrs-scope": "write"
+      }
+    },
     "/api/v1/subtitles/{id}/turn-down": {
       "post": {
         "description": "Moves a fetched subtitle to the holding folder, never takes it again for this File, and queues a new search.",
@@ -35097,6 +35204,15 @@
             "schema": {
               "type": "integer"
             }
+          },
+          {
+            "description": "Only the Releases of this Source.",
+            "in": "query",
+            "name": "source_id",
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
           }
         ],
         "responses": {
@@ -35114,6 +35230,22 @@
                           "items": {
                             "format": "int64",
                             "type": "integer"
+                          },
+                          "type": "array"
+                        },
+                        "sources": {
+                          "description": "The Sources of all the Releases listed, whatever the page or source_id.",
+                          "items": {
+                            "properties": {
+                              "id": {
+                                "format": "int64",
+                                "type": "integer"
+                              },
+                              "name": {
+                                "type": "string"
+                              }
+                            },
+                            "type": "object"
                           },
                           "type": "array"
                         }
@@ -35134,7 +35266,7 @@
                 }
               }
             },
-            "description": "Bad slot_id, item_id, season or version_id."
+            "description": "Bad slot_id, item_id, season, version_id or source_id."
           },
           "404": {
             "content": {

@@ -21,6 +21,16 @@ export function pluginState(p: Plugin): PluginState {
 	return p.running ? 'running' : 'stopped';
 }
 
+/** Whether Start is offered for an off plugin: the owner stopped it, it exited on its own (a retry, for example
+ * after its settings are corrected), or the owner allowed it to run without the missing lock. */
+export function canStart(p: Plugin, ov: PluginOverview | null): boolean {
+	const reason = p.disabled_reason;
+	return !reason || reason === 'stopped by the owner' || reason === 'signed out by the owner'
+		|| reason === 'stopped on its own' || reason.startsWith('stopped on its own (')
+		|| (!!ov?.allow_no_file_lock && reason.includes('(Landlock)'))
+		|| (!!ov?.allow_no_net_lock && reason.includes('(seccomp user-notify)'));
+}
+
 /** Why a plugin is off, in plain words: the backend's lock errors name kernel features, so they get the app's own wording. */
 export function offReason(reason: string): string {
 	if (reason.includes('(seccomp user-notify)')) return t('plugins.noNetCardTitle');
@@ -409,3 +419,10 @@ export function pluginBadge(p: Plugin): string {
 
 /** The Signed chip: plugins from the signed list only. A developer-folder plugin is unsigned and shows its Unsigned chip instead. */
 export const showsSigned = (p: Pick<Plugin, 'dev'>): boolean => !p.dev;
+
+// What the Your choices card would save, as one string, so the card can tell when something changed since it was loaded or saved.
+// Spaces around a folder and how the hosts are split don't count as changes; neither does an empty limit box versus one never filled.
+// A number box hands back a number, or null once emptied, so each limit is read as text first.
+export function approveSnapshot(folders: string[], hosts: string, hold: boolean, limits: (string | number | null | undefined)[]): string {
+	return JSON.stringify({ f: folders.map((x) => x.trim()), h: hosts.split(/[\s,]+/).filter(Boolean), hold, l: limits.map((x) => String(x ?? '').trim()) });
+}

@@ -829,6 +829,7 @@
 	"server.migrate.holyarrs-can-t-tell-if-this": "HolyArrs לא יכול לדעת אם זה אותו אדם. בחר אותו אדם או השמטה.",
 	"server.migrate.holyarrs-can-t-tell-who-asked": "HolyArrs לא יכול לדעת מי ביקש את זה. בחר עבור האדם הזה אותו אדם או השמטה, ואז ייבא שוב.",
 	"server.migrate.holyarrs-has-no-subtitle-site-of": "ל־HolyArrs עדיין אין אתר כתוביות מהסוג הזה",
+	"server.migrate.holyarrs-has-this-site-but-it": "ל-HolyArrs יש את האתר הזה, אבל הוא צריך חשבון משלך, שייבוא לא מעביר; הוסף אותו תחת הגדרות > כתוביות",
 	"server.migrate.holyarrs-has-no-tags": "הייבוא לא מעביר תגיות",
 	"server.migrate.holyarrs-has-no-tags-check-it": "הייבוא לא מעביר תגיות; בדוק אותו לפני שתמשיך אותו",
 	"server.migrate.holyarrs-has-no-tags-check-it-2": "הייבוא לא מעביר תגיות; בדוק אותו לפני שתפעיל אותו",
@@ -1057,6 +1058,7 @@
 	"server.migrate.trakt-list": "רשימת Trakt",
 	"server.migrate.type-the-keys-and-passwords-listed": "הקלד את המפתחות והסיסמאות שברשימה תחת \"צריך את הקלט שלך\": מקורות, מורידים, התראות ואתרי כתוביות נשארים מושהים עד אז.",
 	"server.migrate.unknown-release-stage-the-title-takes": "שלב יציאה לא מוכר {v}; הכותר לוקח את ברירת המחדל של השרת הזה",
+	"server.migrate.unknown-value-the-show-takes-this": "ערך לא מוכר {v}; הסדרה לוקחת את ברירת המחדל של השרת הזה",
 	"server.migrate.usenet-and-torrent-off": "Usenet וטורנט כבויים",
 	"server.migrate.usenet-off": "Usenet כבוי",
 	"server.migrate.usenet-servers-stay-set-up-in": "שרתי Usenet נשארים מוגדרים ב־SABnzbd",
@@ -2503,5 +2505,6 @@
 	"server.requests.the-owner-has-not-turned-on-2": "הבעלים לא הפעיל הוספה לרשימות צפייה של Plex בכללי בקשות",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} סירב להסיר את ההורדה: {why}. HolyArrs מפסיק לבקש: הסירו אותה שוב תוך שמירת הקבצים, או בטלו את ההסרה",
 	"server.downloads.removal-cancelled-the-download-stays-in": "ההסרה בוטלה; ההורדה נשארת ב־{name}",
-	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} בחירות אלבום עדיין לא כאן, ולכן דולגו: {names}. כשהן יופיעו, הגדר אותן בדף האמן"
+	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} בחירות אלבום עדיין לא כאן, ולכן דולגו: {names}. כשהן יופיעו, הגדר אותן בדף האמן",
+	"server.subtitles.put-back-the-timing-of-from": "התזמון של {rel} הוחזר למצבו לפני תיקון הסנכרון"
 }

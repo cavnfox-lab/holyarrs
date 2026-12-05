@@ -829,6 +829,7 @@
 	"server.migrate.holyarrs-can-t-tell-if-this": "HolyArrs không biết đây có phải cùng một người không. Hãy chọn Cùng một người hoặc Bỏ qua.",
 	"server.migrate.holyarrs-can-t-tell-who-asked": "HolyArrs không biết ai đã yêu cầu mục này. Hãy chọn Cùng một người hoặc Bỏ qua cho người đó, rồi nhập lại.",
 	"server.migrate.holyarrs-has-no-subtitle-site-of": "HolyArrs chưa có trang phụ đề loại này",
+	"server.migrate.holyarrs-has-this-site-but-it": "HolyArrs có trang này, nhưng cần tài khoản riêng của bạn, mà việc nhập không mang theo; hãy thêm trong Cài đặt > Phụ đề",
 	"server.migrate.holyarrs-has-no-tags": "việc nhập không mang thẻ theo",
 	"server.migrate.holyarrs-has-no-tags-check-it": "việc nhập không mang thẻ theo; hãy kiểm tra nó trước khi tiếp tục",
 	"server.migrate.holyarrs-has-no-tags-check-it-2": "việc nhập không mang thẻ theo; hãy kiểm tra nó trước khi bật",
@@ -1057,6 +1058,7 @@
 	"server.migrate.trakt-list": "Danh sách Trakt",
 	"server.migrate.type-the-keys-and-passwords-listed": "Hãy nhập các khóa và mật khẩu liệt kê dưới \"cần bạn nhập\": Nguồn, Trình tải, Cảnh báo và trang phụ đề vẫn tạm dừng cho đến lúc đó.",
 	"server.migrate.unknown-release-stage-the-title-takes": "giai đoạn phát hành không rõ {v}; tựa dùng mặc định của máy chủ này",
+	"server.migrate.unknown-value-the-show-takes-this": "giá trị không rõ {v}; chương trình dùng mặc định của máy chủ này",
 	"server.migrate.usenet-and-torrent-off": "tắt Usenet và torrent",
 	"server.migrate.usenet-off": "tắt Usenet",
 	"server.migrate.usenet-servers-stay-set-up-in": "các máy chủ usenet vẫn được thiết lập trong SABnzbd",
@@ -2503,5 +2505,6 @@
 	"server.requests.the-owner-has-not-turned-on-2": "chủ sở hữu chưa bật thêm vào danh sách xem Plex trong Quy tắc yêu cầu",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} đã từ chối xóa lượt tải: {why}. HolyArrs ngừng yêu cầu: hãy xóa lại và giữ tệp, hoặc hủy việc xóa",
 	"server.downloads.removal-cancelled-the-download-stays-in": "Đã hủy việc xóa; lượt tải vẫn ở trong {name}",
-	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} lựa chọn album chưa có ở đây nên đã bị bỏ qua: {names}. Khi chúng xuất hiện, hãy đặt chúng trên trang nghệ sĩ"
+	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} lựa chọn album chưa có ở đây nên đã bị bỏ qua: {names}. Khi chúng xuất hiện, hãy đặt chúng trên trang nghệ sĩ",
+	"server.subtitles.put-back-the-timing-of-from": "Đã trả thời gian của {rel} về như trước khi sửa đồng bộ"
 }

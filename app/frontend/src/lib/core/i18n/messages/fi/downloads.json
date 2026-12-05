@@ -551,6 +551,7 @@
 	"downloads.hp.subTrimmed.one": "{count} rivi lyhennetty",
 	"downloads.hp.subTrimmed.other": "{count} riviä lyhennetty",
 	"downloads.hp.subFps": "{from} → {to} fps",
+	"downloads.hp.subUndone": "Synkronoinnin korjaus peruttu",
 	"downloads.hp.fromList": "Listalta",
 	"downloads.hp.fromListNamed": "Listalta {list}",
 	"downloads.hp.fromRequest": "Pyynnöstä",

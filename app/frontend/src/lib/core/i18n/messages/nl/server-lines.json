@@ -833,6 +833,7 @@
 	"server.migrate.holyarrs-can-t-tell-if-this": "HolyArrs kan niet zien of dit dezelfde persoon is. Kies Dezelfde persoon of Weglaten.",
 	"server.migrate.holyarrs-can-t-tell-who-asked": "HolyArrs kan niet zien wie dit heeft aangevraagd. Kies Dezelfde persoon of Weglaten voor die persoon en importeer dan opnieuw.",
 	"server.migrate.holyarrs-has-no-subtitle-site-of": "HolyArrs heeft nog geen ondertitelsite van dit soort",
+	"server.migrate.holyarrs-has-this-site-but-it": "HolyArrs heeft deze site, maar die heeft je eigen account nodig, dat een import niet meeneemt; voeg hem toe onder Instellingen > Ondertitels",
 	"server.migrate.holyarrs-has-no-tags": "de import neemt geen tags mee",
 	"server.migrate.holyarrs-has-no-tags-check-it": "de import neemt geen tags mee; controleer het voordat je het hervat",
 	"server.migrate.holyarrs-has-no-tags-check-it-2": "de import neemt geen tags mee; controleer het voordat je het aanzet",
@@ -1061,6 +1062,7 @@
 	"server.migrate.trakt-list": "Trakt-lijst",
 	"server.migrate.type-the-keys-and-passwords-listed": "Typ de sleutels en wachtwoorden onder \"Heeft jou nodig\": Bronnen, Downloaders, Meldingen en ondertitelsites blijven tot dan gepauzeerd.",
 	"server.migrate.unknown-release-stage-the-title-takes": "onbekende uitbrengfase {v}; de titel neemt de standaard van deze server",
+	"server.migrate.unknown-value-the-show-takes-this": "onbekende waarde {v}; de serie neemt de standaard van deze server",
 	"server.migrate.usenet-and-torrent-off": "Usenet en torrent uit",
 	"server.migrate.usenet-off": "Usenet uit",
 	"server.migrate.usenet-servers-stay-set-up-in": "Usenet-servers blijven ingesteld in SABnzbd",
@@ -2503,5 +2505,6 @@
 	"server.requests.the-owner-has-not-turned-on-2": "de eigenaar heeft toevoegen aan Plex-watchlists niet aangezet in Aanvraagregels",
 	"server.downloads.refused-to-remove-the-download-holyarrs": "{name} weigerde de download te verwijderen: {why}. HolyArrs vraagt het niet meer: verwijder hem opnieuw en houd de bestanden, of annuleer het verwijderen",
 	"server.downloads.removal-cancelled-the-download-stays-in": "Verwijderen geannuleerd; de download blijft in {name}",
-	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} albumkeuzes zijn hier nog niet, dus ze zijn overgeslagen: {names}. Zodra ze verschijnen, stel ze in op de artiestpagina"
+	"server.migrate.album-choices-are-not-here-yet": "{d}; {n} albumkeuzes zijn hier nog niet, dus ze zijn overgeslagen: {names}. Zodra ze verschijnen, stel ze in op de artiestpagina",
+	"server.subtitles.put-back-the-timing-of-from": "De timing van {rel} teruggezet naar die van vóór de synchronisatiecorrectie"
 }

@@ -35,7 +35,7 @@ function fake(issueNode, { failField = null } = {}) {
     },
     async request(route, params) {
       if (route.startsWith('GET')) return { data: [], headers: {} };
-      calls.push([route.split(' ')[0], params.labels ?? params.name]);
+      calls.push([route.split(' ')[0], params.labels ?? params.assignees ?? params.name]);
       return { data: {} };
     },
   };
@@ -169,4 +169,15 @@ test('a Roadmap field event never counts as a hand move of Desk', async () => {
   assert.equal(await lastManualDeskAt(gh([ev({ issue_field: { id: 'IFSS_kgDOAwfbSA', name: 'Roadmap' } })]), 'HolyArrs', 'HolyArrs', 7), null);
   assert.equal(await lastManualDeskAt(gh([ev({ performed_via_github_app: { slug: 'holyarrs-bot' } })]), 'HolyArrs', 'HolyArrs', 7), null);
   assert.equal(await lastManualDeskAt(gh([ev({})]), 'HolyArrs', 'HolyArrs', 7), '2026-12-02T00:00:00Z');
+});
+
+test('assigns CoderLuii only when nobody is assigned', async () => {
+  const open = (assignees) => node({ state: 'OPEN', stateReason: null, closedAt: null, labels: { nodes: [{ name: '👍 Confirmed' }] },
+    assignees: { nodes: assignees.map((login) => ({ login })) }, issueFieldValues: { nodes: [] } });
+  const a = fake(open([]));
+  await syncIssue(a, 'HolyArrs', 'HolyArrs', 7, { log: quiet, now: NOW, action: 'opened' });
+  assert.ok(a.calls.some((c) => c[0] === 'POST' && JSON.stringify(c[1]) === '["CoderLuii"]'));
+  const b = fake(open(['CoderLuii']));
+  await syncIssue(b, 'HolyArrs', 'HolyArrs', 7, { log: quiet, now: NOW });
+  assert.ok(!b.calls.some((c) => JSON.stringify(c[1]) === '["CoderLuii"]'));
 });
