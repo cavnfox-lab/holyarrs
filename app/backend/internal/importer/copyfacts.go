@@ -16,7 +16,9 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 )
 
-// EditionFileName adds the edition to a file name.
+// EditionFileName adds the edition to the end of a file name, unless the
+// naming pattern already put it in its own place, as Radarr's
+// {edition-{Edition Tags}} does.
 func EditionFileName(name, edition string) string {
 	if edition == "" {
 		return name
@@ -24,6 +26,9 @@ func EditionFileName(name, edition string) string {
 	ext := filepath.Ext(name)
 	base := strings.TrimSuffix(name, ext)
 	tag := " {edition-" + edition + "}"
+	if strings.Contains(base, tag[1:]) {
+		return base + strings.ToLower(ext)
+	}
 	if strings.Contains(base, "{edition-") {
 		if start := strings.Index(base, "{edition-"); start >= 0 {
 			if end := strings.Index(base[start:], "}"); end >= 0 {

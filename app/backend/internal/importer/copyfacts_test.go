@@ -63,3 +63,18 @@ func TestMultipleEditionLabelsDoNotConstrainLegacyVersion(t *testing.T) {
 		t.Fatalf("edition source = %v, want unknown", source)
 	}
 }
+
+// A Radarr pattern places the edition itself; it stays there. Without one in
+// the pattern, the edition goes at the end once.
+func TestEditionStaysWherePatternPutIt(t *testing.T) {
+	placed := "Heat (1995) [tmdbid-949] {edition-Director's Cut} [Bluray-1080p]-GRP.MKV"
+	if got := EditionFileName(placed, "Director's Cut"); got != "Heat (1995) [tmdbid-949] {edition-Director's Cut} [Bluray-1080p]-GRP.mkv" {
+		t.Errorf("placed by the pattern: %q", got)
+	}
+	if got := EditionFileName("Heat (1995) 1080p BluRay {edition-Theatrical}.mkv", "Director's Cut"); got != "Heat (1995) 1080p BluRay {edition-Director's Cut}.mkv" {
+		t.Errorf("another edition: %q", got)
+	}
+	if got := EditionFileName("Heat (1995) 1080p BluRay.mkv", "Director's Cut"); got != "Heat (1995) 1080p BluRay {edition-Director's Cut}.mkv" {
+		t.Errorf("no edition in the pattern: %q", got)
+	}
+}
