@@ -1,0 +1,74 @@
+# Deployment fork: check a pull request to the homelab branch before it is merged.
+# A merge to homelab builds and publishes an image (fork-image.yml), so this runs first:
+# vet and the Go tests, and a build of the same Dockerfile without pushing it.
+# Read-only token, no secrets. Upstream's workflows are untouched.
+name: fork-ci
+
+on:
+  pull_request:
+    branches: [homelab]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: fork-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Set up Go
+        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: go.mod
+
+      - name: Vet
+        run: go vet ./...
+
+      # The api package alone runs past Go's 10 minute default (see the Makefile).
+      - name: Test
+        run: go test -timeout 25m ./...
+
+  image:
+    name: image builds
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Derive the version
+        run: |
+          set -euo pipefail
+          base="$(tr -d '[:space:]' < VERSION)"
+          [[ "$base" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::bad VERSION: $base"; exit 1; }
+          echo "VERSION=${base}-pr.${GITHUB_RUN_NUMBER}" >> "$GITHUB_ENV"
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3.12.0
+
+      # Same Dockerfile and platform as fork-image.yml; nothing is pushed.
+      - name: Build
+        uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6.19.2
+        with:
+          context: .
+          file: deploy/Dockerfile
+          platforms: linux/amd64
+          push: false
+          build-args: VERSION=${{ env.VERSION }}
+          cache-from: type=gha
