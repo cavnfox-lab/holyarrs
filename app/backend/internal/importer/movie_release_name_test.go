@@ -10,6 +10,7 @@ import (
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
@@ -122,6 +123,22 @@ func TestMovieImportReadsQualityFromRelease(t *testing.T) {
 				t.Fatalf("step %v, want %s", f.MediaInfo["step"], c.step)
 			}
 		})
+	}
+}
+
+// A file named only "DV" in a "DV HDR10+" release is named for both at
+// import, as Rename files names it from the release name afterwards.
+func TestImportNamesReleaseHDR(t *testing.T) {
+	ns := mediafiles.NamingDefaults()
+	ns.RenameOnImport = true
+	ns.FilePattern = "{title} [{hdr_type}]"
+	rel := "Dune.Part.Two.2024.2160p.BluRay.DV.HDR10+.TrueHD.7.1.x265-GRP"
+	src := "/dl/" + rel + "/Dune.Part.Two.2024.2160p.BluRay.DV.x265-GRP.mkv"
+	mt := Target{TitleName: "Dune Part Two", Year: 2024, Naming: &ns, ReleaseName: rel, oneVideo: true}
+	got := mt.fileName(releasename.Parse(filepath.Base(src), releasename.Hints{}), src)
+	renamed := mediafiles.FileName(ns, mediafiles.FactsFrom("Dune Part Two", 2024, nil, releasename.Parse(rel, releasename.Hints{}), rel, ".mkv"))
+	if got != "Dune Part Two [DV HDR10Plus].mkv" || got != renamed {
+		t.Fatalf("import named %s, rename names %s", got, renamed)
 	}
 }
 

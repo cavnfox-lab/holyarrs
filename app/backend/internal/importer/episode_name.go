@@ -30,6 +30,7 @@ func (t ShowTarget) episodeName(source string, p releasename.Result) (string, re
 	p = withReleaseQuality(p, rel)
 	if t.oneVideo && rel.IsShow() && !mediafiles.IsPack(rel) {
 		name = t.ReleaseName
+		p = withReleaseHDR(p, rel)
 	}
 	return name, p
 }
@@ -45,11 +46,24 @@ func (t Target) movieName(source string, p releasename.Result) (string, releasen
 	if t.ReleaseName == "" {
 		return name, p
 	}
-	p = withReleaseQuality(p, releasename.Parse(t.ReleaseName, releasename.Hints{}))
+	rel := releasename.Parse(t.ReleaseName, releasename.Hints{})
+	p = withReleaseQuality(p, rel)
 	if t.oneVideo {
 		name = t.ReleaseName
+		p = withReleaseHDR(p, rel)
 	}
 	return name, p
+}
+
+// withReleaseHDR gives p the HDR kinds rel names, for a file kept under the
+// release's name: Rename files reads the HDR kind from that name later, so
+// the import reads it there too. A file named "DV" inside a "DV HDR10+"
+// release carries both.
+func withReleaseHDR(p, rel releasename.Result) releasename.Result {
+	if len(rel.HDR.Value) > 0 {
+		p.HDR = rel.HDR
+	}
+	return p
 }
 
 // withReleaseQuality fills the resolution, source, codec, HDR and group p
