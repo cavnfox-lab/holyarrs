@@ -1303,6 +1303,7 @@ musicbrainz_url
 must_have
 n
 name
+nameLower
 nameTranslations
 names
 naming

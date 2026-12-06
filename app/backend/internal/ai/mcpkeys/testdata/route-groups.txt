@@ -335,6 +335,8 @@ GET /blocklist see
 GET /calendar see
 GET /command see
 GET /command/{id} see
+GET /config/downloadclient see
+GET /config/downloadclient/{id} see
 GET /config/mediamanagement see
 GET /config/mediamanagement/{id} see
 GET /config/naming see
@@ -358,6 +360,8 @@ GET /importlistexclusion/paged see
 GET /indexer see
 GET /indexer/schema see
 GET /indexer/{id} see
+GET /language see
+GET /language/{id} see
 GET /languageprofile see
 GET /lidarr/ see
 GET /live see
@@ -367,6 +371,8 @@ GET /mcp see
 GET /mediacover/{id}/{file} see
 GET /movie see
 GET /movie/lookup see
+GET /movie/lookup/imdb see
+GET /movie/lookup/tmdb see
 GET /movie/{id} see
 GET /moviefile see
 GET /moviefile/{id} see
