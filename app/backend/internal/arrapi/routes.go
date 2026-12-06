@@ -226,6 +226,7 @@ func (h *handler) common(mux *http.ServeMux) {
 	mux.HandleFunc("POST /notification/test", h.testHook)
 	mux.HandleFunc("GET /notification/schema", h.hookSchema)
 	h.configRoutes(mux)
+	h.requestAppRoutes(mux)
 	mux.HandleFunc("/", func(w http.ResponseWriter, _ *http.Request) { notFound(w) })
 }
 
