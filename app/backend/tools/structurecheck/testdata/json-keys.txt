@@ -471,6 +471,7 @@ cpus
 crawl_hours
 crawl_kbps
 created
+createdAt
 created_at
 created_by
 created_unix
@@ -552,6 +553,7 @@ discs
 diskspace1
 diskspace2
 dismissed
+displayName
 display_name
 display_priorities
 display_priority
@@ -574,6 +576,8 @@ downloadClientHasPostImportCategory
 downloadCount
 downloadId
 downloadSpeed
+downloadStatus
+downloadStatus4k
 downloadUri
 download_clients
 download_count
@@ -966,7 +970,9 @@ installed_version
 instanceName
 interval
 ip
+is4k
 isAvailable
+isDefault
 isUpgrade
 is_finished
 is_private
@@ -1176,8 +1182,10 @@ mbleft
 mcp_groups
 me
 media
+mediaId
 mediaInfo
 mediaServerType
+mediaType
 media_item_id
 media_libraries
 media_server
@@ -1750,6 +1758,7 @@ reply
 repo
 report
 report_id
+requestedBy
 requested_by
 requests
 require_two_factor_admins
@@ -1881,6 +1890,7 @@ seriesType
 series_id
 server
 serverAbrStreamingUrl
+serverId
 serverVersion
 server_admin
 server_id
@@ -1950,6 +1960,7 @@ site_user
 sites
 sites_asked
 size
+sizeLeft
 sizeOnDisk
 size_bytes
 size_limits
@@ -2029,6 +2040,7 @@ state_label
 statistics
 stats
 status
+status4k
 statusMessages
 step
 step_reached
@@ -2271,6 +2283,7 @@ update_check_local
 update_check_url
 update_prerelease
 updated
+updatedAt
 updated_at
 upgradeAllowed
 upgrade_allowed
@@ -2301,6 +2314,7 @@ used_at
 used_by
 usenet_delay
 user
+userId
 user_agent
 user_code
 user_fingerprint
