@@ -16,9 +16,17 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 )
 
+// NameWithEdition adds the edition to a name the naming pattern made, unless
+// the pattern places it itself ({Edition Tags} in any form), as Radarr does.
+func NameWithEdition(ns mediafiles.NamingSettings, name, edition string) string {
+	if mediafiles.UsesWord(ns.FilePattern, "edition") {
+		return name
+	}
+	return EditionFileName(name, mediafiles.CleanWith(ns, edition))
+}
+
 // EditionFileName adds the edition to the end of a file name, unless the
-// naming pattern already put it in its own place, as Radarr's
-// {edition-{Edition Tags}} does.
+// name already holds it.
 func EditionFileName(name, edition string) string {
 	if edition == "" {
 		return name
@@ -29,11 +37,13 @@ func EditionFileName(name, edition string) string {
 	if strings.Contains(base, tag[1:]) {
 		return base + strings.ToLower(ext)
 	}
-	if strings.Contains(base, "{edition-") {
-		if start := strings.Index(base, "{edition-"); start >= 0 {
-			if end := strings.Index(base[start:], "}"); end >= 0 {
-				base = strings.TrimSpace(base[:start] + base[start+end+1:])
+	if start := strings.Index(base, "{edition-"); start >= 0 {
+		if end := strings.Index(base[start:], "}"); end >= 0 {
+			left, right := strings.TrimRight(base[:start], " "), strings.TrimLeft(base[start+end+1:], " ")
+			if left != "" && right != "" {
+				left += " "
 			}
+			base = left + right
 		}
 	}
 	return base + tag + strings.ToLower(ext)

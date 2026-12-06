@@ -205,9 +205,9 @@ func idOf(v any) int64 {
 	return int64(f)
 }
 
-// pick copies the named fields that say something (not missing, null,
+// pickSaid copies the named fields that say something (not missing, null,
 // empty text or false), so answers stay small.
-func pick(m map[string]any, keys ...string) map[string]any {
+func pickSaid(m map[string]any, keys ...string) map[string]any {
 	out := map[string]any{}
 	for _, k := range keys {
 		switch v := m[k].(type) {
@@ -240,7 +240,7 @@ func (h *Handlers) readAs(r *http.Request, who webserver.Caller, scope, path str
 // askRow is one request in short.
 func askRow(v any) map[string]any {
 	m := asMap(v)
-	out := pick(m, "id", "kind", "name", "year", "state", "state_label", "title_id", "asked_at", "season_words", "album_words",
+	out := pickSaid(m, "id", "kind", "name", "year", "state", "state_label", "title_id", "asked_at", "season_words", "album_words",
 		"four_k", "quality_name", "adding", "auto_approved")
 	// The asker's or decider's note and the app's reason it is stuck can quote
 	// outside text: marked, never mixed into the plain fields.
@@ -361,7 +361,7 @@ func toolAskDetail(h *Handlers, r *http.Request, who webserver.Caller, args map[
 	}
 	out := askRow(m)
 	out["why"] = askWhy(m)
-	if st := pick(asMap(m["step"]), "kind", "searched_at", "next_search"); len(st) > 0 {
+	if st := pickSaid(asMap(m["step"]), "kind", "searched_at", "next_search"); len(st) > 0 {
 		markIn(st, asMap(m["step"]), "text")
 		out["step"] = st
 	}
@@ -391,7 +391,7 @@ func toolAskDetail(h *Handlers, r *http.Request, who webserver.Caller, args map[
 			if idOf(cm["title_id"]) != tid || len(cards) == 10 {
 				continue
 			}
-			card := pick(cm, "why", "version", "since", "retry_at", "download_id")
+			card := pickSaid(cm, "why", "version", "since", "retry_at", "download_id")
 			markIn(card, cm, "reason", "release_name")
 			if ep, _ := asMap(cm["episode"])["label"].(string); ep != "" {
 				card["episode"] = ep
@@ -403,7 +403,7 @@ func toolAskDetail(h *Handlers, r *http.Request, who webserver.Caller, args map[
 		}
 	}
 	if so, err := h.read(r, who, "/api/v1/titles/"+strconv.FormatInt(tid, 10)+"/search-outcome"); err == nil {
-		last := pick(asMap(so), "empty", "refused", "at")
+		last := pickSaid(asMap(so), "empty", "refused", "at")
 		markIn(last, asMap(so), "note")
 		if len(last) > 0 {
 			out["last_search"] = last
@@ -414,7 +414,7 @@ func toolAskDetail(h *Handlers, r *http.Request, who webserver.Caller, args map[
 
 // downloadRow is one row of the Downloads list in short.
 func downloadRow(m map[string]any) map[string]any {
-	out := pick(m, "id", "title", "year", "kind", "version", "state", "phase", "label", "progress", "speed", "up_speed",
+	out := pickSaid(m, "id", "title", "year", "kind", "version", "state", "phase", "label", "progress", "speed", "up_speed",
 		"eta", "size", "downloader", "protocol", "requested_by", "source_name", "can_import", "can_act", "replaced",
 		"client_hint", "tracker_problem", "availability", "seeds", "peers", "updated_at", "finished_at")
 	if at := m["started_at"]; at != nil {
@@ -468,13 +468,13 @@ func toolDownloadDetail(h *Handlers, r *http.Request, who webserver.Caller, args
 	} else {
 		out["note"] = "It is not in the Downloads list any more (removed or old); only its log is known."
 	}
-	for k, val := range pick(d, "downloader", "requested_by") {
+	for k, val := range pickSaid(d, "downloader", "requested_by") {
 		out[k] = val
 	}
 	if e, _ := d["torrent_error"].(string); e != "" {
 		out["client_error"] = untrusted(redact(e))
 	}
-	if t := pick(asMap(d["torrent"]), "size", "downloaded", "speed", "eta", "ratio", "seeds", "seeds_total", "peers", "peers_total",
+	if t := pickSaid(asMap(d["torrent"]), "size", "downloaded", "speed", "eta", "ratio", "seeds", "seeds_total", "peers", "peers_total",
 		"added_at", "done_at", "last_seen", "last_activity", "time_active"); len(t) > 0 {
 		out["torrent"] = t
 	}
@@ -487,7 +487,7 @@ func toolDownloadDetail(h *Handlers, r *http.Request, who webserver.Caller, args
 			break
 		}
 		lm := asMap(l)
-		line := pick(lm, "at", "kind")
+		line := pickSaid(lm, "at", "kind")
 		if t, _ := lm["summary"].(string); t != "" {
 			line["summary"] = untrusted(redact(t))
 		}
@@ -504,11 +504,11 @@ func toolDownloadDetail(h *Handlers, r *http.Request, who webserver.Caller, args
 // can hold a secret: no address, key, cookie, proxy, site user or agent.
 func sourceRow(v any) map[string]any {
 	m := asMap(v)
-	out := pick(m, "id", "name", "protocol", "format", "site", "state", "priority")
-	if hl := pick(asMap(m["health"]), "state", "text", "until", "reason", "block", "cause"); len(hl) > 0 {
+	out := pickSaid(m, "id", "name", "protocol", "format", "site", "state", "priority")
+	if hl := pickSaid(asMap(m["health"]), "state", "text", "until", "reason", "block", "cause"); len(hl) > 0 {
 		out["health"] = hl
 	}
-	for k, val := range pick(asMap(m["summary"]), "calls_24h", "failures_24h", "avg_ms_24h", "last_success", "last_failure") {
+	for k, val := range pickSaid(asMap(m["summary"]), "calls_24h", "failures_24h", "avg_ms_24h", "last_success", "last_failure") {
 		out[k] = val
 	}
 	return out
@@ -550,7 +550,7 @@ func toolSources(h *Handlers, r *http.Request, who webserver.Caller, args map[st
 	out := sourceRow(m["source"])
 	perDay := []any{}
 	for _, d := range asList(m["days"]) {
-		perDay = append(perDay, pick(asMap(d), "day", "calls", "failures", "grabs", "avg_ms"))
+		perDay = append(perDay, pickSaid(asMap(d), "day", "calls", "failures", "grabs", "avg_ms"))
 	}
 	out["days"] = perDay
 	failed, calls := []any{}, asList(m["recent"])
@@ -559,7 +559,7 @@ func toolSources(h *Handlers, r *http.Request, who webserver.Caller, args map[st
 		if cm["ok"] == true || len(failed) == 10 {
 			continue
 		}
-		failed = append(failed, pick(cm, "at", "op", "ms", "error_kind"))
+		failed = append(failed, pickSaid(cm, "at", "op", "ms", "error_kind"))
 	}
 	out["recent_calls"], out["recent_failures"] = len(calls), failed
 	return out, nil
@@ -597,8 +597,8 @@ func toolDownloaders(h *Handlers, r *http.Request, who webserver.Caller, _ map[s
 		}
 		m := asMap(x)
 		// No address, user name, key or password, and no folder map.
-		row := pick(m, "id", "name", "kind", "protocol", "writable", "active_downloads", "checked_at")
-		if hl := pick(asMap(m["health"]), "state", "label", "text", "cause"); len(hl) > 0 {
+		row := pickSaid(m, "id", "name", "kind", "protocol", "writable", "active_downloads", "checked_at")
+		if hl := pickSaid(asMap(m["health"]), "state", "label", "text", "cause"); len(hl) > 0 {
 			row["health"] = hl
 		}
 		if c, ok := live[idOf(m["id"])]; ok {
@@ -606,7 +606,7 @@ func toolDownloaders(h *Handlers, r *http.Request, who webserver.Caller, _ map[s
 				row["reached"], row["error"] = false, untrusted(redact(e))
 			} else if st := asMap(c["status"]); st != nil {
 				row["reached"] = true
-				row["status"] = pick(st, "paused", "speed", "up_speed", "connection", "time_left")
+				row["status"] = pickSaid(st, "paused", "speed", "up_speed", "connection", "time_left")
 				if f := gb(st["free_space"]); f != nil {
 					row["free_gb"] = f
 				}
@@ -638,7 +638,7 @@ func toolHealthChecks(h *Handlers, r *http.Request, who webserver.Caller, _ map[
 			problems++
 		}
 		if len(checks) < listMax {
-			check := pick(cm, "kind", "subject", "state", "since")
+			check := pickSaid(cm, "kind", "subject", "state", "since")
 			markIn(check, cm, "message")
 			checks = append(checks, check)
 		}
@@ -649,7 +649,7 @@ func toolHealthChecks(h *Handlers, r *http.Request, who webserver.Caller, _ map[
 	}
 	sync := []any{}
 	for _, s := range asList(m["sync"]) {
-		sync = append(sync, pick(asMap(s), "name", "health", "stale"))
+		sync = append(sync, pickSaid(asMap(s), "name", "health", "stale"))
 	}
 	if len(sync) > 0 {
 		out["torrent_reads_failing"] = sync
@@ -658,7 +658,7 @@ func toolHealthChecks(h *Handlers, r *http.Request, who webserver.Caller, _ map[
 		disks := []any{}
 		for _, x := range asList(asMap(d)["disks"]) {
 			dm := asMap(x)
-			row := pick(dm, "label", "kind")
+			row := pickSaid(dm, "label", "kind")
 			if f := gb(dm["free_bytes"]); f != nil {
 				row["free_gb"] = f
 			}

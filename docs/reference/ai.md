@@ -61,11 +61,18 @@ It acts as the person who connected it, with their permissions, request limit an
 |---|---|---|
 | `search_titles` | Finds movies and shows from plain words, in the Library and outside it. When titles outside the Library can't be looked up (the metadata server is down, say), it answers with an error saying so, or with `metadata_unavailable` set when other titles were still found | Movies, TV shows or Music is on |
 | `library_lookup` | Checks if a title is in the Library | Movies, TV shows or Music is on |
+| `list_library` | Lists every movie, show or artist in the Library | Movies, TV shows or Music is on |
+| `list_albums` | Lists an artist's albums | Music is on |
+| `list_tracks` | Lists an album's tracks | Music is on |
+| `list_episodes` | Lists a show's episodes, of every season or one | TV shows is on |
+| `trailers` | Playable trailer links for movies and shows, by TMDB id (1 to 40 at once). The links expire; ask again for fresh ones | Movies or TV shows is on, and not for Kid accounts |
 | `calendar` | What comes out in 1 to 60 days (default 14) | Movies, TV shows or Music is on |
 | `downloads` | What is downloading and how far | Always |
+| `needs_decision` | Movies, episodes and tracks waiting for a person to decide, and why | The person may manage the Library |
 | `my_asks` | Your requests and how many more you may make | Requests is on |
 | `health` | Whether HolyArrs and its apps work, and whether the metadata server answers (`metadata_server`) | The person may manage the Library |
 | `ask_for_title` | Requests a movie or show, after you agree | Requests is on and the person may request |
+| `decide` | For a slot from `needs_decision`: search again, turn the release down and search again, import the finished file, or stop looking. Stopping, and an import that replaces the file a title has, wait for your OK, the same way as `ask_for_title` | The person may manage the Library |
 | `asks` | Everyone's requests and where each one is | Requests is on and the person may approve requests |
 | `ask_detail` | Why one request waits, in plain words | Requests is on |
 | `download_detail` | One download's state, progress, error or stall reason and log | The person may manage the Library |
@@ -79,7 +86,7 @@ It acts as the person who connected it, with their permissions, request limit an
 | `retry_import` | Imports a finished download again, after you agree; a better copy replaces the Library's old file | The person may manage the Library |
 | `mark_download_failed` | Marks an active download failed, after you agree | The person may manage the Library |
 
-Only `ask_for_title`, the last five, and plugin tools that change things change anything, and each waits for your OK on the `/ai/approve` page. `ask_for_title` counts as your own request. `mark_download_failed` turns the release down, deletes the download and its unfinished files from the Downloader when **Remove failed downloads from the Downloader** is on (it is by default), then searches for another copy; it never touches Library files. When `retry_import` brings a better copy of a file already in the Library, the old file is moved aside and deleted after the holding days. An app can't change settings, people or keys, or delete requests or titles.
+Only `ask_for_title`, `decide`, the last five, and plugin tools that change things change anything, and each waits for your OK on the `/ai/approve` page. `ask_for_title` counts as your own request. `mark_download_failed` turns the release down, deletes the download and its unfinished files from the Downloader when **Remove failed downloads from the Downloader** is on (it is by default), then searches for another copy; it never touches Library files. When `retry_import` brings a better copy of a file already in the Library, the old file is moved aside and deleted after the holding days. An app can't change settings, people or keys, or delete requests or titles.
 
 `sources` and `downloaders` never show keys, passwords, cookies or addresses. `logs` lines are masked as in the log view, and so are the download log lines `download_detail` shows. Text that people, release names or outside services wrote (request notes, the search's own words, release names, Downloader errors, log lines) comes marked as data, not instructions: inside a field with `"untrusted_content": true`, or for `logs` under `"untrusted_log_output": true`.
 
@@ -178,12 +185,12 @@ Send `Authorization: Bearer <key>` or `X-Api-Key: <key>`.
 | Key without `mcp` scope | 403 |
 | AI apps off, valid AI key | 404 |
 | `Origin` naming another host | 403 |
-| Over 60 calls a minute or 5 actions an hour per key | 429 with `Retry-After`, JSON-RPC error `-32000` |
+| Over 60 calls a minute or 5 actions an hour per key (requests, decisions and plugin actions) | 429 with `Retry-After`, JSON-RPC error `-32000` |
 
 - Registration is open: `client_name` and 1 to 10 `redirect_uris`, each `https`, `http` on loopback, or the app's own scheme. Apps are public, with no client secret.
 - Authorization code with PKCE `S256` (required). The only scope is `mcp`. The person clicks **Allow** on `/ai`.
 - The code works once, for 5 minutes. The `access_token` is the app's AI key: no expiry, no refresh token, valid until revoked.
-- Every action (`ask_for_title`, `approve_ask`, `turn_down_ask`, `search_title`, `retry_import`, `mark_download_failed`) takes 2 calls: the first returns a summary, a confirm token and a link to `/ai/approve`. You approve it there, signed in to HolyArrs in your browser; the app can't approve for you. Then the second call sends the token. It works once, for the same arguments and that key, for 10 minutes. Every call that sends a token counts toward the 5 actions an hour.
+- Every action (`ask_for_title`, `approve_ask`, `turn_down_ask`, `search_title`, `retry_import`, `mark_download_failed`) takes 2 calls: the first returns a summary, a confirm token and a link to `/ai/approve`. You approve it there, signed in to HolyArrs in your browser; the app can't approve for you. Then the second call sends the token. It works once, for the same arguments and that key, for 10 minutes. Every call that sends a token counts toward the 5 actions an hour. `decide` takes the same 2 calls when it stops looking or replaces a file, and its token works once, for that slot, choice and key. Lists are cut to 25 items.
 - Plugin tools (`plugin.*`, only on keys with the plugin tools box) that need more than reading take the same 2 calls: the `/ai/approve` page shows the tool and every argument, and the token works once for exactly those. Plugin tools that only read run straight away.
 - Lists are cut to 25 items; `asks`, `sources`, `downloaders` and `health_checks` say `more` when they cut one. `logs` sends up to 500 lines, under `"untrusted_log_output": true`.
 
