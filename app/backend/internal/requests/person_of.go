@@ -18,9 +18,9 @@ func PersonOf(r *http.Request, kidMax func(*http.Request) string, ownerName func
 		}
 		return Person{UserID: 1, Name: name, AutoApprove: true, AutoApproveFourK: true, NoLimit: true, Owner: true}
 	}
-	p := Person{UserID: who.UserID, Name: who.Name, AutoApprove: who.Has(webserver.PermAutoApprove), AutoApproveFourK: who.Has(webserver.PermAutoApproveFourK), NoFourK: !who.Has(webserver.PermAskFourK), NoLimit: who.Has(webserver.PermApprove), Owner: who.Role == webserver.RoleOwner}
+	var limit string
 	if kidMax != nil {
-		p.MaxRating = kidMax(r)
+		limit = kidMax(r)
 	}
-	return p
+	return PersonFrom(who, limit)
 }

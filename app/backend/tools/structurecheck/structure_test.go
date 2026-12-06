@@ -17,7 +17,7 @@ import (
 
 // Modules are the module packages allowed under internal/, besides core.
 var Modules = []string{"suggest", "importer", "library", "requests", "movies", "shows", "music", "sources", "downloads", "subtitles", "discover",
-	"mediafiles", "metadata", "mediaservers", "accounts", "alerts", "migrate", "arrapi", "ai", "backups",
+	"mediafiles", "metadata", "mediaservers", "accounts", "alerts", "migrate", "arrapi", "seerrapi", "ai", "backups",
 	"health", "updates", "setup", "plugins"}
 
 // CoreParts are the packages allowed under internal/core/.

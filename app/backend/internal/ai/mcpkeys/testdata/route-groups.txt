@@ -386,6 +386,7 @@ GET /radarr/ see
 GET /readyz see
 GET /release see
 GET /rootfolder see
+GET /seerr/ admin
 GET /series see
 GET /series/lookup see
 GET /series/{id} see
@@ -672,6 +673,7 @@ POST /qualityprofile settings
 POST /radarr/ add
 POST /release add
 POST /seasonpass add
+POST /seerr/ admin
 POST /series add
 POST /series/import add
 POST /sonarr/ add

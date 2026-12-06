@@ -117,7 +117,7 @@ var wildOverrides = func() []string {
 
 // roots are the first path words the app serves. Anything else is unknown.
 var roots = []string{
-	"", "api", "sonarr", "radarr", "lidarr", "mcp", "oauth", ".well-known", "login", "plex-done", "live", "invite", "healthz", "readyz", "ping",
+	"", "api", "seerr", "sonarr", "radarr", "lidarr", "mcp", "oauth", ".well-known", "login", "plex-done", "live", "invite", "healthz", "readyz", "ping",
 	// the old-app API, below /sonarr/ and /radarr/
 	"calendar", "command", "config", "customformat", "delayprofile", "episode", "exclusions", "importlistexclusion",
 	"indexer", "languageprofile", "mediacover", "movie", "notification", "qualitydefinition", "qualityprofile",
@@ -130,7 +130,7 @@ var adminPrefixes = []string{
 	"/api/v1/auth", "/api/v1/users", "/api/v1/backups", "/api/v1/app", "/api/v1/system", "/api/v1/data-packs", "/api/v1/plugins",
 	"/api/v1/plugin-images", "/api/v1/migrate", "/api/v1/logs", "/api/v1/support", "/api/v1/parts", "/api/v1/stages", "/api/v1/links",
 	"/api/v1/settings/old-app-api/keys", "/api/v1/settings/import-secrets", "/api/v1/settings/url-base",
-	"/oauth", "/.well-known", "/invite", "/login", "/plex-done", "/system", "/health",
+	"/seerr/", "/oauth", "/.well-known", "/invite", "/login", "/plex-done", "/system", "/health",
 }
 
 // controlPrefixes cover running downloads, searches and imports.

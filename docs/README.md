@@ -31,6 +31,7 @@ Writing code for HolyArrs? Go to [For developers](#for-developers).
 | Alerts | [Alerts](users/alerts.md) |
 | Importing from other apps | [Import from other apps](migrate/index.md), [how HolyArrs reads them](migrate/what-is-read.md) |
 | Older apps' API | [Connect Seerr, Overseerr, Bazarr and others](reference/old-app-api.md) |
+| Seerr-compatible API for media servers | [Seerr-compatible API](reference/seerr-api.md) |
 | AI apps (held back) | [MCP plugin](reference/ai.md) |
 | Backups | [Backups](run/backups.md) |
 | Health | [Health checks](run/health.md), [logs](run/logs.md), [schedules](run/schedules.md) |
