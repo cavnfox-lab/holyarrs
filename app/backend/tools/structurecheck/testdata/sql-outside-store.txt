@@ -140,6 +140,7 @@ app/backend/internal/requests/store_asked_by.go
 app/backend/internal/requests/store_episodes.go
 app/backend/internal/requests/store_follows.go
 app/backend/internal/requests/store_follows_tmdb.go
+app/backend/internal/requests/store_live_downloads.go
 app/backend/internal/requests/store_narrow.go
 app/backend/internal/requests/store_outside_lists.go
 app/backend/internal/requests/store_outside_lists_sync.go
@@ -149,7 +150,6 @@ app/backend/internal/requests/store_routes_asks.go
 app/backend/internal/requests/store_settings.go
 app/backend/internal/requests/store_steps.go
 app/backend/internal/requests/store_views.go
-app/backend/internal/seerrapi/downloads.go
 app/backend/internal/seerrapi/media.go
 app/backend/internal/seerrapi/people.go
 app/backend/internal/shows/add.go

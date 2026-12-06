@@ -568,6 +568,7 @@ docker
 docker_value
 done
 done_at
+done_bytes
 down
 download
 downloadAllowed
@@ -674,6 +675,7 @@ error_string
 errors
 estimatedCompletionTime
 eta
+eta_seconds
 event
 eventType
 event_kind
@@ -1076,6 +1078,7 @@ leave_folders
 leaves_at
 leechers
 left
+left_bytes
 left_out
 left_until_done
 legacy_keys

@@ -180,6 +180,8 @@ func (h *AskHandlers) listAsks(w http.ResponseWriter, r *http.Request) {
 	off, _ := strconv.Atoi(r.URL.Query().Get("offset"))
 	vs = vs[min(max(off, 0), len(vs)):]
 	vs = vs[:min(len(vs), askLimitParam(r, 200))]
+	// Download progress costs a read per approved ask, so only the page read.
+	h.Svc.AddProgress(r.Context(), vs, mayApprove(r))
 	webserver.WriteJSON(w, http.StatusOK, map[string]any{"asks": vs, "counts": counts, "total": total})
 }
 
@@ -199,6 +201,7 @@ func (h *AskHandlers) askByID(w http.ResponseWriter, r *http.Request) (View, boo
 		webserver.Fail(w, http.StatusNotFound, "no such ask")
 		return View{}, false
 	}
+	h.Svc.AddProgress(r.Context(), vs[:1], mayApprove(r))
 	return vs[0], true
 }
 
@@ -214,6 +217,7 @@ func (h *AskHandlers) answerAsk(w http.ResponseWriter, r *http.Request, code int
 		webserver.Internal(w, "api", errors.Join(err, errors.New("ask vanished")))
 		return
 	}
+	h.Svc.AddProgress(r.Context(), vs[:1], mayApprove(r))
 	out := map[string]any{"ask": vs[0]}
 	for k, v := range extra {
 		out[k] = v
