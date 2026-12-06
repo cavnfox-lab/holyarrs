@@ -31,7 +31,7 @@ env:
 jobs:
   sync:
     if: github.repository == 'cavnfox-lab/holyarrs'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, homelab]   # CT 220 on the homelab Proxmox host
     timeout-minutes: 40
     permissions:
       contents: write   # push the merge to homelab
