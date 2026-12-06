@@ -182,7 +182,7 @@ func toolSearchTitle(h *Handlers, r *http.Request, who webserver.Caller, args ma
 		on, _, _ := titleTarget(h, r, who, id)
 		out, err := h.actedOn(r, who, "search_title", args, "ai_search_started", "started a search for", on, code, v)
 		if m := asMap(out); m != nil {
-			m["result"] = pick(asMap(v), "job_ids", "imports_again")
+			m["result"] = pickSaid(asMap(v), "job_ids", "imports_again")
 		}
 		return out, err
 	})
@@ -221,7 +221,7 @@ func downloadTarget(h *Handlers, r *http.Request, who webserver.Caller, id int64
 	if t := idOf(row["title_id"]); t > 0 {
 		on.titleID = &t
 	}
-	s := pick(row, "id", "title", "state", "label", "progress", "downloader")
+	s := pickSaid(row, "id", "title", "state", "label", "progress", "downloader")
 	for k, v := range downloadRow(row) {
 		if k == "name" || k == "text" {
 			s[k] = v
@@ -271,7 +271,7 @@ func toolMarkFailed(h *Handlers, r *http.Request, who webserver.Caller, args map
 		code, v := h.call(r, who, webserver.ScopeWrite, http.MethodPost, path, nil)
 		out, err := h.actedOn(r, who, "mark_download_failed", args, "ai_download_marked_failed", "marked failed", on, code, v)
 		if m := asMap(out); m != nil {
-			res := pick(asMap(v), "id", "state", "label")
+			res := pickSaid(asMap(v), "id", "state", "label")
 			markIn(res, asMap(v), "text")
 			m["result"] = res
 		}

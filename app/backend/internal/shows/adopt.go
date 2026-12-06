@@ -505,8 +505,12 @@ func (s *Service) adoptShowOne(ctx context.Context, lf mediafiles.LibraryFolder,
 		return r, err
 	}
 	a := &ShowAdoption{FolderName: c.Folder, LibraryPath: lf.Path}
+	seasons, keepHave := c.Seasons, c.Seasons == library.SeasonsHave
+	if keepHave {
+		seasons = library.SeasonsFuture
+	}
 	opt := ShowAddOptions{LibraryFolderID: lf.ID, WhyAdded: "import", Adopt: a, SeasonsDiffer: c.SeasonsDiffer,
-		EpisodeOrder: c.EpisodeOrder, NewSeasons: c.NewSeasons}
+		EpisodeOrder: c.EpisodeOrder, NewSeasons: c.NewSeasons, Seasons: seasons, KeepHave: keepHave}
 	if a.Old = c.Old; c.Old != nil && opt.EpisodeOrder == "" {
 		opt.EpisodeOrder = c.Old.EpisodeOrder
 	}
@@ -773,12 +777,18 @@ func leftoverReason(af library.AdoptEpisodeFile, slots int) string {
 		return "episode_has_file"
 	case len(af.Keys) > 0:
 		return "episode_not_listed"
+	case strings.Contains(af.Why, whyOtherLayout) || strings.Contains(af.Why, whyNumbersAlone):
+		// Other files of its season are numbered another way (outvoted, shaky).
+		return "season_numbered_otherwise"
 	case strings.Contains(af.Why, "no episode numbers"):
 		return "no_episode_numbers"
 	case strings.Contains(af.Why, "whole seasons"):
 		return "whole_season"
 	case strings.Contains(af.Why, "holds the same episode"):
 		return "bigger_file_same_episode"
+	case af.Check == checkDisagree && !strings.Contains(af.Why, "claims"):
+		// Its episode name is another episode's, or close to one.
+		return "name_disagrees"
 	}
 	return "episode_not_listed"
 }
