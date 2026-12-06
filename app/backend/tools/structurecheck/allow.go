@@ -28,7 +28,6 @@ var layers = map[string]int{
 	"requests":     10,
 	"discover":     13,
 	"arrapi":       11,
-	"seerrapi":     11,
 	"migrate":      11,
 	"ai":           11,
 	"backups":      11,

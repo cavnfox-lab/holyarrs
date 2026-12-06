@@ -668,10 +668,6 @@ var routeOwners = map[string]Owner{
 	"PUT /lidarr/":    music,
 	"DELETE /lidarr/": music,
 
-	// The Seerr-compatible API asks for movies and shows.
-	"GET /seerr/":  movies,
-	"POST /seerr/": movies,
-
 	"GET /api/v1/settings/old-app-api":                Core,
 	"PUT /api/v1/settings/old-app-api":                Core,
 	"POST /api/v1/settings/old-app-api/keys/{side}":   Core,

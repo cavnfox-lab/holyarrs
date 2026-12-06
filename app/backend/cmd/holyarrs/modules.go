@@ -23,7 +23,6 @@ func (a *handlers) ModuleRoutes(rt *webserver.Router) {
 	a.sourceHandlers().Routes(rt)
 	a.migrateHandlers().Routes(rt)
 	a.arr().Routes(rt)
-	a.seerr().Routes(rt)
 	if startup.FeatureOn(startup.AIApps) {
 		a.ai.Routes(rt)
 	}
