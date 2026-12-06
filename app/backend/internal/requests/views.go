@@ -78,6 +78,9 @@ type View struct {
 	AvailableAt  *time.Time `json:"available_at,omitempty"`
 	// Step says where an approved ask is now (filled by AddSteps).
 	Step *Step `json:"step,omitempty"`
+	// Download is how far the ask's own downloads have come (filled by
+	// AddProgress, for people who approve only).
+	Download *Progress `json:"download,omitempty"`
 	// Problem says why an approved ask will not reach the Library, when the
 	// server knows (the people who asked see it on Requests).
 	Problem string `json:"problem,omitempty"`
