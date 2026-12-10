@@ -25,6 +25,8 @@ type ReleaseFacts struct {
 	InfoHash       string
 	Files          []string
 	SourcePriority int // lower wins
+	// Trusted: the Release's Source is one a person trusts (a setting); it may be posted before its air date.
+	Trusted bool
 	// Dangerous: a Download of this Release (by info hash or name) failed
 	// before because its files were a program.
 	Dangerous bool

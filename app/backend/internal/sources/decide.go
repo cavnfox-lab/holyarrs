@@ -35,7 +35,8 @@ const (
 var beforeSettle func(slotID int64)
 
 // pickStates are the Slot states a search may pick from. Anything else means another pick got there first.
-var pickStates = []mediafiles.SlotState{mediafiles.SlotSearching, mediafiles.SlotWanted, mediafiles.SlotBetterWanted, mediafiles.SlotHeld}
+// Not out yet is one: only a trusted Source's release of a started season is judged for such a Slot (lines).
+var pickStates = []mediafiles.SlotState{mediafiles.SlotSearching, mediafiles.SlotWanted, mediafiles.SlotBetterWanted, mediafiles.SlotHeld, mediafiles.SlotNotOutYet}
 
 // slotCtx is a Slot with the Version, Item, Title and pick rules it is judged against, and the copy it holds now.
 type slotCtx struct {
@@ -168,6 +169,7 @@ func (s *Searcher) judgeAll(ctx context.Context, c slotCtx, all []found, out, ha
 	}
 	ref := c.ref()
 	checks := Checks(ctx, s.Store.Read())
+	trusted := TrustedSources(ctx, s.Store.Read())
 	var outSince *time.Time
 	if c.ti.Kind == "" || c.ti.Kind == "movie" {
 		outSince = movieOut(c.ti)
@@ -178,7 +180,7 @@ func (s *Searcher) judgeAll(ctx context.Context, c slotCtx, all []found, out, ha
 	for i, f := range all {
 		p := parseItem(f.item, releasename.Hints{Size: f.item.Size, MultiLanguages: f.src.MultiLanguages, NoLanguage: f.src.NoLanguageLanguages})
 		rels[i] = mediafiles.ReleaseFacts{Name: f.item.Title, Parse: p, Size: f.item.Size, Protocol: f.item.Protocol, Seeders: f.item.Seeders, ClaimedSeeders: f.item.ClaimedSeeders,
-			PublishedAt: f.item.Published, InfoHash: f.item.InfoHash, SourcePriority: f.src.Priority, Dangerous: bad.has(listingHash(f.item.InfoHash, f.item.Link), f.item.Title)}
+			PublishedAt: f.item.Published, InfoHash: f.item.InfoHash, SourcePriority: f.src.Priority, Dangerous: bad.has(listingHash(f.item.InfoHash, f.item.Link), f.item.Title), Trusted: trusted[f.src.ID]}
 		m := mediafiles.MatchRelease(p, []mediafiles.TitleRef{ref})
 		// A local name the matcher cannot read ("La Mummia Il Ritorno") is
 		// still this movie when the Source's id for it is this movie's.

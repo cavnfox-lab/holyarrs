@@ -40,7 +40,10 @@ func (v *Verdict) earlyAndTiny(rel ReleaseFacts, set SlotSet) {
 	}
 	if c.Early && set.OutSince != nil && !rel.PublishedAt.IsZero() && rel.PublishedAt.Add(c.Grace).Before(*set.OutSince) {
 		detail := fmt.Sprintf("posted %s, before it came out (%s)", day(rel.PublishedAt), day(*set.OutSince))
-		if set.HandSearch && (set.Listing || !set.Out) {
+		if rel.Trusted {
+			// A Source a person trusts may post a whole season on its first day (a streamer's), whatever the listed air dates.
+			v.add("hard", "safety:posted_early", "pass", detail+"; allowed: from a trusted Source", 0)
+		} else if set.HandSearch && (set.Listing || !set.Out) {
 			// A person picks from the list, or searched for what is not out yet (the
 			// gate skipped): said plainly, the choice is theirs. A search a person
 			// started for what is out and that chooses on its own keeps the refusal.

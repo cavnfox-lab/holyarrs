@@ -42,6 +42,9 @@ const (
 	SettingEarlyGrace  = "early_release_grace_hours"
 	SettingRefuseTiny  = "refuse_tiny_releases"
 
+	// SettingTrustedSources lists the Source ids whose Releases skip the early-release refusal and, for a show, the air-date gate of a season that has started. Comma-separated.
+	SettingTrustedSources = "trusted_sources"
+
 	// SettingHoldUnknown holds a Release of unknown size or date for a person to choose in automatic searches. Off by default, so such a Release only gets a warning.
 	SettingHoldUnknown = "hold_unknown_releases"
 
@@ -579,6 +582,17 @@ func Checks(ctx context.Context, db *sql.DB) mediafiles.Checks {
 	return mediafiles.Checks{Early: Setting(ctx, db, SettingRefuseEarly) != "false", Grace: time.Duration(grace) * time.Hour,
 		Tiny: Setting(ctx, db, SettingRefuseTiny) != "false", HoldUnknown: Setting(ctx, db, SettingHoldUnknown) == "true",
 		EpisodeMinutes: minutes}
+}
+
+// TrustedSources reads the Source ids a person trusts (see SettingTrustedSources).
+func TrustedSources(ctx context.Context, db *sql.DB) map[int64]bool {
+	out := map[int64]bool{}
+	for _, f := range strings.Split(Setting(ctx, db, SettingTrustedSources), ",") {
+		if n, err := strconv.ParseInt(strings.TrimSpace(f), 10, 64); err == nil && n > 0 {
+			out[n] = true
+		}
+	}
+	return out
 }
 
 // wantedTitleRefs lists one small record per active Title that still has a Slot looking, so a feed can be matched without loading every Slot. A Title's record takes a Release when any of its copies would; copies says, by Version, how each copy picks its Sources.

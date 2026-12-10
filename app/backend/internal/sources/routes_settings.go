@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"net/http"
+	"slices"
 	"strconv"
 	"time"
 
@@ -41,6 +42,8 @@ type SearchSettings struct {
 	ImportSizeFloors       bool `json:"import_size_floors"`        // the fixed least sizes at import and the judged-size check; off leaves empty files and the sizes set above
 	HoldUnknownReleases    bool `json:"hold_unknown_releases"`     // automatic searches hold a Release of unknown size or dates for a person; off warns only
 	EpisodeDefaultMinutes  int  `json:"episode_default_minutes"`   // length taken for an episode of unknown length by the size floor; 1 to 240
+	// Source ids whose Releases may be posted early and, for a started season, hold unaired episodes. Left out keeps the list; [] clears it.
+	TrustedSources []int64 `json:"trusted_sources"`
 }
 
 func (h *Handlers) readSearchSettings(ctx context.Context) (SearchSettings, error) {
@@ -85,6 +88,11 @@ func (h *Handlers) readSearchSettings(ctx context.Context) (SearchSettings, erro
 	st.ImportMinTrackKB, _ = strconv.Atoi(Setting(ctx, db, "import_min_track_kb"))
 	st.ImportSizeFloors = Setting(ctx, db, SettingImportFloors) != "false"
 	st.HoldUnknownReleases, st.EpisodeDefaultMinutes = ch.HoldUnknown, ch.EpisodeMinutes
+	st.TrustedSources = []int64{}
+	for id := range TrustedSources(ctx, db) {
+		st.TrustedSources = append(st.TrustedSources, id)
+	}
+	slices.Sort(st.TrustedSources)
 	return st, nil
 }
 

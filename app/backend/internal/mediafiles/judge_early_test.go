@@ -132,3 +132,25 @@ func TestPackFloorWithoutRuntimes(t *testing.T) {
 		t.Fatal("150 MB for 5 episodes of 20 minutes refused")
 	}
 }
+
+// A trusted Source's release posted before its day passes with a line saying so; refused otherwise.
+func TestPostedEarlyTrusted(t *testing.T) {
+	out := time.Date(2026, 5, 1, 0, 0, 0, 0, time.UTC)
+	name := "The.Lantern.Keepers.2021.1080p.WEB-DL.H264-HOLYARRS"
+	rel := ReleaseFacts{Name: name, Parse: releasename.Parse(name, releasename.Hints{}), Size: 4 * gb, Protocol: "torrent", Seeders: ptr(50),
+		PublishedAt: out.Add(-72 * time.Hour)}
+	set := setFor(t, rel, nil)
+	set.OutSince, set.Checks = &out, Checks{Early: true, Grace: 24 * time.Hour, Tiny: true}
+	if r, ok := reasonOf(Judge(rel, set, GoodEveryday()), "safety:posted_early"); !ok || r.Effect != "fail" {
+		t.Fatalf("untrusted: %+v", r)
+	}
+	rel.Trusted = true
+	v := Judge(rel, set, GoodEveryday())
+	if r, ok := reasonOf(v, "safety:posted_early"); !ok || r.Effect != "pass" || !strings.Contains(r.Detail, "trusted Source") || !v.Passed {
+		t.Fatalf("trusted: %+v %+v", r, v.Reasons)
+	}
+	rel.Size = 1 << 20 // the size check still runs
+	if r, ok := reasonOf(Judge(rel, set, GoodEveryday()), "safety:too_small"); !ok || r.Effect != "fail" {
+		t.Fatalf("trusted but tiny: %+v", r)
+	}
+}
