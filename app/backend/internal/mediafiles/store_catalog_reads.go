@@ -135,6 +135,14 @@ func LookingSlotsOfTitle(ctx context.Context, q database.Lister, titleID int64, 
 			SELECT id FROM items WHERE title_id = ?) ORDER BY id`, states[0], states[1], states[2], titleID)
 }
 
+// TitlesWithUnaired lists the active shows that have a Slot waiting for its air date, by sort name. A
+// feed asks for them only when a trusted Source is set: its release may fill such Slots.
+func TitlesWithUnaired(ctx context.Context, q database.Lister) ([]Title, error) {
+	return database.Select[Title](ctx, q, "titles", `state = 'active' AND kind = 'show' AND id IN (
+		SELECT i.title_id FROM slots sl JOIN items i ON i.id = sl.item_id JOIN versions v ON v.id = sl.version_id
+		WHERE sl.state = 'not_out_yet' AND NOT `+LookOnlySQL+`) ORDER BY sort_name, id`)
+}
+
 // TitlesLooking lists the active Titles that have a Slot in one of three
 // states, by sort name.
 func TitlesLooking(ctx context.Context, q database.Lister, states [3]string) ([]Title, error) {

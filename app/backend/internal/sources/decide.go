@@ -35,8 +35,12 @@ const (
 var beforeSettle func(slotID int64)
 
 // pickStates are the Slot states a search may pick from. Anything else means another pick got there first.
-// Not out yet is one: only a trusted Source's release of a started season is judged for such a Slot (lines).
-var pickStates = []mediafiles.SlotState{mediafiles.SlotSearching, mediafiles.SlotWanted, mediafiles.SlotBetterWanted, mediafiles.SlotHeld, mediafiles.SlotNotOutYet}
+var pickStates = []mediafiles.SlotState{mediafiles.SlotSearching, mediafiles.SlotWanted, mediafiles.SlotBetterWanted, mediafiles.SlotHeld}
+
+// pickable says a Slot in this state may be picked now: one of pickStates, or not out yet when the pick is a trusted fill of it.
+func pickable(from mediafiles.SlotState, id int64, fills []int64) bool {
+	return slices.Contains(pickStates, from) || from == mediafiles.SlotNotOutYet && slices.Contains(fills, id)
+}
 
 // slotCtx is a Slot with the Version, Item, Title and pick rules it is judged against, and the copy it holds now.
 type slotCtx struct {
@@ -50,6 +54,8 @@ type slotCtx struct {
 	listing bool
 	// from is how the Slot's copy picks its Sources; a feed sets it.
 	from copySources
+	// unaired marks a Slot a feed loads only to judge a show for a trusted release; it is not looked for.
+	unaired bool
 	// note is what a feed pick for the Slot says about the Sources it was matched from.
 	note string
 }
@@ -395,13 +401,13 @@ func moveSlotTx(tx *sql.Tx, slotID int64, to mediafiles.SlotState, reason string
 }
 
 // settleChosen makes the Release the Slot's pick. It fails with ErrBusy when the Slot, its Title or its copy no longer allows it, and then the Release is marked passed over.
-func (s *Searcher) settleChosen(ctx context.Context, slotID, releaseID int64, name string, by domain.Actor) error {
+func (s *Searcher) settleChosen(ctx context.Context, slotID, releaseID int64, name string, by domain.Actor, fills ...int64) error {
 	err := s.Store.Write(ctx, func(tx *sql.Tx) error {
 		from, err := choiceStateTx(tx, slotID)
 		if err != nil {
 			return err
 		}
-		if from != mediafiles.SlotChosen && !slices.Contains(pickStates, from) {
+		if from != mediafiles.SlotChosen && !pickable(from, slotID, fills) {
 			return busyErr(from)
 		}
 		if err := moveSlotTx(tx, slotID, mediafiles.SlotChosen, "chose "+name, by, releaseID); err != nil {
@@ -419,13 +425,13 @@ func (s *Searcher) settleChosen(ctx context.Context, slotID, releaseID int64, na
 }
 
 // settleHeld holds the Release for the Slot until the given time. It fails with ErrBusy when the Slot no longer allows it.
-func (s *Searcher) settleHeld(ctx context.Context, slotID, releaseID int64, name string, until time.Time, by domain.Actor) error {
+func (s *Searcher) settleHeld(ctx context.Context, slotID, releaseID int64, name string, until time.Time, by domain.Actor, fills ...int64) error {
 	err := s.Store.Write(ctx, func(tx *sql.Tx) error {
 		from, err := choiceStateTx(tx, slotID)
 		if err != nil {
 			return err
 		}
-		if !slices.Contains(pickStates, from) {
+		if !pickable(from, slotID, fills) {
 			return busyErr(from)
 		}
 		if err := passOverHeldTx(tx, slotID, releaseID, by); err != nil {

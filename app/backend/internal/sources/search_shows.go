@@ -465,6 +465,7 @@ func (set showSet) lines(ss *mediafiles.SlotSet, rel mediafiles.ReleaseFacts, re
 		if ss.Out {
 			ss.GateDetail = e.ref.Label() + " has aired"
 			if open && e.unaired() {
+				ss.FillIDs = []int64{e.sl.ID}
 				ss.GateDetail = fmt.Sprintf("season %d has started; a trusted Source has %s", e.ref.Season, e.ref.Label())
 			}
 		} else {
@@ -520,6 +521,9 @@ func (set showSet) lines(ss *mediafiles.SlotSet, rel mediafiles.ReleaseFacts, re
 		}
 		ss.SlotIDs = append(ss.SlotIDs, e.sl.ID)
 		filled = filled || fill
+		if fill && !isTarget {
+			ss.FillIDs = append(ss.FillIDs, e.sl.ID)
+		}
 	}
 	if len(turnedSome) > 0 {
 		ss.MatchReasons = append(ss.MatchReasons, mediafiles.Reason{Step: "match", Rule: "turned_down_some", Effect: "warn",
@@ -527,7 +531,7 @@ func (set showSet) lines(ss *mediafiles.SlotSet, rel mediafiles.ReleaseFacts, re
 	}
 	if len(noGain) > 0 {
 		r := mediafiles.Reason{Step: "match", Rule: "pack_share", Effect: "warn", Detail: "not every episode would gain: " + strings.Join(noGain, "; ")}
-		if !rules.packAny {
+		if !rules.packAny && !filled { // a fill leaves those episodes out of SlotIDs, so their files stay
 			r.Effect = "fail"
 			r.Detail += " (Settings > Search: every episode must gain)"
 		}
@@ -550,16 +554,36 @@ func (e *epSlot) unaired() bool {
 	return e != nil && e.sl != nil && e.kept && !e.soon && !e.placeholder && e.sl.State == mediafiles.SlotNotOutYet
 }
 
+// startedSeasons are the seasons with an episode whose air date has passed (not one airing within a day).
+func (set showSet) startedSeasons() map[int]bool {
+	now, started := time.Now(), map[int]bool{}
+	for _, e := range set.eps {
+		if e.it.AirDate != nil && !e.it.AirDate.After(now) {
+			started[e.ref.Season] = true
+		}
+	}
+	return started
+}
+
+// hasUnaired says some kept Slot waits for its air date in a regular season that has started: the
+// Slots a trusted Source's release may fill.
+func (set showSet) hasUnaired() bool {
+	started := set.startedSeasons()
+	for i := range set.eps {
+		if e := &set.eps[i]; e.unaired() && e.ref.Season > 0 && started[e.ref.Season] {
+			return true
+		}
+	}
+	return false
+}
+
 // opensUnaired says a trusted release holds only episodes of seasons that have started (an episode
 // aired, so not a premiere, a special or a season not begun), so its unaired episodes count as out.
 func (set showSet) opensUnaired(rel mediafiles.ReleaseFacts, covered []*epSlot) bool {
 	if !rel.Trusted || len(covered) == 0 {
 		return false
 	}
-	started := map[int]bool{}
-	for _, e := range set.eps {
-		started[e.ref.Season] = started[e.ref.Season] || e.soon
-	}
+	started := set.startedSeasons()
 	for _, e := range covered {
 		if e == nil || e.ref.Season <= 0 || !started[e.ref.Season] {
 			return false
@@ -597,6 +621,8 @@ func openDetail(covered []*epSlot) string {
 type showPick struct {
 	idx   int
 	slots []int64
+	// fills are the slots a trusted release takes before they are out.
+	fills []int64
 	held  bool
 }
 
@@ -636,7 +662,7 @@ func (s *Searcher) pickShow(ctx context.Context, all []found, vs []mediafiles.Ve
 		for _, id := range vs[i].SlotIDs {
 			taken[id] = true
 		}
-		out = append(out, showPick{idx: i, slots: vs[i].SlotIDs, held: held})
+		out = append(out, showPick{idx: i, slots: vs[i].SlotIDs, fills: vs[i].FillIDs, held: held})
 	}
 	return out
 }
