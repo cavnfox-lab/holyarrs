@@ -98,6 +98,20 @@ func (s *Searcher) feedShow(ctx context.Context, by domain.Actor, jobID *int64, 
 		if len(set.target) == 0 && !set.hasUnaired() {
 			continue
 		}
+		if len(set.target) == 0 {
+			// Only a trusted release can fill them; the others are let go as before (not kept).
+			trusted := TrustedSources(ctx, s.Store.Read())
+			var only []found
+			for _, f := range cands {
+				if trusted[f.src.ID] {
+					only = append(only, f)
+				}
+			}
+			if len(only) == 0 {
+				continue
+			}
+			cands = only
+		}
 		for k := range cands {
 			if id := storedID[keyOf(cands[k])]; id > 0 && cands[k].relID == 0 {
 				cands[k].relID = id

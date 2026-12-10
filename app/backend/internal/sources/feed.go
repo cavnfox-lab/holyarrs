@@ -267,7 +267,7 @@ func (s *Searcher) HandleFeed(ctx context.Context, r *jobs.Run) error {
 				seen[sl.VersionID] = true
 			}
 			for _, sl := range waiting {
-				if !seen[sl.VersionID] {
+				if !seen[sl.VersionID] && !mediafiles.VersionLookOnly(ctx, db, sl.VersionID) {
 					seen[sl.VersionID] = true
 					fillOnly[sl.ID] = true
 					slots = append(slots, sl)
