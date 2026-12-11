@@ -79,11 +79,11 @@
   "download": {
     "phase": "s",
     "downloads": 7,
-    "size_bytes": 7,
-    "left_bytes": 7,
-    "done_bytes": 7,
-    "percent": 1.5,
-    "eta_seconds": 7
+    "size": 7,
+    "size_left": 7,
+    "size_done": 7,
+    "progress": 1.5,
+    "eta": 7
   },
   "problem": "s",
   "adding": true,

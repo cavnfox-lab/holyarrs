@@ -8,6 +8,7 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+	"sync"
 	"time"
 
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
@@ -42,9 +43,6 @@ const (
 	SettingEarlyGrace  = "early_release_grace_hours"
 	SettingRefuseTiny  = "refuse_tiny_releases"
 
-	// SettingTrustedSources lists the Source ids whose Releases skip the early-release refusal and, for a show, the air-date gate of a season that has started. Comma-separated.
-	SettingTrustedSources = "trusted_sources"
-
 	// SettingHoldUnknown holds a Release of unknown size or date for a person to choose in automatic searches. Off by default, so such a Release only gets a warning.
 	SettingHoldUnknown = "hold_unknown_releases"
 
@@ -53,6 +51,13 @@ const (
 
 	// SettingImportFloors turns the fixed least sizes at import off when set to "false".
 	SettingImportFloors = "import_size_floors"
+
+	// SettingFailedNothingPasses is what happens when a download fails, the
+	// search after it finds no other Release that passes and no copy is in
+	// place: "ask" (the default, also when unset) puts the Slot in Needs a
+	// decision; "wait" puts it back to wanted, so the feed check and the
+	// nightly search keep looking. It is shown on Settings > Downloaders.
+	SettingFailedNothingPasses = "failed_nothing_passes"
 	// Defaults and limits for the settings above.
 	DefaultEpisodeMinutes  = 20
 	DefaultEarlyGrace      = 24
@@ -104,13 +109,11 @@ func (s *Searcher) HandleFeed(ctx context.Context, r *jobs.Run) error {
 	var showsWanted, musicWanted bool
 	musicWanted = mediafiles.KindWanted(ctx, db, "artist")
 	showsWanted = mediafiles.KindWanted(ctx, db, "show")
-	if !showsWanted {
-		ts, err := s.unairedShows(ctx)
-		if err != nil {
-			return err
-		}
-		showsWanted = len(ts) > 0
+	unairedShow, err := s.unairedShowIDs(ctx)
+	if err != nil {
+		return err
 	}
+	showsWanted = showsWanted || len(unairedShow) > 0
 	prepared, _ := r.TakePrepared().(*feedPrepared)
 	if prepared != nil && (prepared.fingerprint != feedSourceFingerprint(srcs) || prepared.showsWanted != showsWanted || prepared.musicWanted != musicWanted) {
 		prepared = nil
@@ -241,14 +244,6 @@ func (s *Searcher) HandleFeed(ctx context.Context, r *jobs.Run) error {
 	if err := s.dropUnmatched(ctx, unmatched, drops); err != nil {
 		return err
 	}
-	unairedShow := map[int64]bool{}
-	if ts, err := s.unairedShows(ctx); err != nil {
-		return err
-	} else {
-		for _, t := range ts {
-			unairedShow[t.ID] = true
-		}
-	}
 	ctxs := make(map[int64][]slotCtx, len(byTitle))
 	for titleID := range byTitle {
 		slots, err := mediafiles.LookingSlotsOfTitle(ctx, db, titleID, lookingStateNames())
@@ -256,11 +251,9 @@ func (s *Searcher) HandleFeed(ctx context.Context, r *jobs.Run) error {
 			return err
 		}
 		// A Version of a show with nothing looking is judged through one of its Slots not out yet, for a trusted release.
-		fillOnly := map[int64]bool{}
-		if unairedShow[titleID] {
-			if slots, fillOnly, err = trustedFillSlots(ctx, db, titleID, slots); err != nil {
-				return err
-			}
+		slots, fillOnly, err := trustedFillSlots(ctx, db, titleID, slots, unairedShow[titleID])
+		if err != nil {
+			return err
 		}
 		for _, sl := range slots {
 			c, err := s.loadSlot(ctx, sl.ID)
@@ -346,7 +339,7 @@ func (s *Searcher) HandleFeed(ctx context.Context, r *jobs.Run) error {
 			switch {
 			case w >= 0 && vs[w].Outcome == "chosen":
 				name := cands[w].item.Title
-				if err := s.settleChosen(ctx, c.sl.ID, ids[w], name, by); errors.Is(err, ErrBusy) {
+				if err := s.settleChosen(guarded(ctx, vs[w]), c.sl.ID, ids[w], name, by); errors.Is(err, ErrBusy) {
 					continue
 				} else if err != nil {
 					return err
@@ -357,9 +350,11 @@ func (s *Searcher) HandleFeed(ctx context.Context, r *jobs.Run) error {
 				if s.OnChosen != nil {
 					s.OnChosen(ctx, c.sl.ID, ids[w])
 				}
-			case w >= 0 && vs[w].Outcome == "held" && (c.sl.HeldReleaseID == nil || *c.sl.HeldReleaseID != ids[w]):
+			case w >= 0 && vs[w].Outcome == "held" && (c.sl.HeldReleaseID == nil || *c.sl.HeldReleaseID != ids[w] ||
+				// The Release already held for the Slot changes kind of hold: a timed wait becomes a policy hold, or the reverse.
+				vs[w].PolicyHold != (c.sl.NextTryAt == nil)):
 				name := cands[w].item.Title
-				if err := s.settleHeld(ctx, c.sl.ID, ids[w], name, *vs[w].HoldUntil, by); errors.Is(err, ErrBusy) {
+				if err := s.settleHeldFor(ctx, []int64{c.sl.ID}, ids[w], name, vs[w], by); errors.Is(err, ErrBusy) {
 					continue
 				} else if err != nil {
 					return err
@@ -499,17 +494,9 @@ func (s *Searcher) HandleSearchMissing(ctx context.Context, r *jobs.Run) error {
 
 	// Only the daily run is held back by the upgrade floor and the retry wait.
 	// A person's bulk search and a one-title search are not.
-	turn := filter
-	var paused []string
-	if w == "" && titleID == 0 {
-		var err error
-		if paused, err = s.holdBack(ctx, db, &turn, time.Now().UTC()); err != nil {
-			return err
-		}
-	}
-	noUpgrade := map[int64]bool{}
-	for _, id := range turn.NoUpgradeIn {
-		noUpgrade[id] = true
+	turn, paused, noUpgrade, err := s.dailyHoldBack(ctx, db, filter, w == "" && titleID == 0)
+	if err != nil {
+		return err
 	}
 	list, err := missingSlots(ctx, db, turn, shows, music, askTitles, limit)
 	if err != nil {
@@ -579,11 +566,7 @@ func (s *Searcher) HandleSearchMissing(ctx context.Context, r *jobs.Run) error {
 			}
 		}
 	}
-	res := map[string]any{"slots": len(ids), "queued": queued, "seasons": seasons, "albums": albums, "asks": asked}
-	if len(paused) > 0 {
-		res["upgrades_paused"] = paused
-	}
-	r.SetResult(res)
+	r.SetResult(withPaused(map[string]any{"slots": len(ids), "queued": queued, "seasons": seasons, "albums": albums, "asks": asked}, paused))
 	return nil
 }
 
@@ -618,23 +601,8 @@ func (s *Searcher) wantedTitleRefs(ctx context.Context) ([]mediafiles.TitleRef, 
 		return nil, nil, err
 	}
 	// A trusted Source's release may fill Slots not out yet, so shows with such Slots are matched too.
-	unaired, err := s.unairedShows(ctx)
-	if err != nil {
+	if titles, err = s.withUnairedTitles(ctx, titles, ruleTags); err != nil {
 		return nil, nil, err
-	}
-	for _, t := range unaired {
-		if !slices.ContainsFunc(titles, func(o mediafiles.Title) bool { return o.ID == t.ID }) {
-			titles = append(titles, t)
-		}
-	}
-	if len(unaired) > 0 {
-		more, err := mediafiles.LookingRuleTags(ctx, s.Store.Read(), [3]string{string(mediafiles.SlotNotOutYet), string(mediafiles.SlotNotOutYet), string(mediafiles.SlotNotOutYet)})
-		if err != nil {
-			return nil, nil, err
-		}
-		for id, tags := range more {
-			ruleTags[id] = append(ruleTags[id], tags...)
-		}
 	}
 	srcs, err := database.Select[domain.Source](ctx, s.Store.Read(), "sources", anyState)
 	if err != nil {
@@ -744,10 +712,7 @@ func (s *Searcher) retryResting(ctx context.Context, srcs []domain.Source) {
 		if !restingOffFeed(src) {
 			continue
 		}
-		cl, err := s.client(ctx, src)
-		if err == nil {
-			_, err = cl.Test(ctx) // the client records the call for the Source's stats
-		}
+		err := s.tryAgain(ctx, src)
 		if ctx.Err() != nil {
 			return
 		}
@@ -759,12 +724,66 @@ func (s *Searcher) retryResting(ctx context.Context, srcs []domain.Source) {
 	}
 }
 
-// restingOffFeed is a Source the feed check does not read that still shows a
-// failure: a paused one (the feed check only loads those whose wait is over)
-// or an enabled one whose last test failed, as when the network was still
-// starting.
+// RetryStartup tries every failing Source, feed or not, whose wait is over,
+// while HolyArrs has only just started: the next feed check is too far off
+// for a VPN that came up a few minutes late. A Source still down waits again
+// without another line in History. It runs a little past startupGrace, so a
+// last failure inside it gets its one retry.
+func (s *Searcher) RetryStartup(ctx context.Context) error {
+	if !s.on() || time.Since(startedAt) > startupGrace+2*time.Minute {
+		return nil
+	}
+	srcs, err := database.Select[domain.Source](ctx, s.Store.Read(), "sources",
+		"(state = 'enabled' OR (state = 'paused' AND paused_until <= ?)) ORDER BY priority, id", database.FormatTime(time.Now().UTC()))
+	if err != nil {
+		return err
+	}
+	var wg sync.WaitGroup
+	for _, src := range srcs {
+		// Only one that could not be reached: asking again each minute after a
+		// refused sign-in or a block could get the account locked.
+		if !resting(src) || src.State == "paused" && (src.PauseReason == nil || *src.PauseReason != KindDown) {
+			continue
+		}
+		wg.Add(1)
+		// Side by side, so one that times out does not hold up the rest.
+		go func() {
+			defer wg.Done()
+			jobs.Guard("startup retry", func() {
+				err := s.tryAgain(ctx, src)
+				switch {
+				case ctx.Err() != nil:
+				case err != nil:
+					s.pauseQuietly(ctx, src, err)
+				default:
+					s.recovered(ctx, src)
+				}
+			})
+		}()
+	}
+	wg.Wait()
+	return nil
+}
+
+// tryAgain asks a Source whether it answers.
+func (s *Searcher) tryAgain(ctx context.Context, src domain.Source) error {
+	cl, err := s.client(ctx, src)
+	if err == nil {
+		_, err = cl.Test(ctx) // the client records the call for the Source's stats
+	}
+	return err
+}
+
+// resting is a Source that shows a failure: a paused one (callers only load
+// those whose wait is over) or an enabled one whose last test failed, as when
+// the network was still starting.
+func resting(src domain.Source) bool {
+	return src.State == "paused" || src.State == "enabled" && src.Extra[extraTestFailed] != ""
+}
+
+// restingOffFeed is a resting Source the feed check does not read.
 func restingOffFeed(src domain.Source) bool {
-	return !src.UseFor.Feed && (src.State == "paused" || src.State == "enabled" && src.Extra[extraTestFailed] != "")
+	return !src.UseFor.Feed && resting(src)
 }
 
 // carriesFailure says a Source still shows an old failure that one good call

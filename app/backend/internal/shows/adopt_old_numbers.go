@@ -95,7 +95,7 @@ func (x *episodeIndex) byNumbersAndDay(o library.OldEpisode, title nameForm) old
 		if onDay(i) {
 			day = append(day, i)
 		}
-		if title.plain != "" && x.confirms(title, i) {
+		if title.Plain != "" && x.confirms(title, i) {
 			confirmed = append(confirmed, i)
 		}
 	}
