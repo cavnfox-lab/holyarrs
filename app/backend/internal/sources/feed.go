@@ -258,20 +258,8 @@ func (s *Searcher) HandleFeed(ctx context.Context, r *jobs.Run) error {
 		// A Version of a show with nothing looking is judged through one of its Slots not out yet, for a trusted release.
 		fillOnly := map[int64]bool{}
 		if unairedShow[titleID] {
-			waiting, err := mediafiles.LookingSlotsOfTitle(ctx, db, titleID, [3]string{string(mediafiles.SlotNotOutYet), string(mediafiles.SlotNotOutYet), string(mediafiles.SlotNotOutYet)})
-			if err != nil {
+			if slots, fillOnly, err = trustedFillSlots(ctx, db, titleID, slots); err != nil {
 				return err
-			}
-			seen := map[int64]bool{}
-			for _, sl := range slots {
-				seen[sl.VersionID] = true
-			}
-			for _, sl := range waiting {
-				if !seen[sl.VersionID] && !mediafiles.VersionLookOnly(ctx, db, sl.VersionID) {
-					seen[sl.VersionID] = true
-					fillOnly[sl.ID] = true
-					slots = append(slots, sl)
-				}
 			}
 		}
 		for _, sl := range slots {
@@ -617,25 +605,6 @@ func Checks(ctx context.Context, db *sql.DB) mediafiles.Checks {
 	return mediafiles.Checks{Early: Setting(ctx, db, SettingRefuseEarly) != "false", Grace: time.Duration(grace) * time.Hour,
 		Tiny: Setting(ctx, db, SettingRefuseTiny) != "false", HoldUnknown: Setting(ctx, db, SettingHoldUnknown) == "true",
 		EpisodeMinutes: minutes}
-}
-
-// TrustedSources reads the Source ids a person trusts (see SettingTrustedSources).
-func TrustedSources(ctx context.Context, db *sql.DB) map[int64]bool {
-	out := map[int64]bool{}
-	for _, f := range strings.Split(Setting(ctx, db, SettingTrustedSources), ",") {
-		if n, err := strconv.ParseInt(strings.TrimSpace(f), 10, 64); err == nil && n > 0 {
-			out[n] = true
-		}
-	}
-	return out
-}
-
-// unairedShows lists the shows with Slots waiting for their air date, when a trusted Source is set (else none, so the feed costs no more).
-func (s *Searcher) unairedShows(ctx context.Context) ([]mediafiles.Title, error) {
-	if len(TrustedSources(ctx, s.Store.Read())) == 0 {
-		return nil, nil
-	}
-	return mediafiles.TitlesWithUnaired(ctx, s.Store.Read())
 }
 
 // wantedTitleRefs lists one small record per active Title that still has a Slot looking, so a feed can be matched without loading every Slot. A Title's record takes a Release when any of its copies would; copies says, by Version, how each copy picks its Sources.
