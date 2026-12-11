@@ -69,9 +69,10 @@ jobs:
       - name: Build the web app
         run: make ui
 
-      # The api package alone runs past Go's 10 minute default (see the Makefile).
+      # The api package alone runs past Go's 10 minute default (see the Makefile). Two test
+      # binaries at a time: four at once (one per core) ran CT 220's 4 GB out of memory.
       - name: Test
-        run: go test -timeout 25m ./...
+        run: go test -p 2 -timeout 25m ./...
 
   image:
     name: image builds
