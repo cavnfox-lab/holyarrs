@@ -88,3 +88,29 @@ func (s *Searcher) holdBack(ctx context.Context, db *sql.DB, f *missingFilter, n
 	}
 	return paused, nil
 }
+
+// dailyHoldBack is holdBack for the daily run (daily true): the filter it
+// narrows, the upgrades it paused, and the Library folders whose seasons and
+// albums are searched for missing copies only. Any other run is not held back.
+func (s *Searcher) dailyHoldBack(ctx context.Context, db *sql.DB, f missingFilter, daily bool) (missingFilter, []string, map[int64]bool, error) {
+	var paused []string
+	if daily {
+		var err error
+		if paused, err = s.holdBack(ctx, db, &f, time.Now().UTC()); err != nil {
+			return f, nil, nil, err
+		}
+	}
+	noUpgrade := map[int64]bool{}
+	for _, id := range f.NoUpgradeIn {
+		noUpgrade[id] = true
+	}
+	return f, paused, noUpgrade, nil
+}
+
+// withPaused adds the upgrades the daily run paused to its result.
+func withPaused(res map[string]any, paused []string) map[string]any {
+	if len(paused) > 0 {
+		res["upgrades_paused"] = paused
+	}
+	return res
+}
