@@ -43,7 +43,9 @@ jobs:
   full-tests:
     name: full tests (label full-tests)
     if: contains(github.event.pull_request.labels.*.name, 'full-tests')
-    runs-on: [self-hosted, homelab]   # CT 220 on the homelab Proxmox host
+    # GitHub's own runner (16 GB, free for this public fork): the suite starts many copies of
+    # holyarrs.test and runs CT 220's 4 GB out of memory.
+    runs-on: ubuntu-latest
     timeout-minutes: 60
     permissions:
       contents: read
@@ -69,10 +71,9 @@ jobs:
       - name: Build the web app
         run: make ui
 
-      # The api package alone runs past Go's 10 minute default (see the Makefile). Two test
-      # binaries at a time: four at once (one per core) ran CT 220's 4 GB out of memory.
+      # The api package alone runs past Go's 10 minute default (see the Makefile).
       - name: Test
-        run: go test -p 2 -timeout 25m ./...
+        run: go test -timeout 25m ./...
 
   image:
     name: image builds
