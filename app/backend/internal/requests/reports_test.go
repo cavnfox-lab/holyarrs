@@ -133,6 +133,7 @@ func TestReportFixAndReopen(t *testing.T) {
 	}
 
 	// Fixing with a reply tells only ana: a message and the Alert.
+	r.svc.Wait() // the reports above send their staff Alerts in the background
 	before := len(r.fake.all())
 	fixed, err := r.svc.FixReport(ctx, r.luis, v.ID, " swapped the file ")
 	if err != nil {
