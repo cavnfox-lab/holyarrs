@@ -488,7 +488,7 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 		r.SetResult(result)
 	case winner >= 0 && vs[winner].Outcome == "chosen":
 		name := all[winner].item.Title
-		if err := s.settleChosenMany(ctx, pickSlots, ids[winner], name, by); errors.Is(err, ErrBusy) {
+		if err := s.settleChosenMany(ctx, pickSlots, ids[winner], name, by, vs[winner].FillIDs...); errors.Is(err, ErrBusy) {
 			result["skipped"] = err.Error()
 			r.SetResult(result)
 			return nil
@@ -508,7 +508,7 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 		}
 	case winner >= 0 && vs[winner].Outcome == "held":
 		name := all[winner].item.Title
-		if err := s.settleHeldMany(ctx, pickSlots, ids[winner], name, *vs[winner].HoldUntil, by); errors.Is(err, ErrBusy) {
+		if err := s.settleHeldMany(ctx, pickSlots, ids[winner], name, *vs[winner].HoldUntil, by, vs[winner].FillIDs...); errors.Is(err, ErrBusy) {
 			result["skipped"] = err.Error()
 			r.SetResult(result)
 			return nil

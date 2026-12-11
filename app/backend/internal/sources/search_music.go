@@ -375,6 +375,7 @@ func (s *Searcher) judgeAlbum(ctx context.Context, set albumSet, all []found, ha
 	}
 	tref := set.ref()
 	checks := Checks(ctx, s.Store.Read())
+	trusted := TrustedSources(ctx, s.Store.Read())
 	var outSince *time.Time
 	if set.part.ReleaseDate != nil && (set.part.ReleaseDatePrecision == nil || *set.part.ReleaseDatePrecision == "day") {
 		outSince = set.part.ReleaseDate
@@ -384,7 +385,7 @@ func (s *Searcher) judgeAlbum(ctx context.Context, set albumSet, all []found, ha
 	for i, f := range all {
 		p := parseItem(f.item, releasename.Hints{Size: f.item.Size, Music: true, MultiLanguages: f.src.MultiLanguages, NoLanguage: f.src.NoLanguageLanguages})
 		rels[i] = mediafiles.ReleaseFacts{Name: f.item.Title, Parse: p, Size: f.item.Size, Protocol: f.item.Protocol, Seeders: f.item.Seeders, ClaimedSeeders: f.item.ClaimedSeeders,
-			PublishedAt: f.item.Published, InfoHash: f.item.InfoHash, SourcePriority: f.src.Priority, Dangerous: bad.has(listingHash(f.item.InfoHash, f.item.Link), f.item.Title)}
+			PublishedAt: f.item.Published, InfoHash: f.item.InfoHash, SourcePriority: f.src.Priority, Dangerous: bad.has(listingHash(f.item.InfoHash, f.item.Link), f.item.Title), Trusted: trusted[f.src.ID]}
 		ss := mediafiles.SlotSet{Match: mediafiles.MatchRelease(p, []mediafiles.TitleRef{tref}), MinSeeders: f.src.MinSeeders, HandSearch: hand, Listing: set.listing, SkipGate: skipGate, Out: true,
 			OutSince: outSince, Checks: checks}
 		if ss.Match.Title != nil {

@@ -2,7 +2,9 @@ package sources
 
 import (
 	"database/sql"
+	"slices"
 	"strconv"
+	"strings"
 	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
@@ -34,7 +36,8 @@ func saveSearchSettings(tx *sql.Tx, in SearchSettings, by domain.Actor, now time
 		SettingRefuseTiny: strconv.FormatBool(in.RefuseTinyReleases), "import_min_video_mb": strconv.Itoa(in.ImportMinVideoMB),
 		"import_min_track_kb": strconv.Itoa(in.ImportMinTrackKB), SettingImportFloors: strconv.FormatBool(in.ImportSizeFloors),
 		SettingHoldUnknown: strconv.FormatBool(in.HoldUnknownReleases), SettingEpisodeMinutes: strconv.Itoa(in.EpisodeDefaultMinutes),
-		SettingUpgradeFloorMB: strconv.Itoa(in.UpgradeSearchMinFreeMB), SettingRetryDays: strconv.Itoa(in.MissingSearchRetryDays)} {
+		SettingUpgradeFloorMB: strconv.Itoa(in.UpgradeSearchMinFreeMB), SettingRetryDays: strconv.Itoa(in.MissingSearchRetryDays),
+		SettingTrustedSources: trustedList(in.TrustedSources)} {
 		if k == SettingMissingCount && in.MissingSearchCount == 0 {
 			continue // off keeps the last count for when it is turned on again
 		}
@@ -43,4 +46,15 @@ func saveSearchSettings(tx *sql.Tx, in SearchSettings, by domain.Actor, now time
 		}
 	}
 	return nil
+}
+
+// trustedList writes Source ids as one setting: sorted, no repeats, no id below 1.
+func trustedList(ids []int64) string {
+	ids = slices.DeleteFunc(slices.Clone(ids), func(id int64) bool { return id <= 0 })
+	slices.Sort(ids)
+	parts := []string{}
+	for _, id := range slices.Compact(ids) {
+		parts = append(parts, strconv.FormatInt(id, 10))
+	}
+	return strings.Join(parts, ",")
 }

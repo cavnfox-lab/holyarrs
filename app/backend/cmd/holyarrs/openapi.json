@@ -5276,6 +5276,13 @@
             ],
             "type": "string"
           },
+          "trusted_sources": {
+            "description": "Ids of Sources whose Releases may be posted before their air date, and, for a show, may hold unaired episodes of a season that has started. Left out keeps the list; [] clears it.",
+            "items": {
+              "type": "integer"
+            },
+            "type": "array"
+          },
           "try_next_downloader": {
             "description": "When a Downloader cannot take a Release, try the next of the same protocol (default true).",
             "type": "boolean"

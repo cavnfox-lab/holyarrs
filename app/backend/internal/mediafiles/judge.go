@@ -25,6 +25,8 @@ type ReleaseFacts struct {
 	InfoHash       string
 	Files          []string
 	SourcePriority int // lower wins
+	// Trusted: the Release's Source is one a person trusts (a setting); it may be posted before its air date.
+	Trusted bool
 	// Dangerous: a Download of this Release (by info hash or name) failed
 	// before because its files were a program.
 	Dangerous bool
@@ -78,8 +80,10 @@ type Current struct {
 
 // SlotSet is the Slots a Release matched, with what judging needs about them.
 type SlotSet struct {
-	Match          Match
-	SlotIDs        []int64
+	Match   Match
+	SlotIDs []int64
+	// FillIDs are the SlotIDs a trusted Source's release fills before their air date (Slots not out yet).
+	FillIDs        []int64
 	RuntimeMinutes int
 	Out            bool // the ReleaseFacts gate is open (movies) or the air date passed
 	MinSeeders     *int
@@ -144,6 +148,7 @@ type StepRef struct {
 // Verdict is the judged outcome of one Release for one Slot set.
 type Verdict struct {
 	SlotIDs    []int64    `json:"slot_ids"`
+	FillIDs    []int64    `json:"-"`       // SlotIDs that are not out yet; only a pick of this run may take them
 	Outcome    string     `json:"outcome"` // chosen, held, passed_over, refused
 	Passed     bool       `json:"passed"`
 	Step       *StepRef   `json:"step"`
@@ -522,7 +527,7 @@ func Judge(rel ReleaseFacts, set SlotSet, rules PickRulesBody) Verdict {
 	if rel.Size > 0 {
 		p.Size = rel.Size
 	}
-	v := Verdict{SlotIDs: set.SlotIDs}
+	v := Verdict{SlotIDs: set.SlotIDs, FillIDs: set.FillIDs}
 
 	// Parse warnings.
 	if p.Resolution.Conf == releasename.Guess {

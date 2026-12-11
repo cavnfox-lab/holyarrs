@@ -2,6 +2,7 @@ package migrate
 
 import (
 	"fmt"
+	"path/filepath"
 	"reflect"
 	"slices"
 	"strings"
@@ -1104,7 +1105,8 @@ func TestPlanPlacesTitleOutsideRootFolders(t *testing.T) {
 		placed(t, p, "title:artist:mbid:87c5dedd-371d-4a53-9f7f-80522fb7f3cb", "/vinyl", "B")
 	})
 	t.Run("Windows paths, any case", func(t *testing.T) {
-		p := plan(Sonarr, nil, []Title{show("1", `D:\Anime\Lost`)}, Choices{Libraries: []FolderPlan{{Path: `d:\anime`, Kind: "show"}}})
+		// The Library folder here is a native path (d:\anime on Windows); the old app's is always a Windows one.
+		p := plan(Sonarr, nil, []Title{show("1", `D:\Anime\Lost`)}, Choices{Libraries: []FolderPlan{{Path: filepath.FromSlash("d:/anime"), Kind: "show"}}})
 		placed(t, p, "title:show:tvdb:1", "d:/anime", "Lost")
 	})
 	t.Run("still asks", func(t *testing.T) {

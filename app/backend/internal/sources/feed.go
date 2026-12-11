@@ -42,6 +42,9 @@ const (
 	SettingEarlyGrace  = "early_release_grace_hours"
 	SettingRefuseTiny  = "refuse_tiny_releases"
 
+	// SettingTrustedSources lists the Source ids whose Releases skip the early-release refusal and, for a show, the air-date gate of a season that has started. Comma-separated.
+	SettingTrustedSources = "trusted_sources"
+
 	// SettingHoldUnknown holds a Release of unknown size or date for a person to choose in automatic searches. Off by default, so such a Release only gets a warning.
 	SettingHoldUnknown = "hold_unknown_releases"
 
@@ -101,6 +104,13 @@ func (s *Searcher) HandleFeed(ctx context.Context, r *jobs.Run) error {
 	var showsWanted, musicWanted bool
 	musicWanted = mediafiles.KindWanted(ctx, db, "artist")
 	showsWanted = mediafiles.KindWanted(ctx, db, "show")
+	if !showsWanted {
+		ts, err := s.unairedShows(ctx)
+		if err != nil {
+			return err
+		}
+		showsWanted = len(ts) > 0
+	}
 	prepared, _ := r.TakePrepared().(*feedPrepared)
 	if prepared != nil && (prepared.fingerprint != feedSourceFingerprint(srcs) || prepared.showsWanted != showsWanted || prepared.musicWanted != musicWanted) {
 		prepared = nil
@@ -231,17 +241,33 @@ func (s *Searcher) HandleFeed(ctx context.Context, r *jobs.Run) error {
 	if err := s.dropUnmatched(ctx, unmatched, drops); err != nil {
 		return err
 	}
+	unairedShow := map[int64]bool{}
+	if ts, err := s.unairedShows(ctx); err != nil {
+		return err
+	} else {
+		for _, t := range ts {
+			unairedShow[t.ID] = true
+		}
+	}
 	ctxs := make(map[int64][]slotCtx, len(byTitle))
 	for titleID := range byTitle {
 		slots, err := mediafiles.LookingSlotsOfTitle(ctx, db, titleID, lookingStateNames())
 		if err != nil {
 			return err
 		}
+		// A Version of a show with nothing looking is judged through one of its Slots not out yet, for a trusted release.
+		fillOnly := map[int64]bool{}
+		if unairedShow[titleID] {
+			if slots, fillOnly, err = trustedFillSlots(ctx, db, titleID, slots); err != nil {
+				return err
+			}
+		}
 		for _, sl := range slots {
 			c, err := s.loadSlot(ctx, sl.ID)
 			if err != nil {
 				return err
 			}
+			c.unaired = fillOnly[sl.ID]
 			// A copy the list does not know picks its Sources by the title's own tags.
 			if cp, ok := copies[c.ver.ID]; ok {
 				c.from = cp
@@ -590,6 +616,25 @@ func (s *Searcher) wantedTitleRefs(ctx context.Context) ([]mediafiles.TitleRef, 
 	ruleTags, err := mediafiles.LookingRuleTags(ctx, s.Store.Read(), lookingStateNames())
 	if err != nil {
 		return nil, nil, err
+	}
+	// A trusted Source's release may fill Slots not out yet, so shows with such Slots are matched too.
+	unaired, err := s.unairedShows(ctx)
+	if err != nil {
+		return nil, nil, err
+	}
+	for _, t := range unaired {
+		if !slices.ContainsFunc(titles, func(o mediafiles.Title) bool { return o.ID == t.ID }) {
+			titles = append(titles, t)
+		}
+	}
+	if len(unaired) > 0 {
+		more, err := mediafiles.LookingRuleTags(ctx, s.Store.Read(), [3]string{string(mediafiles.SlotNotOutYet), string(mediafiles.SlotNotOutYet), string(mediafiles.SlotNotOutYet)})
+		if err != nil {
+			return nil, nil, err
+		}
+		for id, tags := range more {
+			ruleTags[id] = append(ruleTags[id], tags...)
+		}
 	}
 	srcs, err := database.Select[domain.Source](ctx, s.Store.Read(), "sources", anyState)
 	if err != nil {

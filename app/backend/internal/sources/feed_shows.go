@@ -79,7 +79,7 @@ func (s *Searcher) feedShow(ctx context.Context, by domain.Actor, jobID *int64, 
 		heldNow := map[int64]int64{}
 		cands := copyTakes(group[0], fs)
 		for _, c := range group {
-			if !kept[c.sl.ID] {
+			if c.unaired || !kept[c.sl.ID] {
 				continue
 			}
 			set.target[c.sl.ID] = true
@@ -94,8 +94,23 @@ func (s *Searcher) feedShow(ctx context.Context, by domain.Actor, jobID *int64, 
 				}
 			}
 		}
-		if len(set.target) == 0 {
+		// With nothing looking, only a trusted release may fill Slots waiting for their air date.
+		if len(set.target) == 0 && !set.hasUnaired() {
 			continue
+		}
+		if len(set.target) == 0 {
+			// Only a trusted release can fill them; the others are let go as before (not kept).
+			trusted := TrustedSources(ctx, s.Store.Read())
+			var only []found
+			for _, f := range cands {
+				if trusted[f.src.ID] {
+					only = append(only, f)
+				}
+			}
+			if len(only) == 0 {
+				continue
+			}
+			cands = only
 		}
 		for k := range cands {
 			if id := storedID[keyOf(cands[k])]; id > 0 && cands[k].relID == 0 {
@@ -107,7 +122,10 @@ func (s *Searcher) feedShow(ctx context.Context, by domain.Actor, jobID *int64, 
 			return chosen, held, stored, err
 		}
 		picks := s.pickShow(ctx, cands, vs, time.Now().UTC())
-		first := int64(0)
+		first := group[0].sl.ID
+		if len(set.target) > 0 {
+			first = 0
+		}
 		for id := range set.target {
 			if first == 0 || id < first {
 				first = id

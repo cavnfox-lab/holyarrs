@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"encoding/json"
+	"reflect"
 	"strings"
 	"testing"
 	"time"
@@ -254,7 +255,11 @@ func TestSearchSettings(t *testing.T) {
 	srv, s, _ := setup(t)
 	var st sources.SearchSettings
 	_ = json.Unmarshal(do(t, "GET", srv.URL+"/api/v1/settings/search", "", 200), &st)
-	if st != (sources.SearchSettings{FeedCheckMinutes: 15, MissingSearchCount: 20, MissingSearchBetter: false, TryNextDownloader: true,
+	if len(st.TrustedSources) != 0 {
+		t.Fatalf("trusted %v", st.TrustedSources)
+	}
+	st.TrustedSources = nil
+	if !reflect.DeepEqual(st, sources.SearchSettings{FeedCheckMinutes: 15, MissingSearchCount: 20, MissingSearchBetter: false, TryNextDownloader: true,
 		MissingSearchShows: true, SeasonPackUpgrade: "all", SeasonPackPrefer: "rank", MissingSearchMusic: true, ArtistSearchCap: 200,
 		RefuseEarlyReleases: true, EarlyReleaseGraceHours: 24, RefuseTinyReleases: true, ImportSizeFloors: true, EpisodeDefaultMinutes: 20}) {
 		t.Fatalf("defaults %+v", st)
@@ -263,7 +268,11 @@ func TestSearchSettings(t *testing.T) {
 	do(t, "PUT", srv.URL+"/api/v1/settings/search", `{"feed_check_minutes":30,"missing_search_count":501,"missing_search_better":false,"try_next_downloader":true}`, 400)
 	_ = json.Unmarshal(do(t, "PUT", srv.URL+"/api/v1/settings/search",
 		`{"feed_check_minutes":30,"missing_search_count":0,"missing_search_better":true,"try_next_downloader":false}`, 200), &st)
-	if st != (sources.SearchSettings{FeedCheckMinutes: 30, MissingSearchCount: 0, MissingSearchBetter: true, TryNextDownloader: false,
+	if len(st.TrustedSources) != 0 {
+		t.Fatalf("trusted %v", st.TrustedSources)
+	}
+	st.TrustedSources = nil
+	if !reflect.DeepEqual(st, sources.SearchSettings{FeedCheckMinutes: 30, MissingSearchCount: 0, MissingSearchBetter: true, TryNextDownloader: false,
 		MissingSearchShows: true, SeasonPackUpgrade: "all", SeasonPackPrefer: "rank", MissingSearchMusic: true, ArtistSearchCap: 200,
 		RefuseEarlyReleases: true, EarlyReleaseGraceHours: 24, RefuseTinyReleases: true, ImportSizeFloors: true, EpisodeDefaultMinutes: 20}) {
 		t.Fatalf("saved %+v", st)
