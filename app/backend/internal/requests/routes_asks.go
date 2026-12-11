@@ -1,6 +1,7 @@
 package requests
 
 import (
+	"context"
 	"errors"
 	"log"
 	"net/http"
@@ -29,6 +30,9 @@ type AskHandlers struct {
 	PartOff func(w http.ResponseWriter, kind string) bool
 	// SeenArtists lets the picture route serve the artists of listed asks.
 	SeenArtists func(vs []View)
+	// Progress adds up the downloads of these ids: approvers see it on every ask,
+	// the person who asked on their own.
+	Progress func(ctx context.Context, downloadIDs []int64) (*domain.DownloadProgress, error)
 	// MusicError and ShowError answer the music and show refusals.
 	MusicError, ShowError func(w http.ResponseWriter, err error)
 }
@@ -161,7 +165,7 @@ func (h *AskHandlers) listAsks(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	// The totals of everything the person may see, whatever the list cuts to.
-	counts := map[string]int{"pending": 0, "processing": 0, "done": 0, "failed": 0}
+	counts := map[string]int{"pending": 0, "processing": 0, "done": 0, "failed": 0, "turned_down": 0}
 	for _, v := range vs {
 		switch v.State {
 		case domain.AskAsked:
@@ -174,14 +178,18 @@ func (h *AskHandlers) listAsks(w http.ResponseWriter, r *http.Request) {
 		if v.Failed() {
 			counts["failed"]++
 		}
+		// Counted in done too; Home says it apart.
+		if v.State == domain.AskTurnedDown {
+			counts["turned_down"]++
+		}
 	}
 	total := len(vs)
 	// ?offset= reads on past the first page, so a long list loads as it scrolls.
 	off, _ := strconv.Atoi(r.URL.Query().Get("offset"))
 	vs = vs[min(max(off, 0), len(vs)):]
 	vs = vs[:min(len(vs), askLimitParam(r, 200))]
-	// Download progress costs a read per approved ask, so only the page read.
-	h.Svc.AddProgress(r.Context(), vs, mayApprove(r))
+	// Only the page sent: approvers see progress on every ask, others on their own.
+	h.addDownloads(r.Context(), vs, mayApprove(r))
 	webserver.WriteJSON(w, http.StatusOK, map[string]any{"asks": vs, "counts": counts, "total": total})
 }
 
@@ -201,13 +209,14 @@ func (h *AskHandlers) askByID(w http.ResponseWriter, r *http.Request) (View, boo
 		webserver.Fail(w, http.StatusNotFound, "no such ask")
 		return View{}, false
 	}
-	h.Svc.AddProgress(r.Context(), vs[:1], mayApprove(r))
 	return vs[0], true
 }
 
 func (h *AskHandlers) getAsk(w http.ResponseWriter, r *http.Request) {
 	if v, ok := h.askByID(w, r); ok {
-		webserver.WriteJSON(w, http.StatusOK, v)
+		vs := []View{v}
+		h.addDownloads(r.Context(), vs, mayApprove(r))
+		webserver.WriteJSON(w, http.StatusOK, vs[0])
 	}
 }
 
@@ -217,7 +226,6 @@ func (h *AskHandlers) answerAsk(w http.ResponseWriter, r *http.Request, code int
 		webserver.Internal(w, "api", errors.Join(err, errors.New("ask vanished")))
 		return
 	}
-	h.Svc.AddProgress(r.Context(), vs[:1], mayApprove(r))
 	out := map[string]any{"ask": vs[0]}
 	for k, v := range extra {
 		out[k] = v

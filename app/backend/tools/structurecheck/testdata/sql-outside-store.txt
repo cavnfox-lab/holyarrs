@@ -140,7 +140,6 @@ app/backend/internal/requests/store_asked_by.go
 app/backend/internal/requests/store_episodes.go
 app/backend/internal/requests/store_follows.go
 app/backend/internal/requests/store_follows_tmdb.go
-app/backend/internal/requests/store_live_downloads.go
 app/backend/internal/requests/store_narrow.go
 app/backend/internal/requests/store_outside_lists.go
 app/backend/internal/requests/store_outside_lists_sync.go

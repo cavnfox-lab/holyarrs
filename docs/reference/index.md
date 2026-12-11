@@ -13,4 +13,3 @@ Lookup pages for settings you set outside the app and for the ways other program
 - [Old-app API limits](old-app-api-limits.md): what those clients can't do, and how to fix their errors.
 - [AI apps](ai.md): the MCP plugin, AI keys and what app makers need to know.
 - [API routes](api-routes.md): call the JSON API with a scoped key and look up every route.
-- [Download progress on asks](asks-api.md): read how far an ask's download has come.

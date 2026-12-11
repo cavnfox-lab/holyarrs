@@ -203,7 +203,7 @@ func (x *episodeIndex) oldEpisode(o library.OldEpisode) oldPlace {
 	}
 	label := fmt.Sprintf("S%02dE%02d", o.Season, o.Number)
 	name := sourceForm(o.Title)
-	if name.plain != "" {
+	if name.Plain != "" {
 		label += fmt.Sprintf(" %q", o.Title)
 	}
 	place := func(i int, rule string) oldPlace { return oldPlace{i: i, rule: rule, signals: x.signals(o, name, i)} }
@@ -216,7 +216,7 @@ func (x *episodeIndex) oldEpisode(o library.OldEpisode) oldPlace {
 	}
 	var same []int
 	for i := range x.names {
-		if name.same(x.names[i]) {
+		if name.Same(x.names[i]) {
 			same = append(same, i)
 		}
 	}
@@ -235,7 +235,7 @@ func (x *episodeIndex) oldEpisode(o library.OldEpisode) oldPlace {
 	// A name the old app gives more than one of its episodes ("Reunion"
 	// twice) places none by itself: its numbers or air day must agree.
 	alone := !slices.ContainsFunc(x.listed, func(l library.OldEpisode) bool {
-		return (l.Season != o.Season || l.Number != o.Number) && name.same(sourceForm(l.Title))
+		return (l.Season != o.Season || l.Number != o.Number) && name.Same(sourceForm(l.Title))
 	})
 	for _, ok := range []func(int) bool{func(int) bool { return alone && len(same) == 1 }, numbers, day} {
 		if i := one(ok, same); i >= 0 {
@@ -250,7 +250,7 @@ func (x *episodeIndex) oldEpisode(o library.OldEpisode) oldPlace {
 		tried = append(tried, "the old app gives that name to more than one episode, and here neither its numbers nor its air day confirm it")
 	case len(same) > 1:
 		return oldPlace{i: -1, reason: unplacedSameName, why: "the old app has it as " + label + ", and more than one episode here has that name"}
-	case name.plain == "":
+	case name.Plain == "":
 		tried = append(tried, "it has no usable episode name")
 	default:
 		tried = append(tried, "no episode here has that name")
