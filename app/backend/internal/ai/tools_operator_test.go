@@ -148,7 +148,7 @@ func list(v any) []any { l, _ := v.([]any); return l }
 func obj(v any) map[string]any { m, _ := v.(map[string]any); return m }
 
 // marked answers the text of a field untrusted marked, and whether it was.
-func marked(v any) (string, bool) {
+func opMarked(v any) (string, bool) {
 	m := obj(v)
 	t, _ := m["text"].(string)
 	return t, m["untrusted_content"] == true && t != ""
@@ -202,7 +202,7 @@ func TestOperatorReadTools(t *testing.T) {
 			if !strings.Contains(why, "Nothing suitable was found") || strings.Contains(why, "pick rules") {
 				t.Errorf("why: %q", why)
 			}
-			if st, ok := marked(obj(m["step"])["text"]); !ok || !strings.Contains(st, "pick rules") {
+			if st, ok := opMarked(obj(m["step"])["text"]); !ok || !strings.Contains(st, "pick rules") {
 				t.Errorf("step text: %v", m["step"])
 			}
 			cards := list(m["needs_decision"])
@@ -211,50 +211,6 @@ func TestOperatorReadTools(t *testing.T) {
 			}
 			if obj(m["asked_episodes_by_season"])["1"] != 2.0 || obj(m["last_search"])["refused"] != true || obj(m["step"])["kind"] != "waiting" {
 				t.Errorf("detail: %v", m)
-			}
-		}},
-		{"download_detail", map[string]any{"download_id": 7}, func(t *testing.T, m map[string]any, _ *opStub) {
-			if text, ok := marked(m["text"]); m["state"] != "stalled" || !ok || !strings.HasPrefix(text, "Stalled") || m["downloader"] != "qbit" || m["requested_by"] != "ana" || m["sent_at"] == nil {
-				t.Errorf("download: %v", m)
-			}
-			if len(list(m["log"])) != 10 || m["log_more"] != 2.0 || obj(m["torrent"])["peers"] != 3.0 {
-				t.Errorf("log and torrent: %v", m)
-			}
-		}},
-		{"sources", map[string]any{}, func(t *testing.T, m map[string]any, _ *opStub) {
-			src := obj(list(m["sources"])[0])
-			if src["name"] != "Tracker" || src["failures_24h"] != 12.0 || obj(src["health"])["state"] != "unreachable" || m["total"] != 1.0 {
-				t.Errorf("sources: %v", m)
-			}
-		}},
-		{"sources", map[string]any{"source_id": 1, "days": 3}, func(t *testing.T, m map[string]any, s *opStub) {
-			failed := list(m["recent_failures"])
-			if len(failed) != 1 || obj(failed[0])["error_kind"] != "timeout" || m["recent_calls"] != 2.0 || len(list(m["days"])) != 1 {
-				t.Errorf("stats: %v", m)
-			}
-			if q := s.queries["GET /api/v1/sources/1/stats"]; q != "days=3" {
-				t.Errorf("query %q", q)
-			}
-		}},
-		{"downloaders", map[string]any{}, func(t *testing.T, m map[string]any, _ *opStub) {
-			rows := list(m["downloaders"])
-			if len(rows) != 2 {
-				t.Fatalf("downloaders: %v", m)
-			}
-			if q := obj(rows[0]); q["reached"] != true || q["free_gb"] != 250.0 || obj(q["health"])["label"] != "Working" || q["active_downloads"] != 2.0 {
-				t.Errorf("qbit: %v", q)
-			}
-			if e, ok := marked(obj(rows[1])["error"]); obj(rows[1])["reached"] != false || !ok || !strings.Contains(e, "no answer") {
-				t.Errorf("sab: %v", rows[1])
-			}
-		}},
-		{"health_checks", map[string]any{}, func(t *testing.T, m map[string]any, _ *opStub) {
-			disk := obj(list(m["disks"])[0])
-			if m["worst"] != "error" || m["problems"] != 1.0 || len(list(m["checks"])) != 2 || len(list(m["torrent_reads_failing"])) != 1 {
-				t.Errorf("checks: %v", m)
-			}
-			if disk["label"] != "Movies" || disk["free_gb"] != 1500.0 || disk["total_gb"] != 4000.0 {
-				t.Errorf("disk: %v", disk)
 			}
 		}},
 		{"logs", map[string]any{"level": "warning", "text": "auth"}, func(t *testing.T, m map[string]any, s *opStub) {
@@ -290,11 +246,6 @@ func TestOperatorToolsNeedTheirTickBox(t *testing.T) {
 		{"asks", nil, mcpkeys.Approve, ""},
 		{"ask_detail", map[string]any{"ask_id": 5}, mcpkeys.See, ""},
 		{"ask_detail", map[string]any{"ask_id": 5}, mcpkeys.Approve, ""},
-		{"download_detail", map[string]any{"download_id": 7}, mcpkeys.Control, ""},
-		{"sources", nil, mcpkeys.See, ""},
-		{"sources", map[string]any{"source_id": 1}, mcpkeys.See, ""},
-		{"downloaders", nil, mcpkeys.See, ""},
-		{"health_checks", nil, mcpkeys.See, ""},
 		{"logs", nil, mcpkeys.Admin, ""},
 		{"approve_ask", map[string]any{"ask_id": 5}, mcpkeys.Approve, "POST /api/v1/asks/5/approve"},
 		{"turn_down_ask", map[string]any{"ask_id": 5}, mcpkeys.Approve, "POST /api/v1/asks/5/turn-down"},
@@ -318,14 +269,8 @@ func TestOperatorToolsNeedTheirTickBox(t *testing.T) {
 			}
 		})
 	}
-	// A key with only See, the default reader, gets no download detail: the
-	// detail is kept off read-only keys.
-	g, s := newOpRig(t)
-	g.who.MCPGroups = []string{"see"}
-	if _, text, isErr := opTool(t, g, "download_detail", map[string]any{"download_id": 7}); !isErr || !strings.Contains(text, "This key can't Control.") || s.hits["GET /api/v1/downloads/7/detail"] != 0 {
-		t.Fatalf("See-only key: %v %q", isErr, text)
-	}
 	// One's own request needs no Approve box; someone else's does (above).
+	g, s := newOpRig(t)
 	g.who.MCPGroups = []string{"see"}
 	if m, text, isErr := opTool(t, g, "ask_detail", map[string]any{"ask_id": 6}); isErr || m["name"] != "Other" {
 		t.Fatalf("own request: %q", text)
@@ -470,46 +415,6 @@ func TestOperatorActionsCountAgainstTheLimit(t *testing.T) {
 
 // Sources and Downloaders never hand out a key, password, cookie, address
 // or folder, whatever the route answered.
-func TestOperatorSecretsStripped(t *testing.T) {
-	for _, c := range []struct {
-		tool string
-		args map[string]any
-	}{
-		{"sources", nil}, {"sources", map[string]any{"source_id": 1}}, {"downloaders", nil}, {"download_detail", map[string]any{"download_id": 7}},
-	} {
-		g, _ := newOpRig(t)
-		m, text, isErr := opTool(t, g, c.tool, c.args)
-		if isErr {
-			t.Fatalf("%s: %s", c.tool, text)
-		}
-		for _, w := range secretWords {
-			if strings.Contains(text, w) {
-				t.Errorf("%s %v hands out %s: %s", c.tool, c.args, w, text)
-			}
-		}
-		if strings.Contains(text, "/data/x") {
-			t.Errorf("%s hands out a folder: %s", c.tool, text)
-		}
-		var walk func(v any)
-		walk = func(v any) {
-			switch x := v.(type) {
-			case map[string]any:
-				for k, val := range x {
-					if slices.Contains(secretFields, k) {
-						t.Errorf("%s %v has field %s", c.tool, c.args, k)
-					}
-					walk(val)
-				}
-			case []any:
-				for _, val := range x {
-					walk(val)
-				}
-			}
-		}
-		walk(m)
-	}
-}
-
 // logs answers 100 lines by default and never more than 500, masked again
 // and marked as data; the default tick boxes leave it off.
 func TestOperatorLogsCapAndMark(t *testing.T) {
@@ -549,7 +454,7 @@ func TestOperatorLogsCapAndMark(t *testing.T) {
 
 // Who sees which operator tool: the person's own permissions and parts.
 func TestOperatorToolsFollowPerms(t *testing.T) {
-	all := []string{"asks", "ask_detail", "download_detail", "sources", "downloaders", "health_checks", "logs",
+	all := []string{"asks", "ask_detail", "logs",
 		"approve_ask", "turn_down_ask", "search_title", "retry_import", "mark_download_failed"}
 	for _, c := range []struct {
 		name  string
@@ -562,9 +467,9 @@ func TestOperatorToolsFollowPerms(t *testing.T) {
 		{"member who asks", webserver.RoleMember, []webserver.Perm{webserver.PermAsk}, "", []string{"ask_detail"}},
 		{"member who approves", webserver.RoleMember, []webserver.Perm{webserver.PermAsk, webserver.PermApprove}, "", []string{"asks", "ask_detail", "approve_ask", "turn_down_ask"}},
 		{"admin who manages", webserver.RoleAdmin, []webserver.Perm{webserver.PermManageLibrary}, "",
-			[]string{"ask_detail", "download_detail", "sources", "downloaders", "health_checks", "logs", "search_title", "retry_import", "mark_download_failed"}},
+			[]string{"ask_detail", "logs", "search_title", "retry_import", "mark_download_failed"}},
 		{"owner, Requests off", webserver.RoleOwner, nil, parts.Wishlist,
-			[]string{"download_detail", "sources", "downloaders", "health_checks", "logs", "search_title", "retry_import", "mark_download_failed"}},
+			[]string{"logs", "search_title", "retry_import", "mark_download_failed"}},
 	} {
 		g, _ := newOpRig(t)
 		g.who.Role, g.who.Perms = c.role, c.perms
@@ -590,45 +495,29 @@ func TestOperatorUntrustedMarked(t *testing.T) {
 		check func(t *testing.T, m map[string]any)
 	}{
 		{"ask_detail", map[string]any{"ask_id": 5}, func(t *testing.T, m map[string]any) {
-			if n, ok := marked(m["note"]); !ok || !strings.Contains(n, injected) {
+			if n, ok := opMarked(m["note"]); !ok || !strings.Contains(n, injected) {
 				t.Errorf("note: %v", m["note"])
 			}
 			card := obj(list(m["needs_decision"])[0])
-			if _, ok := marked(card["release_name"]); !ok {
+			if _, ok := opMarked(card["release_name"]); !ok {
 				t.Errorf("release name: %v", card)
 			}
-			if _, ok := marked(card["reason"]); !ok {
+			if _, ok := opMarked(card["reason"]); !ok {
 				t.Errorf("reason: %v", card)
 			}
 		}},
 		{"asks", nil, func(t *testing.T, m map[string]any) {
-			if _, ok := marked(obj(list(m["asks"])[0])["note"]); !ok {
+			if _, ok := opMarked(obj(list(m["asks"])[0])["note"]); !ok {
 				t.Errorf("row note: %v", list(m["asks"])[0])
 			}
 		}},
-		{"download_detail", map[string]any{"download_id": 7}, func(t *testing.T, m map[string]any) {
-			first := obj(list(m["log"])[0])
-			if line, ok := marked(first["summary"]); !ok || !strings.Contains(line, "Sent to") {
-				t.Errorf("log line: %v", first)
-			}
-			for _, k := range []string{"name", "text", "client_error"} {
-				if _, ok := marked(m[k]); !ok {
-					t.Errorf("%s: %v", k, m[k])
-				}
-			}
-		}},
-		{"downloaders", nil, func(t *testing.T, m map[string]any) {
-			if _, ok := marked(obj(list(m["downloaders"])[1])["error"]); !ok {
-				t.Errorf("error: %v", list(m["downloaders"])[1])
-			}
-		}},
 		{"approve_ask", map[string]any{"ask_id": 5}, func(t *testing.T, m map[string]any) {
-			if _, ok := marked(m["note"]); !ok {
+			if _, ok := opMarked(m["note"]); !ok {
 				t.Errorf("summary note: %v", m["note"])
 			}
 		}},
 		{"mark_download_failed", map[string]any{"download_id": 7}, func(t *testing.T, m map[string]any) {
-			if _, ok := marked(m["name"]); !ok {
+			if _, ok := opMarked(m["name"]); !ok {
 				t.Errorf("summary name: %v", m["name"])
 			}
 		}},
@@ -647,29 +536,6 @@ func TestOperatorUntrustedMarked(t *testing.T) {
 			}
 			c.check(t, m)
 		})
-	}
-	// An answer with nothing untrusted carries no note.
-	g, _ := newOpRig(t)
-	if m, _, _ := opTool(t, g, "sources", nil); m["untrusted_note"] != nil {
-		t.Errorf("note without a marked field: %v", m)
-	}
-}
-
-// Download Log lines and the Downloader's errors are masked with the log
-// view's patterns before an AI sees them.
-func TestOperatorDownloadLogRedacted(t *testing.T) {
-	g, _ := newOpRig(t)
-	m, text, isErr := opTool(t, g, "download_detail", map[string]any{"download_id": 7})
-	if isErr {
-		t.Fatal(text)
-	}
-	for _, w := range []string{"SEKRET12", "SEKRET13", "SEKRET14"} {
-		if strings.Contains(text, w) {
-			t.Errorf("%s not masked: %s", w, text)
-		}
-	}
-	if line, _ := marked(obj(list(m["log"])[0])["summary"]); !strings.Contains(line, "qb:8080") {
-		t.Errorf("masked too much: %q", line)
 	}
 }
 

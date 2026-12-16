@@ -4,6 +4,7 @@ import (
 	"strings"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
 // seasonsDiffer is the leftover reason of a file the old app numbered by
@@ -24,7 +25,7 @@ func leftoverReason(af library.AdoptEpisodeFile, slots int) string {
 		return "episode_not_listed"
 	case strings.Contains(af.Why, whyOtherLayout) || strings.Contains(af.Why, whyNumbersAlone):
 		// Other files of its season are numbered another way (outvoted, shaky).
-		return "season_numbered_otherwise"
+		return mediafiles.ReasonNumberedOtherwise
 	case strings.Contains(af.Why, "no episode numbers"):
 		return "no_episode_numbers"
 	case strings.Contains(af.Why, "whole seasons"):

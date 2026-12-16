@@ -11,7 +11,7 @@ export const searchField = $state({ term: '' });
 export const dlScope = $state({ on: false, off: false, term: '' });
 
 // On Plugins the box filters the plugin grid instead (no chip, no dropdown).
-export const pluginScope = $state({ on: false, term: '' });
+export const pluginScope = $state({ on: false, term: '', placeholder: '' });
 
 // A page's own tools shown beside the top-bar box (Plugins: filter and Add).
 export const barTools: { snippet: import('svelte').Snippet | null } = $state({ snippet: null });

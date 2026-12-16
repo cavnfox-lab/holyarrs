@@ -10,7 +10,12 @@ name: HolyArrs - Desk
 on:
   # Runs from the base branch with the bot's token; the PR's code is never checked out or run.
   pull_request_target:
-    types: [opened, reopened, closed, synchronize, edited]
+    types: [opened, reopened, closed, synchronize, edited, labeled, unlabeled, assigned, unassigned, milestoned, demilestoned, ready_for_review, converted_to_draft]
+  # Our review moves a PR to Waiting (changes requested) or back. Runs only the
+  # projects job, with scripts from the default branch; fork PRs get no secrets
+  # here, so for them the hourly sweep picks the review up.
+  pull_request_review:
+    types: [submitted]
   issues:
     types: [opened, edited, reopened, closed, labeled, unlabeled, assigned, unassigned, milestoned, demilestoned, typed, untyped, transferred, locked, unlocked]
   issue_comment:
@@ -24,6 +29,11 @@ on:
         description: Issue number (empty = every issue)
         required: false
         type: string
+      force:
+        description: Ignore hand Desk moves and reset every card to what labels and milestone say
+        required: false
+        type: boolean
+        default: false
 
 permissions: {}
 
@@ -48,7 +58,7 @@ jobs:
     # Pull request comments are not issues. HolyArrs Bot's own label and milestone
     # edits (other bots' edits still count), and bot comments, start nothing.
     if: >-
-      github.event_name != 'pull_request_target' &&
+      github.event_name != 'pull_request_target' && github.event_name != 'pull_request_review' &&
       !github.event.issue.pull_request &&
       !(github.event_name == 'issues' && contains(fromJSON('["labeled","unlabeled","milestoned","demilestoned"]'), github.event.action) && github.event.sender.login == 'holyarrs-bot[bot]') &&
       !(github.event_name == 'issue_comment' && github.event.comment.user.type == 'Bot')
@@ -90,12 +100,13 @@ jobs:
             const log = (s) => { core.info(s); lines.push(s); };
             const input = String(context.payload.inputs?.issue ?? '').trim();
             const number = context.payload.issue?.number ?? (/^\d+$/.test(input) ? Number(input) : null);
+            const force = String(context.payload.inputs?.force ?? '') === 'true';
             if (number) {
-              const r = await syncIssue(github, owner, repo, number, { log, action: context.payload.action });
+              const r = await syncIssue(github, owner, repo, number, { log, action: context.payload.action, force });
               if (!r.changed && !r.gone) log(`#${number}: already right`);
               if (r.warn) core.warning(`#${number}: ${r.warn}`);
             } else {
-              const r = await syncAll(github, owner, repo, { log });
+              const r = await syncAll(github, owner, repo, { log, force });
               if (r.unknown) core.warning(`${r.unknown} issue(s) hold a Desk value the bot does not know`);
               if (r.changed > 5) core.warning(r.summary);
             }
@@ -108,7 +119,7 @@ jobs:
   pr:
     name: Desk for pull requests
     runs-on: ubuntu-latest
-    if: github.event_name == 'pull_request_target' && github.event.action != 'synchronize'
+    if: github.event_name == 'pull_request_target' && contains(fromJSON('["opened","reopened","closed","edited"]'), github.event.action)
     permissions:
       contents: read
     steps:

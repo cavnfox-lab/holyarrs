@@ -9,6 +9,7 @@ import (
 	"strings"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
 // place finds the Library folder (here) and the one folder in it that hold
@@ -179,6 +180,12 @@ func (b *builder) showSettings(tp *TitlePlan, extra map[string]any, from, name s
 		tp.EpisodeOrder = ""
 		b.not(GroupTitles, from+".show_type", clip(name, 140)+": Sonarr's anime type", "absolute order needs TheTVDB as the show details source here; the show keeps this server's default episode order")
 	}
+	if v := anyKey(extra, "season_folder"); v != nil {
+		tp.SeasonFolders = mediafiles.SeasonFoldersOff
+		if boolean(v) {
+			tp.SeasonFolders = mediafiles.SeasonFoldersOn
+		}
+	}
 	note := ""
 	if tp.EpisodeOrder == library.OrderAbsolute || tp.EpisodeOrder == library.OrderDaily {
 		note += "; episode order: " + tp.EpisodeOrder
@@ -260,7 +267,8 @@ func titleDetail(tp *TitlePlan, monitored bool, gateNote string) string {
 // cannot keep, is not placed: the real run could not add it.
 func fourKPlanOf(main, tp *TitlePlan, from string) *FourKPlan {
 	fk := &FourKPlan{Library: tp.Library, Folder: tp.Folder, Preset: tp.Preset, KeepUpToDate: tp.KeepUpToDate,
-		Qualities: tp.Qualities, Releases: tp.Releases, File: tp.File, Unresolved: tp.Unresolved, From: from, app: tp.app, oldRoot: tp.oldRoot}
+		SeasonsOff: tp.SeasonsOff, EpisodesOff: tp.EpisodesOff,
+		Qualities: tp.Qualities, Releases: tp.Releases, OldEpisodes: tp.OldEpisodes, File: tp.File, Unresolved: tp.Unresolved, From: from, app: tp.app, oldRoot: tp.oldRoot, seasonsOn: tp.seasonsOn}
 	switch {
 	case fk.Unresolved != "":
 	case main.Unresolved == "" && main.Folder != "" && main.Library == fk.Library && foldName(main.Folder) == foldName(fk.Folder):
@@ -412,4 +420,16 @@ func foldName(s string) string {
 		}
 		return r
 	}, s)
+}
+
+func isDigits(s string) bool {
+	if s == "" || s == "0" {
+		return false
+	}
+	for _, r := range s {
+		if r < '0' || r > '9' {
+			return false
+		}
+	}
+	return true
 }
