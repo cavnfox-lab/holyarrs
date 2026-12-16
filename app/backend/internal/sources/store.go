@@ -133,6 +133,7 @@ type missingFilter struct {
 	// SearchedBefore leaves out Items searched at or after this time, unless
 	// they came out after that search and by Now ("" leaves none out).
 	SearchedBefore, Now string
+	Folder              int64 // Library folder of the Version, 0 for every folder
 }
 
 // from is the FROM and WHERE of the Slots that may be searched; arguments come from args.
@@ -140,7 +141,7 @@ func (f missingFilter) from() string {
 	ph := strings.TrimSuffix(strings.Repeat("?, ", len(f.States)), ", ")
 	return ` FROM slots s JOIN items i ON i.id = s.item_id JOIN versions v ON v.id = s.version_id
 		JOIN titles t ON t.id = i.title_id
-		WHERE s.state IN (` + ph + `) AND (? = '' OR t.kind = ?) AND (? = 0 OR t.id = ?) AND ` + mediafiles.SlotKeptSQL("i.keep_up_to_date = 1") + ` AND t.state = 'active' AND s.active_download_id IS NULL
+		WHERE s.state IN (` + ph + `) AND (? = '' OR t.kind = ?) AND (? = 0 OR t.id = ?) AND (? = 0 OR v.library_folder_id = ?) AND ` + mediafiles.SlotKeptSQL("i.keep_up_to_date = 1") + ` AND t.state = 'active' AND s.active_download_id IS NULL
 		AND NOT ` + mediafiles.LookOnlySQL + `
 		AND (t.kind = 'movie' OR (? AND t.kind = 'show' AND t.keep_up_to_date = 1 AND s.state != 'not_out_yet' AND i.dropped_at IS NULL
 			AND (i.part_id IS NULL OR EXISTS (SELECT 1 FROM parts p WHERE p.id = i.part_id AND (p.keep_up_to_date = 1 OR s.keep_up_to_date = 1) AND p.dropped_at IS NULL)))
@@ -153,7 +154,7 @@ func (f missingFilter) args(shows, music bool) []any {
 	for _, st := range f.States {
 		a = append(a, st)
 	}
-	return append(a, f.Only, f.Only, f.TitleID, f.TitleID, shows, music)
+	return append(a, f.Only, f.Only, f.TitleID, f.TitleID, f.Folder, f.Folder, shows, music)
 }
 
 // askedTitle is a Title with an approved ask and how many Slots a search of it can queue.

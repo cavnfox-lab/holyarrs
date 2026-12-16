@@ -513,8 +513,8 @@ func (s *Service) adoptShowOne(ctx context.Context, lf mediafiles.LibraryFolder,
 	if keepHave {
 		seasons = library.SeasonsFuture
 	}
-	opt := ShowAddOptions{LibraryFolderID: lf.ID, WhyAdded: "import", Adopt: a, KeepUpToDate: keep, SeasonsDiffer: c.SeasonsDiffer,
-		EpisodeOrder: c.EpisodeOrder, NewSeasons: c.NewSeasons, Seasons: seasons, KeepHave: keepHave}
+	opt := ShowAddOptions{MoreVersions: c.MoreVersions(), LibraryFolderID: lf.ID, WhyAdded: "import", Adopt: a, KeepUpToDate: keep, SeasonsDiffer: c.SeasonsDiffer,
+		EpisodeOrder: c.EpisodeOrder, NewSeasons: c.NewSeasons, SeasonFolders: c.SeasonFolders, Seasons: seasons, KeepHave: keepHave}
 	if a.Old = c.Old; c.Old != nil && opt.EpisodeOrder == "" {
 		opt.EpisodeOrder = c.Old.EpisodeOrder
 	}
@@ -634,7 +634,7 @@ func (s *Service) recordFoundEpisodes(ctx context.Context, lf mediafiles.Library
 	// its seasons differently, none is linked by the numbers in its name;
 	// a file noted for that reason, or left alone by the old app's list,
 	// never is.
-	notes, oldNumbers := map[string]int64{}, map[int64]string{}
+	notes, oldNumbers, otherwise := map[string]int64{}, map[int64]string{}, map[int64]bool{}
 	waiting := mediafiles.SeasonsDiffer(ctx, db, t.ID) == 1
 	found, err := mediafiles.FoundNotes(ctx, db, v.ID)
 	if err != nil {
@@ -645,6 +645,9 @@ func (s *Service) recordFoundEpisodes(ctx context.Context, lf mediafiles.Library
 		if f.Reason == seasonsDiffer || f.Reason == oldListUnplaced {
 			oldNumbers[f.ID] = f.Reason
 		}
+		// Its season is numbered another way: the numbers in its name
+		// never link it.
+		otherwise[f.ID] = f.Reason == mediafiles.ReasonNumberedOtherwise
 	}
 	var unknown []library.AdoptVideo
 	for _, vid := range library.ListVideosN(lf.Path, v.FolderName, maxShowVideos) {
@@ -655,6 +658,9 @@ func (s *Service) recordFoundEpisodes(ctx context.Context, lf mediafiles.Library
 	n := 0
 	for _, af := range mapEpisodeFiles(unknown, sh, order) {
 		note := notes[strings.ToLower(af.Path)]
+		if otherwise[note] {
+			continue
+		}
 		if note == 0 {
 			var exists int
 			_ = db.QueryRowContext(ctx, "SELECT count(*) FROM files WHERE version_id = ? AND relative_path = ?", v.ID, af.Path).Scan(&exists)

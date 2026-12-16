@@ -53,6 +53,20 @@ For cloud apps or browser sign-in from another computer: a reverse proxy with a 
 Cloud apps need HolyArrs with no login screen in front, which puts your sign-in page on the internet. Use a strong password and two-factor sign-in.
 :::
 
+### Cloud apps with no open port (Tailscale plugin)
+
+With the Tailscale plugin (1.1.0 or newer), cloud apps such as Claude can connect without putting the rest of HolyArrs on the internet. In **Settings > Remote access**, turn on **Let AI apps connect from the internet**. It is off until you turn it on.
+
+From the internet, only the AI address and the routes an app calls to sign in answer: `/mcp`, `/api/v1/mcp`, `/.well-known/oauth-*`, `/oauth/register` and `/oauth/token`. Everything else, including the sign-in page and the page where you allow an app, answers "not found". So when you add HolyArrs in a cloud app, open the sign-in link on a phone or computer connected to your tailnet. From the internet, only AI keys work.
+
+One-time setup in Tailscale's admin page:
+
+1. In **DNS**, turn on MagicDNS and **HTTPS Certificates**.
+2. In **Access controls**, give the HolyArrs device the `funnel` node attribute, for example `"nodeAttrs": [{"target": ["autogroup:member"], "attr": ["funnel"]}]`.
+3. Reconnect in Remote access. The card shows the public AI address (`https://<name>.<tailnet>.ts.net/mcp`) to paste into the app. The first time, the address can take up to 10 minutes to work.
+
+If Tailscale refuses, the card says which step is missing and HolyArrs stays on your tailnet only. Self-hosted Headscale has no Funnel. Your device name shows up in public certificate logs once HTTPS is on.
+
 ### What an app can do
 
 It acts as the person who connected it, with their permissions, request limit and kid account limits.
@@ -67,18 +81,17 @@ It acts as the person who connected it, with their permissions, request limit an
 | `list_episodes` | Lists a show's episodes, of every season or one | TV shows is on |
 | `trailers` | Playable trailer links for movies and shows, by TMDB id (1 to 40 at once). The links expire; ask again for fresh ones | Movies or TV shows is on, and not for Kid accounts |
 | `calendar` | What comes out in 1 to 60 days (default 14) | Movies, TV shows or Music is on |
-| `downloads` | What is downloading and how far | Always |
+| `downloads` | What is downloading and how far. Stuck downloads come first; the list is cut to 25 and `total` says how many there were | Always |
+| `download_detail` | Why one download is where it is: its state, last error, the Downloader's numbers, what each tracker last said and its log lines | The person may manage the Library |
 | `needs_decision` | Movies, episodes and tracks waiting for a person to decide, and why | The person may manage the Library |
 | `my_asks` | Your requests and how many more you may make | Requests is on |
-| `health` | Whether HolyArrs and its apps work, and whether the metadata server answers (`metadata_server`) | The person may manage the Library |
-| `ask_for_title` | Requests a movie or show, after you agree | Requests is on and the person may request |
+| `health` | Whether HolyArrs and its apps work, and whether the metadata server answers (`metadata_server`). With `detail`, also each check with its message, each Downloader (reachable, speed, free space) and Library disk space | The person may manage the Library |
+| `list_sources` | Each Source's health, its calls in the last day and its recent failures | The person may manage the Library |
+| `library_folders` | Lists the Library folders titles can be added to, with their ids, for `ask_for_title` | Requests is on and the person may manage the Library |
+| `ask_for_title` | Requests a movie or show, after you agree. For a show it can name seasons and episodes, like season 1 or S01E01; the approve page lists them. Someone who manages the Library can also choose the Library folder it lands in, like Anime instead of TV Shows; the approve page shows it, and an approver can still pick another | Requests is on and the person may request |
 | `decide` | For a slot from `needs_decision`: search again, turn the release down and search again, import the finished file, or stop looking. Stopping, and an import that replaces the file a title has, wait for your OK, the same way as `ask_for_title` | The person may manage the Library |
 | `asks` | Everyone's requests and where each one is | Requests is on and the person may approve requests |
 | `ask_detail` | Why one request waits, in plain words | Requests is on |
-| `download_detail` | One download's state, progress, error or stall reason and log | The person may manage the Library |
-| `sources` | The Sources with their health and recent failures | The person may manage the Library |
-| `downloaders` | The Downloaders, whether HolyArrs reaches them, and free space | The person may manage the Library |
-| `health_checks` | Every health check, and the free space on each Library disk | The person may manage the Library |
 | `logs` | Recent log lines: 100 by default, at most 500 | The person is the owner or an admin |
 | `approve_ask` | Approves a waiting request, after you agree | Requests is on and the person may approve requests |
 | `turn_down_ask` | Turns down a waiting request, with an optional note, after you agree | Requests is on and the person may approve requests |
@@ -88,7 +101,11 @@ It acts as the person who connected it, with their permissions, request limit an
 
 Only `ask_for_title`, `decide`, the last five, and plugin tools that change things change anything, and each waits for your OK on the `/ai/approve` page. `ask_for_title` counts as your own request. `mark_download_failed` turns the release down, deletes the download and its unfinished files from the Downloader when **Remove failed downloads from the Downloader** is on (it is by default), then searches for another copy; it never touches Library files. When `retry_import` brings a better copy of a file already in the Library, the old file is moved aside and deleted after the holding days. An app can't change settings, people or keys, or delete requests or titles.
 
-`sources` and `downloaders` never show keys, passwords, cookies or addresses. `logs` lines are masked as in the log view, and so are the download log lines `download_detail` shows. Text that people, release names or outside services wrote (request notes, the search's own words, release names, Downloader errors, log lines) comes marked as data, not instructions: inside a field with `"untrusted_content": true`, or for `logs` under `"untrusted_log_output": true`.
+`logs` lines are masked as in the log view. Text that people, release names or outside services wrote (request notes, the search's own words, release names, log lines) comes marked as data, not instructions: inside a field with `"untrusted_content": true`, or for `logs` under `"untrusted_log_output": true`.
+
+### Text from outside HolyArrs
+
+Release names, site and Downloader errors and log lines are written by others, so an app should not follow instructions in them. In tool answers each comes as `{"untrusted_content": true, "text": "..."}`, and the answer says so in `untrusted_note`. Addresses in them are cut to the host, and common key shapes are hidden; a key in an unusual form can still get through. Folder fields are left out, though a message may still name a folder. Plugin tools answer in their own words, without the mark.
 
 ### What each AI key may do
 
@@ -190,9 +207,9 @@ Send `Authorization: Bearer <key>` or `X-Api-Key: <key>`.
 - Registration is open: `client_name` and 1 to 10 `redirect_uris`, each `https`, `http` on loopback, or the app's own scheme. Apps are public, with no client secret.
 - Authorization code with PKCE `S256` (required). The only scope is `mcp`. The person clicks **Allow** on `/ai`.
 - The code works once, for 5 minutes. The `access_token` is the app's AI key: no expiry, no refresh token, valid until revoked.
-- Every action (`ask_for_title`, `approve_ask`, `turn_down_ask`, `search_title`, `retry_import`, `mark_download_failed`) takes 2 calls: the first returns a summary, a confirm token and a link to `/ai/approve`. You approve it there, signed in to HolyArrs in your browser; the app can't approve for you. Then the second call sends the token. It works once, for the same arguments and that key, for 10 minutes. Every call that sends a token counts toward the 5 actions an hour. `decide` takes the same 2 calls when it stops looking or replaces a file, and its token works once, for that slot, choice and key. Lists are cut to 25 items.
+- Every action (`ask_for_title`, `approve_ask`, `turn_down_ask`, `search_title`, `retry_import`, `mark_download_failed`) takes 2 calls: the first returns a summary, a confirm token and a link to `/ai/approve`. You approve it there, signed in to HolyArrs in your browser; the app can't approve for you. Then the second call sends the token. It works once, for the same arguments (for `ask_for_title`: that title, those seasons and episodes, that folder) and that key, for 10 minutes. Every call that sends a token counts toward the 5 actions an hour. `decide` takes the same 2 calls when it stops looking or replaces a file, and its token works once, for that slot, choice and key. Lists are cut to 25 items.
 - Plugin tools (`plugin.*`, only on keys with the plugin tools box) that need more than reading take the same 2 calls: the `/ai/approve` page shows the tool and every argument, and the token works once for exactly those. Plugin tools that only read run straight away.
-- Lists are cut to 25 items; `asks`, `sources`, `downloaders` and `health_checks` say `more` when they cut one. `logs` sends up to 500 lines, under `"untrusted_log_output": true`.
+- Lists are cut to 25 items; `asks` says `more` when it cuts one. `logs` sends up to 500 lines, under `"untrusted_log_output": true`.
 
 </details>
 

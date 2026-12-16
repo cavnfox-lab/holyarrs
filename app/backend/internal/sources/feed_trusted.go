@@ -54,7 +54,7 @@ func (s *Searcher) withUnairedTitles(ctx context.Context, titles []mediafiles.Ti
 			titles = append(titles, t)
 		}
 	}
-	more, err := mediafiles.LookingRuleTags(ctx, s.Store.Read(), [3]string{string(mediafiles.SlotNotOutYet), string(mediafiles.SlotNotOutYet), string(mediafiles.SlotNotOutYet)})
+	more, err := mediafiles.LookingRuleTags(ctx, s.Store.Read(), [3]string{string(mediafiles.SlotNotOutYet), string(mediafiles.SlotNotOutYet), string(mediafiles.SlotNotOutYet)}, "")
 	for id, tags := range more {
 		ruleTags[id] = append(ruleTags[id], tags...)
 	}
@@ -70,7 +70,7 @@ func trustedFillSlots(ctx context.Context, db *sql.DB, titleID int64, slots []me
 	if !unaired {
 		return slots, fillOnly, nil
 	}
-	waiting, err := mediafiles.LookingSlotsOfTitle(ctx, db, titleID, [3]string{string(mediafiles.SlotNotOutYet), string(mediafiles.SlotNotOutYet), string(mediafiles.SlotNotOutYet)})
+	waiting, err := mediafiles.LookingSlotsOfTitle(ctx, db, titleID, [3]string{string(mediafiles.SlotNotOutYet), string(mediafiles.SlotNotOutYet), string(mediafiles.SlotNotOutYet)}, "")
 	if err != nil {
 		return nil, nil, err
 	}
