@@ -290,7 +290,7 @@ func readNZBFor(ctx context.Context, r AddRequest) ([]byte, error) {
 		b, _ = repairNZB(b)
 	}
 	if len(b) == 0 {
-		return nil, errors.New("the Source gave no NZB")
+		return nil, notAnNZB{msg: "the Source gave no NZB"}
 	}
 	return b, nil
 }

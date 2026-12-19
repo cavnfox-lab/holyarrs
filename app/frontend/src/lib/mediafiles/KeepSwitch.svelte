@@ -9,7 +9,7 @@ asks first, and ticking seasons or episodes by hand replaces it. -->
 	import { toasts } from '#lib/core/toasts.svelte.ts';
 	import type { TitleView } from '#lib/core/types.ts';
 	import { choose } from '#lib/ui/ask.svelte.ts';
-	import { keepLook, keepWholeShow, restoreTicks, snapshotTicks, ticksKey, type KeepLook, type TickSnapshot } from '#lib/mediafiles/index.ts';
+	import { keepLook, keepWholeShow, restoreTicks, snapshotTicks, ticksKey, type KeepLook, type TickSnapshot } from './index.ts';
 
 	let {
 		t,
@@ -135,7 +135,7 @@ asks first, and ticking seasons or episodes by hand replaces it. -->
 	.seg { position: relative; display: grid; place-items: center; padding: 0; border: 0; border-radius: calc(99px * var(--radius-scale, 1)); background: none; color: #fff; cursor: pointer; }
 	.seg + .seg::before { content: ''; position: absolute; left: 0; top: 7px; bottom: 7px; width: 1px; background: rgb(255 255 255 / 32%); }
 	.seg[aria-disabled='true'] { cursor: not-allowed; }
-	.seg:focus-visible { outline: 2px solid var(--focus, var(--accent)); outline-offset: -2px; }
+	.seg:focus-visible { outline: 2px solid color-mix(in srgb, var(--text, #fff) 35%, transparent); outline-offset: -2px; }
 	.dot { width: 5px; height: 5px; border-radius: 50%; background: rgb(255 255 255 / 60%); transition: opacity var(--dur-fast) var(--ease-out); }
 	.seg[aria-checked='true'] .dot { opacity: 0; }
 	.seg[data-step='part'][aria-disabled='true'] .dot { opacity: 0.3; }

@@ -388,6 +388,9 @@ type slotFilter struct {
 // Release again for each Slot of the title (matched_slot_ids is JSON, so no
 // index leads from a Slot to its Releases), which takes minutes for a long
 // show. The releases_job index holds every releases column read here.
+//
+// Jobs are found through jobs_subject. CROSS JOIN keeps the title's Slots
+// outside, and the + drops the column's type, which the index needs.
 func latestSearchJobsSQL(slotFilterSQL string) string {
 	return `WITH ts AS MATERIALIZED (
 			SELECT s.id AS id, s.version_id AS version_id, i.part_id AS part_id FROM slots s JOIN items i ON i.id = s.item_id
@@ -396,11 +399,11 @@ func latestSearchJobsSQL(slotFilterSQL string) string {
 		SELECT j.value AS slot, r.job_id AS job_id FROM releases r JOIN json_each(r.matched_slot_ids) j
 			WHERE r.job_id IS NOT NULL AND r.found_by != 'feed' AND j.value IN (SELECT id FROM ts)
 		UNION ALL
-		SELECT ts.id, jb.id FROM jobs jb JOIN ts ON ts.id = json_extract(jb.subject, '$.id')
+		SELECT ts.id, jb.id FROM ts CROSS JOIN jobs jb ON json_extract(jb.subject, '$.id') = +ts.id
 			WHERE jb.kind = ? AND json_extract(jb.subject, '$.type') = 'slot'
 			AND EXISTS (SELECT 1 FROM releases r WHERE r.job_id = jb.id)
 		UNION ALL
-		SELECT ts.id, jb.id FROM jobs jb JOIN ts ON ts.part_id = json_extract(jb.subject, '$.id')
+		SELECT ts.id, jb.id FROM ts CROSS JOIN jobs jb ON json_extract(jb.subject, '$.id') = +ts.part_id
 			AND ts.version_id = json_extract(jb.params, '$.version_id')
 			WHERE jb.kind IN (?, ?) AND json_extract(jb.subject, '$.type') = 'part'
 			AND EXISTS (SELECT 1 FROM releases r WHERE r.job_id = jb.id)
@@ -628,6 +631,18 @@ type LastSearch struct {
 	DroppedBy []string   `json:"dropped_sources,omitempty"`
 }
 
+// lastSearchWhere picks the Job lastSearch reads.
+func lastSearchWhere(slotFilterSQL string) string {
+	return `state IN ('done', 'failed') AND id = (
+		WITH ts AS MATERIALIZED (SELECT s.id AS id, i.part_id AS part_id FROM slots s JOIN items i ON i.id = s.item_id WHERE i.title_id = ?` + slotFilterSQL + `)
+		SELECT max(id) FROM (
+			SELECT jb.id FROM ts CROSS JOIN jobs jb ON json_extract(jb.subject, '$.id') = +ts.id
+				WHERE jb.kind = ? AND jb.state IN ('done', 'failed') AND json_extract(jb.subject, '$.type') = 'slot'
+			UNION ALL
+			SELECT jb.id FROM ts CROSS JOIN jobs jb ON json_extract(jb.subject, '$.id') = +ts.part_id
+				WHERE jb.kind IN (?, ?) AND jb.state IN ('done', 'failed') AND json_extract(jb.subject, '$.type') = 'part'))`
+}
+
 // lastSearch reads the newest finished search Job of the Title's Slots or
 // parts; nil when there is none.
 func lastSearch(ctx context.Context, db *sql.DB, titleID int64, filters []slotFilter) *LastSearch {
@@ -638,11 +653,7 @@ func lastSearch(ctx context.Context, db *sql.DB, titleID int64, filters []slotFi
 		slotArg = append(slotArg, f.id)
 	}
 	args := append(append([]any{titleID}, slotArg...), jobs.KindSearchSlot, jobs.KindSearchSeason, jobs.KindSearchAlbum)
-	js, err := database.Select[domain.Job](ctx, db, "jobs", `state IN ('done', 'failed') AND id = (
-		WITH ts AS MATERIALIZED (SELECT s.id AS id, i.part_id AS part_id FROM slots s JOIN items i ON i.id = s.item_id WHERE i.title_id = ?`+slotFilterSQL+`)
-		SELECT max(jb.id) FROM jobs jb WHERE jb.state IN ('done', 'failed') AND (
-			jb.kind = ? AND json_extract(jb.subject, '$.type') = 'slot' AND json_extract(jb.subject, '$.id') IN (SELECT id FROM ts)
-			OR jb.kind IN (?, ?) AND json_extract(jb.subject, '$.type') = 'part' AND json_extract(jb.subject, '$.id') IN (SELECT part_id FROM ts)))`, args...)
+	js, err := database.Select[domain.Job](ctx, db, "jobs", lastSearchWhere(slotFilterSQL), args...)
 	if err != nil || len(js) == 0 {
 		return nil
 	}

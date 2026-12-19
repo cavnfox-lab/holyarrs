@@ -266,6 +266,16 @@ func (m *Manager) RemoveSaid(ctx context.Context, downloadID int64, c RemoveChoi
 			if !active.Valid || active.Int64 != d.ID {
 				continue
 			}
+			// Clearing a failed download lets go of a Slot that has left it behind for
+			// another Release, unless the person picks the next one (Block it only).
+			if cur == "failed" && state != string(mediafiles.SlotDownloading) && state != string(mediafiles.SlotStalled) && state != string(mediafiles.SlotImporting) && state != string(mediafiles.SlotNeedsADecision) {
+				if search || !c.TurnDown {
+					if err := mediafiles.ClearSlotDownloadTx(tx, sid); err != nil {
+						return err
+					}
+				}
+				continue
+			}
 			if state == string(mediafiles.SlotNeedsADecision) {
 				// An import waiting in Review goes with its download (#1070).
 				to, err := releaseDecisionTx(tx, sid, reason, by)

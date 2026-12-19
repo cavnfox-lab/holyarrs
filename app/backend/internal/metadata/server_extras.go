@@ -42,8 +42,10 @@ var storedPicture = regexp.MustCompile(`^[a-z-]{2,20}/[A-Za-z0-9-]{1,40}/\d{2,4}
 
 // ownPicture keeps u when it is a picture on the server's own store.
 func (s *Service) ownPicture(u string) string {
-	if rest, ok := strings.CutPrefix(u, s.base+"/v1/img/"); ok && storedPicture.MatchString(rest) {
-		return u
+	if path, ok := strings.CutPrefix(u, s.base); ok {
+		if rest, ok := CutPictureRoot(path); ok && storedPicture.MatchString(rest) {
+			return u
+		}
 	}
 	return ""
 }

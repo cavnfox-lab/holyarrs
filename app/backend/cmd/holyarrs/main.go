@@ -7,6 +7,7 @@ import (
 	"fmt"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/arrapi"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/updates"
 
 	"io"
 	"log"
@@ -28,6 +29,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/requests"
 
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/outbound"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/downloads"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/health"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/importer"
@@ -315,7 +317,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	}
 	// Safe mode holds every part's work already; it says nothing about Sources.
 	sourcesOn := func() bool { return c.SafeMode || pc.On(parts.Sources) }
-	sr := &sources.Searcher{Store: s, Live: hub, Secrets: vault, Queue: q, PackReady: dm.PackReady, HasDownloader: dm.HasDownloader, DeadRoutes: dm.DeadRoutes, SettleGone: dm.SettleGone, SourcesOn: sourcesOn, SendOutside: sendOutside(dm), SendWait: 20 * time.Second, OnChosen: func(ctx context.Context, slotID, releaseID int64) {
+	sr := &sources.Searcher{Store: s, Live: hub, Secrets: vault, Queue: q, PackReady: dm.PackReady, HasDownloader: dm.HasDownloader, DeadRoutes: dm.DeadRoutes, SettleGone: dm.SettleGone, NoDownloadWaited: downloads.NoDownloadWaitedSQL, SourcesOn: sourcesOn, SendOutside: sendOutside(dm), SendWait: 20 * time.Second, OnChosen: func(ctx context.Context, slotID, releaseID int64) {
 		enqueue(ctx, downloads.KindGrab, domain.Subject{Type: "slot", ID: slotID}, map[string]any{"release_id": releaseID}, downloads.GrabKey(slotID, releaseID))
 	}}
 	// A rejected Import turned its Release down: remove the Download from
@@ -381,6 +383,14 @@ func serve(ctx context.Context, c config, o runOpts) error {
 		}
 		return err
 	})
+	// HolyArrs addresses set by the Docker settings are blocked in offline mode too;
+	// one pointing at any other host (the owner's own) is left alone.
+	for _, u := range []string{metadata.ServiceURL(), c.PluginListURL, c.CardListURL, c.ThemeListURL, updates.DefaultURL} {
+		outbound.AddHolyArrsURL(u)
+	}
+	if outbound.Offline() {
+		log.Printf("network: %s is on: no calls to HolyArrs servers (metadata, add-on and app updates)", outbound.EnvOffline)
+	}
 	hosted, err := metadata.NewHosted(vault)
 	if err != nil {
 		return fmt.Errorf("metadata server: %w", err)
@@ -546,6 +556,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	wireProcessPlugins(proc, phooks.Broker, pluginEvents.Load)
 	wireImportCheck(im, phooks.Broker, pluginEvents.Load, he)
 	wireReleasePolicy(sr, phooks, pluginEvents.Load, optional)
+	wirePluginLists(ol, phooks.Broker, pluginEvents.Load)
 	if err := q.Start(ctx); err != nil {
 		return err
 	}
@@ -698,8 +709,9 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	// Plugins stop before run returns, so none outlives HolyArrs (also in safe mode, where one can still be started by hand).
 	pe := startPlugins(ctx, c, key, version, phooks, sender)
 	pluginEvents.Store(pe)
+	uc.MetadataOn, uc.AddonUpdatesOn = hosted.Modes.Server, pe.AutoUpdatesOn
 	defer pe.StopAll()
-	go cardUpdates(c).Run(ctx)
+	go cardUpdates(c, pe).Run(ctx)
 	au.SetPluginThemes(pe.Themes)
 	packs := newThemePacks(c, pe, au)
 	langs := newLanguages(c, pe, func() bool { return accounts.HasOwner(ctx, s.Read()) })
@@ -751,44 +763,4 @@ func serve(ctx context.Context, c config, o runOpts) error {
 		return err
 	}
 	return stopReason(&restarting, switching, &exitCode)
-}
-
-func main() {
-	plugins.RunSandboxHelper()
-	if len(os.Args) > 1 && os.Args[1] == "-healthcheck" {
-		os.Exit(healthcheckCmd())
-	}
-	if len(os.Args) > 1 && (os.Args[1] == "help" || os.Args[1] == "--help" || os.Args[1] == "-h") {
-		printHelp(os.Stdout)
-		return
-	}
-	// FILE__, UMASK and PUID/PGID come first, for the server and for every
-	// command that opens the database, so a root docker exec never leaves
-	// root-owned files. Started as root on Linux this restarts as PUID:PGID.
-	if err := startup.StartRunAs(configDirArg(os.Args[1:])); err != nil {
-		log.Printf("holyarrs: %v", err)
-		os.Exit(1)
-	}
-	// After FILE__ so FILE__HOLYARRS__AUTH__APIKEY works too.
-	applyArrNames()
-	if code, ok := subcommand(os.Args[1:]); ok {
-		os.Exit(code)
-	}
-	c, err := parseFlags(os.Args[1:], os.Stderr)
-	if err != nil {
-		os.Exit(2)
-	}
-	launchUpdate(c)
-	var ex errAppExit
-	if err := run(c); errors.Is(err, errRestart) {
-		log.Printf("holyarrs: stopping so the restore is put in place on the next start")
-		os.Exit(exitRestart)
-	} else if errors.Is(err, errSwitch) {
-		switchVersion()
-	} else if errors.As(err, &ex) {
-		log.Printf("holyarrs: stopped as asked for from the controls (exit %d)", ex.code)
-		os.Exit(ex.code)
-	} else if err != nil {
-		log.Fatalf("holyarrs: %v", err)
-	}
 }

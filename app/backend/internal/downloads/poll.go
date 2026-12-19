@@ -130,7 +130,18 @@ func (m *Manager) SyncOnce(ctx context.Context) (int, error) {
 			if !ok && !asked {
 				asked, restarted = true, m.restartedAt(ctx, e, dr.ID)
 			}
-			if fromStore && !ok && !readAt.After(d.UpdatedAt) || !ok && empty && !forgotSince(d, restarted) {
+			unread := fromStore && !ok && !readAt.After(d.UpdatedAt)
+			held := !ok && empty && !forgotSince(d, restarted)
+			if !ok && !unread {
+				m.noteAbsent(d.ID)
+			}
+			if held {
+				// Removing the only torrent empties the list too: one that finished and
+				// left its files is not held.
+				_, done := m.completeOnDisk(d, dr)
+				held = !done
+			}
+			if unread || held {
 				// Missing from a snapshot no newer than the row means unknown, so a grab the
 				// client has not listed yet is never marked vanished.
 				active++
@@ -189,7 +200,11 @@ func (m *Manager) SyncOnce(ctx context.Context) (int, error) {
 				active++
 			}
 		}
-		if rows := finished[dr.ID]; len(rows) > 0 && !empty {
+		rows := finished[dr.ID]
+		if empty {
+			rows = m.goneRows(rows)
+		}
+		if len(rows) > 0 {
 			m.checkFinished(ctx, e, dr, rows, have, v, fromStore, readAt)
 		}
 	}
@@ -495,6 +510,11 @@ func (m *Manager) applyPaused(ctx context.Context, dr domain.Downloader, d domai
 	}); err != nil {
 		return !errors.Is(err, database.ErrNotFound)
 	}
+	if !found && onDisk {
+		// Marked only once saved: the row ends as soon as its import is done.
+		on := true
+		m.fromDisk(d.ID, &on)
+	}
 	m.publish("download", next)
 	if next.State != d.State {
 		m.stateMoved(ctx, d.State, &next)
@@ -716,7 +736,9 @@ func (m *Manager) finishedFromSnapshots(ctx context.Context, db *sql.DB, rows ma
 		}
 		have := jobIndex(snapshotJobs(v, dr.Categories()))
 		if m.clientLooksEmpty(did, len(v.Items), len(list)) {
-			continue
+			if list = m.goneRows(list); len(list) == 0 {
+				continue
+			}
 		}
 		m.checkFinished(ctx, e, dr, list, have, v, true, v.ReadAt)
 	}

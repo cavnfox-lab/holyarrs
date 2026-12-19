@@ -173,7 +173,7 @@
 	.ctl .input { box-sizing: border-box; width: var(--ctl-w); max-width: 100%; height: var(--h); min-height: var(--h); padding-block: 0; font-size: 13px; }
 	.ctl .input.num { width: 96px; text-align: start; font-variant-numeric: tabular-nums; }
 	.ctl .switch { height: var(--h); min-height: var(--h); display: inline-flex; align-items: center; }
-	.ctl .input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+	.ctl .input:focus-visible { outline: 2px solid color-mix(in srgb, var(--text, #fff) 35%, transparent); outline-offset: 1px; }
 	.prow.bad .input { border-color: var(--fail, #e5484d); }
 	.secret { display: flex; align-items: center; gap: 6px; width: 100%; justify-content: flex-end; min-width: 0; }
 	.sin { position: relative; display: flex; flex: 0 1 var(--ctl-w); min-width: 0; }
@@ -185,7 +185,7 @@
 	.sbtn { display: flex; gap: 4px; flex: none; }
 	.sbtn :global(.ui-btn) { height: var(--h); min-height: var(--h); padding: 0 10px; font-size: 12px; border-radius: calc(8px * var(--radius-scale, 1)); box-shadow: 0 0 0 1px var(--line-strong); }
 	.pact { position: sticky; bottom: 0; z-index: 1; display: flex; justify-content: flex-end; gap: var(--s-2); margin-inline: calc(-1 * var(--s-4)); padding: 8px var(--s-4) 12px; background: linear-gradient(to bottom, transparent, var(--surface-1) 30%); }
-	.pact :global(.ui-btn) { height: var(--h); min-height: var(--h); padding: 0 14px; font-size: 13px; border-radius: var(--r-pill); }
+	.pact :global(.ui-btn) { height: var(--h); min-height: var(--h); padding: 0 14px; font-size: 13px; border-radius: var(--r-btn); }
 
 	/* Quiet inset rows: each row its own soft inset tile; the section name is a small label above. */
 	.rows { gap: 4px; }

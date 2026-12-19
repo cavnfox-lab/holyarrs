@@ -63,10 +63,10 @@ func musicGenreArt(g metadata.MusicGenre) string {
 // musicGenreArts is a genre's slideshow in the app: photo 0 is the same
 // link as musicGenreArt, the others add n=1..3.
 func musicGenreArts(g metadata.MusicGenre) []string {
-	const pre = "/v1/music/genres/tile/"
 	var out []string
 	for i, a := range g.Arts {
-		if i > 3 || !strings.HasPrefix(a, pre) {
+		// The server writes /metadata/v1/music/genres/tile/ (older ones /v1/).
+		if i > 3 || !strings.HasPrefix(a, "/metadata/v1/music/genres/tile/") && !strings.HasPrefix(a, "/v1/music/genres/tile/") {
 			continue
 		}
 		u, err := url.Parse(a)

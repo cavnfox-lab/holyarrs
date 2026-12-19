@@ -1,7 +1,7 @@
 <script lang="ts">
 	// A short "asked by" line that opens a list of who asked and when.
-	import PersonText from './PersonText.svelte';
-	import { askedByDated, askedByTip, firstName, initial, shortDate, WORDS, type Asker } from './asked-by.ts';
+	import PersonText from '#lib/ui/PersonText.svelte';
+	import { askedByDated, askedByTip, firstName, initial, shortDate, WORDS, type Asker } from '#lib/ui/asked-by.ts';
 
 	let { askers }: { askers: Asker[] } = $props();
 	// Escape closes the list before any outer dialog sees it.

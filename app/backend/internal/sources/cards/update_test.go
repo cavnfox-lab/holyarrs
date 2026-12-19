@@ -54,7 +54,7 @@ func TestUpdaterSwapsSavesAndRefuses(t *testing.T) {
 	srv := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { w.Write(body) }))
 	defer srv.Close()
 	dir := t.TempDir()
-	u := &Updater{URL: srv.URL + "/cards.signed.json", Dir: dir, HTTP: srv.Client(), Keys: []ed25519.PublicKey{pub}}
+	u := &Updater{URL: srv.URL + "/indexers.json", Dir: dir, HTTP: srv.Client(), Keys: []ed25519.PublicKey{pub}}
 	id := firstID(t)
 	ctx := context.Background()
 	base := inUse()
@@ -148,7 +148,7 @@ func TestUpdaterRefusesRedirectAndHTTP(t *testing.T) {
 	if err := u.Check(context.Background()); err == nil {
 		t.Fatal("redirect to another host followed")
 	}
-	u.URL = "http://example.org/cards.signed.json"
+	u.URL = "http://example.org/indexers.json"
 	if err := u.Check(context.Background()); err == nil {
 		t.Fatal("plain http accepted")
 	}
@@ -164,5 +164,19 @@ func TestNoKeysMeansBuiltin(t *testing.T) {
 	u.Run(ctx)
 	if current.Load() != nil {
 		t.Fatal("list swapped with no keys")
+	}
+}
+
+func TestOldSavedListIsRenamed(t *testing.T) {
+	dir := t.TempDir()
+	if err := os.WriteFile(filepath.Join(dir, oldSavedName), []byte("x"), 0o640); err != nil {
+		t.Fatal(err)
+	}
+	(&Updater{Dir: dir}).renameOld()
+	if b, err := os.ReadFile(filepath.Join(dir, savedName)); err != nil || string(b) != "x" {
+		t.Fatalf("new name: %q, %v", b, err)
+	}
+	if _, err := os.Stat(filepath.Join(dir, oldSavedName)); !os.IsNotExist(err) {
+		t.Fatalf("old file still there: %v", err)
 	}
 }
