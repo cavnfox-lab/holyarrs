@@ -24,7 +24,7 @@ import (
 const installationGroup, installationKey = "links", "metadata_service_installation_token"
 
 // Hosted is the metadata server every install uses (ServiceURL):
-// TMDB reads go through its /v1/tmdb with this install's credential, music
+// TMDB reads go through its /metadata/v1/tmdb with this install's credential, music
 // lookups through its schema-1 API. A person's own TMDB key
 // (HOLYARRS_TMDB_KEY, or the lab's HOLYARRS_TMDB_TOKEN_FILE) sends TMDB reads
 // straight to TMDB instead. A TMDB key saved in Settings is used while the
@@ -76,7 +76,7 @@ func NewHosted(v *secrets.Vault) (*Hosted, error) {
 	// One pooled HTTP/2 transport for every call to the server: text
 	// answers here, and the server's pictures through the artwork client.
 	modes := EnvModes()
-	tr := &Gate{Next: &RootPath{Next: NewServerTransport(outbound.BuiltinDialer(allow))}, Modes: modes}
+	tr := &Gate{Next: NewServerTransport(outbound.BuiltinDialer(allow)), Modes: modes}
 	// Every call has its own end, so a silent server never holds a caller
 	// that set no deadline (an import's show lookups) forever.
 	cl := &http.Client{Timeout: hostedCallTimeout, Transport: keyCheck{next: tr, refused: dropUnknownKey(v)}, CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}

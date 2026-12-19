@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponzorji"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.7: nov naslov za metapodatke.** Vsako različico pred 1.4.7 je treba posodobiti, da bo še naprej dobivala metapodatke. [Poglej, kaj je novega](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.8: manj obtičanih prenosov.** Popravljeni so mrtvi in ustavljeni torrenti, uvozi iz Useneta in pasica metapodatkov. [Poglej, kaj je novega](https://holyarrs.com/whats-new/)
 
 > Vsak plakat, napovednik in ocena v tvojem HolyArrsu prihaja s strežnika, ki ga sam vzdržujem in plačujem, da ostane brezplačen za vse. Če ti je HolyArrs vsaj malo polepšal filmski večer, sponzorstvo vsem nam prižge luči 💛
 >

@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponzori"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.7: nova adresa za metapodatke.** Svaka verzija prije 1.4.7 mora se ažurirati da bi i dalje dobijala metapodatke. [Pogledaj šta je novo](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.8: manje zaglavljenih preuzimanja.** Mrtvi i zaustavljeni torenti, Usenet uvozi i baner za metapodatke su popravljeni. [Pogledaj šta je novo](https://holyarrs.com/whats-new/)
 
 > Svaki poster, trailer i ocjena u tvom HolyArrsu dolazi sa servera koji sam vodim i plaćam, da ostane besplatan za sve. Ako ti je HolyArrs malo uljepšao filmsko veče, sponzorstvo drži svjetla upaljena za sve nas 💛
 >

@@ -12,7 +12,7 @@ import (
 
 // ServerArt is the artwork the metadata server stores for a movie or
 // show (title logo, banner, wide backgrounds). Every address is on the
-// server's own picture store ({server}/v1/img/...); anything else is
+// server's own picture store ({server}/metadata/v1/img/...); anything else is
 // dropped.
 type ServerArt struct {
 	Logo        string   `json:"logo"`
@@ -60,7 +60,7 @@ func (s *Service) Art(ctx context.Context, kind, id string) (ServerArt, error) {
 	if (kind != "movie" && kind != "tv") || !serviceID("tmdb", id) {
 		return out, ErrServiceInvalid
 	}
-	if err := s.extra(ctx, "/v1/art/"+kind+"/"+id, &out); err != nil {
+	if err := s.extra(ctx, "/metadata/v1/art/"+kind+"/"+id, &out); err != nil {
 		return ServerArt{}, err
 	}
 	out.Logo, out.Banner, out.Thumb = s.ownPicture(out.Logo), s.ownPicture(out.Banner), s.ownPicture(out.Thumb)
@@ -84,7 +84,7 @@ func (s *Service) Ratings(ctx context.Context, kind, id string) (ServerRatings, 
 	if (kind != "movie" && kind != "tv") || !serviceID("tmdb", id) {
 		return out, ErrServiceInvalid
 	}
-	if err := s.extra(ctx, "/v1/ratings/"+kind+"/"+id, &out); err != nil {
+	if err := s.extra(ctx, "/metadata/v1/ratings/"+kind+"/"+id, &out); err != nil {
 		return ServerRatings{}, err
 	}
 	return out, nil

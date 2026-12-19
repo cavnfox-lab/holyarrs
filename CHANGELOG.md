@@ -4,6 +4,25 @@ All notable changes to HolyArrs are listed here. The format follows [Keep a Chan
 
 ## [Unreleased]
 
+## [1.4.8] - 2026-12-19
+### Changed
+- The app now calls the metadata server's /metadata/v1/ address directly, with no old addresses left. ([#2582](https://github.com/HolyArrs/HolyArrs/pull/2582))
+### Fixed
+- A dead torrent no longer holds every new download. ([#2473](https://github.com/HolyArrs/HolyArrs/pull/2473))
+- Torrents that died partway no longer hold every stall clock. ([#2492](https://github.com/HolyArrs/HolyArrs/pull/2492))
+- A stalled download that pauses or queues still imports when it finishes. ([#2454](https://github.com/HolyArrs/HolyArrs/pull/2454))
+- Failed attempts replaced by a newer one leave Problems. ([#2457](https://github.com/HolyArrs/HolyArrs/pull/2457))
+- SABnzbd waiting, paused and forced jobs show the right state. ([#2576](https://github.com/HolyArrs/HolyArrs/pull/2576))
+- A stalled qBittorrent job is paused once its replacement shows. ([#2511](https://github.com/HolyArrs/HolyArrs/pull/2511))
+- qBittorrent 5.3 accepts the seed goal again. ([#2521](https://github.com/HolyArrs/HolyArrs/pull/2521))
+- Failed Usenet jobs are removed with their files. ([#2513](https://github.com/HolyArrs/HolyArrs/pull/2513))
+- Single-file torrents from Decypharr import. ([#2577](https://github.com/HolyArrs/HolyArrs/pull/2577))
+- Usenet videos with scrambled names import. ([#2564](https://github.com/HolyArrs/HolyArrs/pull/2564))
+- A season pack with an extra file keeps its download. ([#2580](https://github.com/HolyArrs/HolyArrs/pull/2580))
+- A Remastered or Theatrical copy no longer stops an upgrade. ([#2519](https://github.com/HolyArrs/HolyArrs/pull/2519))
+- Season packs fetch episode 1 before episode 2. ([#2468](https://github.com/HolyArrs/HolyArrs/pull/2468))
+- The false "Metadata server is down" banner and blank music genre tiles are fixed. ([#2582](https://github.com/HolyArrs/HolyArrs/pull/2582))
+
 ## [1.4.7] - 2026-12-18
 ### Changed
 - HolyArrs now reads metadata from api.holyarrs.com/metadata/v1. Every version before 1.4.7 must update to keep getting names, pictures and charts. ([#2560](https://github.com/HolyArrs/HolyArrs/pull/2560))

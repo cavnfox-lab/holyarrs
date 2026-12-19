@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Wafadhili"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.7: anwani mpya ya metadata.** Kila toleo kabla ya 1.4.7 lazima lisasishwe ili liendelee kupata metadata. [Tazama mapya](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.8: upakuaji mdogo uliokwama.** Torrent zilizokufa na zilizokwama, uingizaji wa Usenet na bango la metadata vimerekebishwa. [Tazama mapya](https://holyarrs.com/whats-new/)
 
 > Kila posta, trela na alama katika HolyArrs yako hutoka kwenye seva ninayoiendesha na kuilipia mwenyewe, ili ibaki bure kwa kila mtu. Kama HolyArrs imefanya usiku wako wa filamu kuwa bora kidogo, ufadhili unaweka taa zikiwaka kwa ajili yetu sote 💛
 >

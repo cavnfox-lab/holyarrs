@@ -62,7 +62,7 @@ func unpackRars(ctx context.Context, downloadID int64, root string, cands []Cand
 	}
 	var firsts, others []string
 	for _, c := range cands {
-		if IsMedia(filepath.Ext(c.Path)) {
+		if IsMedia(candidateExt(c.Path)) {
 			rel, err := filepath.Rel(root, c.Path)
 			if err != nil {
 				rel = filepath.Base(c.Path)

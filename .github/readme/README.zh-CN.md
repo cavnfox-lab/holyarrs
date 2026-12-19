@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.7: 新的元数据地址。** 1.4.7 之前的所有版本都必须更新，才能继续获取元数据。 [查看新功能](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.8: 卡住的下载更少了。** 已修复失效和停滞的种子、Usenet 导入以及元数据横幅。 [查看新功能](https://holyarrs.com/whats-new/)
 
 > 你的 HolyArrs 里每一张海报、每一段预告片和每一个评分，都来自我自己运营、自己付费的服务器，所以它对所有人都免费。如果 HolyArrs 让你的电影之夜更好了一点，赞助一下，就能为我们所有人留着这盏灯 💛
 >

@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Patrocinadores"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.7: novo enderezo de metadatos.** Toda versión anterior á 1.4.7 debe actualizarse para seguir recibindo metadatos. [Mira as novidades](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.8: menos descargas atascadas.** Corrixíronse os torrents mortos e parados, as importacións de Usenet e o banner de metadatos. [Mira as novidades](https://holyarrs.com/whats-new/)
 
 > Cada póster, tráiler e puntuación do teu HolyArrs vén dun servidor que manteño e pago eu mesmo, así segue sendo de balde para todo o mundo. Se HolyArrs fixo a túa noite de cine un pouco mellor, un patrocinio mantén as luces acesas para todos nós 💛
 >

@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.7: כתובת מטא-נתונים חדשה.** כל גרסה שלפני 1.4.7 חייבת להתעדכן כדי להמשיך לקבל מטא-נתונים. [מה חדש](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.8: פחות הורדות תקועות.** טורנטים מתים ותקועים, ייבואי Usenet ובאנר המטא-נתונים תוקנו. [מה חדש](https://holyarrs.com/whats-new/)
 
 > כל פוסטר, טריילר וציון ב-HolyArrs שלך מגיעים משרת שאני מפעיל ומשלם עליו בעצמי, כדי שישאר חינמי לכולם. אם HolyArrs שיפר קצת את ערב הסרט שלך, תמיכה כספית שומרת על האור דלוק בשבילנו כולנו 💛
 >

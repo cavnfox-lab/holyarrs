@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.7: عنوان بيانات وصفية جديد.** يجب تحديث كل إصدار أقدم من 1.4.7 لمواصلة الحصول على البيانات الوصفية. [ما الجديد](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.8: تنزيلات عالقة أقل.** تم إصلاح التورنتات الميتة والمتوقفة وعمليات استيراد Usenet ولافتة البيانات الوصفية. [ما الجديد](https://holyarrs.com/whats-new/)
 
 > كل ملصق وإعلان وتقييم في HolyArrs لديك يأتي من خادم أشغّله وأدفع تكلفته بنفسي، ليبقى مجانيًا للجميع. إذا جعل HolyArrs سهرة الأفلام عندك أجمل قليلًا، فرعايتك تُبقي الأنوار مضاءة لنا جميعًا 💛
 >

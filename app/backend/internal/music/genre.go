@@ -49,7 +49,7 @@ func genreMatch(mb, slug string) bool {
 
 // musicGenreArt is a genre tile's picture link in the app, or "".
 func musicGenreArt(g metadata.MusicGenre) string {
-	const pre = "/v1/music/genres/tile/"
+	const pre = "/metadata/v1/music/genres/tile/"
 	if !strings.HasPrefix(g.Art, pre) {
 		return ""
 	}
@@ -65,8 +65,7 @@ func musicGenreArt(g metadata.MusicGenre) string {
 func musicGenreArts(g metadata.MusicGenre) []string {
 	var out []string
 	for i, a := range g.Arts {
-		// The server writes /metadata/v1/music/genres/tile/ (older ones /v1/).
-		if i > 3 || !strings.HasPrefix(a, "/metadata/v1/music/genres/tile/") && !strings.HasPrefix(a, "/v1/music/genres/tile/") {
+		if i > 3 || !strings.HasPrefix(a, "/metadata/v1/music/genres/tile/") {
 			continue
 		}
 		u, err := url.Parse(a)

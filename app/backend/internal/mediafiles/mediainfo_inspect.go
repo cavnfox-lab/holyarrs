@@ -263,7 +263,10 @@ func readHeaders(r io.ReaderAt, size int64) (headers, error) {
 }
 
 // isPicture says the video track is a still picture format, such as a cover.
-func isPicture(t Track) bool {
+func isPicture(t Track) bool { return t.Picture() }
+
+// Picture says the track is a still picture format, such as a cover.
+func (t Track) Picture() bool {
 	switch strings.ToLower(strings.TrimSpace(t.Codec)) {
 	case "v_mjpeg", "v_png", "mjpeg", "jpeg", "png":
 		return true

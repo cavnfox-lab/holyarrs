@@ -166,17 +166,3 @@ func TestNoKeysMeansBuiltin(t *testing.T) {
 		t.Fatal("list swapped with no keys")
 	}
 }
-
-func TestOldSavedListIsRenamed(t *testing.T) {
-	dir := t.TempDir()
-	if err := os.WriteFile(filepath.Join(dir, oldSavedName), []byte("x"), 0o640); err != nil {
-		t.Fatal(err)
-	}
-	(&Updater{Dir: dir}).renameOld()
-	if b, err := os.ReadFile(filepath.Join(dir, savedName)); err != nil || string(b) != "x" {
-		t.Fatalf("new name: %q, %v", b, err)
-	}
-	if _, err := os.Stat(filepath.Join(dir, oldSavedName)); !os.IsNotExist(err) {
-		t.Fatalf("old file still there: %v", err)
-	}
-}

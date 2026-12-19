@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.7: jauna metadatu adrese.** Katra versija pirms 1.4.7 ir jāatjaunina, lai turpinātu saņemt metadatus. [Skaties, kas jauns](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.8: mazāk iestrēgušu lejupielāžu.** Salabotas beigtās un apstājušās torrentu lejupielādes, Usenet importi un metadatu baneris. [Skaties, kas jauns](https://holyarrs.com/whats-new/)
 
 > Katrs plakāts, treileris un vērtējums tavā HolyArrs nāk no servera, ko es pats uzturu un apmaksāju, lai tas paliktu bezmaksas visiem. Ja HolyArrs ir padarījis filmu vakaru mazliet labāku, sponsors palīdz mums visiem uzturēt gaismu 💛
 >

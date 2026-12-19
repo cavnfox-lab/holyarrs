@@ -186,6 +186,8 @@ A Library folder must exist, be a folder, be a full path, be writable, and not s
 - the folders your Downloaders save into, as HolyArrs sees them: `HOLYARRS_SAVE_PATH` and the HolyArrs side of each Downloader path pair,
 - the **Extra import folders** on **Settings > Libraries > Folders**.
 
+A video without a file extension can be imported when its Matroska, WebM or MP4 header identifies a video track. For an episode with a scrambled file name, automatic import can use the release or folder name when there is a single video and the name identifies one episode.
+
 Files are placed like automatic imports: a link when the file and the Library folder are on the same drive (no extra space used), otherwise a real copy. The original stays where it was.
 
 Type one full path per line, such as `/imports` or `D:\Imports`. Up to 32. A whole disk such as `/` or `C:\` is refused.

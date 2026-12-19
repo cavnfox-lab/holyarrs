@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"encoding/json"
 	"errors"
+	"slices"
 	"strings"
 	"time"
 
@@ -59,6 +60,28 @@ func markChosenTx(tx *sql.Tx, releaseID, slotID int64, by domain.Actor) error {
 				ELSE json_insert(matched_slot_ids, '$[#]', ?) END,
 			updated_at = ?, updated_by = ? WHERE id = ?`, slotID, slotID, database.FormatTime(time.Now()), actorText(by), releaseID)
 	return err
+}
+
+// turnDownTx reads and rejects the same Release, returning its details for events after commit.
+func turnDownTx(ctx context.Context, tx *sql.Tx, releaseID, slotID int64, reason string, by domain.Actor, rel *domain.Release) error {
+	if err := database.Get(ctx, tx, "releases", releaseID, rel); err != nil {
+		if errors.Is(err, database.ErrNotFound) {
+			return ErrNoRelease
+		}
+		return err
+	}
+	if slotID > 0 && len(rel.MatchedSlotIDs) > 0 && !slices.Contains(rel.MatchedSlotIDs, slotID) {
+		return ErrNoSlot
+	}
+	if err := markTurnedDownTx(tx, rel.ID, reason, by); err != nil {
+		return err
+	}
+	if slotID > 0 {
+		if err := setTurnedDownSlotsTx(tx, rel.ID, append(TurnedDownSlots(*rel), slotID)); err != nil {
+			return err
+		}
+	}
+	return unholdTx(tx, rel.ID, "Held Release turned down", by)
 }
 
 // markTurnedDownTx puts a Release on the Turned down list with the reason.
@@ -186,6 +209,12 @@ func sourceName(ctx context.Context, q database.Querier, id int64) string {
 	var name string
 	_ = q.QueryRowContext(ctx, "SELECT name FROM sources WHERE id = ?", id).Scan(&name)
 	return name
+}
+
+// ReleaseNames returns the name of each Release in ids that still exists, in
+// one read, for modules that keep a Release's id.
+func ReleaseNames(ctx context.Context, q database.Lister, ids []int64) (map[int64]string, error) {
+	return releaseNames(ctx, q, ids)
 }
 
 // releaseNames returns the name of each Release in ids that still exists,

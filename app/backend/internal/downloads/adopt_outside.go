@@ -194,7 +194,7 @@ func (m *Manager) adoptTorrent(ctx context.Context, dr domain.Downloader, hash s
 	for _, sid := range d.SlotIDs {
 		m.publish("slot", map[string]any{"id": sid, "state": mediafiles.SlotDownloading})
 	}
-	m.stateMoved(ctx, "downloading", &d)
+	m.stateMoved(ctx, &d)
 	return true
 }
 

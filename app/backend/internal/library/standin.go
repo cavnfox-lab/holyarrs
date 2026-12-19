@@ -115,7 +115,7 @@ func flatReason(img image.Image) string {
 }
 
 // isArtistPhotoURL says url is the metadata server's photo of an artist
-// (<server>/v1/img/artist/<id>/<file>): the pictures the stand-in check
+// (<server>/metadata/v1/img/artist/<id>/<file>): the pictures the stand-in check
 // applies to (a logo is mostly one colour and is fine).
 func isArtistPhotoURL(raw string) bool {
 	u, err := url.Parse(raw)

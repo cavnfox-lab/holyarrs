@@ -2930,5 +2930,9 @@
 	"server.mediaservers.tautulli-did-not-answer-check-the": "Tautulli did not answer. Check the address and the API key",
 	"server.mediaservers.tautulli-keeps-plex-history-only": "Tautulli keeps Plex history only",
 	"server.mediaservers.the-tautulli-address-must-be-an": "the Tautulli address must be an http or https link, like http://192.168.1.10:8181",
-	"server.importer.the-files-changed-while-a-plugin": "the files changed while a plugin worked on them"
+	"server.importer.the-files-changed-while-a-plugin": "the files changed while a plugin worked on them",
+	"server.downloads.could-not-pause-the-old-torrent": "Could not pause the old torrent in {name}: {error}",
+	"server.downloads.paused-the-old-torrent-after-confirming": "Paused the old torrent after confirming its replacement in {name}",
+	"server.downloads.this-earlier-torrent-is-still-paused": "this earlier torrent is still paused in qBittorrent. Resume it there and try again, or choose another Release",
+	"server.downloads.the-decision-for-this-has-changed": "the decision for this {noun} has changed"
 }

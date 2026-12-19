@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.7: adresă nouă pentru metadate.** Orice versiune dinainte de 1.4.7 trebuie actualizată pentru a primi în continuare metadate. [Vezi ce e nou](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.8: mai puține descărcări blocate.** Torrentele moarte și blocate, importurile Usenet și bannerul de metadate au fost reparate. [Vezi ce e nou](https://holyarrs.com/whats-new/)
 
 > Fiecare poster, trailer și scor din HolyArrs-ul tău vine de la un server pe care îl țin și îl plătesc eu, ca să rămână gratuit pentru toată lumea. Dacă HolyArrs ți-a făcut seara de film puțin mai frumoasă, un sponsor ține luminile aprinse pentru noi toți 💛
 >

@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.7: új metaadat-cím.** Minden 1.4.7 előtti verziót frissíteni kell, hogy továbbra is kapjon metaadatokat. [Újdonságok](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.8: kevesebb elakadt letöltés.** A halott és megakadt torrentek, az Usenet-importok és a metaadat-banner javítva lett. [Újdonságok](https://holyarrs.com/whats-new/)
 
 > A HolyArrsodban minden poszter, trailer és értékelés egy általam üzemeltetett és fizetett szerverről jön, hogy mindenkinek ingyenes maradhasson. Ha a HolyArrs egy kicsit jobbá tette a filmes estédet, egy szponzoráció mindannyiunk számára életben tartja a projektet 💛
 >

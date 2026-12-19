@@ -159,6 +159,14 @@ This choice needs **HolyArrs can change this Downloader** on.
 
 Under **When downloads go wrong**, open **Advanced: stalled, dead and removed downloads**. Off by default. A torrent fails, and HolyArrs searches again, when it is stuck finding its files for longer than the minutes you set, or when it stays slower than the speed you set for the hours you set. Paused and queued time does not count.
 
+With **Remove failed downloads from the Downloader** off, a torrent that timed out can start downloading again later and give you a second copy. When sending a replacement for a single movie or episode, HolyArrs checks that qBittorrent shows the new torrent in the same category. Only then does it pause the old torrent if it is still waiting for its file list or still stalled at the same progress with no data moving. You can start it again in qBittorrent. Nothing is deleted.
+
+If a later search picks the paused torrent again, HolyArrs asks you to decide. Resume it in qBittorrent and try again, or choose another Release.
+
+This needs **HolyArrs can change this Downloader** and a Torznab Indexer or a public site built into HolyArrs. If you turned off **Remove stalled and dead torrents too**, HolyArrs respects that choice even when the setting is hidden. HolyArrs skips tagged, force-started or shared torrents, packs, torrents marked private and those with their own seeding rules.
+
+A Torznab Indexer can pass along private torrents before qBittorrent knows they are private. To keep those magnets running, set a seeding goal on the Indexer or tag the torrent `holyarrs-keep` in qBittorrent.
+
 Decypharr works as a qBittorrent or SABnzbd Downloader.
 
 ## Follow a download

@@ -533,7 +533,7 @@ for (const file of walk(root)) {
 	at(/\bWarnings\s*=\s*append\(\s*[\w.]+,\s*/g, (i) => add(file, template(expr(src, i)), true));
 	if (/[\\/]downloads[\\/]/.test(file)) {
 		at(/\breleaseRefused\{\s*/g, (i) => add(file, template(expr(src, i)), true));
-		at(/\bvar\s+ErrOutsideTorrent\s*=\s*errors\.New\(\s*/g, (i) => add(file, template(expr(src, i)), true));
+		at(/\bvar\s+(?:ErrOutsideTorrent|errPausedRetry)\s*=\s*errors\.New\(\s*/g, (i) => add(file, template(expr(src, i)), true));
 	}
 	// The reasons inside a pick's "sent although it failed" warning.
 	if (/[\\/]sources[\\/]choose\.go$/.test(file)) {
