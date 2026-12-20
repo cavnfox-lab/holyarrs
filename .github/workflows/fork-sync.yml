@@ -6,8 +6,9 @@
 # It never rebases and never force-pushes. This fork's own files under .github/workflows and
 # .github/CODEOWNERS are kept exactly as they are in every merge: upstream's workflows stay
 # disabled here, and the built-in token is not allowed to change workflow files anyway.
-# A real conflict (upstream changed something our patches touch) stops the run with the list of
-# files; a maintainer then merges that release by hand.
+# docs/dev/api-routes.md is generated: a conflict in it is dropped and the file is rebuilt from
+# the merged route table. A real conflict (upstream changed something our patches touch) stops
+# the run with the list of files; a maintainer then merges that release by hand.
 #
 # No secrets: only the built-in token. A push made with it starts no workflows, which is why
 # the last step starts fork-image itself.
@@ -69,12 +70,20 @@ jobs:
           fi
           { echo "todo=yes"; echo "tag=$tag"; echo "have=$have"; } >> "$GITHUB_OUTPUT"
 
+      # Before the merge: the merge step runs the generator below.
+      - name: Set up Go
+        if: steps.find.outputs.todo == 'yes'
+        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: go.mod
+
       - name: Merge the release
         if: steps.find.outputs.todo == 'yes'
         env:
           TAG: ${{ steps.find.outputs.tag }}
         run: |
           set -euo pipefail
+          GENERATED=(docs/dev/api-routes.md)
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git merge --no-ff --no-commit "upstream-$TAG" || true
@@ -83,6 +92,15 @@ jobs:
           while IFS= read -r f; do
             [[ -n "$f" ]] && git rm -q -f -- "$f"
           done < <(git diff --cached --name-only --diff-filter=A HEAD -- .github/workflows)
+          # Generated files are never merged by hand: both sides add routes, so the text conflicts
+          # on almost every release. Drop the conflict here and rebuild the file below.
+          for f in "${GENERATED[@]}"; do
+            if git diff --name-only --diff-filter=U | grep -qxF -- "$f"; then
+              echo "conflict in generated file $f: it is rebuilt after the merge"
+              git checkout --theirs -- "$f"
+              git add -- "$f"
+            fi
+          done
           conflicts="$(git diff --name-only --diff-filter=U)"
           if [[ -n "$conflicts" ]]; then
             {
@@ -99,15 +117,13 @@ jobs:
             echo "::error::the merge would change workflow files; stopping"
             exit 1
           fi
+          # Rebuild from the merged sources, also after a clean text merge (it can still be wrong).
+          # api-routes.md comes from the route-table snapshot, which merged without a conflict.
+          go run ./app/backend/tools/apidoc
+          git add -- "${GENERATED[@]}"
           git commit -q -m "merge: upstream $TAG into homelab"
           [[ "$(tr -d '[:space:]' < VERSION)" == "$TAG" ]] || { echo "::error::VERSION is not $TAG after the merge"; exit 1; }
           git log --oneline -1
-
-      - name: Set up Go
-        if: steps.find.outputs.todo == 'yes'
-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
-        with:
-          go-version-file: go.mod
 
       - name: Compile and vet the merged code
         if: steps.find.outputs.todo == 'yes'
@@ -115,6 +131,7 @@ jobs:
           set -euo pipefail
           go build -trimpath -o /dev/null ./app/backend/cmd/holyarrs
           go vet ./...
+          go test ./app/backend/tools/apidoc   # api-routes.md matches the merged route table
 
       - name: Set up Docker Buildx
         if: steps.find.outputs.todo == 'yes'
