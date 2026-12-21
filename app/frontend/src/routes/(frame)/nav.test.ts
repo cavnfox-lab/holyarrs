@@ -58,6 +58,14 @@ describe('buildNav', () => {
 		expect(nav.find((s) => s.id === 'library')?.items.map((i) => i.label)).toEqual(['TV shows', 'Stats']);
 		expect(nav.find((s) => s.id === 'yours')?.items.map((i) => i.label)).not.toContain('Requests');
 	});
+	it('shows Playback to the owner and admins, never to members', () => {
+		const playback = (i: NavInput) => buildNav({ ...i, playbackEnabled: true }).flatMap((s) => s.items).some((x) => x.href === '/activity/playback');
+		const adminOnly = new Set(['owner_or_admin']);
+		expect(playback(owner)).toBe(true);
+		expect(playback({ ...owner, allowed: (n) => adminOnly.has(n) })).toBe(true);
+		expect(playback(member)).toBe(false);
+		expect(buildNav({ ...owner, playbackEnabled: false }).flatMap((s) => s.items).some((x) => x.href === '/activity/playback')).toBe(false);
+	});
 	it('carries the badge counts', () => {
 		const nav = buildNav(owner);
 		const manage = nav.find((s) => s.id === 'activity')!;

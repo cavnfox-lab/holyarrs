@@ -20,7 +20,7 @@
 	import LoadError from '#lib/ui/LoadError.svelte';
 	import TestTag from '#lib/ui/TestTag.svelte';
 	import ConnectHelp from '#lib/ui/ConnectHelp.svelte';
-	import { AppTiles, FailedNothingField, StallFields, KindCategories, ImportedCategories, MissingCategory, emptyForm, samePathPair, formBody, formFrom, testBody, healthLabel, healthTone, kindWords, pendingAttempts, seedingFields, completedOf, withCompleted, type Completed, deadRuleOn, addressPlaceholder, categoryHint, type DownloaderAttempt, type DownloaderForm, type DownloaderHealth, type DownloaderSettings, type DownloaderView } from '#lib/downloads/index.ts';
+	import { UnpackSpace, AppTiles, FailedNothingField, StallFields, KindCategories, ImportedCategories, MissingCategory, emptyForm, samePathPair, formBody, formFrom, testBody, healthLabel, healthTone, kindWords, pendingAttempts, seedingFields, handlingKinds, completedOf, withCompleted, type Completed, deadRuleOn, addressPlaceholder, categoryHint, type DownloaderAttempt, type DownloaderForm, type DownloaderHealth, type DownloaderSettings, type DownloaderView } from '#lib/downloads/index.ts';
 	import { onMount } from 'svelte';
 	import { api } from '#lib/core/api.ts';
 	import { fetchSabKey } from '#lib/downloads/index.ts';
@@ -84,6 +84,8 @@
 	}
 	let setBusy = $state(false);
 	let saved = $state('');
+	// Settings for a Downloader kind nobody added are left out (saved values stay); without the list, all show.
+	const kinds = $derived(listOk ? handlingKinds(list, saved ? (JSON.parse(saved) as DownloaderSettings).prefer_kind : undefined) : { torrent: true, usenet: true, pack: true, wait: true });
 	const dirty = $derived(!!saved && JSON.stringify(settings) !== saved);
 	let setError = $state('');
 	let stallFields = $state<ReturnType<typeof StallFields>>();
@@ -169,6 +171,12 @@
 		{ id: 'usenet', title: t('settings.downloaders.usenetHead'), tiles: [
 			{ value: 'sabnzbd' as const, name: 'SABnzbd', badge: 'SB', hue: 45, hint: t('settings.downloaders.mostUsed') },
 			{ value: 'nzbget' as const, name: 'NZBGet', badge: 'NG', hue: 140 }
+		] },
+		{ id: 'builtin', title: 'HolyArrs Built-in', tiles: [
+			{ value: 'holyarrs-torrent' as const, name: 'HolyArrs Torrent', badge: 'HT', hue: 160 },
+			{ value: 'holyarrs-usenet' as const, name: 'HolyArrs Usenet', badge: 'HU', hue: 160 },
+			{ value: 'holyarrs-soulseek' as const, name: 'HolyArrs Soulseek', badge: 'HS', hue: 160 },
+			{ value: 'holyarrs-direct' as const, name: 'HolyArrs Direct', badge: 'HD', hue: 160 }
 		] }
 	]);
 
@@ -426,10 +434,10 @@
 					</Field>
 				</div>
 			{:else}
-				{@const key = form.kind === 'sabnzbd' || form.kind === 'qbittorrent'}
-				<Field id="dl-secret" label={key ? t('settings.downloaders.apiKeyLabel') : form.kind === 'aria2' ? t('settings.downloaders.secretTokenLabel') : t('settings.downloaders.passwordLabel')}>
+				{@const key = form.kind === 'sabnzbd' || form.kind === 'qbittorrent' || form.kind.startsWith('holyarrs-')}
+				<Field id="dl-secret" label={form.kind === 'aria2' || form.kind.startsWith('holyarrs-') ? t('settings.downloaders.secretTokenLabel') : key ? t('settings.downloaders.apiKeyLabel') : t('settings.downloaders.passwordLabel')}>
 					<span class="keybox"><input id="dl-secret" class="input" class:mono={key} type="password" bind:value={form.secret} autocomplete="new-password" spellcheck="false" required={isNew && form.kind !== 'aria2' && form.kind !== 'qbittorrent'} data-testid="dl-secret" />{#if form.kind === 'sabnzbd' && /^https?:\/\/[^/]/.test(form.url.trim())}<span class="key-acts"><button type="button" class="key-fetch" onclick={sabFetch} disabled={fetching} aria-busy={fetching} data-testid="dl-key-fetch">{t('welcome.link.fetchKey')}</button><a class="key-get" href={form.url.trim().replace(/\/+$/, '') + '/config/general/'} target="_blank" rel="noopener noreferrer" data-testid="dl-key-page">{t('welcome.link.getKey')}<Icon name="arrowUpRight" size={14} /></a></span>{/if}</span>{#if sabUser !== null}<span class="sablogin"><input class="input" bind:value={sabUser} placeholder={t('settings.downloaders.sabUser')} aria-label={t('settings.downloaders.sabUser')} autocomplete="off" data-testid="dl-sab-user" /><input class="input" type="password" bind:value={sabPass} placeholder={t('settings.downloaders.sabPass')} aria-label={t('settings.downloaders.sabPass')} autocomplete="off" data-testid="dl-sab-pass" /></span>{/if}{#if keyNote}<span class="hint" role="status">{keyNote}</span>{/if}
-					<span class="hint">{form.kind === 'sabnzbd' ? t('settings.downloaders.secretSab') : form.kind === 'qbittorrent' ? t('settings.downloaders.secretQbit') : form.kind === 'aria2' ? t('settings.downloaders.secretAria2') : t('settings.downloaders.secretDeluge')} {t('settings.downloaders.secretKept')}</span>
+					<span class="hint">{form.kind.startsWith('holyarrs-') ? 'HOLYARRS_ENGINE_TOKEN' : form.kind === 'sabnzbd' ? t('settings.downloaders.secretSab') : form.kind === 'qbittorrent' ? t('settings.downloaders.secretQbit') : form.kind === 'aria2' ? t('settings.downloaders.secretAria2') : t('settings.downloaders.secretDeluge')} {t('settings.downloaders.secretKept')}</span>
 				</Field>
 			{/if}
 			{#if form.kind === 'deluge'}
@@ -517,11 +525,11 @@
 							<span class="name">{d.name}</span>
 							{#if results[d.id]}<TestTag ok={results[d.id].ok} text={results[d.id].text} app={kindWords[d.kind]} testid="downloader-version" />{/if}
 						</div>
-						<div class="sub">{kindWords[d.kind]} · {d.protocol === 'usenet' ? t('settings.downloaders.usenetWord') : d.protocol === 'torrent' ? t('settings.downloaders.torrentsWord') : d.protocol}</div>
+						<div class="sub">{kindWords[d.kind]} · {d.protocol === 'direct' ? 'HTTP / HTTPS' : d.protocol === 'soulseek' ? 'Soulseek' : d.protocol === 'usenet' ? t('settings.downloaders.usenetWord') : d.protocol === 'torrent' ? t('settings.downloaders.torrentsWord') : d.protocol}</div>
 						<div class="sr-only">{hostOf(d.url)} · 
 							{t('settings.downloaders.priorityCategory', { priority: d.priority, category: d.category })}
-							{#if d.tags?.length} · <span data-testid="downloader-tags">{t('settings.downloaders.tagsList', { tags: d.tags.join(', ') })}</span>{/if}
-							{#if d.allow_local_network} · {t('settings.downloaders.mayReach')}{/if}
+							{#if d.tags?.length}{' · '}<span data-testid="downloader-tags">{t('settings.downloaders.tagsList', { tags: d.tags.join(', ') })}</span>{/if}
+							{#if d.allow_local_network}{' · '}{t('settings.downloaders.mayReach')}{/if}
 							· {d.writable && !d.writable_locked ? t('settings.downloaders.canChange') : d.writable_locked ? t('settings.downloaders.readOnly') : t('settings.downloaders.handsOff')}
 						</div>
 					</div>
@@ -562,11 +570,10 @@
 		{/each}
 	</ul>
 {/if}
-
 {/if}
 
 {#if handling}
-{#if !saved}
+{#if !saved || !loaded}
 	{#if setLoadError && error && !listOk}
 		<!-- the list's error above already offers one retry for both -->
 	{:else if setLoadError}
@@ -582,17 +589,19 @@
 			<input id="auto-downloads" type="checkbox" bind:checked={settings.auto_downloads} />
 			<span><b>{t('settings.downloaders.autoGrab')}</b><br /><span class="hint">{t('settings.downloaders.autoGrabHint')}</span></span>
 		</label>
-		<label class="checkline">
-			<input id="pack-episodes" type="checkbox" bind:checked={settings.pack_episodes} />
-			<span><b>{t('settings.downloaders.packEpisodes')}</b><br /><span class="hint">{t('settings.downloaders.packEpisodesHint')}</span></span>
-		</label>
+		{#if kinds.pack}
+			<label class="checkline">
+				<input id="pack-episodes" type="checkbox" bind:checked={settings.pack_episodes} />
+				<span><b>{t('settings.downloaders.packEpisodes')}</b><br /><span class="hint">{t('settings.downloaders.packEpisodesHint')}</span></span>
+			</label>
+		{/if}
 	</SettingsCard>
 	<SettingsCard id="wrong-card" title={t('settings.downloaders.wrong')} advancedName={t('settings.downloaders.wrongAdvanced')}>
 		<label class="checkline">
 			<input id="remove-failed" type="checkbox" bind:checked={settings.remove_failed} />
 			<span><b>{t('settings.downloaders.removeFailedDl')}</b><br /><span class="hint">{t('settings.downloaders.removeFailedHint')}</span></span>
 		</label>
-		{#if settings.remove_failed}
+		{#if settings.remove_failed && kinds.torrent}
 			<label class="checkline">
 				<input id="remove-stalled" type="checkbox" bind:checked={settings.remove_stalled} />
 				<span><b>{t('settings.downloaders.removeStalled')}</b><br /><span class="hint">{t('settings.downloaders.removeStalledHint')}</span></span>
@@ -622,6 +631,7 @@
 				</select>
 			</Field>
 		</SettingGroup>
+		{#if kinds.wait}
 		<SettingGroup label={t('settings.downloaders.waitTitle')} id="wait-rule">
 			<Field id="st-prefer" label={t('settings.downloaders.prefer')}>
 				<select id="st-prefer" class="input" bind:value={settings.prefer_kind}>
@@ -634,8 +644,10 @@
 				<input id="st-wait-other" class="input" type="number" min="0" max="10080" step="1" bind:value={settings.wait_other_minutes} disabled={settings.prefer_kind === 'either'} aria-describedby="st-wait-other-hint" />
 			</Field>
 		</SettingGroup>
+		{/if}
 		{#snippet advanced()}
 			<StallFields bind:this={stallFields} bind:after={settings.stalled_after_hours} bind:act={settings.stalled_act_hours} savedAct={saved ? (JSON.parse(saved) as DownloaderSettings).stalled_act_hours : undefined} />
+			{#if kinds.torrent}
 			<label class="checkline">
 				<input id="dead-rule" type="checkbox" checked={deadOn} onchange={(e) => setDead(e.currentTarget.checked)} />
 				<span><b>{t('settings.downloaders.deadRule')}</b><br /><span class="hint">{t('settings.downloaders.deadRuleHint')}</span></span>
@@ -652,6 +664,7 @@
 						</Field>
 					<p class="hint">{t('settings.downloaders.crawlHint')}</p>
 			{/if}
+			{/if}
 			<label class="checkline">
 				<input id="replace-removed" type="checkbox" bind:checked={settings.replace_vanished} />
 				<span><b>{t('settings.downloaders.replace')}</b><br /><span class="hint">{t('settings.downloaders.replaceHint')}</span></span>
@@ -662,6 +675,7 @@
 			</label>
 		{/snippet}
 	</SettingsCard>
+	{#if settings.unpack_space && list.length}<UnpackSpace bind:space={settings.unpack_space} {list} />{/if}
 	{#if setError}<p class="form-error" role="alert">{setError}</p>{/if}
 </form>
 <SaveBar {dirty} form="wrong-form" saving={setBusy} ondiscard={() => ((settings = JSON.parse(saved)), stallFields?.clear())} />

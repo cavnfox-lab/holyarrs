@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.8: 止まったダウンロードが減りました。** 停止・停滞したトレント、Usenet のインポート、メタデータのバナーを修正しました。 [新機能を見る](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.12: スマホ表示がすっきり、展開もより安全に。** プラグインのボタン、並べ替えボタン、音楽リスト、探索の予告編がスマホにきれいに収まり、ダウンロードは空き容量を待ってから展開されます。 [新機能を見る](https://holyarrs.com/whats-new/)
 
 > HolyArrs のポスター、予告編、スコアはすべて、私が自分で運営し費用を払っているサーバーから届いています。だから誰でも無料で使えます。HolyArrs で映画の夜が少しでも楽しくなったなら、スポンサーになってみんなの明かりを灯し続けてください 💛
 >

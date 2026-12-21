@@ -187,3 +187,20 @@ func SlotNotSent(ctx context.Context, q database.Querier, slotID int64) bool {
 	var n int
 	return q.QueryRowContext(ctx, "SELECT COUNT(*) FROM slots WHERE id = ? AND state = 'wanted' AND last_reason LIKE 'not sent:%'", slotID).Scan(&n) == nil && n > 0
 }
+
+// SlotActiveDownload is the Download a Slot is downloading or importing
+// through, if any.
+func SlotActiveDownload(ctx context.Context, q database.Querier, slotID int64) (int64, bool) {
+	var id sql.NullInt64
+	if q.QueryRowContext(ctx, `SELECT active_download_id FROM slots WHERE id = ? AND state IN ('downloading', 'importing')`, slotID).Scan(&id) != nil || !id.Valid {
+		return 0, false
+	}
+	return id.Int64, true
+}
+
+// ChosenForRelease says a Slot, as created at createdAt, is chosen for the Release.
+func ChosenForRelease(ctx context.Context, q database.Querier, slotID, releaseID int64, createdAt any) bool {
+	var n int
+	return q.QueryRowContext(ctx, `SELECT count(*) FROM slots WHERE id = ? AND state = 'chosen' AND chosen_release_id = ? AND created_at = ?`,
+		slotID, releaseID, createdAt).Scan(&n) == nil && n > 0
+}

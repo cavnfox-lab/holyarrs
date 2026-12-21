@@ -375,7 +375,7 @@ function failedFilter(t: TitleView, f: FilterState, ctx: FilterContext): OtherFi
 export function moreThanOneCopy(t: TitleView): boolean {
 	if ((t.extra_copies ?? 0) > 0) return true;
 	const withFile = new Set((t.slots ?? []).filter((s) => s.file && s.file.State === 'present').map((s) => s.version_id));
-	return withFile.size > 1;
+	return withFile.size > 1 || (t.file_versions ?? 0) > 1;
 }
 
 // A movie file that plays far from the movie's runtime: the server marks it

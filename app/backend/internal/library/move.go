@@ -307,10 +307,11 @@ func (e jobError) Error() string { return e.msg }
 func (e jobError) Code() string  { return e.code }
 func (e jobError) Final() bool   { return e.final }
 
-// Hooks tests replace: the same-disk link, the cross-disk copy and the
-// free-space check.
+// Hooks tests replace: the same-disk link, the no-replace rename, the
+// cross-disk copy and the free-space check.
 var (
 	linkFile   = os.Link
+	renameFile = importer.RenameNoReplace
 	copyFile   = importer.CopyNoReplace
 	checkSpace = importer.CheckSpace
 	// caseCrash lets tests stop a case-only rename between its two steps.
@@ -427,11 +428,11 @@ func proofSourceUnchanged(name string, p preparedFileProof) bool {
 	return err == nil && os.SameFile(p.info, st) && p.info.Size() == st.Size() && p.info.ModTime().Equal(st.ModTime())
 }
 
-// moveFile hardlinks from to to and removes from, or on another disk copies
-// it through a temp file and then removes from. Neither ever replaces a file
-// at to. A move cut off after the copy finishes cleanly on the next try: a
-// target that is the same file, or has the same bytes in full, counts as
-// ours.
+// moveFile hardlinks from to to and removes from, renames without replacing
+// when hardlinking is unavailable, or on another disk copies it through a
+// temp file and then removes from. None ever replaces a file at to. A move cut
+// off after the copy finishes cleanly on the next try: a target that is the
+// same file, or has the same bytes in full, counts as ours.
 func moveFile(from, to string) error {
 	return moveFileWithProof(from, to, "")
 }
@@ -500,16 +501,22 @@ func moveFileDistinctWithProof(from, to, proof string) error {
 	if errors.Is(err, fs.ErrExist) {
 		return fmt.Errorf("%s appeared while moving; HolyArrs never replaces it", to)
 	}
-	if err != nil {
-		if err := checkSpace(filepath.Dir(to), src.Size()); err != nil {
-			return err
-		}
-		if err := copyFile(from, to); err != nil {
-			return err
-		}
-		// The copy keeps the old time, as a rename does; the proof needs it.
-		_ = os.Chtimes(to, src.ModTime(), src.ModTime())
+	if err == nil {
+		return os.Remove(from)
 	}
+	if rerr := renameFile(from, to); rerr == nil {
+		return nil
+	} else if errors.Is(rerr, fs.ErrExist) {
+		return fmt.Errorf("%s appeared while moving; HolyArrs never replaces it", to)
+	}
+	if err := checkSpace(filepath.Dir(to), src.Size()); err != nil {
+		return err
+	}
+	if err := copyFile(from, to); err != nil {
+		return err
+	}
+	// The copy keeps the old time, as a rename does; the proof needs it.
+	_ = os.Chtimes(to, src.ModTime(), src.ModTime())
 	return os.Remove(from)
 }
 

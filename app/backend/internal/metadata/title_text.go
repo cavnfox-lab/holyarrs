@@ -141,6 +141,24 @@ func TMDBLanguage(lang string) string {
 	return code + "-" + country
 }
 
+type searchLanguageKey struct{}
+
+// SearchContext gives interactive name searches the language shown in the app.
+// Background matching and title detail lookups keep their canonical names.
+func SearchContext(ctx context.Context, r *http.Request) context.Context {
+	if lang := TextLanguage(r); lang != "en" {
+		return context.WithValue(ctx, searchLanguageKey{}, TMDBLanguage(lang))
+	}
+	return ctx
+}
+
+func searchQuery(ctx context.Context, q url.Values) url.Values {
+	if lang, ok := ctx.Value(searchLanguageKey{}).(string); ok {
+		q.Set("language", lang)
+	}
+	return q
+}
+
 // tmdbTranslation is one language of a title in TMDB's translations.
 type tmdbTranslation struct {
 	Lang    string `json:"iso_639_1"`

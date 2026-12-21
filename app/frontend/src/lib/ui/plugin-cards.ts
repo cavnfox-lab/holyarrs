@@ -44,6 +44,13 @@ export interface PagePlace {
 
 export type TitleKind = 'movie' | 'show';
 
+// The page a plugin card's Open button shows: the plugin's first page that works on its own. A page for a title's menu
+// needs a title, so it is used only when the plugin has no other page.
+export function mainPage(pages: PluginPageEntry[], plugin: string): PluginPageEntry | undefined {
+	const own = pages.filter((p) => p.plugin === plugin);
+	return own.find((p) => !p.on_titles?.length) ?? own[0];
+}
+
 // The pages offered on one title, as addresses that carry the title along.
 export function titleActions(pages: PluginPageEntry[], kind: TitleKind, titleId: number): { plugin: string; label: string; path: string }[] {
 	return pages

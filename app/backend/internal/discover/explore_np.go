@@ -143,12 +143,14 @@ type newHousehold struct {
 	episodes []newEpisode
 }
 
-func (hd *Handlers) newHousehold(ctx context.Context, me int64, now time.Time) newHousehold {
-	h := newHousehold{genres: map[string]int{}, topGenre: map[string]string{}, follows: map[string]bool{}, owned: map[string]bool{}}
+func (hd *Handlers) explorePrefs(ctx context.Context, me int64) (services, region string) {
+	_ = hd.Store.Read().QueryRowContext(ctx, "SELECT services, region FROM explore_prefs WHERE member_id = ?", me).Scan(&services, &region)
+	return services, strings.ToUpper(region)
+}
+
+func (hd *Handlers) newHousehold(ctx context.Context, me int64, now time.Time, services, region string) newHousehold {
+	h := newHousehold{region: region, genres: map[string]int{}, topGenre: map[string]string{}, follows: map[string]bool{}, owned: map[string]bool{}}
 	db := hd.Store.Read()
-	var services string
-	_ = db.QueryRowContext(ctx, "SELECT services, region FROM explore_prefs WHERE member_id = ?", me).Scan(&services, &h.region)
-	h.region = strings.ToUpper(h.region)
 	for _, s := range strings.Split(services, "|") {
 		if n, err := strconv.Atoi(strings.TrimSpace(s)); err == nil && n > 0 {
 			h.services = append(h.services, n)
@@ -416,16 +418,19 @@ func (f newFacts) dated(it engine.Item) {
 // hours once every list is back; building says some lists were still out.
 func (hd *Handlers) newRows(ctx context.Context, r *http.Request, me int64, sw string) (newPage, bool) {
 	now := hd.Explore.Now().UTC()
-	h := hd.newHousehold(ctx, me, now)
+	svcPrefs, region := hd.explorePrefs(ctx, me)
+	// The services are in the key: a member who changes them gets a page
+	// built for the new ones, not the kept one.
+	key := strconv.FormatInt(me, 10) + "|" + sw + "|" + hd.KidMax(r).Max + "|" + region + "|" + svcPrefs + "|" + now.Format("2006-01-02")
+	if p, ok := newPages.get(key); ok {
+		return p, false
+	}
+	h := hd.newHousehold(ctx, me, now, svcPrefs, region)
 	kinds := map[string]bool{}
 	for _, k := range engine.Kinds(sw) {
 		if len(hd.KindsOn(k)) > 0 {
 			kinds[k] = true
 		}
-	}
-	key := strconv.FormatInt(me, 10) + "|" + sw + "|" + hd.KidMax(r).Max + "|" + h.region + "|" + now.Format("2006-01-02")
-	if p, ok := newPages.get(key); ok {
-		return p, false
 	}
 	order, svcNew, added, top := hd.newServiceLists(ctx, h, kinds)
 	pg := newPage{Facts: map[string]engine.NewFact{}, Scores: map[string]float64{}, marks: map[string]StreamingMark{}, picked: len(h.services) > 0, key: key,

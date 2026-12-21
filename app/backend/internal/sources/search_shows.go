@@ -344,24 +344,10 @@ func (s *Searcher) judgeShow(ctx context.Context, set showSet, all []found, hand
 		}
 		rels[i].WholeMinutes = ss.WholeMinutes
 		rels[i].Parse.Languages = mediafiles.AudioNamed(rels[i], ss)
-		vs[i] = copyChoiceVerdict(set.ti, set.ver, rels[i], mediafiles.Judge(rels[i], ss, body))
+		vs[i] = copyChoiceVerdict(set.ti, set.ver, "", rels[i], mediafiles.Judge(rels[i], ss, body), checks.NameShowsAudio)
 	}
 	if set.window > 0 {
-		// A pack is taken only when no single episode passes for its episodes.
-		single := map[int64]bool{}
-		for i := range vs {
-			if vs[i].Passed && !mediafiles.IsPack(rels[i].Parse) {
-				for _, id := range vs[i].SlotIDs {
-					single[id] = true
-				}
-			}
-		}
-		for i := range vs {
-			if vs[i].Passed && mediafiles.IsPack(rels[i].Parse) && slices.ContainsFunc(vs[i].SlotIDs, func(id int64) bool { return single[id] }) {
-				vs[i].Passed, vs[i].Outcome = false, "refused"
-				vs[i].Reasons = append(vs[i].Reasons, matchFail("pack_window", "a season pack; a single episode passed, so it is taken instead"))
-			}
-		}
+		packWindow(rels, vs)
 	}
 	s.refuseOverLimits(ctx, rels, vs, time.Now())
 	s.holdStalled(ctx, rels, vs, hand, time.Now())
@@ -716,4 +702,30 @@ func allKept(covered []*epSlot) bool {
 		}
 	}
 	return true
+}
+
+// packWindow refuses a season pack when a single episode passes for one of its
+// episodes. A single whose name may lack the Version's audio language (MULTI,
+// DUAL) does not push out a pack whose name shows it: ranking prefers that pack
+// (#2541).
+func packWindow(rels []mediafiles.ReleaseFacts, vs []mediafiles.Verdict) {
+	sure, seen := map[int64]bool{}, map[int64]bool{}
+	for i := range vs {
+		if vs[i].Passed && !mediafiles.IsPack(rels[i].Parse) {
+			for _, id := range vs[i].SlotIDs {
+				seen[id] = true
+				sure[id] = sure[id] || !vs[i].AudioUnsure
+			}
+		}
+	}
+	for i := range vs {
+		single := sure
+		if vs[i].AudioUnsure {
+			single = seen
+		}
+		if vs[i].Passed && mediafiles.IsPack(rels[i].Parse) && slices.ContainsFunc(vs[i].SlotIDs, func(id int64) bool { return single[id] }) {
+			vs[i].Passed, vs[i].Outcome = false, "refused"
+			vs[i].Reasons = append(vs[i].Reasons, matchFail("pack_window", "a season pack; a single episode passed, so it is taken instead"))
+		}
+	}
 }

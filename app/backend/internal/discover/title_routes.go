@@ -281,13 +281,14 @@ func (h *TitleHandlers) lookupTitles(w http.ResponseWriter, r *http.Request) {
 			ms = []metadata.Movie{m}
 		}
 	default:
+		ctx := metadata.SearchContext(r.Context(), r)
 		year, _ := strconv.Atoi(r.URL.Query().Get("year"))
 		var err error
-		if ms, err = h.Metadata.Search(r.Context(), term, year); err != nil {
+		if ms, err = h.Metadata.Search(ctx, term, year); err != nil {
 			h.Fail(w, err)
 			return
 		}
-		ms = WithYearMovies(r.Context(), h.Metadata.Search, term, year, ms)
+		ms = WithYearMovies(ctx, h.Metadata.Search, term, year, ms)
 	}
 	out := []LookupView{}
 	db := h.Store.Read()

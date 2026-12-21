@@ -220,3 +220,33 @@ test('a failed download its Downloader no longer has can still be removed (#695)
 	await expect(page.getByText('Download removed')).toBeVisible();
 	await expect(failed).toHaveCount(0);
 });
+
+test('a read-only Downloader: Select all + Remove hides its finished jobs and leaves them there (#2547)', async () => {
+	const list = (await (await page.request.get('/api/v1/downloaders')).json()) as Record<string, unknown>[] | { downloaders: Record<string, unknown>[] };
+	const dl = (Array.isArray(list) ? list : list.downloaders).find((d) => d.kind === 'qbittorrent' || d.adapter === 'qbittorrent')!;
+	const put = (writable: boolean) => page.request.put(`/api/v1/downloaders/${dl.id}`, { data: { name: dl.name, kind: dl.kind ?? dl.adapter, url: dl.url, writable } });
+	await fetch(`${qbit}/set?outside=3`);
+	expect((await put(false)).ok()).toBe(true);
+	try {
+		await page.goto('/downloads');
+		const old = page.locator('[data-testid="dl-table-row"]').filter({ hasText: 'Old.Outside.Job' });
+		await expect(old).toHaveCount(3, { timeout: 30_000 });
+		for (const box of await old.getByTestId('dl-pick').all()) await box.click();
+		await page.getByTestId('tb-remove-btn').click();
+		const dialog = page.getByRole('dialog');
+		await expect(dialog.getByTestId('dl-remove-hide-only')).toContainText('only hides them here');
+		await expect(dialog.getByTestId('dl-remove-files')).toHaveCount(0);
+		const before = (await (await fetch(`${qbit}/state`)).json()).deleted.length;
+		await expect(dialog.getByTestId('dl-remove-confirm')).toHaveText('Hide 3');
+		await dialog.getByTestId('dl-remove-confirm').click();
+		await expect(page.getByText('3 downloads hidden')).toBeVisible();
+		await expect(old).toHaveCount(0);
+		await page.reload();
+		await expect(page.getByRole('heading', { level: 1, name: 'Downloads' })).toBeVisible();
+		await expect(old).toHaveCount(0);
+		// The Downloader keeps them: nothing was deleted there.
+		expect((await (await fetch(`${qbit}/state`)).json()).deleted.length).toBe(before);
+	} finally {
+		await put(true);
+	}
+});

@@ -56,6 +56,9 @@ type gridTitle struct {
 	// ExtraCopies is how many extra copies of the title were found on disk,
 	// for the Library's "More than one copy" filter.
 	ExtraCopies int `json:"extra_copies,omitempty"`
+	// FileVersions is how many of a show's Versions have a present episode
+	// file, for the same filter (a movie's come from its Slots' files).
+	FileVersions int `json:"file_versions,omitempty"`
 }
 
 type gridVersion struct {

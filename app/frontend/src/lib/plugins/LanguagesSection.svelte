@@ -253,6 +253,12 @@
 	.sorter { position: relative; }
 	.arrow { position: absolute; left: 100%; padding-left: 3px; }
 	.sorter:focus-visible { outline: 2px solid color-mix(in srgb, var(--text, #fff) 35%, transparent); outline-offset: 2px; border-radius: 4px; }
+	/* A finger needs 44px each way: a narrow label (Size) gets a centred 44px hit area; the arrow stays on top. */
+	@media (pointer: coarse) {
+		.sorter { min-height: 44px; }
+		.sorter::after { content: ''; position: absolute; inset-block: 0; left: 50%; width: max(100%, 44px); transform: translateX(-50%); }
+		.sorter .arrow { z-index: 1; }
+	}
 	/* Every column but Name is centred: heading and values on one axis. */
 	.c, .n { text-align: center; }
 	.head > :last-child, li > .st { justify-self: center; }

@@ -13,9 +13,9 @@ import (
 // UnkeptDeleted is what UnkeepDeletedTx switched off.
 type UnkeptDeleted struct {
 	TitleID int64
-	Kind    string  // movie or show
+	Kind    string  // movie, show or artist
 	Name    string  // the title's name
-	Items   []int64 // the episodes switched off (shows only)
+	Items   []int64 // the episodes or tracks switched off (shows and music)
 	Version bool    // only the movie's Version whose file went was switched off
 }
 
@@ -27,7 +27,7 @@ func UnkeepDeletedTx(ctx context.Context, tx *sql.Tx, fileID int64, now time.Tim
 	var u UnkeptDeleted
 	var titleKeep bool
 	err := tx.QueryRowContext(ctx, `SELECT t.id, t.kind, t.name, t.keep_up_to_date FROM slots s JOIN items i ON i.id = s.item_id
-		JOIN titles t ON t.id = i.title_id WHERE s.file_id = ? AND t.kind IN ('movie', 'show') LIMIT 1`, fileID).Scan(&u.TitleID, &u.Kind, &u.Name, &titleKeep)
+		JOIN titles t ON t.id = i.title_id WHERE s.file_id = ? AND t.kind IN ('movie', 'show', 'artist') LIMIT 1`, fileID).Scan(&u.TitleID, &u.Kind, &u.Name, &titleKeep)
 	if errors.Is(err, sql.ErrNoRows) {
 		return u, false, nil
 	}

@@ -220,15 +220,18 @@ var renameCrash func(stage string) error
 // inspection still knows. The inspected codec wins over a release name that
 // names another one (see NameFacts.AddMedia).
 func addMediaLabels(f mediafiles.File, fa *mediafiles.NameFacts) {
+	if tn, ok := f.MediaInfo["torrent_name"].(string); ok {
+		fa.Torrent = tn // the name of the download the file came in ({release_torrent})
+	}
 	fa.AddMedia(f.MediaInfo)
+	// A file Radarr or Sonarr named "[EAC3 Atmos 5.1]" with no release kept
+	// keeps its Atmos on rename.
+	fa.AddAtmos(path.Base(strings.ReplaceAll(f.RelativePath, `\`, "/")))
 	if f.Group != nil && strings.TrimSpace(*f.Group) != "" && !releasename.IsRepostMark(*f.Group) {
 		fa.Group = strings.TrimSpace(*f.Group)
 	}
 	if v, ok := f.MediaInfo["french_version"].(string); ok {
 		fa.AddFrenchVersion(v)
-	}
-	if tn, ok := f.MediaInfo["torrent_name"].(string); ok {
-		fa.Torrent = tn // the name of the download the file came in ({release_torrent})
 	}
 }
 

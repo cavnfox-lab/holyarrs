@@ -26,7 +26,7 @@
 
 {#if line}
 	<p class="outcome" data-testid="search-outcome">
-		{#if when}{t('requests.outcome.searchedAt', { when })} · {/if}{line}
+		{#if when}{t('requests.outcome.searchedAt', { when })}{' · '}{/if}{line}
 		{#each shown as s, i (s.id)}
 			<span>{i ? ', ' : ' '}<a href={to('/settings/sources/' + s.id)}>{s.name}</a> {whyWords(s.why)}</span>
 		{/each}

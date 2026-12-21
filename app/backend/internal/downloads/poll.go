@@ -36,6 +36,10 @@ func (m *Manager) SyncOnce(ctx context.Context) (int, error) {
 	useStore := m.storeOn()
 	finished := finishedRows(ctx, db)
 	if len(dls) == 0 {
+		m.diskSpace.mu.Lock()
+		m.diskSpace.notices = nil
+		m.diskSpace.observed = nil
+		m.diskSpace.mu.Unlock()
 		// Nothing active: finished torrents are checked only against a fresh
 		// snapshot, which costs no client call.
 		if useStore {
@@ -56,6 +60,7 @@ func (m *Manager) SyncOnce(ctx context.Context) (int, error) {
 		}
 		m.finishedFromSnapshots(ctx, db, rest)
 	}
+	observed := map[int64]Job{}
 	st := m.settings(ctx)
 	active := 0
 	var errs []error
@@ -200,6 +205,9 @@ func (m *Manager) SyncOnce(ctx context.Context) (int, error) {
 			if ok && j.State == StateDownloading {
 				m.packEarly(ctx, dr, &d, e, dst)
 			}
+			if ok {
+				observed[d.ID] = j
+			}
 			if m.applyPaused(ctx, dr, d, j, ok, dst, restarted, pause) {
 				active++
 			}
@@ -212,6 +220,7 @@ func (m *Manager) SyncOnce(ctx context.Context) (int, error) {
 			m.checkFinished(ctx, e, dr, rows, have, v, fromStore, readAt)
 		}
 	}
+	m.balanceSpace(ctx, observed)
 	return active, errors.Join(errs...)
 }
 

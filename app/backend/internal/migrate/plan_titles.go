@@ -3,7 +3,6 @@ package migrate
 import (
 	"fmt"
 	"path"
-	"path/filepath"
 	"slices"
 	"strconv"
 	"strings"
@@ -70,7 +69,7 @@ func (b *builder) outside(op string) (lib, folder, why string) {
 	// Library folders here: the same one of the same kind is used as it
 	// is (the folder line below then says "already a Library folder").
 	for _, l := range b.here {
-		here := path.Clean(filepath.ToSlash(l.Path))
+		here := path.Clean(strings.ReplaceAll(l.Path, `\`, "/"))
 		switch {
 		case samePath(here, parent) && l.Kind == kind:
 			parent = here

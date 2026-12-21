@@ -11,7 +11,7 @@ import (
 // playbackPoster serves only a recorded poster, using the saved owner
 // credential server-side. The browser never supplies an upstream path.
 func (h *Handlers) playbackPoster(w http.ResponseWriter, r *http.Request) {
-	m, ok := h.playbackServer(w, r)
+	m, ok := h.playbackServerViewed(w, r)
 	if !ok {
 		return
 	}

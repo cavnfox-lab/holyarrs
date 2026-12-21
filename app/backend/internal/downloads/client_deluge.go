@@ -531,6 +531,10 @@ func delugeOptions(r AddRequest) map[string]any {
 	if r.SavePath != "" {
 		options["download_location"] = r.SavePath
 	}
+	// Deluge has no seed-time limit; it pauses the torrent at the Source's ratio.
+	if r.SeedGoal != nil && r.SeedGoal.Ratio != nil {
+		options["stop_at_ratio"], options["stop_ratio"] = true, *r.SeedGoal.Ratio
+	}
 	return options
 }
 

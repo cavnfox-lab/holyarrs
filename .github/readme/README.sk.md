@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.8: menej zaseknutých sťahovaní.** Opravili sa mŕtve a zastavené torrenty, importy z Usenetu a banner metadát. [Pozri, čo je nové](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.12: upratanejšie stránky v telefóne, bezpečnejšie rozbaľovanie.** Tlačidlá pluginov, tlačidlá triedenia, hudobný zoznam a ukážka v Preskúmať sa v telefóne lepšie zmestia a sťahovania pred rozbalením počkajú na voľné miesto. [Pozri, čo je nové](https://holyarrs.com/whats-new/)
 
 > Každý plagát, trailer a hodnotenie v tvojom HolyArrs pochádza zo servera, ktorý prevádzkujem a platím sám, aby zostal zadarmo pre všetkých. Ak HolyArrs spravil tvoj filmový večer o trochu lepším, sponzorstvo nám všetkým udrží svetlá zapnuté 💛
 >

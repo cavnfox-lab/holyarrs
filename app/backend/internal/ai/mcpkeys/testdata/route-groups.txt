@@ -197,6 +197,7 @@ GET /api/v1/logs admin
 GET /api/v1/logs/download admin
 GET /api/v1/mcp see
 GET /api/v1/media-servers see
+GET /api/v1/media-servers/playback-sources see
 GET /api/v1/media-servers/watch-links see
 GET /api/v1/media-servers/{id}/libraries see
 GET /api/v1/media-servers/{id}/playback admin

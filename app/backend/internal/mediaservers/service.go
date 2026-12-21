@@ -342,7 +342,9 @@ type Linker struct {
 	// owned runs the owned titles read (owned.go).
 	owned ownedRun
 
-	mu      sync.Mutex
+	mu sync.Mutex
+	// kodiMu keeps Kodi batches one at a time (see kodiTell).
+	kodiMu  sync.Mutex
 	pending map[string]string // folder -> change
 	kinds   map[string]string // folder -> title kind (movie, show, artist)
 	timer   *time.Timer
@@ -555,7 +557,7 @@ func (l *Linker) Flush(ctx context.Context) {
 		log.Printf("media servers: %v", err)
 		return
 	}
-	folders := make([]string, 0, len(batch))
+	folders, flatRoots := make([]string, 0, len(batch)), mediafiles.FlatRoots(ctx, l.Store.Read())
 	for f := range batch {
 		folders = append(folders, f)
 	}
@@ -573,7 +575,7 @@ func (l *Linker) Flush(ctx context.Context) {
 			if isVideoOnly(m) && kinds[f] == "artist" {
 				continue // Silo holds no music libraries
 			}
-			send = append(send, Update{Path: MapPath(m, f), Change: sentChange(ch), Kind: kinds[f]})
+			send = append(send, Update{Path: MapPath(m, f), Change: sentChange(ch), Kind: kinds[f], Flat: flatRoots[f]})
 		}
 		if len(send) == 0 {
 			continue
@@ -595,8 +597,9 @@ func (l *Linker) Flush(ctx context.Context) {
 type Update struct {
 	Path   string `json:"path"`
 	Change string `json:"change"`
-	// Kind is the title kind (movie, show, artist); empty counts as movie.
+	// Kind is the title kind (empty = movie); Flat: Path is a flat movie Library folder root.
 	Kind string `json:"-"`
+	Flat bool   `json:"-"`
 }
 
 func (l *Linker) record(ctx context.Context, m domain.MediaServer, sent []Update, sendErr error) {

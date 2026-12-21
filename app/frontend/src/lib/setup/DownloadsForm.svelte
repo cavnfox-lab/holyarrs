@@ -89,7 +89,7 @@
 					<div class="conn-row"><div class="conn-text"><b>{d.name}</b><span class="addr" dir="ltr">{d.url.replace(/^https?:\/\//, '')}</span>{#if downloaderStep.found[d.id]}<span class="found">{t('welcome.foundIn', { app: appName(downloaderStep.found[d.id]) })}</span>{/if}</div>
 					{#if test}<TestTag ok={test.ok} text={test.text} app={kindWords[d.kind]} />{/if}</div>
 					{#if test && !test.ok && downloaderStep.hidden[d.id]}<BroughtKey id={d.id} kind={d.kind} app={appName(downloaderStep.found[d.id])} needs={downloaderStep.hidden[d.id].needs} onsaved={(r) => downloaderStep.keySaved(d.id, r)} />
-					{:else if test && !test.ok && downloaderStep.found[d.id] && d.kind === 'sabnzbd'}<p class="hint" data-testid="dl-row-not-brought">{t('welcome.dl.keyNotBrought', { app: appName(downloaderStep.found[d.id]) })}{#if rowKeyPage(d.url)} <a href={rowKeyPage(d.url)} target="_blank" rel="noopener noreferrer">{t('welcome.link.getKey')}</a>{/if}</p>
+					{:else if test && !test.ok && downloaderStep.found[d.id] && d.kind === 'sabnzbd'}<p class="hint" data-testid="dl-row-not-brought">{t('welcome.dl.keyNotBrought', { app: appName(downloaderStep.found[d.id]) })}{#if rowKeyPage(d.url)}{' '}<a href={rowKeyPage(d.url)} target="_blank" rel="noopener noreferrer">{t('welcome.link.getKey')}</a>{/if}</p>
 					{:else if test && !test.ok && downloaderStep.found[d.id]}<p class="hint">{t('welcome.cantReachYet')}</p>
 					{:else if test && !test.ok}<p class="form-error" role="alert">{test.text}</p>{/if}
 					{#if test?.ok && !downloaderStep.dlForm}<KindCategories id={d.id} name={d.name} main={d.category} movies={d.category_movies} shows={d.category_shows} music={d.category_music} save />{/if}

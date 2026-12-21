@@ -641,7 +641,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 		Langs: mediaservers.TrackLanguages{Norm: subtitles.NormLanguage, Match: subtitles.LangMatches, Three: subtitles.ThreeLetter}, Trakt: ol.TraktAuth, Simkl: ol.SimklAuth}
 	reg.AlsoWait(func() { media.Stop(); media.Wait() })
 	au.SetMediaLinks(accounts.MediaLinks{Servers: media.LinkServers, Accounts: media.ServerAccounts, Linked: media.ReadWatchHistorySoon,
-		Forget: func(ctx context.Context, kind string) error { return mediaservers.RemoveKind(ctx, s, vault, kind) }, Libraries: media.AccountLibraries, Make: media.MakeAccount, Unmake: media.RemoveAccount, Template: media.TemplateAccount, TurnOff: media.TurnOffAccount, Plex: media.PlexServers, PlexMachine: media.PlexMachine})
+		Forget: func(ctx context.Context, kind string) error { return mediaservers.RemoveKind(ctx, s, vault, kind) }, Libraries: media.AccountLibraries, Make: media.MakeAccount, Unmake: media.RemoveAccount, Template: media.TemplateAccount, TurnOff: media.TurnOffAccount, Plex: media.PlexServers, PlexMachine: media.PlexMachine, Owners: media.OwnerServers})
 	reg.AlsoWait(he.Wait)
 	if !c.SafeMode {
 		media.Watch(ctx)

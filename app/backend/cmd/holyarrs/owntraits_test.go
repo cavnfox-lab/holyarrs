@@ -122,3 +122,26 @@ func TestOwnTraitFieldErrors(t *testing.T) {
 		}
 	}
 }
+
+// An own trait made of conditions: saved, changed, and refused when a
+// condition cannot be read.
+//
+// route: POST /api/v1/own-traits
+// route: PUT /api/v1/own-traits/{id}
+func TestOwnTraitSpecsSavedAndChanged(t *testing.T) {
+	srv, _, _ := lbLibSetup(t)
+	t.Cleanup(func() { mediafiles.SetOwnTraits(nil) })
+
+	var tr downloads.OwnTraitView
+	_ = json.Unmarshal(lbDo(t, "POST", srv.URL+"/api/v1/own-traits", `{"name":"Spanish audio","match":"specs","specs":[{"kind":"language","value":"es"}]}`, 201), &tr)
+	if tr.ID == 0 || tr.Match != "specs" || len(tr.Specs) != 1 || tr.Specs[0].Value != "es" {
+		t.Fatalf("create %+v", tr)
+	}
+	path := fmt.Sprintf("%s/api/v1/own-traits/%d", srv.URL, tr.ID)
+	_ = json.Unmarshal(lbDo(t, "PUT", path, `{"name":"Spanish audio","match":"specs","specs":[{"kind":"language","value":"es-419"},{"kind":"resolution","value":"1080"}]}`, 200), &tr)
+	if len(tr.Specs) != 2 || tr.Specs[0].Value != "es-419" {
+		t.Fatalf("change %+v", tr)
+	}
+	lbDo(t, "POST", srv.URL+"/api/v1/own-traits", `{"name":"Broken","match":"specs","specs":[{"kind":"language","value":"xx"}]}`, 400)
+	lbDo(t, "POST", srv.URL+"/api/v1/own-traits", `{"name":"Empty","match":"specs","specs":[]}`, 400)
+}

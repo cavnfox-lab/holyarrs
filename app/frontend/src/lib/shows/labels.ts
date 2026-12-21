@@ -3,7 +3,7 @@ import type { EpisodeSlot, EpisodeView, SeasonSummary, ShowInfo, VersionView } f
 import { date } from '../core/format.ts';
 import { t } from '../core/i18n/i18n.svelte.ts';
 import { episodeCode } from '../core/episodes.ts';
-import { airedEpisodes, staleWhileImporting } from '#lib/mediafiles/index.ts';
+import { allEpisodes, staleWhileImporting } from '#lib/mediafiles/index.ts';
 
 export { episodeCode };
 
@@ -77,7 +77,7 @@ export function seasonLine(s: SeasonSummary): string {
 
 export function showProgress(s: ShowInfo | undefined): string {
 	if (!s) return '';
-	return t('shows.progress', { in: s.in_library, aired: airedEpisodes(s) });
+	return t('shows.progressListed', { in: s.in_library, total: allEpisodes(s) });
 }
 
 export function mainSlot(e: EpisodeView) {

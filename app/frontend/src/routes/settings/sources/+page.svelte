@@ -443,10 +443,10 @@
 					<div class="top"><a class="name" href={to(`/settings/sources/${s.id}`)}>{s.name}</a>{#if s.via}<span class="chip" data-testid="source-via">{s.via === 'jackett' ? t('settings.sources.badgeJackett') : t('settings.sources.badgeProwlarr')}</span>{:else if s.format === 'site'}<span class="chip" data-testid="source-via">{t('settings.sources.badgeBuiltIn')}</span>{/if}{#if results[s.id]}<span data-testid={results[s.id].ok ? 'source-test' : undefined}><TestTag ok={results[s.id].ok} text={results[s.id].text} hover={results[s.id].hover} extra={results[s.id].extra} /></span>{/if}</div>
 					<div class="sr-only">{s.url}{#if s.format === 'rss' && s.api_key}?{s.api_key}{/if} · 
 							{t('settings.sources.priorityUses', { priority: s.priority, uses: uses(s) })}
-							{#if s.api_key && s.format !== 'rss'} · {t('settings.sources.keyIs', { key: s.api_key })}{/if}
-							{#if s.proxy} · {t('settings.sources.through', { proxy: s.proxy })}{/if}
-							{#if s.allow_local_network} · {t('settings.sources.mayReach')}{/if}
-							{#if s.tags?.length} · <span data-testid="source-tags">{t('settings.sources.tagsList', { tags: s.tags.join(', ') })}</span>{/if}
+							{#if s.api_key && s.format !== 'rss'}{' · '}{t('settings.sources.keyIs', { key: s.api_key })}{/if}
+							{#if s.proxy}{' · '}{t('settings.sources.through', { proxy: s.proxy })}{/if}
+							{#if s.allow_local_network}{' · '}{t('settings.sources.mayReach')}{/if}
+							{#if s.tags?.length}{' · '}<span data-testid="source-tags">{t('settings.sources.tagsList', { tags: s.tags.join(', ') })}</span>{/if}
 						</div>
 				<p class="note" class:bad-text={s.health.state !== 'working' && s.health.state !== 'disabled'} class:sr-only={s.health.state === 'working' || s.health.state === 'disabled' || (results[s.id]?.ok === false && results[s.id].text === s.health.text)} data-testid="source-text">{serverWords(s.health.text)}{until(s.health)}</p>
 				{#if s.health.block === 'bot_check' || results[s.id]?.text.includes("site's bot check")}<p class="note"><a href="#connect-bridge" data-testid="source-bridge-link">{t('settings.sources.bridge')}</a></p>{/if}

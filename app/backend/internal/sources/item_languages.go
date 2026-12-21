@@ -41,10 +41,10 @@ func addLanguages(have []string, v string) []string {
 // season named in it ("Show Rising 1-6") is read as that season.
 func parseItem(it Item, h releasename.Hints, lib ...mediafiles.TitleRef) releasename.Result {
 	if len(it.Languages) == 0 {
-		return mediafiles.ParseForLibrary(it.Title, h, lib)
+		return withSourceAudio(mediafiles.ParseForLibrary(it.Title, h, lib), it)
 	}
 	h.NoLanguage = nil // the tag says it for this very release
-	p := mediafiles.ParseForLibrary(it.Title, h, lib)
+	p := withSourceAudio(mediafiles.ParseForLibrary(it.Title, h, lib), it)
 	p.SourceLanguages = slices.Clone(it.Languages)
 	if len(p.Languages) > 0 && !p.MoreAudio() && !it.AudioListed {
 		return p
@@ -58,6 +58,30 @@ func parseItem(it Item, h releasename.Hints, lib ...mediafiles.TitleRef) release
 	return p
 }
 
+// withSourceAudio lets the Source's own report fill the audio the name leaves
+// out (a name with no "DDP5.1" word still has an E-AC-3 track); a name that
+// states its audio keeps it.
+func withSourceAudio(p releasename.Result, it Item) releasename.Result {
+	if it.Audio.Format == "" {
+		return p
+	}
+	a := it.Audio
+	p.SourceAudio = &a
+	if p.Audio.Format == "" {
+		p.Audio.Format = a.Format
+		if p.Audio.Channels == "" {
+			p.Audio.Channels = a.Channels
+		}
+	}
+	if p.Audio.Format == a.Format && p.Audio.Channels == "" {
+		p.Audio.Channels = a.Channels
+	}
+	if a.Atmos && p.Audio.Format == a.Format {
+		p.Audio.Atmos = true
+	}
+	return p
+}
+
 // readStored takes back the languages src sent for a stored Release.
 func (it *Item) readStored(parsed map[string]any, src domain.Source) {
 	raw, _ := parsed["source_languages"].([]any)
@@ -67,4 +91,17 @@ func (it *Item) readStored(parsed map[string]any, src domain.Source) {
 		}
 	}
 	it.AudioListed = src.Extra[extraSiteKind] == siteUnit3D
+	it.Audio = storedAudio(parsed)
+}
+
+// storedAudio takes back the audio track a Source's report named for a
+// stored Release; the zero value when it named none.
+func storedAudio(parsed map[string]any) releasename.Audio {
+	var a releasename.Audio
+	if m, ok := parsed["source_audio"].(map[string]any); ok {
+		a.Format, _ = m["format"].(string)
+		a.Channels, _ = m["channels"].(string)
+		a.Atmos, _ = m["atmos"].(bool)
+	}
+	return a
 }

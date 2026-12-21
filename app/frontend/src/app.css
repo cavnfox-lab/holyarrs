@@ -26,12 +26,12 @@ html {
 /* The scrollbar's strip lies outside the top bar, so its track carries the bar's colour and line on to the screen edge. */
 @media (min-width: 768px) {
 	/* The app-wide scrollbar-color switches the ::-webkit rules off, so it is undone here first. */
-	@supports selector(::-webkit-scrollbar) { html:not([data-controls='classic']):has(:is(.ui-topbar:not(.away), .content .toolbar.topbar, .content .strip.hdr.topbar)) { scrollbar-color: auto; } }
+	@supports selector(::-webkit-scrollbar) { html:not([data-controls='classic']):is([data-topbar='bar'], [data-topbar='page']) { scrollbar-color: auto; } }
 	/* A page too short to scroll keeps the strip empty; an always-on scrollbar lets the track paint there too. */
-	@supports selector(::-webkit-scrollbar) { html:not([data-controls='classic']):has(:is(.ui-topbar:not(.away), .content .toolbar.topbar, .content .strip.hdr.topbar)):not(.scroll-held) { overflow-y: scroll; } }
-	html:not([data-controls='classic']):has(:is(.ui-topbar:not(.away), .content .toolbar.topbar, .content .strip.hdr.topbar))::-webkit-scrollbar { width: 14px; background: transparent; }
-	html:not([data-controls='classic']):has(:is(.ui-topbar:not(.away), .content .toolbar.topbar, .content .strip.hdr.topbar))::-webkit-scrollbar-track { background: linear-gradient(var(--sidebar-bg) calc(var(--topbar) - 1px), var(--line) 0 var(--topbar), transparent 0); }
-	html:not([data-controls='classic']):has(:is(.ui-topbar:not(.away), .content .toolbar.topbar, .content .strip.hdr.topbar))::-webkit-scrollbar-thumb { min-height: 48px; border: 4px solid transparent; border-radius: 99px; background: color-mix(in srgb, var(--text) 26%, transparent) padding-box; }
+	@supports selector(::-webkit-scrollbar) { html:not([data-controls='classic']):is([data-topbar='bar'], [data-topbar='page']):not(.scroll-held) { overflow-y: scroll; } }
+	html:not([data-controls='classic']):is([data-topbar='bar'], [data-topbar='page'])::-webkit-scrollbar { width: 14px; background: transparent; }
+	html:not([data-controls='classic']):is([data-topbar='bar'], [data-topbar='page'])::-webkit-scrollbar-track { background: linear-gradient(var(--sidebar-bg) calc(var(--topbar) - 1px), var(--line) 0 var(--topbar), transparent 0); }
+	html:not([data-controls='classic']):is([data-topbar='bar'], [data-topbar='page'])::-webkit-scrollbar-thumb { min-height: 48px; border: 4px solid transparent; border-radius: 99px; background: color-mix(in srgb, var(--text) 26%, transparent) padding-box; }
 }
 html:has(.savebar) {
 	scroll-padding-bottom: 96px;

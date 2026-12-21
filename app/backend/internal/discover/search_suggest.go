@@ -213,10 +213,10 @@ func (h *Suggest) searchSuggest(w http.ResponseWriter, r *http.Request) {
 	// results page, where their rating checks and lookup limit run.
 	if !kid && h.Metadata() != nil {
 		if want("movie") && on("movie") {
-			run(func(ctx context.Context) []SuggestRow { return h.suggestMovies(ctx, r, q) })
+			run(func(ctx context.Context) []SuggestRow { return h.suggestMovies(metadata.SearchContext(ctx, r), r, q) })
 		}
 		if want("show") && on("show") {
-			run(func(ctx context.Context) []SuggestRow { return h.suggestShows(ctx, r, q) })
+			run(func(ctx context.Context) []SuggestRow { return h.suggestShows(metadata.SearchContext(ctx, r), r, q) })
 		}
 		if want("people") && !byID {
 			run(func(ctx context.Context) []SuggestRow { return h.suggestPeople(ctx, q) })

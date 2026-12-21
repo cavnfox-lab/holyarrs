@@ -84,14 +84,15 @@ func (e *siloScanFailure) Unwrap() error { return e.error }
 
 // siloTell scans each changed folder. A deleted folder is gone from disk,
 // which Silo refuses to scan, so its parent is scanned instead and Silo
-// drops what went missing. Every folder is tried; the first refusal is
+// drops what went missing. A flat Library folder's root still exists, so it
+// is scanned itself. Every folder is tried; the first refusal is
 // returned so a wrong path map shows on the server.
 func (l *Linker) siloTell(ctx context.Context, m domain.MediaServer, us []Update) error {
 	seen := map[string]bool{}
 	var first error
 	for _, u := range us {
 		p := u.Path
-		if u.Change == Deleted {
+		if u.Change == Deleted && !u.Flat { // a flat root is not gone, only a file in it
 			p = path.Dir(strings.TrimRight(strings.ReplaceAll(p, `\`, "/"), "/"))
 		}
 		// A bare drive ("D:") or the root would scan everything.

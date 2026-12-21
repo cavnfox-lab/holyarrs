@@ -2,6 +2,7 @@ package mediafiles
 
 import (
 	"fmt"
+	"slices"
 	"strings"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
@@ -159,6 +160,10 @@ type AlbumRef struct {
 	PartID int64
 	Name   string
 	Year   int // 0: no release date
+	// Editions are the names of the album's Pressings ("The Great Divide:
+	// The Last Of The Bugs" under "The Great Divide"), tried when no album
+	// is called what the name says.
+	Editions []string
 }
 
 // AlbumName is the album a music name holds for a matched artist: the
@@ -192,21 +197,34 @@ func MatchAlbum(p releasename.Result, artist string, albums []AlbumRef) (*AlbumR
 	if p.Music == nil {
 		return nil, "", "not a music name"
 	}
+	names := albumNames(p, artist)
+	// The album's own name first; only when none fits, the names of its
+	// editions (an expanded edition MusicBrainz keeps under the album).
+	byName := func(a *AlbumRef, want string) bool { return releasename.SameName(a.Name, want) }
+	byEdition := func(a *AlbumRef, want string) bool {
+		return slices.ContainsFunc(a.Editions, func(e string) bool { return releasename.SameName(e, want) })
+	}
 	var cands []*AlbumRef
-	for _, n := range albumNames(p, artist) {
-		want := releasename.CleanName(n)
-		if want == "" {
-			continue
-		}
-		for i := range albums {
-			a := &albums[i]
-			if releasename.SameName(a.Name, want) {
-				cands = append(cands, a)
+	edition := false
+	for _, fits := range []func(*AlbumRef, string) bool{byName, byEdition} {
+		for _, n := range names {
+			want := releasename.CleanName(n)
+			if want == "" {
+				continue
+			}
+			for i := range albums {
+				if a := &albums[i]; fits(a, want) && !slices.Contains(cands, a) {
+					cands = append(cands, a)
+				}
+			}
+			if len(cands) > 0 {
+				break
 			}
 		}
 		if len(cands) > 0 {
 			break
 		}
+		edition = true
 	}
 	y := p.Year.Value
 	switch {
@@ -216,10 +234,14 @@ func MatchAlbum(p releasename.Result, artist string, albums []AlbumRef) (*AlbumR
 		return nil, "", fmt.Sprintf("%s has no album called %q", artist, p.Music.Album)
 	case len(cands) == 1:
 		a := cands[0]
-		if y > 0 && a.Year > 0 && y != a.Year {
-			return a, fmt.Sprintf("the name says %d; %s came out in %d (a reissue or remaster?)", y, a.Name, a.Year), ""
+		note := ""
+		if edition {
+			note = fmt.Sprintf("%q is an edition of %s", p.Music.Album, a.Name)
 		}
-		return a, "", ""
+		if y > 0 && a.Year > 0 && y != a.Year {
+			return a, joinNotes(note, fmt.Sprintf("the name says %d; %s came out in %d (a reissue or remaster?)", y, a.Name, a.Year)), ""
+		}
+		return a, note, ""
 	}
 	// Same-named albums: the year must leave exactly one; two that share it
 	// (a studio album and a live one released the same year) are refused.
@@ -246,4 +268,15 @@ func MatchAlbum(p releasename.Result, artist string, albums []AlbumRef) (*AlbumR
 		return a, fmt.Sprintf("the name says %d; %s came out in %d", y, a.Name, a.Year), ""
 	}
 	return nil, "", fmt.Sprintf("%d albums are called %q and the name gives no year that tells them apart", len(cands), p.Music.Album)
+}
+
+// joinNotes joins the warnings that are not empty.
+func joinNotes(notes ...string) string {
+	var out []string
+	for _, n := range notes {
+		if n != "" {
+			out = append(out, n)
+		}
+	}
+	return strings.Join(out, "; ")
 }

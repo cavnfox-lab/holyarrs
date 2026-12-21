@@ -15,6 +15,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/jobs"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/importer"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
 // Register adds the subtitle Job kinds to q and lets the Service use the
@@ -432,8 +433,19 @@ type MissingFilter struct {
 	TitleID  int64  // limits the list to one movie or show
 }
 
+const missingWhere = `s.place = 'wish' AND s.state IN ('wanted', 'none_good_enough') AND f.state = 'present' AND t.state != 'removed'`
+
 const missingFrom = ` FROM subtitles s JOIN files f ON f.id = s.file_id JOIN slots sl ON sl.id = json_extract(f.slot_ids, '$[0]')
-		JOIN items i ON i.id = sl.item_id JOIN titles t ON t.id = i.title_id WHERE s.place = 'wish' AND s.state IN ('wanted', 'none_good_enough') AND f.state = 'present' AND t.state != 'removed'`
+		JOIN items i ON i.id = sl.item_id JOIN titles t ON t.id = i.title_id WHERE ` + missingWhere
+
+func missingTitlesFrom(selection mediafiles.TitleSelection) string {
+	if selection.HasIDs() {
+		return ` FROM titles t NOT INDEXED CROSS JOIN items i ON i.title_id = t.id CROSS JOIN slots sl ON sl.item_id = i.id
+		CROSS JOIN files f ON f.version_id = sl.version_id AND sl.id = json_extract(f.slot_ids, '$[0]')
+		CROSS JOIN subtitles s ON s.file_id = f.id WHERE ` + missingWhere + selection.And("t.id")
+	}
+	return missingFrom + selection.And("t.id")
+}
 
 // MissingTitle is a movie or show missing at least one subtitle.
 type MissingTitle struct {
@@ -446,7 +458,11 @@ type MissingTitle struct {
 // MissingTitles lists by name the movies and shows missing a wanted subtitle,
 // with a count for each. It feeds the title filter of the missing list.
 func MissingTitles(ctx context.Context, db database.Lister) ([]MissingTitle, error) {
-	rows, err := db.QueryContext(ctx, "SELECT t.id, t.name, t.kind, count(*)"+missingFrom+" GROUP BY t.id ORDER BY t.sort_name, t.id")
+	return MissingTitlesFor(ctx, db, mediafiles.TitleSelection{})
+}
+
+func MissingTitlesFor(ctx context.Context, db database.Lister, selection mediafiles.TitleSelection) ([]MissingTitle, error) {
+	rows, err := db.QueryContext(ctx, "SELECT t.id, t.name, t.kind, count(*)"+missingTitlesFrom(selection)+" GROUP BY t.id ORDER BY t.sort_name, t.id", selection.Args()...)
 	if err != nil {
 		return nil, err
 	}
@@ -462,9 +478,7 @@ func MissingTitles(ctx context.Context, db database.Lister) ([]MissingTitle, err
 	return out, rows.Err()
 }
 
-// MissingList lists wanted subtitles that are not present yet. It can narrow
-// to one language, kind or title, and sorts by title name, then episode.
-func MissingList(ctx context.Context, db *sql.DB, mf MissingFilter, limit, offset int) ([]MissingRow, int, error) {
+func missingFilterWhere(mf MissingFilter) (string, []any) {
 	where := ""
 	var args []any
 	if mf.Language != "" {
@@ -479,6 +493,33 @@ func MissingList(ctx context.Context, db *sql.DB, mf MissingFilter, limit, offse
 		where += " AND t.id = ?"
 		args = append(args, mf.TitleID)
 	}
+	return where, args
+}
+
+// MissingTitleIDs lists the distinct title IDs missing a wanted subtitle
+// matching mf, without counting rows or loading title names.
+func MissingTitleIDs(ctx context.Context, db database.Lister, mf MissingFilter) ([]int64, error) {
+	where, args := missingFilterWhere(mf)
+	rows, err := db.QueryContext(ctx, "SELECT DISTINCT i.title_id"+missingFrom+where, args...)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	out := []int64{}
+	for rows.Next() {
+		var id int64
+		if err := rows.Scan(&id); err != nil {
+			return nil, err
+		}
+		out = append(out, id)
+	}
+	return out, rows.Err()
+}
+
+// MissingList lists wanted subtitles that are not present yet. It can narrow
+// to one language, kind or title, and sorts by title name, then episode.
+func MissingList(ctx context.Context, db *sql.DB, mf MissingFilter, limit, offset int) ([]MissingRow, int, error) {
+	where, args := missingFilterWhere(mf)
 	from := missingFrom + where
 	var total int
 	if err := db.QueryRowContext(ctx, "SELECT count(*)"+from, args...).Scan(&total); err != nil {

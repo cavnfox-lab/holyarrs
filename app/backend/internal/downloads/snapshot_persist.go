@@ -236,6 +236,10 @@ func (p *persister) flush(ctx context.Context) error {
 			if _, err := tx.Exec("DELETE FROM dl_items WHERE gone_at IS NOT NULL AND gone_at < ?", cut); err != nil {
 				return err
 			}
+			// A hide mark the Downloader never filled in: it had no such job.
+			if _, err := tx.Exec("DELETE FROM dl_items WHERE data = '{}' AND last_change_at < ?", cut); err != nil {
+				return err
+			}
 		}
 		return nil
 	})
@@ -280,7 +284,8 @@ func (p *persister) load(ctx context.Context) (map[int64][]Job, error) {
 			return out, err
 		}
 		var j Job
-		if json.Unmarshal([]byte(data), &j) != nil {
+		// A bare row only carries a hide mark (#2547): no job to load.
+		if data == "{}" || json.Unmarshal([]byte(data), &j) != nil {
 			continue
 		}
 		j.ID = key

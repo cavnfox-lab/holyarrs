@@ -73,7 +73,7 @@
 					{@const named = !!x.episode_name && !/^Episode \d+$/.test(x.episode_name)}
 					{@const d = itemDot(x, today)}
 					<div class="ep-one">
-						<p class="ep-num"><span class="sd {d}" aria-hidden="true"></span>{t('discover.calWindow.seasonEpisode', { season: x.season ?? 0, episode: x.episode ?? 0 })}{#if g.entries.length > 1} · {dotWord[d]}{/if}</p>
+						<p class="ep-num"><span class="sd {d}" aria-hidden="true"></span>{t('discover.calWindow.seasonEpisode', { season: x.season ?? 0, episode: x.episode ?? 0 })}{#if g.entries.length > 1}{' · '}{dotWord[d]}{/if}</p>
 						{#if named}<h3 class="ep-name">{x.episode_name}</h3>{/if}
 						{#if text}<p class="ep-text">{text}</p>{:else}<p class="ep-text none">{t('discover.calWindow.noDescriptionYet')}</p>{/if}
 					</div>

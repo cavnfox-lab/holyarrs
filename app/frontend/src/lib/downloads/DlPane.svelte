@@ -61,6 +61,12 @@
 	// The pane fits its content, capped so the list keeps rows. Dragging the divider sets a height; a double-click goes back to fitting.
 	let paneFit = $state(true);
 	let grabY: number | null = null;
+	let paneEl = $state<HTMLElement>();
+	// On a phone the whole sheet scrolls: another download opens at its top, not where the last one was left.
+	$effect(() => {
+		void r.id;
+		if (paneEl) paneEl.scrollTop = 0;
+	});
 	// The X closes the pane fully; clicking a row opens it again. Focus goes back to that row.
 	function closePane() {
 		const id = openId;
@@ -165,9 +171,9 @@
 {#snippet panel(r: DownloadRow)}
 	{@const ds = decisionsOf(r)}
 	{@const sizeWord = r.size ? bytes(r.size) : t('downloads.col.notReported')}
-	<section class="dpane" class:shut={!paneOpen} style={paneOpen ? (paneFit ? `max-height: ${maxPane()}px; --ph: ${maxPane()}px` : `height: ${paneH}px; --ph: ${paneH}px`) : ''} id="dlx-{r.id}" data-testid="dl-pane" aria-label={t('downloads.pane.detailsOf', { name: who(r) })}>
+	<section class="dpane" class:shut={!paneOpen} style={paneOpen ? (paneFit ? `max-height: ${maxPane()}px; --ph: ${maxPane()}px` : `height: ${paneH}px; --ph: ${paneH}px`) : ''} id="dlx-{r.id}" data-testid="dl-pane" aria-label={t('downloads.pane.detailsOf', { name: who(r) })} bind:this={paneEl}>
+		<button type="button" class="grab" aria-label={t('downloads.pane.close')} onpointerdown={(e) => (grabY = e.clientY)} onpointerup={(e) => { if (grabY != null && e.clientY - grabY > 40) openId = 0; grabY = null; }} onclick={() => (openId = 0)} data-testid="dl-pane-grab"><i></i></button>
 		<div class="phd">
-			<button type="button" class="grab" aria-label={t('downloads.pane.close')} onpointerdown={(e) => (grabY = e.clientY)} onpointerup={(e) => { if (grabY != null && e.clientY - grabY > 40) openId = 0; grabY = null; }} onclick={() => (openId = 0)} data-testid="dl-pane-grab"><i></i></button>
 			<p class="xt pt"><b>{who(r)}</b><span class="hs"><i class="hdot {r.replaced ? 'paused' : barTone(r)}" class:bad={problem(r)?.tone === 'fail' || (r.phase === 'failed' && !r.replaced)} aria-hidden="true"></i><span data-testid="dl-health">{protocolOf(r) === 'torrent' || r.phase === 'import_refused' ? healthLine({ ...r, done_at: pane.det.id === r.id ? pane.det.detail?.torrent?.done_at ?? r.finished_at : r.finished_at, seeding_time: pane.det.id === r.id ? pane.det.detail?.torrent?.seeding_time : undefined, ratio: pane.det.id === r.id ? pane.det.detail?.torrent?.ratio ?? r.ratio : r.ratio }) : t('downloads.pane.line', { status: statusWord(r), pct: Math.floor(percent(r.progress)), size: sizeWord })}</span></span>{#if r.pack}<span data-testid="dl-pane-pack">{packLine(r)}</span>{/if}</p>
 			{@render tabStrip(r)}
 			{#if paneOpen}
@@ -345,7 +351,12 @@
 		.pact { order: 3; flex: 1 0 100%; margin-left: 0; flex-wrap: wrap; padding-bottom: 4px; }
 		.pact .xbt { flex-wrap: wrap; }
 		.dpane { height: min(60dvh, calc(100dvh - var(--tabbar, 56px) - env(safe-area-inset-bottom) - 340px), 520px) !important; }
-		.grab { display: grid; place-items: center; order: -1; flex: 1 0 100%; height: 44px; margin: -13px 0; padding: 0; border: 0; background: none; cursor: grab; touch-action: none; }
+		/* On a short screen the title, tabs and buttons fill most of the sheet, so the whole sheet scrolls, not just the details under them. */
+		.dpane { overflow-y: auto; overscroll-behavior: contain; }
+		.pb { flex: none; overflow: visible; }
+		/* The grab bar stays at the top while the sheet scrolls, so the sheet can always be closed. */
+		.grab { position: sticky; top: 0; z-index: 2; display: grid; place-items: center; flex: none; height: 32px; padding: 0; border: 0; background: var(--surface-1); cursor: grab; touch-action: none; }
+		.grab:focus-visible { outline: none; box-shadow: inset var(--focus-ring); }
 		.grab i { width: 40px; height: 4px; border-radius: calc(2px * var(--radius-scale, 1)); background: var(--line-strong, var(--text-muted)); }
 		.dpane.shut .grab { display: none; }
 		.dpane { border-radius: var(--r-panel) var(--r-panel) 0 0; box-shadow: var(--shadow-modal); }

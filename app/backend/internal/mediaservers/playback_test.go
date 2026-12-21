@@ -207,7 +207,6 @@ func TestPlaybackRequiresOwnerSession(t *testing.T) {
 		suffix string
 		body   string
 	}{
-		{"GET", "/playback", ""},
 		{"PUT", "/playback", `{"enabled":true}`},
 		{"DELETE", "/playback", ""},
 		{"PUT", "", `{"name":"Plex","monitor_playback":true}`},
@@ -223,6 +222,37 @@ func TestPlaybackRequiresOwnerSession(t *testing.T) {
 			mux.ServeHTTP(res, r)
 			if res.Code != http.StatusForbidden {
 				t.Fatalf("%s as %s via %s got %d", attempt.method, caller.Role, caller.Via, res.Code)
+			}
+		}
+	}
+}
+
+// Admins may read playback and the sources list; members and keys may not.
+func TestPlaybackReadsAreForOwnerAndAdmin(t *testing.T) {
+	w := newWorld(t)
+	h := Handlers{Store: w.s, Vault: w.v}
+	on := true
+	m, err := Add(t.Context(), w.s, w.v, Input{Name: "Plex", Kind: "plex", URL: "http://localhost:32400", Token: tok, MonitorPlayback: &on}, domain.System)
+	if err != nil {
+		t.Fatal(err)
+	}
+	mux := http.NewServeMux()
+	h.Routes(mux)
+	path := "/api/v1/media-servers/" + strconv.FormatInt(m.ID, 10) + "/playback"
+	for _, p := range []string{path, "/api/v1/media-servers/playback-sources"} {
+		for caller, want := range map[string]int{"member": 403, "admin": 200, "owner": 200, "key": 403} {
+			c := webserver.Caller{Role: caller, Via: "session"}
+			if caller == "key" {
+				c = webserver.Caller{Role: webserver.RoleOwner, Via: "api_key", Scopes: []string{webserver.ScopeAdmin}}
+			}
+			ctx := webserver.ContextWith(context.Background(), c)
+			res := httptest.NewRecorder()
+			mux.ServeHTTP(res, httptest.NewRequestWithContext(ctx, "GET", p, nil))
+			if p == path && want == 200 && res.Code == 403 || p != path && res.Code != want {
+				t.Fatalf("GET %s as %s got %d, want %d", p, caller, res.Code, want)
+			}
+			if p != path && want == 200 && (strings.Contains(res.Body.String(), "url") || !strings.Contains(res.Body.String(), `"name":"Plex"`)) {
+				t.Fatalf("sources as %s should list the server by id, name and kind only: %s", caller, res.Body)
 			}
 		}
 	}

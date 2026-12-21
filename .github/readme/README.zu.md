@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Abaxhasi"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.8: ukudawunilodwa okumbalwa okumiswe.** Ama-torrent afile nawomile, ukungenisa kwe-Usenet kanye nebhanela lemethadatha kulungisiwe. [Bona okusha](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.12: amakhasi efoni acocekile, ukukhipha okuphephile.** Izinkinobho zeplagi, izinkinobho zokuhlela, uhlu lomculo nethreyila ye-Hlola ziyahlangana kangcono nefoni, futhi okulandiwe kulinda isikhala mahhala ngaphambi kokukhishwa. [Bona okusha](https://holyarrs.com/whats-new/)
 
 > Wonke ama-poster, ama-trailer nezikolo ku-HolyArrs yakho kuvela kuseva engiyiqhuba futhi ngiyikhokhele ngokwami, ngakho ihlala imahhala kuwo wonke umuntu. Uma i-HolyArrs yenze ubusuku bakho be-movie baba ngcono kancane, umxhasi ugcina izibani zikhanya kithi sonke 💛
 >

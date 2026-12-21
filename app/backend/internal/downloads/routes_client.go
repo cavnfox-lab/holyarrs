@@ -74,6 +74,7 @@ func clientRow(d domain.Downloader, j Job) DownloadRow {
 		LimitDown: j.LimitDown, LimitUp: j.LimitUp, LiveKey: LiveKey(d.ID, j.ID),
 	}
 	row.Seeding = st == "seeding"
+	row.HideOnly = hideOnly(row.ClientLocked, st)
 	row.Path = j.ContentPath
 	if row.Path == "" {
 		row.Path = j.SavePath
@@ -336,6 +337,10 @@ func (a *Web) clientItemRoutes(m *http.ServeMux) {
 			err := f(r.Context(), e, id)
 			if err == nil {
 				a.itemChanged(r, id, action, verb)
+				if action == "pause" || action == "resume" {
+					did, _ := strconv.ParseInt(r.PathValue("id"), 10, 64)
+					return a.Manager().manualSpace(r.Context(), 0, did, id)
+				}
 			}
 			return err
 		})

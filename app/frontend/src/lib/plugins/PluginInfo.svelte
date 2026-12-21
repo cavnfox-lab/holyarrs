@@ -326,10 +326,13 @@
 	.foot { padding-bottom: 0; }
 	/* Install: top right, beside close. On phones it takes its own full-width row under the name. */
 	.tabbed .acts { grid-area: auto; margin: 0; justify-self: auto; align-self: auto; }
-	.dhead > .acts { margin-inline-start: auto; align-self: flex-start; flex: none; }
+	.dhead { flex-wrap: wrap; }
+	.dhead > .acts { margin-inline-start: auto; align-self: flex-start; flex: 0 1 auto; min-width: 0; justify-content: flex-end; }
+	/* The name keeps room for a few words; actions that would squeeze it below that move to their own row. */
+	@media (min-width: 768px) { .who { flex: 1 1 14rem; } }
 	@media (max-width: 767px) {
-		.dhead { flex-wrap: wrap; }
 		.dhead > .acts { margin-inline: 0 -48px; flex: 1 1 100%; }
-		.dhead > .acts :global(.ui-btn) { flex: 1; height: 40px; min-height: 40px; }
+		/* Each button keeps its whole label: rows fill edge to edge and wrap, never squeeze a label to "S…". */
+		.dhead > .acts :global(.ui-btn) { flex: 1 1 auto; height: 40px; min-height: 40px; }
 	}
 </style>

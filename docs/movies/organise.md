@@ -146,7 +146,7 @@ Fix: add it again. If you deleted its files, take them back from `.holyarrs-repl
 | `{title}`, `{sort_title}`, `{year}` | The title, the title with "The" moved to the end, the year | `Heat`, `Matrix, The`, `1995` |
 | `{title_first}` | The first letter of the sorted title. `0-9` for a digit, `#` for anything else. Use it for A to Z folders, like `{title_first}/{title} ({year})` | `M` for The Matrix |
 | `{quality}`, `{resolution}`, `{source}` | Resolution and source, or one of them | `2160p WEB`, `2160p`, `WEB` |
-| `{audio}` | The audio codec. Read from the file when the release name has none or names a different codec. | `EAC3`, `DTS-HD`, `TrueHD` |
+| `{audio}` | The audio codec. Read from the file when the release name has none or names a different codec. An Atmos or DDPA release label adds Atmos when it agrees with the audio codec. | `EAC3 Atmos`, `DTS-HD`, `TrueHD` |
 | `{hdr}` | The HDR kind. Empty for SDR. | `DolbyVision`, `HDR10+`, `DolbyVisionHDR10` |
 | `{edition}`, `{group}` | The edition, the release group | `Director's Cut`, `GRP` |
 | `{release}`, `{release_torrent}` | The whole release name, or the name of the download. See below. | `Heat.1995.1080p.BluRay.x264-GRP` |

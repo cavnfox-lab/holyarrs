@@ -14,6 +14,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/jobs"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 )
 
 // protectSlotCopy gives the Slot a protected file and returns its ID.
@@ -123,6 +124,71 @@ func TestChoose_MovieEditionConstrainsEachVersion(t *testing.T) {
 	}
 }
 
+func TestChoose_ExistingCopyEditionConstrainsUpgrade(t *testing.T) {
+	f := seed(t, "http://127.0.0.1:1/api")
+	var versionID int64
+	if err := f.s.Read().QueryRow("SELECT version_id FROM slots WHERE id = ?", f.slotID).Scan(&versionID); err != nil {
+		t.Fatal(err)
+	}
+	err := f.s.Write(context.Background(), func(tx *sql.Tx) error {
+		fl := &mediafiles.File{
+			SlotIDs:      []int64{f.slotID},
+			VersionID:    versionID,
+			RelativePath: "Dune.Part.Two.2024.720p.WEB.H264-OLD.mkv",
+			Size:         1,
+			AddedAt:      time.Now(),
+			Languages:    []string{},
+			MediaInfo:    map[string]any{"edition": "IMAX"},
+			Origin:       "imported",
+			PlacedBy:     "move",
+			Role:         "main",
+			State:        "present",
+		}
+		if _, err := database.Insert(tx, "files", fl, domain.System); err != nil {
+			return err
+		}
+		_, err := tx.Exec("UPDATE slots SET file_id = ?, state = ? WHERE id = ?", fl.ID, mediafiles.SlotBetterWanted, f.slotID)
+		return err
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	c, err := (&Searcher{Store: f.s}).loadSlot(context.Background(), f.slotID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if c.ver.Edition != "" || c.cur == nil || c.cur.Edition != "IMAX" {
+		t.Fatalf("unexpected slot edition state: ver=%q cur=%+v", c.ver.Edition, c.cur)
+	}
+
+	all := []found{
+		{src: domain.Source{ID: f.srcID}, item: Item{Title: "Dune.Part.Two.2024.IMAX.1080p.WEB.H264-GROUP", Protocol: "torrent"}},
+		{src: domain.Source{ID: f.srcID}, item: Item{Title: "Dune.Part.Two.2024.Extended.1080p.WEB.H264-GROUP", Protocol: "torrent"}},
+		{src: domain.Source{ID: f.srcID}, item: Item{Title: "Dune.Part.Two.2024.IMAX.Extended.1080p.WEB.H264-GROUP", Protocol: "torrent"}},
+		{src: domain.Source{ID: f.srcID}, item: Item{Title: "Dune.Part.Two.2024.1080p.WEB.H264-GROUP", Protocol: "torrent"}},
+	}
+	_, verdicts, err := (&Searcher{Store: f.s}).judgeAll(context.Background(), c, all, true, true, false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !verdicts[0].Passed || verdicts[1].Passed || verdicts[2].Passed || verdicts[3].Passed {
+		t.Fatalf("existing-copy edition verdicts: %+v", verdicts)
+	}
+	for i, want := range [][]string{
+		{"matches the copy in place"},
+		{"does not match", "the copy in place"},
+		{"ambiguous", "the copy in place"},
+		{"unknown", "the copy in place"},
+	} {
+		for _, word := range want {
+			if !verdictHas(verdicts[i], word) {
+				t.Errorf("verdict %d lacks %q: %+v", i, word, verdicts[i].Reasons)
+			}
+		}
+	}
+}
+
 // verdictHas reports whether any reason detail contains the word.
 func verdictHas(v mediafiles.Verdict, word string) bool {
 	for _, reason := range v.Reasons {
@@ -156,5 +222,85 @@ func TestChoose_ShowPackLeavesProtectedEpisode(t *testing.T) {
 	var protected bool
 	if err := f.s.Read().QueryRow(`SELECT f.protected FROM files f JOIN slots s ON s.file_id = f.id WHERE s.id = ?`, f.slots["S01E02"]).Scan(&protected); err != nil || !protected {
 		t.Fatalf("protected file detached or changed: protected=%v err=%v", protected, err)
+	}
+}
+
+// TestCopyChoiceEditionVersionAndCopy checks the Version's edition and the
+// copy in place's edition together, as the importer does at an upgrade.
+func TestCopyChoiceEditionVersionAndCopy(t *testing.T) {
+	movie := mediafiles.Title{Kind: "movie"}
+	for _, c := range []struct {
+		name, kind, ver, copy, rel string
+		ok                         bool
+		word                       string
+	}{
+		{name: "no edition anywhere", ver: "", copy: "", rel: "Dune.2021.1080p.WEB-G", ok: true},
+		{name: "copy only, match", copy: "IMAX", rel: "Dune.2021.IMAX.1080p.WEB-G", ok: true, word: "matches the copy in place"},
+		{name: "copy only, case and spacing", copy: " imax ", rel: "Dune.2021.IMAX.1080p.WEB-G", ok: true},
+		{name: "copy only, wrong", copy: "IMAX", rel: "Dune.2021.Extended.1080p.WEB-G", word: "does not match the copy in place"},
+		{name: "copy only, unstated", copy: "IMAX", rel: "Dune.2021.1080p.WEB-G", word: "unknown"},
+		{name: "no copy", rel: "Dune.2021.Extended.1080p.WEB-G", ok: true},
+		{name: "version only, match", ver: "Extended", rel: "Dune.2021.Extended.1080p.WEB-G", ok: true, word: "matches this Version"},
+		{name: "version and copy agree", ver: "IMAX", copy: "IMAX", rel: "Dune.2021.IMAX.1080p.WEB-G", ok: true},
+		{name: "fits version, not copy", ver: "Extended", copy: "IMAX", rel: "Dune.2021.Extended.1080p.WEB-G", word: "does not match the copy in place"},
+		{name: "fits copy, not version", ver: "Extended", copy: "IMAX", rel: "Dune.2021.IMAX.1080p.WEB-G", word: "does not match the selected Version"},
+		{name: "show ignores editions", kind: "show", copy: "IMAX", rel: "Show.S01E01.1080p.WEB-G", ok: true},
+		{name: "music ignores editions", kind: "music", copy: "IMAX", rel: "Artist-Album-2020-FLAC", ok: true},
+	} {
+		ti := movie
+		if c.kind != "" {
+			ti.Kind = c.kind
+		}
+		rel := mediafiles.ReleaseFacts{Name: c.rel, Parse: parseItem(Item{Title: c.rel}, releasename.Hints{})}
+		v := copyChoiceVerdict(ti, mediafiles.Version{Edition: c.ver}, c.copy, rel, mediafiles.Verdict{Passed: true, Outcome: "chosen"}, false)
+		if v.Passed != c.ok {
+			t.Errorf("%s: passed %v, want %v (%+v)", c.name, v.Passed, c.ok, v.Reasons)
+		}
+		if c.word != "" && !verdictHas(v, c.word) {
+			t.Errorf("%s: lacks %q: %+v", c.name, c.word, v.Reasons)
+		}
+	}
+}
+
+// TestChoose_CopyEditionWithoutStep keeps the edition check for a copy whose
+// name gives no step, such as an adopted "Dune Part Two.mkv".
+func TestChoose_CopyEditionWithoutStep(t *testing.T) {
+	f := seed(t, "http://127.0.0.1:1/api")
+	var versionID int64
+	if err := f.s.Read().QueryRow("SELECT version_id FROM slots WHERE id = ?", f.slotID).Scan(&versionID); err != nil {
+		t.Fatal(err)
+	}
+	err := f.s.Write(context.Background(), func(tx *sql.Tx) error {
+		fl := &mediafiles.File{
+			SlotIDs: []int64{f.slotID}, VersionID: versionID, RelativePath: "Dune Part Two.mkv", Size: 1,
+			AddedAt: time.Now(), Languages: []string{}, MediaInfo: map[string]any{"edition": "IMAX", "edition_source": "name"},
+			Origin: "adopted", PlacedBy: "move", Role: "main", State: "present",
+		}
+		if _, err := database.Insert(tx, "files", fl, domain.System); err != nil {
+			return err
+		}
+		_, err := tx.Exec("UPDATE slots SET file_id = ?, state = ? WHERE id = ?", fl.ID, mediafiles.SlotBetterWanted, f.slotID)
+		return err
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	c, err := (&Searcher{Store: f.s}).loadSlot(context.Background(), f.slotID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !c.hasFile || c.copyEdition != "IMAX" {
+		t.Fatalf("copy edition not read: hasFile=%v cur=%+v edition=%q", c.hasFile, c.cur, c.copyEdition)
+	}
+	all := []found{
+		{src: domain.Source{ID: f.srcID}, item: Item{Title: "Dune.Part.Two.2024.IMAX.1080p.WEB.H264-GROUP", Protocol: "torrent"}},
+		{src: domain.Source{ID: f.srcID}, item: Item{Title: "Dune.Part.Two.2024.Extended.1080p.WEB.H264-GROUP", Protocol: "torrent"}},
+	}
+	_, verdicts, err := (&Searcher{Store: f.s}).judgeAll(context.Background(), c, all, true, true, false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !verdicts[0].Passed || verdicts[1].Passed || !verdictHas(verdicts[1], "the copy in place") {
+		t.Fatalf("verdicts: %+v", verdicts)
 	}
 }

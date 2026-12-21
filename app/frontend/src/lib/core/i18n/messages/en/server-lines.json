@@ -2806,6 +2806,7 @@
 	"server.importer.holds": "holds {names}",
 	"server.mediaservers.invalid-playback-history-date-range": "invalid playback history date range",
 	"server.mediaservers.sign-in-as-the-owner-to": "sign in as the owner to manage playback",
+	"server.mediaservers.sign-in-as-the-owner-or-an": "sign in as the owner or an admin to see playback",
 	"server.health.read-wetrakr-watchlists": "Read WeTrakr watchlists",
 	"server.requests.holyarrs-is-still-starting-try-again": "HolyArrs is still starting; try again",
 	"server.requests.sign-in-with-wetrakr-first": "sign in with WeTrakr first",
@@ -2931,8 +2932,15 @@
 	"server.mediaservers.tautulli-keeps-plex-history-only": "Tautulli keeps Plex history only",
 	"server.mediaservers.the-tautulli-address-must-be-an": "the Tautulli address must be an http or https link, like http://192.168.1.10:8181",
 	"server.importer.the-files-changed-while-a-plugin": "the files changed while a plugin worked on them",
+	"server.downloads.hashes-are-the-downloader-s-own": "hashes are the Downloader's own item ids",
+	"server.downloads.hashes-needs-1-to-1000-item": "hashes needs 1 to 1000 item ids",
+	"server.downloads.holyarrs-may-change-this-downloader-remove": "HolyArrs may change this Downloader: remove the jobs instead",
+	"server.downloads.only-finished-or-failed-jobs-can": "only finished or failed jobs can be hidden; {item} is still running",
+	"server.downloads.the-downloader-does-not-list": "the Downloader does not list {item}",
+	"server.accounts.the-callback-address-must-be-an": "the callback address must be an https:// address; open HolyArrs over https://",
 	"server.downloads.could-not-pause-the-old-torrent": "Could not pause the old torrent in {name}: {error}",
 	"server.downloads.paused-the-old-torrent-after-confirming": "Paused the old torrent after confirming its replacement in {name}",
 	"server.downloads.this-earlier-torrent-is-still-paused": "this earlier torrent is still paused in qBittorrent. Resume it there and try again, or choose another Release",
-	"server.downloads.the-decision-for-this-has-changed": "the decision for this {noun} has changed"
+	"server.downloads.the-decision-for-this-has-changed": "the decision for this {noun} has changed",
+	"server.migrate.stop-looking-for-deleted-tracks": "Stop looking for deleted tracks"
 }

@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.8: fewer stuck downloads.** Dead and stalled torrents, Usenet imports and the metadata banner are fixed. [See what's new](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.12: tidier phone pages, safer unpacking.** Plugin buttons, sort buttons, the music list and the Explore trailer fit phones better, and downloads wait for free space before unpacking. [See what's new](https://holyarrs.com/whats-new/)
 
 > Every poster, trailer and score in your HolyArrs comes from a server I run and pay for myself, so it stays free for everyone. If HolyArrs made movie night a little better, a sponsor keeps the lights on for all of us 💛
 >

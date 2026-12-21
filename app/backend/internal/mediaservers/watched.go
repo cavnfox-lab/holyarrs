@@ -254,6 +254,7 @@ func (l *Linker) plexHistory(ctx context.Context, m domain.MediaServer) (map[str
 				Season  string `xml:"parentIndex,attr"`
 				Episode string `xml:"index,attr"`
 			} `xml:"Video"`
+			Other []struct{} `xml:",any"`
 		}
 		if err := outbound.UnmarshalXML(b, &mc); err != nil {
 			return nil, errors.New("the server's answer was not a Plex watch history")
@@ -266,7 +267,7 @@ func (l *Linker) plexHistory(ctx context.Context, m domain.MediaServer) (map[str
 				out[key] = append(out[key], [2]int{s, e})
 			}
 		}
-		if len(mc.Videos) < watchPage {
+		if len(mc.Videos)+len(mc.Other) < watchPage {
 			return out, nil
 		}
 	}

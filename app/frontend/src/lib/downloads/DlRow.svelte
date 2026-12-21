@@ -148,6 +148,7 @@
 			<span class="spare"></span>
 			{@render bin(r)}
 		</div>
+		{#if !watch && r.spaceNote}<p class="hint" data-testid="space-wait">{r.spaceNote}</p>{/if}
 	</li>
 {/snippet}
 

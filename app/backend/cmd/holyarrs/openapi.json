@@ -2583,6 +2583,10 @@
             "description": "Make a movie whose file a rescan finds deleted from disk wanted again. Not with unkeep_deleted_movies.",
             "type": "boolean"
           },
+          "look_again_deleted_tracks": {
+            "description": "Make a music track whose file a rescan finds deleted from disk wanted again (default on, as Lidarr). Not with unkeep_deleted_tracks.",
+            "type": "boolean"
+          },
           "min_free_mb": {
             "description": "Free space an import must leave on the disk.",
             "minimum": 100,
@@ -2597,6 +2601,10 @@
           },
           "unkeep_deleted_movies": {
             "description": "Turn Keep up to date off for a movie whose file a rescan finds deleted from disk.",
+            "type": "boolean"
+          },
+          "unkeep_deleted_tracks": {
+            "description": "Turn Keep up to date off for a music track whose file a rescan finds deleted from disk.",
             "type": "boolean"
           }
         },
@@ -15389,7 +15397,7 @@
     },
     "/api/v1/downloaders/{id}/bulk": {
       "post": {
-        "description": "Runs one action on many torrents of one torrent Downloader in one call: start, pause, check again, ask trackers again, queue top, bottom, up or down, force start on or off, or remove (with or without files). Removing torrents HolyArrs did not send needs the settings permission.",
+        "description": "Runs one action on many torrents of one torrent Downloader in one call: start, pause, check again, ask trackers again, queue top, bottom, up or down, force start on or off, or remove (with or without files). On a read-only Downloader of any kind, \"hide\" takes ended jobs off the Downloads screen and leaves them in the Downloader. Removing or hiding items HolyArrs did not send needs the settings permission.",
         "parameters": [
           {
             "in": "path",
@@ -16954,7 +16962,7 @@
     },
     "/api/v1/downloads/matches": {
       "get": {
-        "description": "Torrents added outside HolyArrs that could not be matched to one title for sure, with their looked-up choices, and how many torrents are linked, unsure, not media or skipped.",
+        "description": "Torrents added outside HolyArrs that could not be matched to one title for sure, with their looked-up choices, and how many torrents are linked, unsure, not media or skipped. brief=1 sends only the counts.",
         "responses": {
           "200": {
             "description": "OK"
@@ -22449,6 +22457,23 @@
         "x-holyarrs-scope": "write"
       }
     },
+    "/api/v1/media-servers/playback-sources": {
+      "get": {
+        "description": "Owner or admin browser session only. The Plex, Jellyfin and Emby connections with playback monitoring on, as id, name and kind, so the playback page can list them without the Settings permission.",
+        "responses": {
+          "200": {
+            "description": "The monitored connections under media_servers, each with id, name and kind only."
+          },
+          "403": {
+            "description": "Owner or admin browser session required."
+          }
+        },
+        "summary": "List playback sources",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "users",
+        "x-holyarrs-scope": "admin"
+      }
+    },
     "/api/v1/media-servers/watch-links": {
       "get": {
         "description": "The switched-on Plex servers, and Jellyfin and Emby servers with a browser address, that have this Library movie or show, each with the link that opens it in the server's web app (Plex at app.plex.tv). A server that cannot be reached is left out.",
@@ -22836,7 +22861,7 @@
         "x-holyarrs-scope": "admin"
       },
       "get": {
-        "description": "Owner browser session only. Returns the latest active streams and up to 50 stopped plays, with plays, viewers, observed watch time, and playback method counts for the selected history filters. Includes stream details when recorded and top titles, viewers and libraries and plays per UTC day for the requested filters. The id all reads every server together, saved history included, with people matched by name.",
+        "description": "Owner or admin browser session only. Returns the latest active streams and up to 50 stopped plays, with plays, viewers, observed watch time, and playback method counts for the selected history filters. Includes stream details when recorded and top titles, viewers and libraries and plays per UTC day for the requested filters. The id all reads every server together, saved history included, with people matched by name.",
         "parameters": [
           {
             "description": "Person to include in the history: an account from people.",
@@ -22906,7 +22931,7 @@
             "description": "Invalid history filter."
           },
           "403": {
-            "description": "Owner browser session required."
+            "description": "Owner or admin browser session required."
           },
           "404": {
             "description": "No such media server."
@@ -22914,7 +22939,7 @@
         },
         "summary": "Read playback",
         "x-holyarrs-part": "core",
-        "x-holyarrs-permission": "owner",
+        "x-holyarrs-permission": "users",
         "x-holyarrs-scope": "admin"
       },
       "put": {
@@ -23031,7 +23056,7 @@
     },
     "/api/v1/media-servers/{id}/playback/{play}/poster": {
       "get": {
-        "description": "Owner browser session only. Serves the cover Plex reported for the recorded play.",
+        "description": "Owner or admin browser session only. Serves the cover Plex reported for the recorded play.",
         "parameters": [
           {
             "in": "path",
@@ -23055,7 +23080,7 @@
             "description": "Poster image."
           },
           "403": {
-            "description": "Owner browser session required."
+            "description": "Owner or admin browser session required."
           },
           "404": {
             "description": "Poster unavailable."
@@ -23063,7 +23088,7 @@
         },
         "summary": "Read a recorded Plex poster",
         "x-holyarrs-part": "core",
-        "x-holyarrs-permission": "owner",
+        "x-holyarrs-permission": "users",
         "x-holyarrs-scope": "admin"
       }
     },
@@ -37861,7 +37886,7 @@
     },
     "/api/v1/subtitles/missing": {
       "get": {
-        "description": "Wished subtitles not there yet, by title then episode; language, kind (movie, episode) and title narrow it; limit and offset page it. titles lists every movie and show with missing subtitles (for a filter).",
+        "description": "Wished subtitles not there yet, by title then episode; language, kind (movie, episode) and title narrow it; limit and offset page it. titles lists every movie and show with missing subtitles (for a filter). With ids_only=1 it answers only title_ids: the movies and shows the same filter matches, with no rows, count or names (cheap check for a page filter).",
         "operationId": "missingSubtitles",
         "parameters": [
           {
@@ -37903,6 +37928,17 @@
             "schema": {
               "type": "integer"
             }
+          },
+          {
+            "description": "1 answers only title_ids (no rows, total or titles); limit and offset are ignored.",
+            "in": "query",
+            "name": "ids_only",
+            "schema": {
+              "enum": [
+                "1"
+              ],
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -37910,48 +37946,67 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "missing": {
-                      "items": {
-                        "$ref": "#/components/schemas/MissingSubtitle"
-                      },
-                      "type": "array"
-                    },
-                    "titles": {
-                      "items": {
-                        "properties": {
-                          "count": {
-                            "type": "integer"
+                  "oneOf": [
+                    {
+                      "properties": {
+                        "missing": {
+                          "items": {
+                            "$ref": "#/components/schemas/MissingSubtitle"
                           },
-                          "id": {
+                          "type": "array"
+                        },
+                        "titles": {
+                          "items": {
+                            "properties": {
+                              "count": {
+                                "type": "integer"
+                              },
+                              "id": {
+                                "format": "int64",
+                                "type": "integer"
+                              },
+                              "kind": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              }
+                            },
+                            "type": "object"
+                          },
+                          "type": "array"
+                        },
+                        "total": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "missing",
+                        "total",
+                        "titles"
+                      ],
+                      "type": "object"
+                    },
+                    {
+                      "properties": {
+                        "title_ids": {
+                          "items": {
                             "format": "int64",
                             "type": "integer"
                           },
-                          "kind": {
-                            "type": "string"
-                          },
-                          "name": {
-                            "type": "string"
-                          }
-                        },
-                        "type": "object"
+                          "type": "array"
+                        }
                       },
-                      "type": "array"
-                    },
-                    "total": {
-                      "type": "integer"
+                      "required": [
+                        "title_ids"
+                      ],
+                      "type": "object"
                     }
-                  },
-                  "required": [
-                    "missing",
-                    "total",
-                    "titles"
-                  ],
-                  "type": "object"
+                  ]
                 }
               }
             },
-            "description": "The list and its total."
+            "description": "The list and its total, or only title_ids with ids_only=1."
           },
           "400": {
             "content": {

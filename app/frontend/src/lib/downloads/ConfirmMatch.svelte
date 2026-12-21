@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { untrack } from 'svelte';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	// Sheet for downloads added outside HolyArrs that could not be matched to one title for sure (never other apps' Usenet categories). Picking a choice adds the title if missing and links the download. Reads only from HolyArrs, no outside lookups.
 	import Sheet from '#lib/ui/Sheet.svelte';
@@ -20,11 +21,12 @@
 		return () => clearTimeout(later);
 	});
 	const list = $derived(data?.matches ?? []);
-	const words = $derived(bannerWords(list.length));
+	const count = $derived(data?.counts?.unsure ?? list.length);
+	const words = $derived(bannerWords(count));
 
 	// The banner row is gone: the toolbar's match button opens this same sheet.
 	$effect(() => {
-		matchBar.count = list.length;
+		matchBar.count = count;
 		matchBar.words = words;
 		matchBar.open = () => (open = true);
 		return () => {
@@ -34,16 +36,35 @@
 		};
 	});
 
-	async function read() {
+	// Closed, the page needs only the count (brief=1); the rows and their choices are read when the sheet opens.
+	// `shown` keeps the rows through the sheet's exit animation; `full` says data holds the rows.
+	let shown = $state(false);
+	let full = $state(false);
+	let seq = 0;
+	async function read(rows = open) {
+		const my = ++seq;
 		try {
-			data = await api.get<Matches>('/downloads/matches');
+			const d = await api.get<Matches>(rows ? '/downloads/matches' : '/downloads/matches?brief=1');
+			if (my !== seq) return;
+			// A count-only read during the exit animation keeps the rows on screen.
+			if (!rows && shown && data) {
+				data = { ...data, counts: d.counts, pending: d.pending };
+				return;
+			}
+			data = d;
+			full = rows;
 		} catch {
 			// A failed read leaves the banner hidden.
 		}
 	}
 	$effect(() => {
 		void refresh;
-		void read();
+		void read(untrack(() => open));
+	});
+	$effect(() => {
+		if (!open) return;
+		shown = true;
+		if (!untrack(() => full)) void read(true);
 	});
 
 	async function pick(m: Match, body: Record<string, unknown>) {
@@ -74,33 +95,35 @@
 	}
 </script>
 
-<Sheet bind:open title={t('downloads.cm.title')} description={t('downloads.cm.desc')} size="md">
-	<ul class="ml" data-testid="dl-match-list">
-		{#each list as m (m.id)}
-			<li class="mi">
-				<p class="mn" title={m.name}>{m.name}</p>
-				{#if m.candidates.length}
-					<div class="cs">
-						{#each m.candidates as c (c.id)}
-							<button type="button" class="cand" disabled={busy === m.id} onclick={() => pick(m, { candidate: c.id })} data-testid="dl-match-pick">
-								<span class="cp">{#if c.poster}<img src={c.poster} alt="" loading="lazy" />{/if}</span>
-								<span class="cn">{c.name}</span>
-								<span class="cy">{candidateLine(c)}</span>
-							</button>
-						{/each}
+<Sheet bind:open title={t('downloads.cm.title')} description={t('downloads.cm.desc')} size="md" onclose={() => { seq++; shown = full = false; }}>
+	{#if shown && full}
+		<ul class="ml" data-testid="dl-match-list">
+			{#each list as m (m.id)}
+				<li class="mi">
+					<p class="mn" title={m.name}>{m.name}</p>
+					{#if m.candidates.length}
+						<div class="cs">
+							{#each m.candidates as c (c.id)}
+								<button type="button" class="cand" disabled={busy === m.id} onclick={() => pick(m, { candidate: c.id })} data-testid="dl-match-pick">
+									<span class="cp">{#if c.poster}<img src={c.poster} alt="" loading="lazy" />{/if}</span>
+									<span class="cn">{c.name}</span>
+									<span class="cy">{candidateLine(c)}</span>
+								</button>
+							{/each}
+						</div>
+					{:else}
+						<p class="none">{t('downloads.cm.none')}</p>
+					{/if}
+					<div class="ma">
+						<button type="button" class="lk" disabled={busy === m.id} onclick={() => pick(m, { not_media: true })}>{t('downloads.cm.notMedia')}</button>
+						<button type="button" class="lk" disabled={busy === m.id} onclick={() => pick(m, { skip: true })}>{t('downloads.cm.skip')}</button>
 					</div>
-				{:else}
-					<p class="none">{t('downloads.cm.none')}</p>
-				{/if}
-				<div class="ma">
-					<button type="button" class="lk" disabled={busy === m.id} onclick={() => pick(m, { not_media: true })}>{t('downloads.cm.notMedia')}</button>
-					<button type="button" class="lk" disabled={busy === m.id} onclick={() => pick(m, { skip: true })}>{t('downloads.cm.skip')}</button>
-				</div>
-			</li>
-		{:else}
-			<li class="none">{t('downloads.cm.every')}</li>
-		{/each}
-	</ul>
+				</li>
+			{:else}
+				<li class="none">{t('downloads.cm.every')}</li>
+			{/each}
+		</ul>
+	{/if}
 	{#snippet footer()}
 		<Button variant="plain" onclick={matchNow} busy={running} disabled={running}>{t('downloads.cm.matchNow')}</Button>
 		<Button onclick={() => (open = false)}>{t('downloads.cm.done')}</Button>

@@ -398,8 +398,8 @@
 	/* One label style for every row: switch, text box or dropdown. */
 	.settings-content :global(section.ui-settings :is(.srow > .txt > :is(.label, label), .body > .field > :is(label:first-child, .label, legend), .body > form:not(.ask) > .field > :is(label:first-child, .label, legend), .adv-body > .field > :is(label:first-child, .label, legend), .body :not(.ask, .row-fields) > .field > label:first-child, .adv-body :not(.ask, .row-fields) > .field > label:first-child)) { font: 600 15px/1.3 var(--font-ui) !important; color: var(--text) !important; letter-spacing: -0.005em; }
 	.settings-content :global(section.ui-settings .srow > .txt) { align-self: center; }
-	/* A table inside a sheet uses the sheet's surface; no second box. */
-	.settings-content :global(section.ui-settings > .body > .ui-table) { margin: 4px -18px; padding: 0 8px; border-radius: 0; background: none; box-shadow: none; }
+	/* A table inside a sheet uses the sheet's surface; no second box. It bleeds by its own text inset, so the column text lines up with the card title and never pokes past a phone screen. */
+	.settings-content :global(section.ui-settings > .body > .ui-table) { margin: 4px -14px; padding: 0 8px; border-radius: 0; background: none; box-shadow: none; }
 	/* Groups of choices inside a sheet: the group name is the one in-box group label (SettingGroup), never cut by a border. */
 	.settings-content :global(section.ui-settings fieldset) { border: 0; margin: 0; padding: 0; min-width: 0; }
 	.settings-content :global(section.ui-settings fieldset > legend) { float: left; width: 100%; padding: 16px 0 8px; color: var(--text-muted); font: 600 15px/1.35 var(--font-ui); letter-spacing: normal; text-transform: none; }

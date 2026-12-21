@@ -72,6 +72,7 @@ export function noLockNotice(reason: PluginOverview['file_lock_reason']): string
 export function netLockNotice(reason: PluginOverview['net_lock_reason']): string {
 	if (reason === 'blocked') return t('plugins.netLockBlocked');
 	if (reason === 'turned_off') return t('plugins.netLockTurnedOff');
+	if (reason === 'check_failed') return t('plugins.netLockCheckFailed');
 	return t('plugins.netLockOldKernel');
 }
 

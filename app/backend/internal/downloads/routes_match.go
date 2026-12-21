@@ -490,6 +490,25 @@ func (a *Web) readMatches(ctx context.Context, where string, args ...any) ([]Mat
 	return out, rs.Err()
 }
 
+// readMatchKeys reads only what the unsure count needs: no names, covers
+// or choices.
+func (a *Web) readMatchKeys(ctx context.Context) ([]MatchView, error) {
+	rs, err := a.Store.Read().QueryContext(ctx, "SELECT id, downloader_id, hash FROM client_links WHERE state = 'unsure'")
+	if err != nil {
+		return nil, err
+	}
+	defer rs.Close()
+	out := []MatchView{}
+	for rs.Next() {
+		var v MatchView
+		if err := rs.Scan(&v.ID, &v.DownloaderID, &v.Hash); err != nil {
+			return nil, err
+		}
+		out = append(out, v)
+	}
+	return out, rs.Err()
+}
+
 // dropOtherApps leaves out the rows for other apps' jobs in a shared
 // Usenet client, saved before those were left unmatched.
 func (a *Web) dropOtherApps(ctx context.Context, ms []MatchView) []MatchView {
@@ -517,9 +536,17 @@ func (a *Web) dropOtherApps(ctx context.Context, ms []MatchView) []MatchView {
 }
 
 // listMatches is the Confirm match list, with how many torrents are in
-// each state.
+// each state. brief=1 sends only the counts: the Downloads page shows the
+// count and reads the rows when the sheet opens.
 func (a *Web) listMatches(w http.ResponseWriter, r *http.Request) {
-	unsure, err := a.readMatches(r.Context(), "WHERE state = 'unsure' ORDER BY name")
+	brief := r.URL.Query().Get("brief") == "1"
+	var unsure []MatchView
+	var err error
+	if brief {
+		unsure, err = a.readMatchKeys(r.Context())
+	} else {
+		unsure, err = a.readMatches(r.Context(), "WHERE state = 'unsure' ORDER BY name")
+	}
 	if err != nil {
 		webserver.Internal(w, "api", err)
 		return
@@ -540,6 +567,9 @@ func (a *Web) listMatches(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 	counts[LinkUnsure] = len(unsure)
+	if brief {
+		unsure = []MatchView{}
+	}
 	var pending int
 	_ = a.read().QueryRowContext(r.Context(), "SELECT COUNT(*) FROM dl_match_queue WHERE outcome = ''").Scan(&pending)
 	webserver.WriteJSON(w, http.StatusOK, map[string]any{"matches": unsure, "counts": counts, "pending": pending})

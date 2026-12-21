@@ -62,13 +62,15 @@ type CalendarEntry struct {
 	// A movie, for the words under its card: genres, length (Runtime),
 	// directors, the top-billed cast, the movie series it belongs to, and
 	// its cinema day and first day out to watch at home (digital or disc).
-	Genres     []string   `json:"genres,omitempty"`
-	Directors  []string   `json:"directors,omitempty"`
-	Cast       []string   `json:"cast,omitempty"`
-	Collection string     `json:"collection,omitempty"`
-	Studio     string     `json:"studio,omitempty"`
-	CinemaDate *time.Time `json:"cinema_date,omitempty"`
-	HomeDate   *time.Time `json:"home_date,omitempty"`
+	Genres       []string   `json:"genres,omitempty"`
+	Directors    []string   `json:"directors,omitempty"`
+	Cast         []string   `json:"cast,omitempty"`
+	Collection   string     `json:"collection,omitempty"`
+	Studio       string     `json:"studio,omitempty"`
+	CinemaDate   *time.Time `json:"cinema_date,omitempty"`
+	DigitalDate  *time.Time `json:"digital_date,omitempty"`
+	PhysicalDate *time.Time `json:"physical_date,omitempty"`
+	HomeDate     *time.Time `json:"home_date,omitempty"`
 	// An album: its length in minutes (every track with a known length),
 	// and its place among the artist's releases of the same kind (1 for the
 	// first album; extra kinds such as live or compilation are not counted).
@@ -109,6 +111,8 @@ func movieDetails(e *CalendarEntry, t mediafiles.Title, series map[int64]string)
 	e.Collection = series[t.ID]
 	e.Studio = t.Studio
 	e.CinemaDate = t.CinemaDate
+	e.DigitalDate = t.DigitalDate
+	e.PhysicalDate = t.PhysicalDate
 	for _, d := range []*time.Time{t.DigitalDate, t.PhysicalDate} {
 		if d != nil && (e.HomeDate == nil || d.Before(*e.HomeDate)) {
 			e.HomeDate = d
@@ -541,13 +545,13 @@ main_ver AS (
 SELECT i.title_id, w.season,
 	max(json_extract(i.numbers, '$.episode')),
 	count(*),
-	sum(CASE WHEN s.item_id IS NOT NULL THEN 1 ELSE 0 END)
+	sum(CASE WHEN cf.id IS NOT NULL THEN 1 ELSE 0 END)
 FROM wanted w
 JOIN items i ON i.title_id = w.title_id
 	AND json_extract(i.numbers, '$.season') = w.season
 LEFT JOIN main_ver mv ON mv.title_id = i.title_id
 LEFT JOIN slots s ON s.item_id = i.id AND s.version_id = mv.version_id
-	AND (s.file_id IS NOT NULL OR s.state IN ('in_library', 'better_wanted'))
+LEFT JOIN files cf ON cf.id = s.file_id AND cf.state = 'present'
 WHERE i.kind = 'episode' AND i.dropped_at IS NULL
 GROUP BY i.title_id, w.season`
 
@@ -569,12 +573,12 @@ SELECT i.title_id,
 	max(CASE WHEN json_extract(i.numbers, '$.alt_season') IS NOT NULL AND json_extract(i.numbers, '$.alt_episode') IS NOT NULL
 		THEN json_extract(i.numbers, '$.alt_episode') ELSE json_extract(i.numbers, '$.episode') END),
 	count(*),
-	sum(CASE WHEN s.item_id IS NOT NULL THEN 1 ELSE 0 END)
+	sum(CASE WHEN cf.id IS NOT NULL THEN 1 ELSE 0 END)
 FROM ids
 JOIN items i ON i.title_id = ids.title_id
 LEFT JOIN main_ver mv ON mv.title_id = i.title_id
 LEFT JOIN slots s ON s.item_id = i.id AND s.version_id = mv.version_id
-	AND (s.file_id IS NOT NULL OR s.state IN ('in_library', 'better_wanted'))
+LEFT JOIN files cf ON cf.id = s.file_id AND cf.state = 'present'
 WHERE i.kind = 'episode' AND i.dropped_at IS NULL
 GROUP BY i.title_id, sn`
 

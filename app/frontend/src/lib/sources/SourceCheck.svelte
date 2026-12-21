@@ -66,7 +66,7 @@
 						</span>
 						{#if c.paused}<span class="chip {checkTone(c)}">{checkWord(c)}</span>{:else}<TestTag ok={c.answered} text={c.answered ? '' : (c.error ?? '')} hover={c.answered ? t('sources.test.countIn', { count: checkCount(c), time: ms(c.ms) }) : ''} extra={checkCount(c)} />{/if}
 						<span class="meta" class:bad-text={!c.answered && !c.paused}>
-							{#if c.answered}{ms(c.ms)}{:else if c.paused}{serverWords(c.health.text)}{:else}{serverWords(c.error)}<ConnectHelp text={c.error} />{#if c.ms} · {ms(c.ms)}{/if}{/if}
+							{#if c.answered}{ms(c.ms)}{:else if c.paused}{serverWords(c.health.text)}{:else}{serverWords(c.error)}<ConnectHelp text={c.error} />{#if c.ms}{' · '}{ms(c.ms)}{/if}{/if}
 						</span>
 					</li>
 				{/each}

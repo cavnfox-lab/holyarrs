@@ -362,14 +362,6 @@ type Ops struct {
 
 var activeParts sync.Map
 
-// MinFreeSpace is the default free space, in bytes, an import needs.
-const MinFreeSpace = 100 << 20
-
-var freeSpaceOf = FreeSpace
-
-// CheckSpace fails when dir cannot hold size more bytes plus the default margin.
-func CheckSpace(dir string, size int64) error { return CheckSpaceMin(dir, size, MinFreeSpace/mib) }
-
 // CopyNoReplace copies src to dst and never overwrites an existing dst.
 func CopyNoReplace(src, dst string) error { return copyFile(src, dst) }
 
@@ -383,59 +375,6 @@ func openSource(src string) (*os.File, error) {
 		openHook(src)
 	}
 	return os.Open(src)
-}
-
-func copyFile(src, dst string) (err error) {
-	in, err := openSource(src)
-	if err != nil {
-		return err
-	}
-	defer in.Close()
-	out, err := CreateTemp(filepath.Dir(dst), ".holyarrs-", ".part")
-	if err != nil {
-		return err
-	}
-	tmp := out.Name()
-	activeParts.Store(tmp, true)
-	defer activeParts.Delete(tmp)
-	defer os.Remove(tmp)
-	if _, err = files.CopyData(out, in); err != nil {
-		_ = out.Close()
-		return err
-	}
-	if err = out.Sync(); err != nil {
-		_ = out.Close()
-		return err
-	}
-	if err = out.Close(); err != nil {
-		return err
-	}
-	if _, err = os.Lstat(dst); err == nil {
-		return fmt.Errorf("%s appeared while copying", dst)
-	}
-	if beforeFinish != nil {
-		beforeFinish()
-	}
-	link := os.Link
-	if linkHook != nil {
-		link = linkHook
-	}
-	if err = link(tmp, dst); err != nil {
-		if errors.Is(err, fs.ErrExist) {
-			return fmt.Errorf("%s appeared while copying", dst)
-		}
-		// No hardlink here: rename the finished copy into place rather than
-		// writing the whole file a second time.
-		rerr := renameNoReplace(tmp, dst)
-		if rerr == nil {
-			return nil
-		}
-		if errors.Is(rerr, fs.ErrExist) {
-			return fmt.Errorf("%s appeared while copying", dst)
-		}
-		return copyDirect(src, dst)
-	}
-	return nil
 }
 
 // CreateTemp makes a new temporary file in dir.

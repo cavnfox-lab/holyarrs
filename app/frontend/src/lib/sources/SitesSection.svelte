@@ -194,6 +194,13 @@
 	.head button.c .arrow { position: absolute; left: 100%; padding-left: 3px; }
 	.head button:hover, .head button.on { color: var(--text); }
 	.head button:focus-visible { outline: 2px solid color-mix(in srgb, var(--text, #fff) 35%, transparent); outline-offset: 3px; border-radius: 2px; }
+	/* A finger needs 44px each way: the buttons take the row's padding, and a narrow label gets a centred 44px hit area (the arrow stays on top). */
+	@media (pointer: coarse) {
+		.head { padding-block: 0; }
+		.head button { position: relative; min-height: 44px; }
+		.head button::after { content: ''; position: absolute; inset-block: 0; left: 50%; width: max(100%, 44px); transform: translateX(-50%); }
+		.head .arrow { z-index: 1; }
+	}
 	.arrow { opacity: 0.4; }
 	.on .arrow { opacity: 1; }
 	li { position: relative; min-height: 56px; border-top: 1px solid var(--line); }
@@ -222,6 +229,8 @@
 	/* A phone, as on the website: the name across, then category, languages and the marks below. */
 	@container (max-width: 760px) {
 		.head { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+		/* On touch the wrapped lines touch: each is a 44px button row already. */
+		@media (pointer: coarse) { .head { row-gap: 0; } }
 		.head > span { display: none; }
 		/* Website order: name (Add beside it here), then categories | protocol | access, then languages | status on the right. */
 		li.cols { grid-template-columns: minmax(0, 1fr) auto auto; gap: 6px 12px; padding: 14px 16px; }

@@ -91,6 +91,9 @@ func TestAddPluginFiles(t *testing.T) {
 	folderOf := func(granted []string) FolderOf {
 		return func(_, file string) (string, string, bool) {
 			for _, g := range granted {
+				if real, err := filepath.EvalSymlinks(g); err == nil {
+					g = real // links followed on both sides, like the real FolderOf
+				}
 				if r, err := filepath.Rel(g, file); err == nil && filepath.IsLocal(r) {
 					return "MUSIC", filepath.ToSlash(r), true
 				}

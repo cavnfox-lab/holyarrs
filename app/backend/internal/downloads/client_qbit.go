@@ -14,6 +14,7 @@ import (
 	"net/http/cookiejar"
 	"net/url"
 	"path"
+	"strconv"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -237,6 +238,14 @@ func (q *Qbittorrent) Add(ctx context.Context, r AddRequest) (string, error) {
 			_ = mw.WriteField("stopped", "true")
 			_ = mw.WriteField("paused", "true")
 		}
+		if r.SeedGoal != nil {
+			if r.SeedGoal.Ratio != nil {
+				_ = mw.WriteField("ratioLimit", strconv.FormatFloat(*r.SeedGoal.Ratio, 'f', -1, 64))
+			}
+			if r.SeedGoal.Minutes != nil {
+				_ = mw.WriteField("seedingTimeLimit", strconv.Itoa(*r.SeedGoal.Minutes))
+			}
+		}
 		w, werr := mw.CreateFormFile("torrents", "release.torrent")
 		if werr != nil {
 			return "", werr
@@ -256,6 +265,14 @@ func (q *Qbittorrent) Add(ctx context.Context, r AddRequest) (string, error) {
 			// A stopped magnet never fetches its file list, so it runs until the list
 			// arrives and qBittorrent (4.5+) stops it then, before any file data.
 			f.Set("stopCondition", "MetadataReceived")
+		}
+		if r.SeedGoal != nil {
+			if r.SeedGoal.Ratio != nil {
+				f.Set("ratioLimit", strconv.FormatFloat(*r.SeedGoal.Ratio, 'f', -1, 64))
+			}
+			if r.SeedGoal.Minutes != nil {
+				f.Set("seedingTimeLimit", strconv.Itoa(*r.SeedGoal.Minutes))
+			}
 		}
 		code, b, err = q.callRaw(ctx, "torrents/add", "application/x-www-form-urlencoded", []byte(f.Encode()), http.StatusConflict)
 	}
@@ -706,63 +723,6 @@ func (t qbitTorrent) stillIncomplete() bool {
 		return false
 	}
 	return !in(t.ContentPath, t.SavePath) || (in(t.DownloadPath, t.SavePath) && clean(t.DownloadPath) != clean(t.SavePath))
-}
-
-// avail returns the availability, nil when the client reports a negative value for none.
-func (t qbitTorrent) avail() *float64 {
-	if t.Avail == nil || *t.Avail < 0 {
-		return nil
-	}
-	a := *t.Avail
-	return &a
-}
-
-// problem names the tracker trouble, if any. An active torrent that has trackers but none answering counts as an announce problem.
-// OtherErr is set when any one announce address failed; settleAnnounce clears it when another tracker still works.
-func (t qbitTorrent) problem() string {
-	switch {
-	case t.TrackerErr:
-		return "error"
-	case t.TrackerWarn:
-		return "warning"
-	case t.OtherErr:
-		return "announce"
-	}
-	switch t.State {
-	case "downloading", "stalledDL", "metaDL", "forcedDL", "forcedMetaDL", "uploading", "stalledUP", "forcedUP":
-		if t.Trackers > 0 && t.Tracker == "" {
-			return "announce"
-		}
-	}
-	return ""
-}
-
-// limits returns the torrent's own seeding rules, nil when the client reports none. -2 is the client's mark for "use the default".
-func (t qbitTorrent) limits() *ShareLimits {
-	if t.RatioLimit == nil && t.SeedLimit == nil && t.IdleLimit == nil {
-		return nil
-	}
-	l := ShareLimits{Ratio: -2, SeedingMinutes: -2, InactiveMinutes: -2}
-	if t.RatioLimit != nil {
-		l.Ratio = *t.RatioLimit
-	}
-	if t.SeedLimit != nil {
-		l.SeedingMinutes = *t.SeedLimit
-	}
-	if t.IdleLimit != nil {
-		l.InactiveMinutes = *t.IdleLimit
-	}
-	switch t.ShareAction {
-	case "Stop":
-		l.Action = "stop"
-	case "Remove":
-		l.Action = "remove"
-	case "RemoveWithContent":
-		l.Action = "remove_files"
-	case "EnableSuperSeeding":
-		l.Action = "super_seed"
-	}
-	return &l
 }
 
 // qbitState maps qBittorrent's state words to ours. Errors and missing files count as paused so the user sees them, not as a failure that triggers a replacement. Any unknown word counts as downloading.

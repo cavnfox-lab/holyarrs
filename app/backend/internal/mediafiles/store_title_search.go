@@ -35,9 +35,15 @@ func SelectTitleIDs(titles []Title) TitleSelection {
 	for i, t := range titles {
 		ids[i] = t.ID
 	}
+	return SelectTitleIDList(ids)
+}
+
+func SelectTitleIDList(ids []int64) TitleSelection {
 	data, _ := json.Marshal(ids) // []int64 always encodes.
 	return TitleSelection{ids: string(data)}
 }
+
+func (s TitleSelection) HasIDs() bool { return s.kind == "" && s.ids != "" }
 
 // And appends a predicate on a caller-supplied SQL column. One named binding
 // can be reused in both arms of a UNION, even for large result sets.

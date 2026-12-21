@@ -252,7 +252,7 @@
 					{:else}<svg viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7z" fill="#52B54B" /><path d="M10 8.5v7l6-3.5z" fill="#fff" /></svg>{/if}</span>
 					<span class="lwords">
 						<span class="lname" id="lname-{k}">{word[k]}</span>
-						{#if linked[k]}<small class="lstate">{t('welcome.link.linkedAs', { name: linked[k] })}{#if loaded && !ready[k] && !libs[k]} · {t('welcome.link.finish')}{/if}</small>
+						{#if linked[k]}<small class="lstate">{t('welcome.link.linkedAs', { name: linked[k] })}{#if loaded && !ready[k] && !libs[k]}{' · '}{t('welcome.link.finish')}{/if}</small>
 						{:else}<small class="desc" id="desc-{k}">{t('welcome.way.server', { name: word[k] })}</small>{/if}
 					</span>
 					{#if linked[k]}<span class="lpills"><button class="pb" type="button" disabled={busy} onclick={() => ((error = ''), (lastKind = k), (connecting = k))} aria-describedby="lname-{k}" data-testid="edit-{k}">{t('welcome.link.edit')}</button><button class="pb" type="button" disabled={busy} onclick={() => unlink(k)} aria-describedby="lname-{k}" data-testid="unlink-{k}">{t('welcome.link.unlink')}</button></span>{/if}

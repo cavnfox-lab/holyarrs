@@ -221,9 +221,9 @@ function groupState(t: TitleView, now: number): LibState | null {
 function inLibrary(t: TitleView): LibState {
 	const st = make('in_library', tr('mediafiles.state.inLibrary'));
 	if (t.kind !== 'show' || !t.show) return st;
-	const have = t.show.in_library, out = airedEpisodes(t.show);
-	if (out <= 0) return st;
-	return { ...st, label: tr('mediafiles.state.inLibraryOf', { have, total: allEpisodes(t.show) }), ...(have < out ? { half: true } : {}) };
+	const have = t.show.in_library, out = airedEpisodes(t.show), all = allEpisodes(t.show);
+	if (all <= 0) return st;
+	return { ...st, label: tr('mediafiles.state.inLibraryOf', { have, total: all }), ...(have < out ? { half: true } : {}) };
 }
 
 // Keep the existing urgency ordering, but show the recorded causes instead

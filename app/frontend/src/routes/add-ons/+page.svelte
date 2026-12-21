@@ -16,7 +16,7 @@
 	import { toasts } from '#lib/core/toasts.svelte.ts';
 	import { session } from '#lib/core/session.svelte.ts';
 	import { to } from '#lib/core/paths.ts';
-	import type { PluginPageEntry } from '#lib/ui/plugin-cards.ts';
+	import { mainPage, type PluginPageEntry } from '#lib/ui/plugin-cards.ts';
 	import { pagesNow, refreshPluginPages } from '#lib/ui/plugin-pages.svelte.ts';
 	import '../(frame)/settings-content.css';
 	import { date } from '#lib/core/format.ts';
@@ -42,7 +42,7 @@
 	let ov = $state<PluginOverview | null>(null);
 	// Running plugins' own pages: each opens from its card. The sidebar shares the list, so a pinned link follows Stop and Start at once.
 	const pages = $derived(pagesNow.list);
-	const firstPage = (p: Plugin) => pages.find((x) => x.plugin === p.id);
+	const firstPage = (p: Plugin) => mainPage(pages, p.id);
 	const pageHref = (pg: PluginPageEntry) => to(`/add-ons/${encodeURIComponent(pg.plugin)}/${encodeURIComponent(pg.id)}`);
 	let loaded = $state(false);
 	let error = $state('');

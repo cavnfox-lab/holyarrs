@@ -50,6 +50,8 @@ type slotCtx struct {
 	pr      mediafiles.PickRules
 	cur     *mediafiles.Current
 	hasFile bool
+	// copyEdition is the edition recorded on the copy in place ("": none), read even when its name gives no step.
+	copyEdition string
 	// listing is a search that only lists Releases for a person to pick from.
 	listing bool
 	// searched: the Releases came from a search for this Title, not a feed.
@@ -83,6 +85,7 @@ func (s *Searcher) loadSlot(ctx context.Context, slotID int64) (slotCtx, error) 
 	}
 
 	c.cur, c.hasFile = currentOfFile(ctx, db, c.ti, c.sl, c.pr)
+	c.copyEdition = copyEditionOf(ctx, db, c.cur, c.hasFile, c.sl)
 	return c, nil
 }
 
@@ -235,7 +238,7 @@ func (s *Searcher) judgeAll(ctx context.Context, c slotCtx, all []found, out, ha
 			rels[i].WholeMinutes = ref.Runtime
 		}
 		rels[i].Parse.Languages = mediafiles.AudioNamed(rels[i], set)
-		vs[i] = copyChoiceVerdict(c.ti, c.ver, rels[i], mediafiles.Judge(rels[i], set, body))
+		vs[i] = copyChoiceVerdict(c.ti, c.ver, c.copyEdition, rels[i], mediafiles.Judge(rels[i], set, body), checks.NameShowsAudio)
 	}
 	s.refuseOverLimits(ctx, rels, vs, time.Now())
 	s.holdStalled(ctx, rels, vs, hand, time.Now())

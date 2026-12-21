@@ -347,7 +347,14 @@ func (a *Auth) putSSO(w http.ResponseWriter, r *http.Request) {
 			opt.ClientSecret = "kept" // only the shape is checked here
 		}
 		if _, _, err := validateOIDCOptions(opt); err != nil {
-			fail(w, http.StatusBadRequest, "check the issuer, client id and callback address: the issuer and callback must be https:// addresses, and the callback must end in /api/v1/auth/oidc/callback")
+			switch {
+			case errors.Is(err, errOIDCConfigIssuer):
+				fail(w, http.StatusBadRequest, "the issuer must be an https:// address")
+			case errors.Is(err, errOIDCConfigRedirect):
+				fail(w, http.StatusBadRequest, "the callback address must be an https:// address; open HolyArrs over https://")
+			default:
+				fail(w, http.StatusBadRequest, "check the issuer, client id and callback address: the issuer and callback must be https:// addresses, and the callback must end in /api/v1/auth/oidc/callback")
+			}
 			return
 		}
 		if !strings.HasSuffix(next.RedirectURL, webserver.URLBaseFrom(ctx)+"/api/v1/auth/oidc/callback") {
@@ -476,6 +483,10 @@ func (a *Auth) testSSO(w http.ResponseWriter, r *http.Request) {
 	opt := a.oidcOptions(savedOIDC{Issuer: strings.TrimSpace(body.Issuer), ClientID: "holyarrs-settings-test", RedirectURL: a.suggestedRedirect(r)}, "")
 	o, err := newOIDCRuntime(opt)
 	if err != nil {
+		if errors.Is(err, errOIDCConfigRedirect) {
+			fail(w, http.StatusBadRequest, "the callback address must be an https:// address; open HolyArrs over https://")
+			return
+		}
 		fail(w, http.StatusBadRequest, "the issuer must be an https:// address")
 		return
 	}

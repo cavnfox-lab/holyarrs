@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"slices"
+	"strings"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
@@ -26,7 +27,29 @@ func Stranded(ctx context.Context, st *database.Store) (n int, text string, err 
 	if err != nil {
 		return 0, "", err
 	}
-	titles, err := database.Select[mediafiles.Title](ctx, db, "titles", "state = 'active' AND keep_up_to_date = 1")
+	// The Sources an automatic search may ask for each kind, and the tags of
+	// every Source of the kind (copyOf reads those for a folder's tags).
+	// Worked out first: a kind no Source searches for on its own is never
+	// counted, so its titles are not read at all (on a big library with no
+	// such Source, that skips every title, copy and folder tag).
+	usable, kinds := map[string][]domain.Source{}, map[string][][]string{}
+	searched := []any{}
+	for _, kind := range []string{"movie", "show", "artist"} {
+		kinds[kind] = kindTags(srcs, kind)
+		for _, src := range srcs {
+			if ofKind(src, kind) && src.State != "disabled" && src.Format != "rss" && src.UseFor.AutoSearch {
+				usable[kind] = append(usable[kind], src)
+			}
+		}
+		if len(usable[kind]) > 0 {
+			searched = append(searched, kind)
+		}
+	}
+	if len(searched) == 0 {
+		return 0, "", nil
+	}
+	titles, err := database.Select[mediafiles.Title](ctx, db, "titles",
+		"state = 'active' AND keep_up_to_date = 1 AND kind IN (?"+strings.Repeat(", ?", len(searched)-1)+")", searched...)
 	if err != nil || len(titles) == 0 {
 		return 0, "", err
 	}
@@ -49,17 +72,6 @@ func Stranded(ctx context.Context, st *database.Store) (n int, text string, err 
 	copies := map[int64][]mediafiles.Version{}
 	for _, v := range versions {
 		copies[v.TitleID] = append(copies[v.TitleID], v)
-	}
-	// The Sources an automatic search may ask for each kind, and the tags of
-	// every Source of the kind (copyOf reads those for a folder's tags).
-	usable, kinds := map[string][]domain.Source{}, map[string][][]string{}
-	for _, kind := range []string{"movie", "show", "artist"} {
-		kinds[kind] = kindTags(srcs, kind)
-		for _, src := range srcs {
-			if ofKind(src, kind) && src.State != "disabled" && src.Format != "rss" && src.UseFor.AutoSearch {
-				usable[kind] = append(usable[kind], src)
-			}
-		}
 	}
 	for _, ti := range titles {
 		asks := usable[ti.Kind]

@@ -13,6 +13,7 @@
 	import { columnsFor, type Column, type LibKind } from './table.ts';
 	import type { View } from './library-view.ts';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
+	import { registerPageTopbar } from '#lib/core/top-crumbs.svelte.ts';
 
 	type Props = {
 		phone: boolean;
@@ -76,7 +77,7 @@
 
 <svelte:window onscroll={checkStuck} onresize={checkStuck} />
 
-<div class="toolbar" class:stuck class:topbar={!phone} role="toolbar" aria-label={t('mediafiles.toolbar.label')} bind:this={toolbarEl}>
+<div class="toolbar" class:stuck class:topbar={!phone} role="toolbar" aria-label={t('mediafiles.toolbar.label')} bind:this={toolbarEl} use:registerPageTopbar={!phone}>
 	{#if phone}
 		{#if shelfItems.length > 1}
 			<span class="count shelf"><Menu label={t('mediafiles.toolbar.shelf', { now: kindTitle })} variant="button" icon={kind === 'show' ? 'tv' : kind === 'artist' ? 'music' : 'film'} text={loaded && !error ? countText : kindTitle} items={shelfItems} width={200} align="start" /></span>

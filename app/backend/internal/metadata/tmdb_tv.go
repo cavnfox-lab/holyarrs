@@ -106,7 +106,7 @@ func (m tmdbShow) show(images string) Show {
 
 // SearchShows finds shows by name on TMDB.
 func (t *TMDB) SearchShows(ctx context.Context, query string) ([]Show, error) {
-	b, err := t.get(ctx, "/search/tv", url.Values{"query": {query}, "include_adult": {"false"}})
+	b, err := t.get(ctx, "/search/tv", searchQuery(ctx, url.Values{"query": {query}, "include_adult": {"false"}}))
 	if err != nil {
 		return nil, err
 	}

@@ -311,9 +311,14 @@ func (ss *SeasonSummary) tally(air sql.NullString, day string, keep bool, state 
 	}
 	switch st {
 	case mediafiles.SlotInLibrary:
-		ss.InLibrary++
+		// A file marked missing is not on disk, whatever the Slot says.
+		if hasFile {
+			ss.InLibrary++
+		}
 	case mediafiles.SlotBetterWanted:
-		ss.InLibrary++
+		if hasFile {
+			ss.InLibrary++
+		}
 		ss.BetterWanted++
 	case mediafiles.SlotNotOutYet:
 		ss.NotOutYet++

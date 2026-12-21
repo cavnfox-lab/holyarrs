@@ -4,7 +4,9 @@ import (
 	"context"
 	"database/sql"
 	"encoding/json"
+	"slices"
 	"strconv"
+	"strings"
 	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
@@ -554,4 +556,32 @@ func TitlesBySourceID(ctx context.Context, q database.Lister) (map[string]int64,
 func HeldSlotsOfTitle(ctx context.Context, q database.Lister, titleID int64) ([]Slot, error) {
 	return database.Select[Slot](ctx, q, "slots",
 		"state = 'held' AND held_release_id IS NOT NULL AND item_id IN (SELECT id FROM items WHERE title_id = ?) ORDER BY id", titleID)
+}
+
+// AlbumEditionNames lists, per album of a title, the names of its Pressings
+// that are not dropped. Rows that keep one edition as their own album are
+// left out: they stand for that edition only, under their own name.
+func AlbumEditionNames(ctx context.Context, q database.Lister, titleID int64) (map[int64][]string, error) {
+	rows, err := q.QueryContext(ctx, `SELECT pr.part_id, pr.name
+		FROM pressings pr
+		JOIN parts p ON p.id = pr.part_id
+		WHERE p.title_id = ? AND p.kind = 'album' AND p.dropped_at IS NULL AND pr.dropped_at IS NULL
+			AND COALESCE(json_extract(p.source_ids, '$.edition'), '') = ''
+		ORDER BY pr.part_id, pr.id`, titleID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	out := map[int64][]string{}
+	for rows.Next() {
+		var id int64
+		var name string
+		if err := rows.Scan(&id, &name); err != nil {
+			return nil, err
+		}
+		if name = strings.TrimSpace(name); name != "" && !slices.Contains(out[id], name) {
+			out[id] = append(out[id], name)
+		}
+	}
+	return out, rows.Err()
 }

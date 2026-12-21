@@ -188,3 +188,85 @@ func TestUnit3DFreeleechSpellings(t *testing.T) {
 		t.Errorf("commentary row read: %v", got)
 	}
 }
+
+const unit3dDDPReport = "General\r\nFormat : Matroska\r\n\r\n" +
+	"Audio #1\r\nTitle : Director commentary\r\nFormat : AAC\r\nChannel(s) : 2 channels\r\n\r\n" +
+	"Audio #2\r\nFormat : E-AC-3\r\nCommercial name : Dolby Digital Plus\r\nChannel(s) : 6 channels\r\nLanguage : English\r\n"
+
+func TestMediaInfoAudioFillsWhatTheNameLeavesOut(t *testing.T) {
+	a := mediaInfoAudio(unit3dDDPReport)
+	if a.Format != "eac3" || a.Channels != "5.1" || a.Atmos {
+		t.Fatalf("audio = %+v", a)
+	}
+	// The name says nothing about audio: the report fills it, so ddp_audio scores.
+	p := parseItem(Item{Title: "Movie 2024 2160p WEB-DL HEVC-GRP", Audio: a}, releasename.Hints{})
+	if p.Audio.Format != "eac3" || p.SourceAudio == nil {
+		t.Fatalf("parse = %+v", p.Audio)
+	}
+	// A name that states its audio keeps it.
+	p = parseItem(Item{Title: "Movie 2024 2160p WEB-DL DTS-HD.MA.5.1 HEVC-GRP", Audio: a}, releasename.Hints{})
+	if p.Audio.Format == "eac3" {
+		t.Fatalf("the name's audio lost: %+v", p.Audio)
+	}
+	if got := mediaInfoAudio("Audio\r\nFormat : E-AC-3\r\nCommercial name : Dolby Digital Plus with Dolby Atmos\r\nChannel(s) : 8 channels\r\n"); !got.Atmos || got.Channels != "7.1" {
+		t.Fatalf("atmos = %+v", got)
+	}
+	// Stored Releases give it back.
+	var it Item
+	it.readStored(map[string]any{"source_audio": map[string]any{"format": "eac3", "channels": "5.1"}}, domain.Source{})
+	if it.Audio.Format != "eac3" {
+		t.Fatalf("stored = %+v", it.Audio)
+	}
+}
+
+func TestBDInfoAudioReadsTheDiscTrack(t *testing.T) {
+	summary := "Disc Title: X\r\nAudio: English / Dolby Digital Audio / 2.0 / 48 kHz / 224 kbps / Commentary\r\n" +
+		"Audio: English / Dolby TrueHD/Atmos Audio / 7.1 / 48 kHz / 4000 kbps / 24-bit\r\n"
+	if a := bdInfoAudio(summary); a.Format != "truehd" || !a.Atmos || a.Channels != "7.1" {
+		t.Fatalf("summary = %+v", a)
+	}
+	table := "AUDIO:\r\n\r\nCodec                           Language        Bitrate         Description\r\n" +
+		"-----                           --------        -------         -----------\r\n" +
+		"DTS-HD Master Audio             English         3500 kbps       5.1 / 48 kHz / 3500 kbps / 24-bit\r\n"
+	if a := bdInfoAudio(table); a.Format != "dts_hd_ma" || a.Channels != "5.1" {
+		t.Fatalf("table = %+v", a)
+	}
+	if a := bdInfoAudio(""); a.Format != "" {
+		t.Fatalf("empty = %+v", a)
+	}
+}
+
+func TestSourceAudioFillsChannelsAndStaysOutOfTheName(t *testing.T) {
+	a := releasename.Audio{Format: "eac3", Channels: "5.1", Atmos: true}
+	// "DDP" with no channels: the report's matching track adds them and Atmos.
+	p := withSourceAudio(releasename.Parse("Movie 2024 1080p WEB-DL DDP H264-GRP", releasename.Hints{}), Item{Audio: a})
+	if p.Audio.Format != "eac3" || p.Audio.Channels != "5.1" || !p.Audio.Atmos {
+		t.Fatalf("ddp = %+v", p.Audio)
+	}
+	// Another format in the name: nothing from the report is mixed in.
+	p = withSourceAudio(releasename.Parse("Movie 2024 1080p BluRay AC3 x264-GRP", releasename.Hints{}), Item{Audio: a})
+	if p.Audio.Format != "ac3" || p.Audio.Atmos {
+		t.Fatalf("ac3 = %+v", p.Audio)
+	}
+	// No report: the parse is untouched.
+	if p := withSourceAudio(releasename.Parse("Movie 2024 1080p WEB-DL H264-GRP", releasename.Hints{}), Item{}); p.SourceAudio != nil || p.Audio.Format != "" {
+		t.Fatalf("none = %+v", p)
+	}
+	// A stored Release's map gives it back for the pack check.
+	if got := storedAudio(map[string]any{"source_audio": map[string]any{"format": "truehd", "atmos": true}}); got.Format != "truehd" || !got.Atmos {
+		t.Fatalf("stored = %+v", got)
+	}
+}
+
+func TestMediaInfoAudioReadsBareFormatMarks(t *testing.T) {
+	for report, want := range map[string]releasename.Audio{
+		"Audio\r\nFormat : E-AC-3 JOC\r\nChannel(s) : 6 channels\r\n":    {Format: "eac3", Channels: "5.1", Atmos: true},
+		"Audio\r\nFormat : MLP FBA 16-ch\r\nChannel(s) : 8 channels\r\n": {Format: "truehd", Channels: "7.1", Atmos: true},
+		"Audio\r\nFormat : DTS XLL\r\nChannel(s) : 6 channels\r\n":       {Format: "dts_hd_ma", Channels: "5.1"},
+		"Audio\r\nFormat : PCM\r\nChannel(s) : 2 channels\r\n":           {Format: "lpcm", Channels: "2.0"},
+	} {
+		if got := mediaInfoAudio(report); got != want {
+			t.Errorf("%q = %+v, want %+v", report, got, want)
+		}
+	}
+}

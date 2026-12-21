@@ -436,8 +436,12 @@ func (a *StatusHandlers) statusInput(ctx context.Context, now time.Time) (Status
 		}
 	}
 	// A failed count says nothing rather than failing the whole status.
-	if _, text, err := sources.Stranded(ctx, a.Store); err == nil {
-		in.SourcesStranded = text
+	// With the Sources part off the answer is thrown away below, so the
+	// count (every active keep-up-to-date title) is not read at all.
+	if a.Engine.SourcesOn == nil || a.Engine.SourcesOn() {
+		if _, text, err := sources.Stranded(ctx, a.Store); err == nil {
+			in.SourcesStranded = text
+		}
 	}
 	if a.Engine.SourcesOn != nil && !a.Engine.SourcesOn() {
 		// The Sources part is off: no Source needs a fix, and none is missing.

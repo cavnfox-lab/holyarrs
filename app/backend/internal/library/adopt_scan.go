@@ -516,14 +516,14 @@ func (s *Service) setFileState(ctx context.Context, f mediafiles.File, to string
 // "unmonitor deleted" switch). The mass-gone guard has already run, so a
 // dropped mount never gets here.
 func (s *Service) unkeepDeleted(ctx context.Context, lf mediafiles.LibraryFolder, f mediafiles.File, by domain.Actor) error {
-	if f.Role != "main" || lf.Kind != "movie" && lf.Kind != "show" {
+	if f.Role != "main" {
 		return nil
 	}
 	rules, err := importer.ReadFileRules(ctx, s.Store.Read())
 	if err != nil {
 		return err
 	}
-	if lf.Kind == "movie" && !rules.UnkeepDeletedMovies || lf.Kind == "show" && !rules.UnkeepDeletedEpisodes {
+	if !unkeepFor(rules, lf.Kind) {
 		return nil
 	}
 	var u mediafiles.UnkeptDeleted
@@ -545,10 +545,16 @@ func (s *Service) unkeepDeleted(ctx context.Context, lf mediafiles.LibraryFolder
 		return nil
 	}
 	labels := make([]string, 0, len(f.SlotIDs))
+	kind := domain.EventSeasonChanged
 	for _, sid := range f.SlotIDs {
+		if u.Kind == "artist" {
+			kind = domain.EventAlbumChanged
+			labels = append(labels, trackLabelOf(ctx, s.Store.Read(), sid))
+			continue
+		}
 		labels = append(labels, EpisodeLabel(ctx, s.Store.Read(), sid))
 	}
-	s.Emit(ctx, &domain.Event{Actor: by, Kind: domain.EventSeasonChanged, TitleID: &u.TitleID,
+	s.Emit(ctx, &domain.Event{Actor: by, Kind: kind, TitleID: &u.TitleID,
 		Summary: u.Name + " " + strings.Join(labels, ", ") + ": Keep up to date off, its file was deleted from disk",
 		Data:    map[string]any{"item_ids": u.Items, "keep_up_to_date": false, "file_id": f.ID, "reason": "file_deleted"}, GroupKey: GroupKey(u.TitleID)})
 	return nil

@@ -34,6 +34,12 @@ func (m *Manager) HandleGrab(ctx context.Context, r *jobs.Run) error {
 		by = r.Job.AskedBy
 	}
 	id, err := m.Grab(ctx, r.Job.Subject.ID, int64(relID), by)
+	var wait *spaceNotice
+	if errors.As(err, &wait) {
+		r.SetResult(map[string]any{"space_wait": wait})
+		r.RunAgain(30 * time.Second)
+		return nil
+	}
 	var te *TagsError
 	if errors.As(err, &te) || errors.Is(err, ErrOutsideTorrent) || errors.Is(err, errPausedRetry) {
 		// Retry cannot fix a tag mismatch, an outside torrent or a paused retry.
@@ -289,9 +295,20 @@ func (m *Manager) Grab(ctx context.Context, slotID, releaseID int64, by domain.A
 				break
 			}
 			d = dls[i]
+			var release func()
+			if attempt == nil && spaceFeature() {
+				var wait *spaceNotice
+				release, wait = m.reserveSend(ctx, d, rel, slotID)
+				if wait != nil {
+					return 0, wait
+				}
+			}
 			m.sabVersionCategory(ctx, d)
 			ext, own, err := m.send(ctx, d, rel, slotID, hash, window > 0)
 			if err != nil {
+				if release != nil {
+					release()
+				}
 				if errors.Is(err, ErrUncertain) || errors.Is(err, ErrAttemptStopped) || errors.Is(err, ErrOutsideTorrent) || errors.Is(err, errPausedRetry) {
 					return 0, err
 				}
@@ -302,6 +319,9 @@ func (m *Manager) Grab(ctx context.Context, slotID, releaseID int64, by domain.A
 					break // the next Downloader would read the same link and get the same answer
 				}
 				continue
+			}
+			if release != nil {
+				defer release()
 			}
 			dl = &domain.Download{DownloaderID: d.ID, Category: d.Category, ReleaseID: &rel.ID, SlotIDs: []int64{slotID}, ExternalID: ext, State: "sent",
 				FilesSeen: []domain.SeenFile{}, SavePath: m.SavePath, StartedBy: by, ProgressAt: &now}
@@ -763,35 +783,4 @@ func (m *Manager) settleLostChoices(ctx context.Context) {
 		log.Printf("downloads: warning: Release %d chosen for Slot %d was never sent to a Downloader; the Slot goes back to wanted", p[1], p[0])
 		m.giveUp(ctx, p[0], p[1], lostChoiceReason, false, domain.System)
 	}
-}
-
-// sourceDownloader is the one Downloader the Release's Source sends to, or nil
-// for any. A chosen Downloader that was removed, or is for the other protocol,
-// counts as any.
-func sourceDownloader(ctx context.Context, db database.Querier, rel domain.Release, all []domain.Downloader) *domain.Downloader {
-	var src domain.Source
-	if database.Get(ctx, db, "sources", rel.SourceID, &src) != nil || src.DownloaderID == nil {
-		return nil
-	}
-	for i := range all {
-		if all[i].ID == *src.DownloaderID {
-			return &all[i]
-		}
-	}
-	return nil
-}
-
-// versionDownloader returns a Version's chosen Downloader when it is among
-// all, the active Downloaders of this Release's protocol. One that was
-// removed or takes another protocol leaves the automatic selection in place.
-func versionDownloader(v mediafiles.Version, all []domain.Downloader) *domain.Downloader {
-	if v.DownloaderID == nil {
-		return nil
-	}
-	for i := range all {
-		if all[i].ID == *v.DownloaderID {
-			return &all[i]
-		}
-	}
-	return nil
 }

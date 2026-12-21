@@ -10,6 +10,7 @@ export type Priority = (typeof PRIORITIES)[number]['key'];
 type RowBits = Parameters<typeof retryable>[0] & {
 	can_act?: boolean;
 	client_locked?: boolean;
+	hide_only?: boolean;
 	downloader_gone?: boolean;
 	can_import?: boolean;
 	import_folder?: string;
@@ -48,8 +49,19 @@ export function usenetQueued(r: { protocol?: string; downloader_kind?: string; p
 /** HolyArrs may change this row in its Downloader, not only its own records. */
 export const clientOk = (r: { can_act?: boolean; client_locked?: boolean }) => !!r.can_act && !r.client_locked;
 
-/** Whether Remove is offered. On a locked row only when it ends just HolyArrs' own record (its Downloader is gone, or the download failed): an active one would go to the read-only Downloader, which refuses it. */
-export const mayRemove = (r: { can_act?: boolean; client_locked?: boolean; downloader_gone?: boolean; state?: string }) => !!r.can_act && (!r.client_locked || !!r.downloader_gone || r.state === 'failed');
+/** Whether Remove is offered. On a locked row only when it ends just HolyArrs' own record (its Downloader is gone, or the download failed): or the job ended (hide_only: Remove then only hides it). A running one would go to the read-only Downloader, which refuses it. */
+export const mayRemove = (r: { can_act?: boolean; client_locked?: boolean; downloader_gone?: boolean; state?: string; hide_only?: boolean }) => !!r.hide_only || (!!r.can_act && (!r.client_locked || !!r.downloader_gone || r.state === 'failed'));
+
+/** Whether Remove only hides the row: its read-only Downloader keeps the job (#2547). */
+export const hidesOnly = (r: { hide_only?: boolean; downloader_gone?: boolean }) => !!r.hide_only && !r.downloader_gone;
+
+/** Why some ticked rows are left out of a Remove: '' when none are. A Downloader HolyArrs may not change is named, so a person knows to turn managing on (Select all would otherwise look like it only took some). */
+export function skippedWords(asked: { can_act?: boolean; client_locked?: boolean; downloader_gone?: boolean; state?: string; hide_only?: boolean }[], ok: unknown[]): string {
+	const kept = new Set(ok);
+	const left = asked.filter((r) => !kept.has(r));
+	if (!left.length) return '';
+	return left.every((r) => r.client_locked) ? t('downloads.page.removeLocked', { count: left.length }) : t('downloads.page.removeNotFromHere', { count: left.length });
+}
 
 /** Whether the ⋯ menu opens with "HolyArrs cannot change this one": nothing in it changes the row's Downloader (read only, or no import or by-hand way on), so say why Pause and Remove are missing. */
 export const saysCannotChange = (r: { can_act?: boolean; client_locked?: boolean; can_import?: boolean; import_folder?: string }) => (!r.can_act || !!r.client_locked) && !r.can_import && !r.import_folder;

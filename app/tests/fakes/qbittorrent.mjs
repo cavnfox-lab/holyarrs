@@ -35,6 +35,11 @@ export function startQbittorrentFake() {
 				return send(res, 200, { added, deleted, shareLimits });
 			case '/set': {
 				if (form.has('standin')) standin = form.get('standin') ?? '0';
+				// Test control: outside=N adds N finished torrents of another app (category linux).
+				for (let i = 0; i < Number(form.get('outside') ?? 0); i++) {
+					const hash = (0xa547000 + i).toString(16).padStart(40, '0');
+					torrents.set(hash, { hash, name: `Old.Outside.Job.${i + 1}`, category: 'linux', progress: 1, dlspeed: 0, eta: 0, state: 'stalledUP', save_path: '/downloads/linux', size: 1000000 });
+				}
 				// Test control: move every torrent on (progress, speed, eta),
 				// or only the one named by hash; state, save_path and files
 				// (names joined by |) finish it with files to import (filesize: their listed size).

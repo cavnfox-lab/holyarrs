@@ -4,6 +4,79 @@ All notable changes to HolyArrs are listed here. The format follows [Keep a Chan
 
 ## [Unreleased]
 
+## [1.4.12] - 2026-12-20
+### Added
+- Built-in downloaders can be picked when you add a Downloader. ([#2611](https://github.com/HolyArrs/HolyArrs/pull/2611))
+### Changed
+- Home keeps your Library counts between changes, so Home opens faster. Thanks jcharette. ([#2440](https://github.com/HolyArrs/HolyArrs/pull/2440))
+- Explore loads artwork and backdrops only for titles that are ready. Thanks jcharette. ([#2443](https://github.com/HolyArrs/HolyArrs/pull/2443))
+- A Source's seed goal now reaches qBittorrent, Transmission and Deluge. Thanks jcharette. ([#2460](https://github.com/HolyArrs/HolyArrs/pull/2460))
+- An upgrade checks the edition of the copy you already have before it downloads. Thanks jcharette. ([#2383](https://github.com/HolyArrs/HolyArrs/pull/2383))
+- Downloads wait for free space to unpack, and say so while they wait. Thanks grtn91. ([#2461](https://github.com/HolyArrs/HolyArrs/pull/2461))
+- Download Handling hides settings for Downloader kinds you have not added. Thanks sparecycles-dev. ([#2515](https://github.com/HolyArrs/HolyArrs/pull/2515))
+- The missing-subtitles list can return ids only, for faster checks on TV shows. Thanks jcharette. ([#2506](https://github.com/HolyArrs/HolyArrs/pull/2506))
+### Fixed
+- Long column headings in the music list wrap instead of overlapping. Thanks igno2k. ([#2523](https://github.com/HolyArrs/HolyArrs/pull/2523), [#2522](https://github.com/HolyArrs/HolyArrs/pull/2522))
+- Sort buttons over Indexers and Languages are big enough to tap on a phone. Thanks Baptiste. ([#2377](https://github.com/HolyArrs/HolyArrs/pull/2377), [#2376](https://github.com/HolyArrs/HolyArrs/pull/2376))
+- A plugin's pages show in the order it registered them. ([#2590](https://github.com/HolyArrs/HolyArrs/pull/2590))
+- Plugin details buttons wrap on a phone. ([#2585](https://github.com/HolyArrs/HolyArrs/pull/2585))
+- The Explore trailer fills the hero to its edge. ([#2603](https://github.com/HolyArrs/HolyArrs/pull/2603))
+- The file lock card folds as soon as Allow is saved. ([#2608](https://github.com/HolyArrs/HolyArrs/pull/2608))
+- The network lock warning says the check failed instead of blaming an old kernel. ([#2598](https://github.com/HolyArrs/HolyArrs/pull/2598))
+- Joined text keeps the space before its dot. ([#2587](https://github.com/HolyArrs/HolyArrs/pull/2587))
+### Docs
+- The plugin docs say a page `sidebar` is refused before 1.4.1. Thanks mandopatriot. ([#2382](https://github.com/HolyArrs/HolyArrs/pull/2382))
+
+## [1.4.11] - 2026-12-20
+### Changed
+- Big libraries open much faster. The Movies filter counts are kept between sorts and visits, and the Home counts, Explore art, Just arrived row, New & Popular page and Playback history load far quicker. Thanks sittingmongoose and jcharette. ([#2451](https://github.com/HolyArrs/HolyArrs/pull/2451), [#2447](https://github.com/HolyArrs/HolyArrs/pull/2447), [#2450](https://github.com/HolyArrs/HolyArrs/pull/2450), [#2501](https://github.com/HolyArrs/HolyArrs/pull/2501), [#2503](https://github.com/HolyArrs/HolyArrs/pull/2503))
+- Settings opens without reading every title when no source searches on its own. ([#2599](https://github.com/HolyArrs/HolyArrs/pull/2599))
+- The Calendar List view draws only the days you see, and the calendar reads dates faster. Thanks jcharette. ([#2507](https://github.com/HolyArrs/HolyArrs/pull/2507), [#2508](https://github.com/HolyArrs/HolyArrs/pull/2508))
+- Pages switch and sort faster. The top bar no longer makes the browser recheck the whole page, and Home keeps its System board quiet until you open it. Thanks jcharette. ([#2496](https://github.com/HolyArrs/HolyArrs/pull/2496))
+- First run fills in your Library folders from the folders HolyArrs can see. ([#2613](https://github.com/HolyArrs/HolyArrs/pull/2613))
+### Fixed
+- Library numbers are right: trailers no longer count as movie files, shared file sizes are added once, and missing files are not counted. ([#2601](https://github.com/HolyArrs/HolyArrs/pull/2601))
+- "More than one copy" finds every TV show with extra copies. ([#2600](https://github.com/HolyArrs/HolyArrs/pull/2600))
+- Plugin buttons wrap on a phone and no longer cover the plugin's name. Thanks Baptiste. ([#2530](https://github.com/HolyArrs/HolyArrs/pull/2530))
+- The Downloads details sheet scrolls as a whole on a phone. Thanks Baptiste. ([#2532](https://github.com/HolyArrs/HolyArrs/pull/2532))
+- Appearance no longer scrolls sideways on a phone. Thanks Baptiste. ([#2373](https://github.com/HolyArrs/HolyArrs/pull/2373))
+- About windows on person and artist pages are readable in light mode. Thanks wlatic. ([#2570](https://github.com/HolyArrs/HolyArrs/pull/2570))
+- Installed plugins keep running when they leave the plugin list. Changed files and blocked plugins still stop them. ([#2651](https://github.com/HolyArrs/HolyArrs/pull/2651))
+
+## [1.4.10] - 2026-12-19
+### Added
+- Admins can now see Currently Playing. Only the owner can change or clear it. ([#2471](https://github.com/HolyArrs/HolyArrs/issues/2471)) [@revog]
+- Remove on finished and failed jobs of a read-only downloader now hides them from Downloads. The downloader keeps them. ([#2547](https://github.com/HolyArrs/HolyArrs/issues/2547))
+### Fixed
+- French titles are found when you search by name. ([#2526](https://github.com/HolyArrs/HolyArrs/issues/2526)) [@alexbaril1410-stack] [@wlatic]
+- Saving a pick rule that matches by specs works again. ([#2350](https://github.com/HolyArrs/HolyArrs/issues/2350)) [@PipeSick]
+- German releases on Newznab indexers with language sections are found. ([#2483](https://github.com/HolyArrs/HolyArrs/issues/2483)) [@david-stefan-hermann]
+- Dolby Digital Plus, TrueHD, DTS and Atmos pick rules score releases whose indexer lists the audio. ([#2374](https://github.com/HolyArrs/HolyArrs/issues/2374)) [@lantura]
+- A batch with its episode range right after the title is read correctly. ([#2465](https://github.com/HolyArrs/HolyArrs/issues/2465)) [@wai-lau]
+- Season and episode numbers written with the Cyrillic letter х are read. ([#2362](https://github.com/HolyArrs/HolyArrs/issues/2362)) [@hateitwtf] [@wai-lau]
+- Plex watch history keeps reading past music entries. ([#2475](https://github.com/HolyArrs/HolyArrs/issues/2475)) [@igno2k]
+- Calendar hides albums, shows and movies of a part that is turned off. ([#2409](https://github.com/HolyArrs/HolyArrs/issues/2409)) [@kabatp]
+- Home says "No files in your Library yet" instead of a bare 0 B. ([#2499](https://github.com/HolyArrs/HolyArrs/issues/2499)) [@cjannarbor]
+- The account page no longer crashes in dev mode. ([#2554](https://github.com/HolyArrs/HolyArrs/issues/2554)) [@grtn91]
+
+## [1.4.9] - 2026-12-19
+### Added
+- Skip Releases that don't name the audio language is a new Search setting. Off by default, names that show the language still rank first. ([#2541](https://github.com/HolyArrs/HolyArrs/issues/2541)) [@buonhobo]
+- Music has a Deleted tracks choice: leave, stop looking or look again. Look again is the default. ([#2525](https://github.com/HolyArrs/HolyArrs/issues/2525)) [@rkon88]
+- Kodi shows in the People account picker as the owner's, with its profile name. ([#2535](https://github.com/HolyArrs/HolyArrs/issues/2535)) [@flaggz]
+### Fixed
+- Deleting a title moves its files instead of copying them. ([#2435](https://github.com/HolyArrs/HolyArrs/issues/2435)) [@mrinkognito76]
+- A title search no longer waits out a dead connection to the metadata server. ([#2469](https://github.com/HolyArrs/HolyArrs/issues/2469)) [@wai-lau]
+- subdl finds normal subtitles again, not only hearing-impaired ones. ([#2445](https://github.com/HolyArrs/HolyArrs/issues/2445)) [@Blasg2]
+- A movie from the release group Extra is the movie, not an extra. ([#2356](https://github.com/HolyArrs/HolyArrs/issues/2356)) [@sittingmongoose]
+- Releases tagged .heb keep their group and no longer read as Hebrew audio. ([#2550](https://github.com/HolyArrs/HolyArrs/issues/2550)) [@psykix] [@wlatic]
+- File names keep Atmos for E-AC-3 and TrueHD audio. ([#2549](https://github.com/HolyArrs/HolyArrs/issues/2549)) [@wlatic]
+- Media servers hear about imports, renames and deletes in a flat movie Library folder. ([#2403](https://github.com/HolyArrs/HolyArrs/issues/2403)) [@igno2k]
+- A stalled season pack or album is paused once its replacement shows. ([#2581](https://github.com/HolyArrs/HolyArrs/issues/2581))
+- Kodi library updates no longer cancel each other or go to folders Kodi doesn't know. ([#2534](https://github.com/HolyArrs/HolyArrs/issues/2534)) [@flaggz]
+- An artist's expanded edition albums are found, and a song links back to its album. ([#2484](https://github.com/HolyArrs/HolyArrs/issues/2484)) [@LordGennai]
+- OIDC setup says when the callback address is not https://, and Sign-in settings warn about an http:// one. ([#2478](https://github.com/HolyArrs/HolyArrs/issues/2478)) [@santi8ago8] [@grtn91] [@jcharette]
+
 ## [1.4.8] - 2026-12-19
 ### Changed
 - The app now calls the metadata server's /metadata/v1/ address directly, with no old addresses left. ([#2582](https://github.com/HolyArrs/HolyArrs/pull/2582))

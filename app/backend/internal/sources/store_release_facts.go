@@ -49,3 +49,7 @@ func ReleaseFactsOf(ctx context.Context, q database.Lister, ids []int64) (map[in
 	}
 	return out, rows.Err()
 }
+
+// DownloadReleaseSQL lets the send journal and active downloads read the
+// same release details in a single snapshot.
+const DownloadReleaseSQL = `SELECT id, created_at, name, size FROM releases`

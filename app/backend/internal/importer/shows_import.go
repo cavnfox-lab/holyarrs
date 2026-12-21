@@ -410,7 +410,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 		}
 	}
 	proof := imp.Result
-	imp.Result = execute(plan, im.Ops, resumable)
+	imp.Result = execute(plan, trackCopy(d.ID, im.Ops), resumable)
 	keepProof(imp.Result, proof)
 	im.placeSideFiles(ctx, imp.FromPath, plan, imp.Result, true, sideReady(root, d, early))
 	im.lateSideFiles(ctx, d, imp.ID)

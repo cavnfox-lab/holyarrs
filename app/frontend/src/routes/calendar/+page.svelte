@@ -11,8 +11,8 @@
 	import Sheet from '#lib/ui/Sheet.svelte';
 	import Popover from '#lib/ui/Popover.svelte';
 	import { setFollow } from '#lib/ui/follow.ts';
-	import { rebaseBar, ComingSoon, MiniMonth, CalListRows, DEFAULT_LOOK, type CaptionLook, byDay, entryKey, readMonthHidden, saveMonthHidden, shows, weekStart, addDays, entryDay, weekRange, rangeChunks, titlesFromAddress, missingToSearch, searchBody, oneMovieDate, movieFacts, followsOk, withFollow, readFollows, saveFollows, startFollows, type Follows, type MovieFacts, ymd, readView, saveView, startView, type CalendarView, type TitlesShown, MovieDatePick, nameMovieDate, startMovieDate, type MovieDate, keptRead } from '#lib/discover/index.ts';
-	import { libraryBrief, LIBRARY_KEEP, partOff, partOn } from '#lib/mediafiles/index.ts';
+	import { rebaseBar, ComingSoon, MiniMonth, CalListRows, DEFAULT_LOOK, type CaptionLook, byDay, entryKey, readMonthHidden, saveMonthHidden, shows, weekStart, addDays, entryDay, weekRange, rangeChunks, titlesFromAddress, missingToSearch, searchBody, oneMovieDate, movieFactsFromEntries, followsOk, withFollow, readFollows, saveFollows, startFollows, type Follows, type MovieFacts, ymd, readView, saveView, startView, type CalendarView, type TitlesShown, MovieDatePick, nameMovieDate, startMovieDate, type MovieDate } from '#lib/discover/index.ts';
+	import { partOff, partOn } from '#lib/mediafiles/index.ts';
 	import { onMount, tick } from 'svelte';
 	import { page } from '$app/state';
 	import { replaceState } from '$app/navigation';
@@ -201,22 +201,17 @@
 	let away = $state(false);
 
 	let asks = 0;
-	// More dates reuse the titles already read; news about a title reads them again.
-	const titles = keptRead(libraryBrief, api.changes, LIBRARY_KEEP);
-	async function load(news = false) {
+	async function load(_news = false) {
 		const n = ++asks;
 		fetching = true;
 		try {
 			const r = range;
 			// The server takes up to a year per query; a longer stretch is asked in pieces.
-			const [parts, t] = await Promise.all([
-				Promise.all(rangeChunks(r.from, r.to).map((c) => api.get<CalendarAnswer>(`/calendar?from=${c.from}&to=${c.to}`))),
-				titles(news)
-			]);
+			const parts = await Promise.all(rangeChunks(r.from, r.to).map((c) => api.get<CalendarAnswer>(`/calendar?from=${c.from}&to=${c.to}`)));
 			if (n !== asks) return;
-			movies = new Map(t.filter((x) => x.kind === 'movie').map((x) => [x.id, movieFacts(x)]));
 			const seen = new Set<string>();
 			entries = parts.flatMap((c) => c.dates ?? []).filter((e) => !seen.has(entryKey(e)) && !!seen.add(entryKey(e)));
+			movies = movieFactsFromEntries(entries);
 			if (parts[0]) {
 				myFollows = parts[0].my_follows ?? 0;
 				people = parts[0].people ?? 1; personal = !!parts[0].personal;
@@ -225,7 +220,7 @@
 				}
 				if (personal) follows = 'library';
 			}
-			libraryEmpty = t.length === 0;
+			libraryEmpty = !!parts[0]?.library_empty;
 			error = '';
 			await tick();
 			scroller.holdPlace();

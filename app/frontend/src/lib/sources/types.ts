@@ -14,6 +14,7 @@ export interface SearchSettings {
 	early_release_grace_hours: number;
 	refuse_tiny_releases: boolean;
 	turn_down_wrong_audio: boolean;
+	name_shows_audio: boolean;
 	import_min_video_mb: number;
 	import_min_track_kb: number;
 	import_size_floors: boolean;

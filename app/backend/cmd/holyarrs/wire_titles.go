@@ -200,6 +200,7 @@ func (a *handlers) buildTitleRows(r *http.Request, ts []mediafiles.Title, select
 			g := gridOf(v)
 			g.Resolutions = discover.ShowResolutions(ctx, t.ID)
 			g.ExtraCopies = discover.ExtraCopies(ctx, t.ID)
+			g.FileVersions = discover.ShowVersionsWithFiles(ctx, t.ID)
 			grid = append(grid, g)
 			continue
 		}

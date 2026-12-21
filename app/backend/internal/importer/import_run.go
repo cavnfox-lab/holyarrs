@@ -26,6 +26,10 @@ import (
 func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, by domain.Actor) (*mediafiles.Import, error) {
 	unlock := im.Store.LockFiles()
 	defer func() { unlock() }()
+	if !dryRun {
+		defer unpacking.Delete(downloadID)
+		defer copying.Delete(downloadID)
+	}
 	db := im.Store.Read()
 	var d domain.Download
 	if err := database.Get(ctx, db, "downloads", downloadID, &d); err != nil {
@@ -337,7 +341,7 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 		}
 	}
 	proof := imp.Result
-	imp.Result = execute(plan, im.Ops, resumable)
+	imp.Result = execute(plan, trackCopy(d.ID, im.Ops), resumable)
 	keepProof(imp.Result, proof)
 	im.placeSideFiles(ctx, imp.FromPath, plan, imp.Result, false, nil)
 	if heldEarly != "" {

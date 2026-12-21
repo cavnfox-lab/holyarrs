@@ -275,6 +275,8 @@ export interface FileRules {
 	unkeep_deleted_episodes: boolean;
 	look_again_deleted_movies: boolean;
 	look_again_deleted_episodes: boolean;
+	unkeep_deleted_tracks: boolean;
+	look_again_deleted_tracks: boolean;
 	/** Which ID files each show and movie folder gets, so a media server matches it by id. */
 	id_files: 'off' | 'plex' | 'nfo' | 'both';
 }
@@ -317,7 +319,7 @@ export const illegalChoices: [string, string][] = [
 	pair('remove', 'mediafiles.naming.illegalRemove')
 ];
 
-/** What a rescan does with a movie or an episode whose file is gone from disk. */
+/** What a rescan does with a movie, an episode or a track whose file is gone from disk. */
 export type DeletedChoice = 'leave' | 'stop' | 'look_again';
 
 export const deletedChoices: [string, string][] = [
@@ -327,12 +329,12 @@ export const deletedChoices: [string, string][] = [
 ];
 
 // The server keeps the choice as two switches per kind, never both on.
-export function deletedChoice(fr: FileRules, kind: 'movies' | 'episodes'): DeletedChoice {
+export function deletedChoice(fr: FileRules, kind: 'movies' | 'episodes' | 'tracks'): DeletedChoice {
 	if (fr[`unkeep_deleted_${kind}`]) return 'stop';
 	return fr[`look_again_deleted_${kind}`] ? 'look_again' : 'leave';
 }
 
-export function withDeletedChoice(fr: FileRules, kind: 'movies' | 'episodes', choice: DeletedChoice): FileRules {
+export function withDeletedChoice(fr: FileRules, kind: 'movies' | 'episodes' | 'tracks', choice: DeletedChoice): FileRules {
 	return { ...fr, [`unkeep_deleted_${kind}`]: choice === 'stop', [`look_again_deleted_${kind}`]: choice === 'look_again' };
 }
 

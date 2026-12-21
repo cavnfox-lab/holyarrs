@@ -30,6 +30,7 @@
 		early_release_grace_hours: 24,
 		refuse_tiny_releases: true,
 		turn_down_wrong_audio: false,
+		name_shows_audio: false,
 		import_min_video_mb: 0,
 		import_min_track_kb: 0,
 		import_size_floors: true,
@@ -155,6 +156,14 @@
 					<span
 						><b>{t('settings.search.refuseTiny')}</b><br /><span class="hint"
 							>{t('settings.search.refuseTinyHint')}</span
+						></span
+					>
+				</label>
+				<label class="checkline">
+					<input id="name-shows-audio" type="checkbox" bind:checked={settings.name_shows_audio} data-testid="name-shows-audio" />
+					<span
+						><b>{t('settings.search.nameShowsAudio')}</b><br /><span class="hint"
+							>{t('settings.search.nameShowsAudioHint')}</span
 						></span
 					>
 				</label>

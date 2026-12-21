@@ -325,6 +325,15 @@ func (a *Handlers) missingSubtitles(w http.ResponseWriter, r *http.Request) {
 	}
 	offset, _ := strconv.Atoi(q.Get("offset"))
 	ctx, db := r.Context(), a.store.Read()
+	if q.Get("ids_only") == "1" {
+		ids, err := MissingTitleIDs(ctx, db, MissingFilter{Language: lang, Kind: kind, TitleID: titleID})
+		if err != nil {
+			webserver.Internal(w, "api", err)
+			return
+		}
+		webserver.WriteJSON(w, http.StatusOK, map[string]any{"title_ids": ids})
+		return
+	}
 	rows, total, err := MissingList(ctx, db, MissingFilter{Language: lang, Kind: kind, TitleID: titleID}, limitOf(r, 100), max(offset, 0))
 	if err != nil {
 		webserver.Internal(w, "api", err)

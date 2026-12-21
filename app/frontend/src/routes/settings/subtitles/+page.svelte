@@ -498,9 +498,9 @@
 						<p class="small" data-testid="subtitle-site-text">{st.text}</p>
 						<p class="xs muted">
 							{k?.name ?? s.kind} · {k ? kindCovers(k) : ''} · {t('settings.subtitles.priorityN', { n: s.priority })}
-							{#if k?.needs_account} · {s.has_account ? t('settings.subtitles.accountSaved') : t('settings.subtitles.accountNotSet')}{/if}
-							{#if s.allow_local_network} · {t('settings.subtitles.mayReach')}{/if}
-							{#if s.limits.downloads_per_day} · {t('settings.subtitles.downloadsToday', { n: s.downloads_today, max: s.limits.downloads_per_day })}{/if}
+							{#if k?.needs_account}{' · '}{s.has_account ? t('settings.subtitles.accountSaved') : t('settings.subtitles.accountNotSet')}{/if}
+							{#if s.allow_local_network}{' · '}{t('settings.subtitles.mayReach')}{/if}
+							{#if s.limits.downloads_per_day}{' · '}{t('settings.subtitles.downloadsToday', { n: s.downloads_today, max: s.limits.downloads_per_day })}{/if}
 						</p>
 						{#if results[s.ID]}
 							<div class="testline" data-testid="subtitle-site-test"><TestTag ok={results[s.ID].ok} text={results[s.ID].text} app={k?.name} extra={results[s.ID].ok ? testCount(results[s.ID].text) : ''} />{#if !results[s.ID].ok}<span class="small bad-text">{results[s.ID].text}</span>{/if}</div>

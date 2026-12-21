@@ -43,6 +43,8 @@ const (
 	SettingRefuseTiny  = "refuse_tiny_releases"
 	// A download whose audio lacks the Version's languages is turned down and searched again. Off unless "true".
 	SettingTurnDownAudio = "turn_down_wrong_audio"
+	// SettingNameShowsAudio refuses a Release whose name does not clearly show the Version's audio language. Off unless "true".
+	SettingNameShowsAudio = "name_shows_audio"
 
 	// SettingHoldUnknown holds a Release of unknown size or date for a person to choose in automatic searches. Off by default, so such a Release only gets a warning.
 	SettingHoldUnknown = "hold_unknown_releases"
@@ -616,7 +618,7 @@ func Checks(ctx context.Context, db *sql.DB) mediafiles.Checks {
 	}
 	return mediafiles.Checks{Early: Setting(ctx, db, SettingRefuseEarly) != "false", Grace: time.Duration(grace) * time.Hour,
 		Tiny: Setting(ctx, db, SettingRefuseTiny) != "false", HoldUnknown: Setting(ctx, db, SettingHoldUnknown) == "true",
-		EpisodeMinutes: minutes}
+		EpisodeMinutes: minutes, NameShowsAudio: Setting(ctx, db, SettingNameShowsAudio) == "true"}
 }
 
 // wantedTitleRefs lists one small record per active Title that still has a Slot looking, so a feed can be matched without loading every Slot. A Title's record takes a Release when any of its copies would; copies says, by Version, how each copy picks its Sources.

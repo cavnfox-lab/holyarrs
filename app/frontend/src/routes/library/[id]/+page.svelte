@@ -345,7 +345,7 @@
 					<div class="tp-dl" data-testid="download">
 						<StatusPill kind={dlKind(d.state, d.active)} testid="download-state" label="{s.version && title!.slots.length > 1 ? `${s.version}: ` : ''}{d.label}" />
 						{#if d.active}<div class="tp-bar"><ProgressBar value={d.progress * 100} label={tr('library.title.downloadProgress')} /></div>
-							<span class="small muted">{percent(d.progress)}{#if d.speed > 0} · {bytes(d.speed)}/s{/if}{#if timeLeft(d.eta)} · {timeLeft(d.eta)}{/if}</span>{/if}
+							<span class="small muted">{percent(d.progress)}{#if d.speed > 0}{' · '}{bytes(d.speed)}/s{/if}{#if timeLeft(d.eta)}{' · '}{timeLeft(d.eta)}{/if}</span>{/if}
 						<p class="tp-dl-text" data-testid="download-text">{d.text}</p>
 						{#if d.active && manage}
 							<Button class="tp-btn" size="sm" variant="plain" onclick={() => searchFlow.markFailed(d.id)} busy={searchFlow.failing === d.id}>{tr('library.title.markFailed')}</Button>
@@ -416,7 +416,7 @@
 									<span class="xs muted">{tr('library.title.editionAudio', { edition: v.edition || tr('library.title.notSpecified'), languages: v.audio_languages?.join(', ') || tr('shows.versions.any') })}</span>
 									<span class="xs muted">{tr('shows.versions.pickRules', { name: v.pick_rules_name })}{v.keep_up_to_date ? '' : ` · ${tr('movies.versions.notKeptUp')}`}</span>
 									{#if f}
-										<span class="xs muted">{bytes(f.Size)}{#if f.Quality?.resolution} · {f.Quality.resolution}p{f.Quality.source ? ` ${words(String(f.Quality.source))}` : ''}{/if} · {tr('movies.versions.added', { date: date(f.AddedAt) })}</span>
+										<span class="xs muted">{bytes(f.Size)}{#if f.Quality?.resolution}{' · '}{f.Quality.resolution}p{f.Quality.source ? ` ${words(String(f.Quality.source))}` : ''}{/if} · {tr('movies.versions.added', { date: date(f.AddedAt) })}</span>
 									{:else}
 										<span class="xs muted">{tr('movies.versions.noFile')}</span>
 									{/if}

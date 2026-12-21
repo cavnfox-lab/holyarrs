@@ -196,12 +196,14 @@ The card shows the last check or the last error. Each update also lands in [Hist
 
 HolyArrs waits 10 s and gathers every changed folder before it sends, so renaming a whole show is one update.
 
+A movie in a flat Library folder (no folder per title) has no folder of its own, so HolyArrs tells the server about the Library folder root. Plex scans that whole Library folder, Jellyfin refreshes the library with that folder, and Silo scans the root (also after a delete). Every change in a large flat library costs such a scan, gathered into one per 10 s batch.
+
 | Server | What HolyArrs sends |
 |---|---|
 | Plex | Finds the movie, TV or music library that holds the folder and scans that folder only. If none holds it, scans every library of that type |
-| Jellyfin | A refresh of each show or album in the changed folders. Movies, a new show or album, or a delete refresh only the library that holds the folder. A folder in no library refreshes every library |
+| Jellyfin | A refresh of each show or album in the changed folders. Movies, a new show or album, or a delete refresh only the library that holds the folder. A folder in no library refreshes every library. The root of a flat Library folder refreshes the library that has it as a folder |
 | Emby | The list of created, changed or deleted folders |
-| Silo | One scan per changed folder. For a deleted folder, the folder that held it |
+| Silo | One scan per changed folder. For a deleted folder, the folder that held it; for a flat Library folder, the root itself |
 
 A request to a server times out after 20 s, and **Test** after 30 s.
 

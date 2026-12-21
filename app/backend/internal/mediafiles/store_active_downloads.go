@@ -35,3 +35,11 @@ func ActiveDownloadFolders(ctx context.Context, q database.Lister) (map[int64][]
 	}
 	return out, rows.Err()
 }
+
+// SlotCopyFolder returns the destination when an import needs another copy.
+func SlotCopyFolder(ctx context.Context, db database.Querier, slot int64) string {
+	var path string
+	_ = db.QueryRowContext(ctx, `SELECT f.path FROM slots s JOIN versions v ON v.id=s.version_id JOIN library_folders f ON f.id=v.library_folder_id
+ WHERE s.id=? AND (f.copies_expected OR f.health='no_hardlink')`, slot).Scan(&path)
+	return path
+}

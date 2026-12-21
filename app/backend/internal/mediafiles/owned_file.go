@@ -19,6 +19,7 @@ func CurrentOfOwnedFile(f File, name string, audio []string, t Title, rules Pick
 	cur := currentOfTitleFile(JudgeName(name, f.MediaInfo), storedGroup(f), f.Size, f.AddedAt, audio, t, rules)
 	cur.Download, _ = f.MediaInfo["torrent_name"].(string)
 	cur.Protocol, _ = f.MediaInfo["protocol"].(string)
+	cur.Edition, _ = f.MediaInfo["edition"].(string)
 	return cur
 }
 

@@ -5,8 +5,8 @@ import { api, message, ApiError } from '#lib/core/api.ts';
 import { t as say } from '#lib/core/i18n/i18n.svelte.ts';
 
 export function createWelcomeDownloader(ctx: any) {
-	const dlKinds: DownloaderForm['kind'][] = ['qbittorrent', 'sabnzbd', 'transmission', 'nzbget', 'deluge', 'rtorrent', 'aria2'];
-	const dlPorts: Record<DownloaderForm['kind'], string> = { qbittorrent: '8080', sabnzbd: '8080', transmission: '9091', nzbget: '6789', deluge: '8112', rtorrent: '8000', aria2: '6800', 'plugin-torrent': '', 'plugin-usenet': '', plugin: '' };
+	const dlKinds: DownloaderForm['kind'][] = ['qbittorrent', 'sabnzbd', 'transmission', 'nzbget', 'deluge', 'rtorrent', 'aria2', 'holyarrs-torrent', 'holyarrs-usenet', 'holyarrs-soulseek', 'holyarrs-direct'];
+	const dlPorts: Record<DownloaderForm['kind'], string> = { qbittorrent: '8080', sabnzbd: '8080', transmission: '9091', nzbget: '6789', deluge: '8112', rtorrent: '8000', aria2: '6800', 'plugin-torrent': '', 'plugin-usenet': '', plugin: '', 'holyarrs-torrent': '8090', 'holyarrs-usenet': '8090', 'holyarrs-soulseek': '8090', 'holyarrs-direct': '8090' };
 	let dl = $state<DownloaderForm>(emptyForm());
 	// Every connected downloader, each with its last test answer; the form shows when there is none yet or the owner adds another.
 	let dlList = $state<DownloaderView[]>([]);

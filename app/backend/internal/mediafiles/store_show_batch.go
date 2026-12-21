@@ -70,11 +70,12 @@ const showEpisodeRowsSQL = `WITH main_versions AS MATERIALIZED (
 	FROM titles t WHERE t.id IN (SELECT value FROM json_each(?))
 )
 SELECT i.part_id, i.air_date, COALESCE(i.air_day, ''), i.keep_up_to_date,
-	COALESCE(s.state, ''), s.file_id IS NOT NULL, COALESCE(s.last_reason, '')
+	COALESCE(s.state, ''), COALESCE(f.state = 'present', 0), COALESCE(s.last_reason, '')
 FROM main_versions m
 JOIN parts p ON p.title_id = m.title_id AND p.kind = 'season'
 JOIN items i ON i.part_id = p.id
-LEFT JOIN slots s ON s.item_id = i.id AND s.version_id = m.version_id`
+LEFT JOIN slots s ON s.item_id = i.id AND s.version_id = m.version_id
+LEFT JOIN files f ON f.id = s.file_id`
 
 // ShowEpisodeRows reads episodes and their main-version slot states for the given show title IDs in one query.
 func ShowEpisodeRows(ctx context.Context, db database.Lister, titleIDs []int64) ([]ShowEpisodeRow, error) {

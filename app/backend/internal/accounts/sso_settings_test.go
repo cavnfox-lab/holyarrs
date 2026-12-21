@@ -428,3 +428,30 @@ func TestSavedRedirectFromEnvIsChecked(t *testing.T) {
 		t.Fatalf("stale variable: %+v %v", opt, err)
 	}
 }
+
+// Validation errors distinguish an http:// callback from an invalid issuer.
+func TestSSOValidationIdentifiesWhichURLFailed(t *testing.T) {
+	f := gated(t, Options{})
+	own := ownerOf(t, f)
+
+	if resp, out := own.do(t, f, "POST", "/api/v1/auth/sso/test", `{"issuer":"https://idp.example.test"}`); resp.StatusCode != 400 ||
+		!strings.Contains(out, "the callback address must be an https:// address; open HolyArrs over https://") {
+		t.Fatalf("test with https issuer on http server: %d %s", resp.StatusCode, out)
+	}
+	if resp, out := own.do(t, f, "POST", "/api/v1/auth/sso/test", `{"issuer":"http://idp.example.test"}`); resp.StatusCode != 400 ||
+		!strings.Contains(out, "the issuer must be an https:// address") {
+		t.Fatalf("test with http issuer: %d %s", resp.StatusCode, out)
+	}
+	if resp, out := own.do(t, f, "PUT", "/api/v1/auth/sso", ssoBody(t, map[string]any{
+		"on": true, "issuer": "https://idp.example.test", "client_id": "holyarrs", "public_client": true,
+	})); resp.StatusCode != 400 ||
+		!strings.Contains(out, "the callback address must be an https:// address; open HolyArrs over https://") {
+		t.Fatalf("save with https issuer on http server: %d %s", resp.StatusCode, out)
+	}
+	if resp, out := own.do(t, f, "PUT", "/api/v1/auth/sso", ssoBody(t, map[string]any{
+		"on": true, "issuer": "http://idp.example.test", "client_id": "holyarrs", "public_client": true,
+	})); resp.StatusCode != 400 ||
+		!strings.Contains(out, "the issuer must be an https:// address") {
+		t.Fatalf("save with http issuer: %d %s", resp.StatusCode, out)
+	}
+}

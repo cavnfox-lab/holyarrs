@@ -4,7 +4,7 @@
 	import { to } from '#lib/core/paths.ts';
 	import { session } from '#lib/core/session.svelte.ts';
 	import { bytes } from '#lib/core/format.ts';
-	import { n, tileWord, type HomeAnswer, type HomeCard } from './home.ts';
+	import { libraryEmpty, n, tileWord, type HomeAnswer, type HomeCard } from './home.ts';
 	import { sized } from '#lib/core/tmdb-image.ts';
 	import { partOff } from '#lib/mediafiles/index.ts';
 	import SettingsTile from '#lib/ui/SettingsTile.svelte';
@@ -135,13 +135,14 @@
 			{@const all = Math.max(1, attentionView.diskTotal + (free ?? 0))}
 			{@const picked = kinds.find((c) => c.kind === diskPick)}
 			{@const shown = picked ? picked.size : attentionView.diskTotal}
-			<a class="tile stat {cls}" href={to(admin ? '/settings/library-folders' : '/health')}>
+			{@const empty = settled && !picked && free !== undefined && disk.diskState === 'ok' && libraryEmpty(attentionView.libCards)}
+			<a class="tile stat {cls}" href={to(admin ? (empty ? '/library/import' : '/settings/library-folders') : '/health')}>
 				{@render head('archive', disk.diskTint, t('home.onDisk2'))}
 				{#if !settled}
 					{@render wait()}
 				{:else}
 					<span class="num dk-num {picked ? `dk-${picked.kind}` : ''}">{bytes(shown).split(' ')[0]}<small>{bytes(shown).split(' ')[1]}{picked ? ` ${picked.label}` : ''}</small></span>
-					<span class="sm dk-sm" class:fail={disk.diskState === 'error'} class:warn={disk.diskState === 'warning'}>{disk.diskLine}</span>
+					<span class="sm dk-sm" class:fail={disk.diskState === 'error'} class:warn={disk.diskState === 'warning'}>{empty ? t(admin ? 'home.noFilesYetImport' : 'home.noFilesYet', { size: bytes(free ?? 0) }) : disk.diskLine}</span>
 					{#if kinds.length || free !== undefined}
 						<!-- svelte-ignore a11y_no_static_element_interactions -->
 						<span class="dk-bar" role="img" aria-label={[...kinds.map((c) => `${c.label} ${bytes(c.size)}`), ...(free !== undefined ? [t('home.free', { size: bytes(free) })] : [])].join(', ')} onpointerleave={() => (diskPick = null)}>
@@ -376,7 +377,7 @@
 		</div>
 		{#if overview.showSystem}
 			<div class="bento" class:gone={overview.shown !== 'system'} inert={overview.shown !== 'system'} data-testid="home-system">
-				<HomeSystemBoard {head} {wait} {diskTile} {admin} {settled} {uncheckedDl} {uncheckedParts} {uncheckedHealth} {retrying} {retry} {downloading} {fetchingAll} {attentionView} {health} {now} />
+				<HomeSystemBoard {head} {wait} {diskTile} {admin} {settled} {uncheckedDl} {uncheckedParts} {uncheckedHealth} {retrying} {retry} {downloading} {fetchingAll} {attentionView} {health} {now} active={overview.shown === 'system'} />
 			</div>
 		{/if}
 	</div>

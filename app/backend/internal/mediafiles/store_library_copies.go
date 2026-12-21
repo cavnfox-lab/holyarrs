@@ -72,7 +72,7 @@ type LibraryCopyPage struct {
 }
 
 func libraryCopyWhere(query string) (string, []any, error) {
-	where := `t.kind = 'movie' AND t.state != 'removed' AND f.state = 'present' AND f.role = 'main'`
+	where := `t.kind = 'movie' AND t.state != 'removed' AND f.state = 'present' AND ` + MainMediaSQL
 	if utf8.RuneCountInString(query) > 256 {
 		return "", nil, ErrTitleSearchQuery
 	}

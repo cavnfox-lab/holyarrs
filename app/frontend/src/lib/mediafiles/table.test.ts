@@ -189,6 +189,9 @@ describe('filter counts', () => {
 		];
 		expect(films.filter((t) => passes(t, { ...noFilter, copies: true }, ctx)).map((t) => t.id)).toEqual([30, 31]);
 		expect(filterCounts(films, noFilter, ctx).copies).toBe(2);
+		// A show's grid row carries how many Versions have a present file (its slots are not sent).
+		const shows = [movie(34, 'Show in HD and 4K', { kind: 'show', slots: [], file_versions: 2 }), movie(35, 'Show in one', { kind: 'show', slots: [], file_versions: 1 }), movie(36, 'Show with extra', { kind: 'show', slots: [], file_versions: 1, extra_copies: 1 })];
+		expect(shows.filter((t) => passes(t, { ...noFilter, copies: true }, ctx)).map((t) => t.id)).toEqual([34, 36]);
 		expect(activeCount({ ...noFilter, copies: true })).toBe(1);
 		expect(sameFilter({ ...noFilter, copies: true }, noFilter)).toBe(false);
 		expect(readFilter(new URLSearchParams('kind=movie&copies=1')).copies).toBe(true);

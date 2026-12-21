@@ -11,6 +11,8 @@ import (
 	"sync"
 	"testing"
 	"time"
+
+	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 )
 
 const delugeHash = "0123456789abcdef0123456789abcdef01234567"
@@ -798,5 +800,18 @@ func delugeHarness(t *testing.T) conformance {
 			"Paused": StatePaused, "Seeding": StateFinished, "Error": StatePaused,
 			"brand-new-word": StateDownloading,
 		},
+	}
+}
+
+func TestDelugeOptionsCarrySourceRatio(t *testing.T) {
+	ratio, minutes := 1.5, 600
+	o := delugeOptions(AddRequest{SavePath: "/data", SeedGoal: &domain.SeedGoal{Ratio: &ratio, Minutes: &minutes}})
+	if o["stop_at_ratio"] != true || o["stop_ratio"] != 1.5 || o["download_location"] != "/data" {
+		t.Fatalf("options = %v", o)
+	}
+	for _, r := range []AddRequest{{}, {SeedGoal: &domain.SeedGoal{Minutes: &minutes}}} {
+		if o := delugeOptions(r); o["stop_at_ratio"] != nil || o["stop_ratio"] != nil {
+			t.Fatalf("no ratio must leave Deluge's own setting: %v", o)
+		}
 	}
 }

@@ -25,6 +25,7 @@
 	"shows.season.notOutYet": "{n} not out yet",
 	"shows.season.next": "next {date}",
 	"shows.progress": "{in} of {aired} aired episodes in the Library",
+	"shows.progressListed": "{in} of {total} episodes in the Library",
 	"shows.keepOff.show": "Keep up to date is off for the show.",
 	"shows.keepOff.season": "Keep up to date is off for this season.",
 	"shows.keepOff.episode": "Keep up to date is off for this episode.",

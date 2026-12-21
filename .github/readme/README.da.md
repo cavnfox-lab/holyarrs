@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.8: færre fastlåste downloads.** Døde og gået i stå torrents, Usenet-importer og metadatabanneret er rettet. [Se hvad der er nyt](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.12: ryddigere telefonsider, sikrere udpakning.** Plugin-knapper, sorteringsknapper, musiklisten og Udforsk-traileren passer bedre på telefoner, og downloads venter på ledig plads, før de pakkes ud. [Se hvad der er nyt](https://holyarrs.com/whats-new/)
 
 > Hver eneste plakat, trailer og score i dit HolyArrs kommer fra en server, som jeg selv kører og betaler for, så det forbliver gratis for alle. Hvis HolyArrs har gjort din filmaften lidt bedre, holder en sponsor lyset tændt for os alle sammen 💛
 >

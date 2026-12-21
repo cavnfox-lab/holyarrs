@@ -62,6 +62,8 @@
 	const mustRetype = $derived(moving && !!view?.secret_set && !typedCred && !publicClient);
 	const opening = $derived(on && allowJoin && !(view?.on && view?.allow_join && !moving));
 	const plainHttp = typeof location !== 'undefined' && location.protocol !== 'https:';
+	// The server refuses an http:// callback (loopback aside), so say so before Test or Save.
+	const callbackHttp = $derived(/^http:\/\//i.test(callback) && !/^http:\/\/(localhost|127(\.\d+){3}|\[::1\])(:|\/|$)/i.test(callback));
 
 	function fill(v: SsoView) {
 		view = v;
@@ -206,6 +208,7 @@
 							<Button icon="copy" type="button" onclick={copyCallback}>{t('accounts.sso.copy')}</Button>
 						</div>
 					</Field>
+					{#if callbackHttp}<p class="notice warn" data-testid="sso-callback-http">{t('accounts.sso.callbackHttp')}</p>{/if}
 					{#if elsewhere}
 						<div class="notice moved" data-testid="sso-callback-moved">
 							{#if useHere}

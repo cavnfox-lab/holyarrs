@@ -88,6 +88,8 @@ export interface CalendarEntry {
 	collection?: string;
 	studio?: string;
 	cinema_date?: string;
+	digital_date?: string;
+	physical_date?: string;
 	home_date?: string;
 	length_min?: number;
 	nth?: number;

@@ -159,7 +159,7 @@ func (r arrReader) build(in *arrRows) *Snapshot {
 			}
 			s.Settings[key] = val
 		}
-		if v := first(rows[0], "autounmonitorpreviouslydownloadedmovies", "autounmonitorpreviouslydownloadedepisodes"); v != nil {
+		if v := first(rows[0], "autounmonitorpreviouslydownloadedmovies", "autounmonitorpreviouslydownloadedepisodes", "autounmonitorpreviouslydownloadedtracks"); v != nil {
 			setSetting("unkeep_deleted", boolean(v))
 		}
 		if v := str(rows[0]["downloadpropersandrepacks"]); v != "" {

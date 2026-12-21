@@ -7,6 +7,7 @@ import (
 	"encoding/base64"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/outbound"
 	"io"
 	"net"
@@ -30,9 +31,11 @@ const (
 )
 
 var (
-	errOIDCConfig   = errors.New("OIDC configuration is invalid")
-	errOIDCFlow     = errors.New("OIDC sign-in could not be continued")
-	errOIDCProvider = errors.New("OIDC provider did not accept sign-in")
+	errOIDCConfig         = errors.New("OIDC configuration is invalid")
+	errOIDCConfigIssuer   = fmt.Errorf("%w: issuer", errOIDCConfig)
+	errOIDCConfigRedirect = fmt.Errorf("%w: callback address", errOIDCConfig)
+	errOIDCFlow           = errors.New("OIDC sign-in could not be continued")
+	errOIDCProvider       = errors.New("OIDC provider did not accept sign-in")
 )
 
 // OIDCOptions configures one fixed OpenID Connect provider.
@@ -99,7 +102,7 @@ type oidcResult struct {
 func newOIDCRuntime(opt OIDCOptions) (*oidcRuntime, error) {
 	issuer, redirect, err := validateOIDCOptions(opt)
 	if err != nil {
-		return nil, errOIDCConfig
+		return nil, err
 	}
 	client := newOIDCHTTPClient(opt, issuer)
 	ctx, cancel := context.WithCancel(oidc.ClientContext(context.Background(), client))
@@ -216,26 +219,29 @@ func (r *oidcRuntime) finishDiscovery(done chan struct{}, err error, oauth *oaut
 }
 
 func validateOIDCOptions(opt OIDCOptions) (*url.URL, *url.URL, error) {
-	if strings.TrimSpace(opt.Issuer) != opt.Issuer || strings.TrimSpace(opt.ClientID) == "" || opt.ClientID != strings.TrimSpace(opt.ClientID) ||
-		strings.TrimSpace(opt.RedirectURL) != opt.RedirectURL || len(opt.Issuer) > 1000 || len(opt.ClientID) > 1000 ||
-		len(opt.ClientSecret) > 4096 || len(opt.RedirectURL) > 2000 {
-		return nil, nil, errOIDCConfig
+	if strings.TrimSpace(opt.Issuer) != opt.Issuer || len(opt.Issuer) > 1000 {
+		return nil, nil, errOIDCConfigIssuer
 	}
 	issuer, err := url.Parse(opt.Issuer)
-	if err != nil || issuer.Host == "" || issuer.User != nil || issuer.RawQuery != "" || issuer.Fragment != "" {
-		return nil, nil, errOIDCConfig
+	if err != nil || issuer.Host == "" || issuer.User != nil || issuer.RawQuery != "" || issuer.Fragment != "" ||
+		!oidcURLSchemeAllowed(issuer, opt.AllowLoopbackHTTP) {
+		return nil, nil, errOIDCConfigIssuer
+	}
+	if strings.TrimSpace(opt.RedirectURL) != opt.RedirectURL || len(opt.RedirectURL) > 2000 {
+		return nil, nil, errOIDCConfigRedirect
 	}
 	redirect, err := url.Parse(opt.RedirectURL)
 	if err != nil || redirect.Host == "" || redirect.User != nil || redirect.RawQuery != "" || redirect.Fragment != "" || redirect.RawPath != "" ||
 		!strings.HasSuffix(redirect.Path, "/api/v1/auth/oidc/callback") {
-		return nil, nil, errOIDCConfig
+		return nil, nil, errOIDCConfigRedirect
 	}
 	base := strings.TrimSuffix(redirect.Path, "/api/v1/auth/oidc/callback")
 	cleanBase, err := webserver.CleanURLBase(base)
-	if err != nil || cleanBase != base {
-		return nil, nil, errOIDCConfig
+	if err != nil || cleanBase != base || !oidcURLSchemeAllowed(redirect, opt.AllowLoopbackHTTP) {
+		return nil, nil, errOIDCConfigRedirect
 	}
-	if !oidcURLSchemeAllowed(issuer, opt.AllowLoopbackHTTP) || !oidcURLSchemeAllowed(redirect, opt.AllowLoopbackHTTP) {
+	if strings.TrimSpace(opt.ClientID) == "" || opt.ClientID != strings.TrimSpace(opt.ClientID) ||
+		len(opt.ClientID) > 1000 || len(opt.ClientSecret) > 4096 {
 		return nil, nil, errOIDCConfig
 	}
 	return issuer, redirect, nil

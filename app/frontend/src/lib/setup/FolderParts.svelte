@@ -33,6 +33,15 @@
 		void parts.length;
 		void load();
 	});
+	// A folder found after the boxes opened (the guess comes back after the first load) goes into its still-empty box, once per part.
+	const filled = new Set<string>();
+	$effect(() => {
+		for (const p of parts) {
+			if (!p.path || filled.has(p.kind) || saved.some((f) => f.kind === p.kind)) continue;
+			filled.add(p.kind);
+			if (!adding[p.kind]) adding = { ...adding, [p.kind]: p.path };
+		}
+	});
 
 	async function add(p: Part) {
 		const path = (adding[p.kind] ?? '').trim();

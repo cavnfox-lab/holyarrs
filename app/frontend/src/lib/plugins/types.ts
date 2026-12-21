@@ -114,7 +114,7 @@ export interface PluginResources {
 }
 
 /** Why the system can't give plugins the file lock. */
-export type FileLockReason = 'old_kernel' | 'blocked' | 'turned_off';
+export type FileLockReason = 'old_kernel' | 'blocked' | 'turned_off' | 'check_failed';
 
 export interface PluginOverview {
 	key_set: boolean;

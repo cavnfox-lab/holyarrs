@@ -15,18 +15,44 @@ import (
 // the mass-gone guard, so a dropped mount never starts downloads; a file
 // deleted through HolyArrs already empties its Slots.
 func (s *Service) lookAgainDeleted(ctx context.Context, lf mediafiles.LibraryFolder, f mediafiles.File, by domain.Actor) error {
-	if f.Role != "main" || lf.Kind != "movie" && lf.Kind != "show" {
+	if f.Role != "main" || lf.Kind != "movie" && lf.Kind != "show" && lf.Kind != "music" {
 		return nil
 	}
 	rules, err := importer.ReadFileRules(ctx, s.Store.Read())
 	if err != nil {
 		return err
 	}
-	if lf.Kind == "movie" && !rules.LookAgainDeletedMovies || lf.Kind == "show" && !rules.LookAgainDeletedEpisodes {
+	if !lookAgainFor(rules, lf.Kind) {
 		return nil
 	}
 	return s.Store.Write(ctx, func(tx *sql.Tx) error {
 		_, err := mediafiles.LookAgainMissingTx(ctx, tx, f.ID, s.now(), by)
 		return err
 	})
+}
+
+// lookAgainFor and unkeepFor read the owner's deleted-file choice for a
+// Library folder kind.
+func lookAgainFor(r importer.FileRules, kind string) bool {
+	switch kind {
+	case "movie":
+		return r.LookAgainDeletedMovies
+	case "show":
+		return r.LookAgainDeletedEpisodes
+	case "music":
+		return r.LookAgainDeletedTracks
+	}
+	return false
+}
+
+func unkeepFor(r importer.FileRules, kind string) bool {
+	switch kind {
+	case "movie":
+		return r.UnkeepDeletedMovies
+	case "show":
+		return r.UnkeepDeletedEpisodes
+	case "music":
+		return r.UnkeepDeletedTracks
+	}
+	return false
 }

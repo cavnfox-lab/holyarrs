@@ -9,23 +9,57 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 )
 
+// scanFolders reads (library root, folder name, flat) rows into folder paths,
+// each path once, in row order. A version in a flat Library folder (movies
+// only) has no folder name and sits in the library root, so its folder is the
+// root itself; any other version without a folder name is left out.
+func scanFolders(rows *sql.Rows) ([]string, error) {
+	var out []string
+	seen := map[string]bool{}
+	for rows.Next() {
+		var root, folder string
+		var flat bool
+		if rows.Scan(&root, &folder, &flat) != nil || (folder == "" && !flat) {
+			continue
+		}
+		dir := filepath.Join(root, folder)
+		if !seen[dir] {
+			seen[dir] = true
+			out = append(out, dir)
+		}
+	}
+	return out, rows.Err()
+}
+
+// FlatRoots returns the cleaned paths of the flat movie Library folders. On a
+// read error it returns what it has, so callers fall back to title folders.
+func FlatRoots(ctx context.Context, db database.Lister) map[string]bool {
+	out := map[string]bool{}
+	rows, err := db.QueryContext(ctx, "SELECT path FROM library_folders WHERE flat = 1 AND stand_in = 0")
+	if err != nil {
+		return out
+	}
+	defer rows.Close()
+	for rows.Next() {
+		var p string
+		if rows.Scan(&p) == nil {
+			out[filepath.Clean(p)] = true
+		}
+	}
+	return out
+}
+
 // TitleFolders returns the folders of a title, one per version, main version
-// first. A version without a folder name is left out.
+// first. A version in a flat Library folder has no folder name; its folder is
+// the Library folder root. Any other version without a folder name is left out.
 func TitleFolders(ctx context.Context, db database.Lister, titleID int64) ([]string, error) {
-	rows, err := db.QueryContext(ctx, `SELECT lf.path, v.folder_name FROM versions v JOIN library_folders lf ON lf.id = v.library_folder_id
+	rows, err := db.QueryContext(ctx, `SELECT lf.path, v.folder_name, lf.flat FROM versions v JOIN library_folders lf ON lf.id = v.library_folder_id
 		WHERE v.title_id = ? AND lf.stand_in = 0 ORDER BY v.is_main DESC, v.id`, titleID)
 	if err != nil {
 		return nil, err
 	}
 	defer rows.Close()
-	var out []string
-	for rows.Next() {
-		var root, folder string
-		if rows.Scan(&root, &folder) == nil && folder != "" {
-			out = append(out, filepath.Join(root, folder))
-		}
-	}
-	return out, rows.Err()
+	return scanFolders(rows)
 }
 
 // SlotFolders returns the folders of the versions of a title that hold the
@@ -38,21 +72,14 @@ func SlotFolders(ctx context.Context, db database.Lister, titleID int64, slotIDs
 	if err != nil {
 		return nil, err
 	}
-	rows, err := db.QueryContext(ctx, `SELECT lf.path, v.folder_name FROM versions v JOIN library_folders lf ON lf.id = v.library_folder_id
+	rows, err := db.QueryContext(ctx, `SELECT lf.path, v.folder_name, lf.flat FROM versions v JOIN library_folders lf ON lf.id = v.library_folder_id
 		WHERE v.title_id = ? AND lf.stand_in = 0 AND v.id IN (SELECT s.version_id FROM slots s WHERE s.id IN (SELECT value FROM json_each(?)))
 		ORDER BY v.is_main DESC, v.id`, titleID, string(ids))
 	if err != nil {
 		return nil, err
 	}
 	defer rows.Close()
-	var out []string
-	for rows.Next() {
-		var root, folder string
-		if rows.Scan(&root, &folder) == nil && folder != "" {
-			out = append(out, filepath.Join(root, folder))
-		}
-	}
-	return out, rows.Err()
+	return scanFolders(rows)
 }
 
 // FolderSourceTags lists, for each title, every copy (Version) with the tags

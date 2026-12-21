@@ -60,7 +60,7 @@ var resWords = map[string]int{"8k": 4320, "4k": 2160, "uhd": 2160, "uhdbd": 2160
 
 var (
 	reResAny   = regexp.MustCompile(`^(360|480|540|576|720|1080|1440|2160|4320)[pi]$`)
-	reResPixel = regexp.MustCompile(`^(\d{3,4})x(\d{3,4})$`)
+	reResPixel = regexp.MustCompile(`^(\d{3,4})[xх](\d{3,4})$`) // х: Cyrillic, as on Russian trackers
 	reResBare  = regexp.MustCompile(`^(720|1080|2160|4320)$`)
 	// reGlued is a source word written onto its resolution: BD1080p, WEB720p.
 	reGlued = regexp.MustCompile(`^(bd|bluray|web|webrip|webdl|hdtv)(\d{3,4}[pi])$`)

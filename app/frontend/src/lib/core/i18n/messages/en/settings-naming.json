@@ -106,6 +106,7 @@
 	"settings.naming.showGroupByLetterHint": "Put each new show folder in a folder of its first letter, like O/The Office (2005).",
 	"settings.naming.deletedMovies": "Deleted movies",
 	"settings.naming.deletedEpisodes": "Deleted episodes",
+	"settings.naming.deletedTracks": "Deleted tracks",
 	"settings.naming.deletedLeave": "Leave them as they are",
 	"settings.naming.deletedStop": "Stop looking for them",
 	"settings.naming.deletedLookAgain": "Look for them again",

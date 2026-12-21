@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
+	import { registerPageTopbar } from '#lib/core/top-crumbs.svelte.ts';
 	// History page: a search bar, a Filter box and a Live icon, in the same top bar as the Library (steps, type, who, dates, Source). Active filters show as removable chips. Routine work is left out. Every filter lives in the address, so Back and links show the same list. Old ?look= and ?acts= links are ignored.
 	import Icon from '#lib/ui/Icon.svelte';
 	import IconButton from '#lib/ui/IconButton.svelte';
@@ -161,7 +162,7 @@
 	const counted = $derived(!keep);
 </script>
 
-<div class="toolbar topbar" data-testid="history-search-bar">
+<div class="toolbar topbar" data-testid="history-search-bar" use:registerPageTopbar>
 	{#if dlTop.collapsed && !phone}<span class="cap"><IconButton icon="sidebar" label={t('downloads.bar.showSidebar')} onclick={() => dlTop.toggle()} data-testid="history-side-btn" /></span>{/if}
 	<DlFind bind:term={() => text, typed} shown={total} {total} searchKey={phone ? '' : dlTop.searchKey} placeholder={t('downloads.hpage.searchPh')} note={total > 0 ? t(total === 1 ? 'downloads.hav.event' : 'downloads.hav.events', { n: total.toLocaleString() }) : ''} testid="history-find" />
 	<span class="cap filter-btn" class:on={chips.length > 0}>

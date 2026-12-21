@@ -80,7 +80,7 @@
 		<div class="card">
 			<div class="sr static">
 				<span class="ic"><Icon name="plus" size={18} /></span>
-				<span class="tx"><b>{addedHow}{#if title.added_at} · {date(title.added_at)}{/if}</b><small>{t('ui.historyTimeline.nextStep')}</small></span>
+				<span class="tx"><b>{addedHow}{#if title.added_at}{' · '}{date(title.added_at)}{/if}</b><small>{t('ui.historyTimeline.nextStep')}</small></span>
 			</div>
 		</div>
 	{/each}

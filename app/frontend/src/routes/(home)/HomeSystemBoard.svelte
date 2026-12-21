@@ -36,12 +36,16 @@
 		attentionView: ReturnType<typeof createHomeAttention>;
 		health: Health | null;
 		now: Date;
+		/** System is on screen; the counts refresh only then. */
+		active: boolean;
 	};
-	let { head, wait, diskTile, admin, settled, uncheckedDl, uncheckedParts, uncheckedHealth, retrying, retry, downloading, fetchingAll, attentionView, health, now }: Props = $props();
+	let { head, wait, diskTile, admin, settled, uncheckedDl, uncheckedParts, uncheckedHealth, retrying, retry, downloading, fetchingAll, attentionView, health, now, active }: Props = $props();
 
 	// Today's work: grabs, imports and failures since local midnight, counted from the History events.
 	let today = $state<{ grabbed: number; imported: number; failed: number } | null>(null);
+	let readAt = 0;
 	async function loadToday() {
+		readAt = Date.now();
 		const from = new Date(); from.setHours(0, 0, 0, 0);
 		const count = async (kinds: string) => (await api.get<EventPage>('/events?' + new URLSearchParams({ kind: kinds, from: from.toISOString(), limit: '1' }))).total;
 		try {
@@ -53,7 +57,19 @@
 			today = { grabbed, imported, failed };
 		} catch { today = null; }
 	}
-	onMount(() => { void loadToday(); const id = setInterval(loadToday, 60000); return () => clearInterval(id); });
+	// Read once when Home goes quiet, so System opens with its numbers and Home's first paint is not slowed.
+	onMount(() => {
+		if (!('requestIdleCallback' in window)) { const id = setTimeout(loadToday, 1000); return () => clearTimeout(id); }
+		const id = requestIdleCallback(() => void loadToday(), { timeout: 3000 });
+		return () => cancelIdleCallback(id);
+	});
+	// While System is shown: catch up if the numbers are a minute old, then every minute. Hidden, it asks nothing.
+	$effect(() => {
+		if (!active) return;
+		if (readAt && Date.now() - readAt >= 60000) void loadToday();
+		const id = setInterval(loadToday, 60000);
+		return () => clearInterval(id);
+	});
 </script>
 
 	<a class="tile stat big dl" href={to('/downloads')}>

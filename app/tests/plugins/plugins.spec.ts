@@ -832,6 +832,44 @@ test('plugins: one file lock choice for the install', async ({ browser }) => {
 	await page.context().close();
 });
 
+// Allow folds the card even when the re-read that follows still shows the old answer (#2378).
+test('plugins: the file lock card folds after Allow even if the re-read is stale', async ({ browser }) => {
+	const page = await (await browser.newContext({ viewport: { width: 1280, height: 844 } })).newPage();
+	await signIn(page, owner());
+	const ov = { ...fake, blocklist_stale: false, no_file_lock: true, file_lock_reason: 'blocked', allow_no_file_lock: false, no_file_lock_asked: false };
+	await page.route('**/api/v1/plugins**', async (route) => {
+		if (route.request().method() === 'GET') return route.fulfill({ json: ov });
+		return route.fulfill({ json: { ok: true } });
+	});
+	await page.goto('/add-ons');
+	const card = page.getByTestId('plugins-nolock');
+	await card.getByRole('button', { name: 'Allow' }).click();
+	await expect(card).toContainText('Signed plugins run here without the file lock.');
+	await expect(card.getByRole('button', { name: 'Allow' })).toHaveCount(0);
+	// Change, then Keep off, still with the stale re-read: the card says off.
+	await card.getByRole('button', { name: 'Change' }).click();
+	await card.getByRole('button', { name: 'Keep off' }).click();
+	await expect(card).toContainText('Plugins stay stopped until this system has the file lock.');
+	await page.context().close();
+});
+
+// A save that fails keeps the question, so Allow can be tried again.
+test('plugins: the file lock card keeps its question when the save fails', async ({ browser }) => {
+	const page = await (await browser.newContext({ viewport: { width: 390, height: 844 } })).newPage();
+	await signIn(page, owner());
+	const ov = { ...fake, blocklist_stale: false, no_file_lock: true, file_lock_reason: 'blocked', allow_no_file_lock: false, no_file_lock_asked: false };
+	await page.route('**/api/v1/plugins**', async (route) => {
+		if (route.request().method() === 'GET') return route.fulfill({ json: ov });
+		return route.fulfill({ status: 500, json: { error: 'disk full' } });
+	});
+	await page.goto('/add-ons');
+	const card = page.getByTestId('plugins-nolock');
+	await card.getByRole('button', { name: 'Allow' }).click();
+	await expect(card.getByRole('button', { name: 'Allow' })).toBeEnabled();
+	await expect(card).toContainText('Let signed plugins run with the other safety limits?');
+	await page.context().close();
+});
+
 // No delegated cgroup (Docker's default read-only /sys/fs/cgroup): the plugin's window says the caps it asks for aren't in force (#1072).
 for (const width of [1280, 390]) {
 	test(`plugins: caps not in force note at ${width}`, async ({ browser }) => {
@@ -1458,6 +1496,50 @@ test('plugins: a wrapped facts line never starts with a dot', async ({ browser }
 	expect(m.off).toBe(0);
 });
 
+// A developer plugin shows the most actions; with the no file lock tag they no longer fit beside the name.
+for (const [width, height] of [[1440, 900], [1024, 768], [390, 844], [320, 640]] as const) {
+	test(`plugins: many actions leave the name readable and the window still at ${width}`, async ({ browser }) => {
+		const page = await (await browser.newContext({ viewport: { width, height } })).newPage();
+		await signIn(page, owner());
+		const ov = { ...fake, blocklist_stale: false, dev_mode: true, no_file_lock: true, file_lock_reason: 'blocked', allow_no_file_lock: true, no_file_lock_asked: true, plugins: [{ id: 'whisper-subtitles', version: '0.4.0', dev: true, installed: true, running: true, enabled: true, name: 'Whisper Subtitles', access: { hosts: [], folders: [], actions: [], events: ['import.done'] }, settings: [{ key: 'model', label: 'Model', type: 'text' }] }] };
+		await page.route('**/api/v1/plugins**', (route) => route.fulfill({ json: ov }));
+		await page.goto('/add-ons#whisper-subtitles');
+		const win = page.getByTestId('plugin-detail');
+		await expect(win.getByTestId('plugin-dev-test-event')).toBeVisible();
+		await expect(win.getByTestId('plugin-nolock')).toBeVisible();
+		await page.waitForTimeout(300);
+		await page.screenshot({ path: test.info().outputPath(`many-actions-${width}.png`) });
+		const m = await win.evaluate((w) => {
+			const box = (e: Element) => e.getBoundingClientRect();
+			const hit = (a: DOMRect, b: DOMRect) => a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1;
+			const name = w.querySelector('.dname')!;
+			const close = box(w.querySelector('[data-testid=plugin-detail-close]')!);
+			const items = [...w.querySelector('[data-testid=plugin-acts]')!.children].filter((e) => (e as HTMLElement).offsetWidth > 0).map((e) => ({ id: e.getAttribute('data-testid') ?? e.className, r: box(e), cut: e.scrollWidth - e.clientWidth }));
+			// The name breaks only between words: as many lines as words at most, never a word split over two.
+			const words = (name.textContent ?? '').trim().split(/\s+/).length;
+			const lines = Math.round(box(name).height / parseFloat(getComputedStyle(name).lineHeight));
+			return {
+				sideways: w.scrollWidth - w.clientWidth,
+				covered: items.filter((i) => hit(i.r, box(name))).map((i) => i.id),
+				underClose: items.filter((i) => hit(i.r, close)).map((i) => i.id),
+				outside: items.filter((i) => i.r.right > box(w).right + 1).map((i) => i.id),
+				cut: items.filter((i) => i.cut > 1).map((i) => i.id),
+				// A button label ends in an ellipsis when its button is squeezed.
+				labelCut: [...w.querySelectorAll('[data-testid=plugin-acts] .ui-btn > span')].filter((e) => e.scrollWidth - e.clientWidth > 1).map((e) => e.textContent),
+				nameLines: lines,
+				words
+			};
+		});
+		expect(m.sideways, 'the window scrolls sideways').toBeLessThanOrEqual(0);
+		expect(m.covered, 'actions over the name').toEqual([]);
+		expect(m.underClose, 'actions under the close button').toEqual([]);
+		expect(m.outside, 'actions past the window edge').toEqual([]);
+		expect(m.cut, 'actions with cut text').toEqual([]);
+		expect(m.labelCut, 'button labels cut short').toEqual([]);
+		expect(m.nameLines, 'the name wraps inside a word').toBeLessThanOrEqual(m.words);
+	});
+}
+
 test('plugins: the link to the code is called Source code', async ({ browser }) => {
 	const page = await (await browser.newContext({ viewport: { width: 1280, height: 800 } })).newPage();
 	await signIn(page, owner());
@@ -1620,3 +1702,37 @@ test('plugins: pinned pages follow the person signing in over a no-login visit',
 		await own.context().close();
 	}
 });
+
+// #2537: on a phone a developer plugin's six actions wrap with whole labels instead of squeezing into one cut row.
+for (const width of [320, 360, 390]) {
+	test(`plugins: a developer plugin's actions keep whole labels on a ${width} px phone`, async ({ browser }) => {
+		const page = await (await browser.newContext({ viewport: { width, height: 800 }, hasTouch: true, isMobile: true })).newPage();
+		await signIn(page, owner());
+		const ov = { ...fake, blocklist_stale: false, dev_mode: true, plugins: [{ id: 'whisper-subtitles', version: '0.4.0', dev: true, installed: true, running: true, enabled: true, name: 'Whisper Subtitles', access: { hosts: [], folders: [], actions: [], events: ['import.done'] }, settings: [{ key: 'model', label: 'Model', type: 'text' }] }] };
+		await page.route('**/api/v1/plugins**', (route) => route.fulfill({ json: ov }));
+		await page.goto('/add-ons#whisper-subtitles');
+		const win = page.getByTestId('plugin-detail');
+		await expect(win.getByTestId('plugin-dev-test-event')).toBeVisible();
+		await page.waitForTimeout(300);
+		await page.screenshot({ path: test.info().outputPath(`dev-actions-${width}.png`) });
+		const m = await win.evaluate((w) => {
+			const acts = w.querySelector('[data-testid=plugin-acts]')!;
+			const wr = w.getBoundingClientRect();
+			const btns = [...acts.querySelectorAll('.ui-btn')].filter((e) => (e as HTMLElement).offsetWidth > 0) as HTMLElement[];
+			return {
+				count: btns.length,
+				cut: btns.filter((b) => { const s = b.querySelector('span') ?? b; return s.scrollWidth > s.clientWidth + 1 || b.scrollHeight > b.clientHeight + 1; }).map((b) => b.textContent?.trim()),
+				narrow: btns.filter((b) => b.offsetWidth < 40).map((b) => b.textContent?.trim()),
+				outside: btns.filter((b) => { const r = b.getBoundingClientRect(); return r.left < wr.left - 1 || r.right > wr.right + 1; }).map((b) => b.textContent?.trim()),
+				rows: new Set(btns.map((b) => Math.round(b.getBoundingClientRect().top))).size,
+				sideways: w.scrollWidth - w.clientWidth
+			};
+		});
+		expect(m.count, 'all developer actions show').toBeGreaterThanOrEqual(5);
+		expect(m.cut, 'actions with cut or wrapped labels').toEqual([]);
+		expect(m.narrow, 'actions narrower than a tap target').toEqual([]);
+		expect(m.outside, 'actions past the window edge').toEqual([]);
+		expect(m.rows, 'rows of actions').toBeLessThanOrEqual(3);
+		expect(m.sideways, 'the window scrolls sideways').toBeLessThanOrEqual(0);
+	});
+}

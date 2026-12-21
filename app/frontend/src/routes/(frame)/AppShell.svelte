@@ -2,11 +2,13 @@
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import type { Snippet } from 'svelte';
 	import { reducedMotion } from '#lib/core/motion.ts';
+	import type { TopbarState } from './topbar-state.ts';
 
 	// Page frame: sidebar (tablet and desktop), sticky top bar, content, and the phone tab bar. The content margin follows the sidebar width; on tablets an expanded sidebar floats over the content with a scrim.
 	let {
 		collapsed,
 		overlay = false,
+		topbarState,
 		onscrim,
 		sidebar,
 		topbar,
@@ -17,12 +19,15 @@
 		collapsed: boolean;
 		/** The tablet sidebar is open over the content. */
 		overlay?: boolean;
+		topbarState?: TopbarState;
 		onscrim?: () => void;
 		sidebar: Snippet;
 		topbar?: Snippet;
 		tabbar?: Snippet;
 		children: Snippet;
 	} = $props();
+
+	const topMode = $derived<TopbarState>(topbarState ?? (topbar ? 'bar' : 'none'));
 
 	// Folding or opening the sidebar: the page takes its new width at once (one layout, so cards never re-flow frame by frame) and
 	// then glides from where it was to its new place, in step with the sidebar edge. A click mid-glide starts from where the page is
@@ -66,7 +71,7 @@
 	});
 </script>
 
-<div class="ui-shell" class:collapsed class:overlay>
+<div class="ui-shell" class:collapsed class:overlay data-topbar={topMode}>
 	<!-- One frosted layer behind the sidebar and the top bar together (an L): the two bars blur the same backdrop once, so where they
 	     meet there is no seam, even over a moving backdrop. The bars keep their own tint and lines on top. -->
 	<div class="ui-frame" aria-hidden="true"></div>
@@ -106,7 +111,7 @@
 	/* The shared frame layer. --frame-top is the top bar's strip: none without a top bar, while it has glided away, or over a page
 	   hero (the bar is clear there). */
 	.ui-shell { --frame-top: var(--topbar); }
-	.ui-shell:not(:has(.content > :global(.ui-topbar))), .ui-shell:has(.content > :global(.ui-topbar.away)) { --frame-top: 0px; }
+	.ui-shell:not([data-topbar='bar']) { --frame-top: 0px; }
 	.ui-frame { display: none; }
 	@property --frame-s { syntax: '<length>'; inherits: false; initial-value: 0px; }
 	@property --frame-h { syntax: '<length>'; inherits: false; initial-value: 0px; }
@@ -121,7 +126,7 @@
 			transition: --frame-s var(--dur-fold) var(--ease-fold), --frame-h var(--dur) var(--ease-out);
 		}
 		/* Moving between pages never animates the strip (the bar keeps its size); only the bar gliding away does. */
-		.ui-shell:not(:has(.content > :global(.ui-topbar.away))) > .ui-frame { transition: --frame-s var(--dur-fold) var(--ease-fold); }
+		.ui-shell:not([data-topbar='away']) > .ui-frame { transition: --frame-s var(--dur-fold) var(--ease-fold); }
 		:global(:root[dir='rtl']) .ui-frame { clip-path: polygon(100% 0, 0 0, 0 var(--frame-h), calc(100% - var(--frame-s)) var(--frame-h), calc(100% - var(--frame-s)) 100%, 100% 100%); }
 		/* The bars give up their own blur to the shared layer (theirs would each sample a different patch of the backdrop). The sidebar's
 		   edge line starts under the top bar, so the corner reads as one piece; the top bar's rim would draw a line down the join. */
@@ -136,7 +141,7 @@
 		/* A page that draws its own top row (Library, Downloads, History: .topbar in the page) is solid like the top bar above (tokens.css), so the
 		   frame layer has no strip over it (it would sit above the page, which is its own stacking context, and blur the row's controls). Only the
 		   sidebar's edge line starts under the row, so the corner reads as it does on Home. */
-		.ui-shell:has(.content :global(:is(.toolbar.topbar, .strip.hdr.topbar))) { --frame-top: 0px; --edge-top: var(--topbar); }
+		.ui-shell[data-topbar='page'] { --frame-top: 0px; --edge-top: var(--topbar); }
 		/* Floating bars stand apart, each with its own glass. */
 		:global(:root[data-frosted][data-floating-bars]:not([data-look='minimal'])) .ui-frame { display: none; }
 	}

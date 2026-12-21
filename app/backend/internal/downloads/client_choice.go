@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"errors"
 	"fmt"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 	"log"
 	"net"
 	"net/http"
@@ -410,4 +411,35 @@ func policyDial(allow func(net.IP) bool) func(ctx context.Context, network, addr
 		}
 		return d.DialContext(ctx, network, addr)
 	}
+}
+
+// sourceDownloader is the one Downloader the Release's Source sends to, or nil
+// for any. A chosen Downloader that was removed, or is for the other protocol,
+// counts as any.
+func sourceDownloader(ctx context.Context, db database.Querier, rel domain.Release, all []domain.Downloader) *domain.Downloader {
+	var src domain.Source
+	if database.Get(ctx, db, "sources", rel.SourceID, &src) != nil || src.DownloaderID == nil {
+		return nil
+	}
+	for i := range all {
+		if all[i].ID == *src.DownloaderID {
+			return &all[i]
+		}
+	}
+	return nil
+}
+
+// versionDownloader returns a Version's chosen Downloader when it is among
+// all, the active Downloaders of this Release's protocol. One that was
+// removed or takes another protocol leaves the automatic selection in place.
+func versionDownloader(v mediafiles.Version, all []domain.Downloader) *domain.Downloader {
+	if v.DownloaderID == nil {
+		return nil
+	}
+	for i := range all {
+		if all[i].ID == *v.DownloaderID {
+			return &all[i]
+		}
+	}
+	return nil
 }

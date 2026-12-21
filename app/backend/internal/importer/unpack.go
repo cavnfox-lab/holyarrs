@@ -95,7 +95,7 @@ func unpackRars(ctx context.Context, downloadID int64, root string, cands []Cand
 		if len(others) == 0 {
 			return nil, noop, ""
 		}
-		return unpackOthers(ctx, downloadID, root, others, rules)
+		return unpackOthers(ctx, downloadID, root, others, rules, dryRun)
 	}
 	sort.Strings(firsts)
 
@@ -153,6 +153,9 @@ func unpackRars(ctx context.Context, downloadID int64, root string, cands []Cand
 		}
 	}
 	tmp := filepath.Join(parent, fmt.Sprintf(".holyarrs-unpack-%d", downloadID))
+	if !dryRun {
+		unpacking.Store(downloadID, unpackWork{tmp, total})
+	}
 	cleanup = func() { _ = os.RemoveAll(tmp) }
 	if keep {
 		// A plugin is to look at the files before the import: the unpack
@@ -276,7 +279,7 @@ func unpackStep(root, why string) mediafiles.PlanStep {
 	return mediafiles.PlanStep{SourceFile: root, TargetSlotIDs: []int64{}, Method: "refuse", Why: []string{why}}
 }
 
-func unpackOthers(ctx context.Context, downloadID int64, root string, firsts []string, rules FileRules) ([]Candidate, func(), string) {
+func unpackOthers(ctx context.Context, downloadID int64, root string, firsts []string, rules FileRules, dryRun bool) ([]Candidate, func(), string) {
 	noop := func() {}
 	sort.Strings(firsts)
 	var total int64
@@ -302,6 +305,9 @@ func unpackOthers(ctx context.Context, downloadID int64, root string, firsts []s
 		}
 	}
 	tmp := filepath.Join(parent, fmt.Sprintf(".holyarrs-unpack-%d", downloadID))
+	if !dryRun {
+		unpacking.Store(downloadID, unpackWork{tmp, 0})
+	}
 	cleanup := func() { _ = os.RemoveAll(tmp) }
 	if checkPlanFrom(ctx) {
 		// As for RAR: the plugin looks at these files and the import reuses them.

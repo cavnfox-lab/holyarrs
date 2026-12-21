@@ -90,7 +90,7 @@ func MainFileOfItems(ctx context.Context, q database.Lister, itemIDs []int64) (m
 // MovieMainFiles reads the Files held in the main Version of the given movies.
 func MovieMainFiles(ctx context.Context, q database.Lister, titleIDs []int64) ([]mediafiles.File, error) {
 	return database.Select[mediafiles.File](ctx, q, "files", `id IN (SELECT s.file_id FROM slots s JOIN items i ON i.id = s.item_id
-		JOIN versions v ON v.id = s.version_id AND v.is_main = 1 WHERE i.kind = 'movie' AND s.file_id IS NOT NULL AND i.title_id IN `+idTuple(titleIDs)+`)`)
+		JOIN versions v ON v.id = s.version_id AND v.is_main = 1 WHERE i.kind = 'movie' AND s.file_id IS NOT NULL AND i.title_id IN `+idTuple(titleIDs)+`) AND state = 'present'`)
 }
 
 // SeasonCount is what the episodes of one season add up to.
@@ -113,8 +113,10 @@ type SeasonCount struct {
 func SeasonCounts(ctx context.Context, q database.Lister, titleIDs []int64, now time.Time) ([]SeasonCount, error) {
 	at := database.FormatTime(now)
 	rows, err := q.QueryContext(ctx, `SELECT i.title_id, COALESCE(json_extract(i.numbers, '$.season'), 0) AS sn, count(*),
-		sum(s.file_id IS NOT NULL OR (i.keep_up_to_date = 1 AND i.air_date IS NOT NULL AND i.air_date <= ?)),
-		sum(s.file_id IS NOT NULL), COALESCE(sum(f.size), 0),
+		sum(COALESCE(f.state = 'present', 0) OR (i.keep_up_to_date = 1 AND i.air_date IS NOT NULL AND i.air_date <= ?)),
+		COALESCE(sum(f.state = 'present'), 0),
+		-- A file that covers several episodes is one file: its size is added once, on its first slot.
+		COALESCE(sum(CASE WHEN f.state = 'present' AND NOT EXISTS (SELECT 1 FROM slots s2 JOIN items i2 ON i2.id = s2.item_id WHERE s2.file_id = f.id AND s2.id < s.id AND i2.dropped_at IS NULL) THEN f.size END), 0),
 		min(CASE WHEN i.keep_up_to_date = 1 AND i.air_date > ? THEN i.air_date END),
 		max(CASE WHEN i.keep_up_to_date = 1 AND i.air_date <= ? THEN i.air_date END),
 		COALESCE(group_concat(DISTINCT f.release_group), ''), max(CASE WHEN i.air_date <= ? THEN i.air_date END), min(i.air_date)

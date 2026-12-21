@@ -286,10 +286,12 @@ HolyArrs treats these like **Mark failed**:
 
 These settings sit under **When downloads go wrong** on **Settings > Download Handling**. Press **Save** in the bar that appears after a change.
 
+A setting that only works with one kind of Downloader shows only once one of that kind is added: the torrent settings need a torrent Downloader, **Import a pack's episodes as each one finishes** needs a qBittorrent HolyArrs may change, and **Prefer** with **Wait for the other kind** needs both Usenet and torrent Downloaders. What you saved before stays, so it comes back as it was.
+
 | Setting | Default | Change it when |
 |---|---|---|
 | Remove failed downloads from the Downloader | on | You want to inspect failures (off). On also deletes their files |
-| Remove stalled and dead torrents too (shown while Remove failed downloads is on) | on | You want them to keep seeding (off). A torrent tagged `holyarrs-keep` in the download app is never failed for stalling |
+| Remove stalled and dead torrents too (shown while Remove failed downloads is on) | on | You want them to keep seeding (off). A torrent tagged `holyarrs-keep` in the download app is never failed for stalling. A stalled Usenet job is removed either way |
 | When a download fails and nothing else passes | Ask me | You want HolyArrs to keep looking on its own (**Keep waiting**). Only when no copy is in place |
 | Add matched titles to your Library | off | You want a sure match already in a Downloader added without searching |
 | Automatically import matched external downloads | off | You add torrents in your client yourself, in a HolyArrs category, and want them imported once finished. They need a title match, fill only copies you do not have, and stay in the client. Hands-off mode and Look only folders are respected |
@@ -329,6 +331,19 @@ A listed Downloader stays read only whatever its switch says, even after remove 
 - Every Downloader route is in `http://your-server:6262/api/v1/openapi.json`.
 
 </details>
+
+## Reserve space for unpacking
+
+Turn on the [held-back feature](../run/updates.md#held-back-features) `unpack_space`, then open **Settings > Download Handling**. **Reserve space for unpacking** starts off.
+
+1. Turn it on and enter each **Download folder** as HolyArrs sees it. A single mapped folder is filled in for you. Use a folder on the actual download drive.
+2. Enter an **Unpack folder** if the Downloader writes the output on another drive. Leave it empty for the same drive.
+3. Set the estimated unpacked size. At 160%, a 10 GB archive needs another 16 GB. For a copy on the unpack drive, allow room for an extra copy. Leave that off for a move or hardlink.
+4. Save. Check **Downloads** for **Waiting for space** and how much more room the Release needs.
+
+HolyArrs keeps the minimum free space from your file settings. It counts only the bytes still to download, estimates the output for Usenet and suspected archives, and uses the sizes in RAR headers when it unpacks. The estimate can be wrong. The final space check still applies.
+
+HolyArrs checks local folders on each drive together. Missing folders, network shares and unknown Release sizes can prevent a check. New sends wait until space can be checked. For a read-only Downloader or one without individual pause controls, HolyArrs can hold new sends only. It leaves transfers you paused alone. Turning the setting off lets HolyArrs resume transfers it paused on the next check. If you resume a transfer while space is still low, HolyArrs can pause it again.
 
 ## Related
 

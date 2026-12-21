@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.8: menos transferências bloqueadas.** Os torrents mortos e parados, as importações do Usenet e o banner de metadados foram corrigidos. [Veja as novidades](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.12: páginas do telemóvel mais organizadas, descompactação mais segura.** Os botões de plugins, os botões de ordenar, a lista de músicas e o trailer de Explorar encaixam melhor no telemóvel, e as transferências esperam por espaço livre antes de descompactar. [Veja as novidades](https://holyarrs.com/whats-new/)
 
 > Todos os posters, trailers e classificações no teu HolyArrs vêm de um servidor que eu próprio giro e pago, para que continue gratuito para toda a gente. Se o HolyArrs tornou a tua noite de cinema um pouco melhor, um patrocínio mantém as luzes acesas para todos nós 💛
 >

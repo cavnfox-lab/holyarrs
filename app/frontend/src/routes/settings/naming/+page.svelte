@@ -14,7 +14,7 @@
 	import { toasts } from '#lib/core/toasts.svelte.ts';
 
 	let ns = $state<NamingSettings>({ file_pattern: '', folder_pattern: '', colon: 'smart', illegal: 'replace', rename_on_import: true, adopt_scan_limit: 5000, title_language: '' });
-	let fr = $state<FileRules>({ holding_days: 7, delete_at_once: false, min_free_mb: 100, skip_free_space_check: false, unkeep_deleted_movies: false, unkeep_deleted_episodes: false, look_again_deleted_movies: false, look_again_deleted_episodes: false, id_files: 'off' });
+	let fr = $state<FileRules>({ holding_days: 7, delete_at_once: false, min_free_mb: 100, skip_free_space_check: false, unkeep_deleted_movies: false, unkeep_deleted_episodes: false, look_again_deleted_movies: false, look_again_deleted_episodes: false, unkeep_deleted_tracks: false, look_again_deleted_tracks: true, id_files: 'off' });
 	let words = $state<Record<string, string>>({});
 	let example = $state('');
 	let exampleFolder = $state('');
@@ -155,7 +155,7 @@
 			const n = await api.put<NamingView>('/settings/naming', { ...ns, adopt_scan_limit: scanLimit, music_adopt_scan_limit: musicLimit, show_colon: ns.colon, music_colon: ns.colon, show_illegal: ns.illegal, music_illegal: ns.illegal });
 			ns = n.naming;
 			mergedNote = mergeNote(n.naming);
-			fr = await api.put<FileRules>('/settings/files', { holding_days: days, delete_at_once: fr.delete_at_once, min_free_mb: floor, skip_free_space_check: fr.skip_free_space_check, unkeep_deleted_movies: fr.unkeep_deleted_movies, unkeep_deleted_episodes: fr.unkeep_deleted_episodes, look_again_deleted_movies: fr.look_again_deleted_movies, look_again_deleted_episodes: fr.look_again_deleted_episodes, id_files: fr.id_files });
+			fr = await api.put<FileRules>('/settings/files', { holding_days: days, delete_at_once: fr.delete_at_once, min_free_mb: floor, skip_free_space_check: fr.skip_free_space_check, unkeep_deleted_movies: fr.unkeep_deleted_movies, unkeep_deleted_episodes: fr.unkeep_deleted_episodes, look_again_deleted_movies: fr.look_again_deleted_movies, look_again_deleted_episodes: fr.look_again_deleted_episodes, unkeep_deleted_tracks: fr.unkeep_deleted_tracks, look_again_deleted_tracks: fr.look_again_deleted_tracks, id_files: fr.id_files });
 			saved = snapshot();
 			toasts.push(t('settings.naming.saved'), 'ok');
 		} catch (err) {
@@ -280,6 +280,11 @@
 			</Field>
 			<Field id="deleted-episodes" label={t('settings.naming.deletedEpisodes')} hint={t('settings.naming.deletedHint')}>
 				<select id="deleted-episodes" class="input" value={deletedChoice(fr, 'episodes')} onchange={(e) => (fr = withDeletedChoice(fr, 'episodes', e.currentTarget.value as DeletedChoice))}>
+					{#each deletedChoices as [v, label] (v)}<option value={v}>{label}</option>{/each}
+				</select>
+			</Field>
+			<Field id="deleted-tracks" label={t('settings.naming.deletedTracks')} hint={t('settings.naming.deletedHint')}>
+				<select id="deleted-tracks" class="input" value={deletedChoice(fr, 'tracks')} onchange={(e) => (fr = withDeletedChoice(fr, 'tracks', e.currentTarget.value as DeletedChoice))}>
 					{#each deletedChoices as [v, label] (v)}<option value={v}>{label}</option>{/each}
 				</select>
 			</Field>

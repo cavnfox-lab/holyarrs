@@ -1,5 +1,5 @@
 import { decisionName, doneInLibrary, doneLine, groupDecisions, manyWords, phaseTone, removeBody, removeFilesWords, removeStart, releaseOf, withRelease, rowName, split, whyWords } from './downloaders.ts';
-import { completedOf, withCompleted, removeDeletesFiles, removeTitle, removeSent, samePathPair, seedingBody, seedingFields, deadRuleOn, downloadTone, emptyForm, formBody, formFrom, healthLabel, healthTone, pendingAttempts, percent, timeLeft, type DownloaderAttempt, type DownloaderView } from './downloaders.ts';
+import { completedOf, withCompleted, removeDeletesFiles, removeTitle, removeSent, samePathPair, seedingBody, seedingFields, deadRuleOn, handlingKinds, downloadTone, emptyForm, formBody, formFrom, healthLabel, healthTone, pendingAttempts, percent, timeLeft, type DownloaderAttempt, type DownloaderView } from './downloaders.ts';
 import { describe, expect, it } from 'vitest';
 import { type Decision, type DownloadRow } from '../core/types.ts';
 
@@ -22,6 +22,22 @@ const saved: DownloaderView = {
 };
 
 describe('downloaders', () => {
+	it('keeps built-in picks and saved settings without submitting unsupported seeding options', () => {
+		for (const kind of ['holyarrs-direct', 'holyarrs-soulseek', 'holyarrs-usenet', 'holyarrs-torrent'] as const) {
+			const first = emptyForm(kind);
+			expect(first.name).toBeTruthy();
+			expect(formBody(first).kind).toBe(kind);
+			expect(formBody(formFrom({ ...saved, kind })).kind).toBe(kind);
+			expect(formBody(formFrom({ ...saved, kind })).secret).toBe(saved.secret);
+			if (kind === 'holyarrs-torrent') {
+				expect(seedingFields(kind)).toBe('remove');
+				expect(formBody(first)).toHaveProperty('after_seeding');
+			} else {
+				expect(seedingFields(kind)).toBe('none');
+				expect(formBody(first)).not.toHaveProperty('after_seeding');
+			}
+		}
+	});
 	it('colours health and download states', () => {
 		expect(healthTone('working')).toBe('ok');
 		expect(healthTone('paused')).toBe('idle');
@@ -396,5 +412,27 @@ describe('completed downloads', () => {
 		expect(withCompleted(q, 'hide')).toMatchObject({ seed_remove: false, after_import_mode: 'single', category_after_import: 'holyarrs-imported' });
 		expect(withCompleted(q, 'remove')).toMatchObject({ seed_remove: true, after_import_mode: 'off' });
 		expect(withCompleted({ ...q, seed_remove: true }, 'keep')).toMatchObject({ seed_remove: false, after_import_mode: 'off' });
+	});
+
+	it('works out which Download Handling settings can apply', () => {
+		const qbit: DownloaderView = { ...saved, id: 3, kind: 'qbittorrent', protocol: 'torrent' };
+		expect(handlingKinds([])).toEqual({ torrent: false, usenet: false, pack: false, wait: false });
+		expect(handlingKinds([saved])).toEqual({ torrent: false, usenet: true, pack: false, wait: false });
+		expect(handlingKinds([saved, qbit])).toEqual({ torrent: true, usenet: true, pack: true, wait: true });
+		expect(handlingKinds([{ ...qbit, kind: 'transmission' }])).toEqual({ torrent: true, usenet: false, pack: false, wait: false });
+		expect(handlingKinds([{ ...saved, kind: 'plugin-torrent', protocol: 'torrent' }])).toEqual({ torrent: true, usenet: false, pack: false, wait: false });
+		// Packs need a qBittorrent HolyArrs may change.
+		expect(handlingKinds([{ ...qbit, writable: false }]).pack).toBe(false);
+		expect(handlingKinds([{ ...qbit, writable_locked: true }]).pack).toBe(false);
+		// A plugin's own download type, such as soulseek, is neither kind.
+		expect(handlingKinds([{ ...saved, kind: 'plugin', protocol: 'soulseek' }])).toEqual({ torrent: false, usenet: false, pack: false, wait: false });
+		// The built-in engines count by their protocol; only a qBittorrent takes packs one episode at a time.
+		expect(handlingKinds([{ ...saved, kind: 'holyarrs-torrent', protocol: 'torrent' }])).toEqual({ torrent: true, usenet: false, pack: false, wait: false });
+		expect(handlingKinds([{ ...saved, kind: 'holyarrs-usenet', protocol: 'usenet' }, { ...saved, id: 9, kind: 'holyarrs-torrent', protocol: 'torrent' }]).wait).toBe(true);
+		expect(handlingKinds([{ ...saved, kind: 'holyarrs-soulseek', protocol: 'soulseek' }, { ...saved, id: 9, kind: 'holyarrs-direct', protocol: 'direct' }])).toEqual({ torrent: false, usenet: false, pack: false, wait: false });
+		// A saved preference still holds the other kind back, so the wait rule stays until it is cleared.
+		expect(handlingKinds([saved], 'torrent').wait).toBe(true);
+		expect(handlingKinds([saved], 'usenet').wait).toBe(true);
+		expect(handlingKinds([saved], 'either').wait).toBe(false);
 	});
 });

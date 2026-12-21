@@ -58,7 +58,7 @@
 							<span class="sx-ri" class:w={known && d.same} aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" /><path d="M4 12h16M12 4c2.5 2.3 2.5 13.7 0 16M12 4c-2.5 2.3-2.5 13.7 0 16" /></svg></span>
 							<div class="sx-tx">
 								<b>{t('health.ip.title')}</b>
-								<small>HolyArrs {ownText} &middot; {d.name} {known ? d.ips.join(', ') : 'not reported yet'}{#if known} ({d.same ? 'same' : 'different'}){/if}</small>
+								<small>HolyArrs {ownText} &middot; {d.name} {known ? d.ips.join(', ') : 'not reported yet'}{#if known}{' ('}{d.same ? 'same' : 'different'}){/if}</small>
 								{#if known}<small class:am={d.same}>{d.same ? t('health.ip.same') : 'Downloads go through a different address than HolyArrs. Your VPN looks on.'}</small>{:else}<small>Shows once the Downloader reaches trackers or peers.</small>{/if}
 							</div>
 						</div>

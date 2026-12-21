@@ -1,6 +1,7 @@
 import { type SheetEpisode } from '#lib/shows/index.ts';
 import { editedName } from '#lib/downloads/index.ts';
-import type { PickRulesView, SeasonSummary, TitleView } from '#lib/core/types.ts';
+import type { PickRulesView, SeasonSummary, ShowInfo, TitleView } from '#lib/core/types.ts';
+import { allEpisodes } from '#lib/mediafiles/index.ts';
 import { bytes } from '#lib/core/format.ts';
 import { t, appLocale } from '#lib/core/i18n/i18n.svelte.ts';
 
@@ -110,4 +111,14 @@ export function titleFacts(o: TitleView, set?: PickRulesView) {
 export function finaleEpisode(season: number, eps: Pick<SheetEpisode, 'episode' | 'dropped' | 'outside_order'>[]): number {
 	const nums = eps.filter((x) => !x.dropped && !x.outside_order).map((x) => x.episode);
 	return season > 0 && nums.length > 1 ? Math.max(...nums) : 0;
+}
+
+// A show's title-page button: "In library" once every listed episode is there,
+// else how many of the listed episodes are (#2358). A show with nothing listed
+// yet and nothing there is missing, not in the library.
+export function showOwnedWords(sh: ShowInfo): { kind: 'have' | 'missing'; label: string } {
+	const listed = allEpisodes(sh);
+	if (listed > 0 && sh.in_library >= listed) return { kind: 'have', label: t('discover.titleOwned.inLibrary') };
+	if (!listed && !sh.in_library) return { kind: 'missing', label: t('discover.titleOwned.notDownloaded') };
+	return { kind: sh.in_library ? 'have' : 'missing', label: t('discover.titleOwned.episodesOf', { have: sh.in_library, total: listed }) };
 }

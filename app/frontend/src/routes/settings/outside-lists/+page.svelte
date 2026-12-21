@@ -578,7 +578,7 @@
 					{/if}
 					{#if traktSignError}<p class="form-error" role="alert">{traktSignError}</p>{/if}
 				{:else}
-					<p class="small muted" data-testid="trakt-owner-only"><Words key="settings.outsideLists.traktOwnerOnly" links={{ a: '/account#trakt-me' }} /></p>
+					<p class="small muted" data-testid="trakt-owner-only"><Words key="settings.outsideLists.traktOwnerOnly" links={{ a: '/settings/account#trakt-me' }} /></p>
 				{/if}
 			</section>
 		{/if}

@@ -67,6 +67,18 @@ func rank(rels []ReleaseFacts, vs []Verdict, rules PickRulesBody, packsFirst boo
 		return 1
 	}
 	keys = append([]key{{"normal audio", normal, normal, true}}, keys...)
+	// A name that shows the Version's audio language beats one that only may
+	// hold it (MULTI, DUAL, no language word): those are checked only after
+	// the download, and often lack it (#2541).
+	if slices.ContainsFunc(idx, func(i int) bool { return vs[i].AudioUnsure }) {
+		shown := func(i int) int {
+			if vs[i].AudioUnsure {
+				return 0
+			}
+			return 1
+		}
+		keys = append([]key{{"audio language shown", shown, shown, true}}, keys...)
+	}
 	if rules.Language.WaitDays > 0 {
 		// With a language wait, a wanted language wins over the original.
 		lang := func(i int) int {
@@ -113,6 +125,9 @@ func rank(rels []ReleaseFacts, vs []Verdict, rules PickRulesBody, packsFirst boo
 			if x, y := k.a(a), k.a(b); x != y {
 				if k.name == "normal audio" {
 					return y - x, "on audio description (normal audio preferred)"
+				}
+				if k.name == "audio language shown" {
+					return y - x, "on audio language (the name shows the language this Version needs)"
 				}
 				if k.name == "preferred protocol" {
 					return y - x, "on preferred protocol"

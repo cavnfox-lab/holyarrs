@@ -76,6 +76,8 @@ export interface TitleView {
 	resolutions?: number[];
 	// Extra copies of the title found on disk (Library list only).
 	extra_copies?: number;
+	// How many of a show's versions have a present episode file (Library list only).
+	file_versions?: number;
 	asks?: Ask[];
 	show?: ShowInfo;
 	// The different qualities among a show's files (title page only).
@@ -623,6 +625,7 @@ export interface DownloadView {
 }
 
 export interface DownloadRow extends DownloadView {
+	spaceNote?: string;
 	phase: string;
 	name: string;
 	title_id?: number;
@@ -642,6 +645,8 @@ export interface DownloadRow extends DownloadView {
 	clear_waiting?: { next_try: string; tries: number; reason?: string };
 	can_act: boolean;
 	client_locked?: boolean;
+	/** An ended job on a read-only Downloader: Remove only hides it here, and the Downloader keeps it. */
+	hide_only?: boolean;
 	/** Its Downloader was removed and no other one holds it: Remove clears HolyArrs' own record only. */
 	downloader_gone?: boolean;
 	/** Finished and still waiting for its import: Import again asks for it. */

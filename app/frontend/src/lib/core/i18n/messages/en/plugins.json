@@ -287,6 +287,7 @@
 	"plugins.netLocked": "Reach nothing else: other websites and devices are blocked",
 	"plugins.netLockOldKernel": "This system's Linux is too old for the plugin network lock, which keeps each plugin to the websites it lists. It needs Linux 5.9 or newer.",
 	"plugins.netLockBlocked": "Your container's security settings block the network lock, which keeps each plugin to the websites it lists. To fix it, run HolyArrs with Docker's default security settings.",
+	"plugins.netLockCheckFailed": "HolyArrs couldn't confirm the plugin network lock, which keeps each plugin to the websites it lists. The check failed on this system for a reason it couldn't pin down. The HolyArrs log names the step that failed.",
 	"plugins.netLockTurnedOff": "A Linux feature the network lock needs is turned off on this system, so it can't keep each plugin to the websites it lists.",
 	"plugins.noNetCardTitle": "Network lock isn't available",
 	"plugins.noNetRisk": "Without it, a plugin that uses the internet could reach any website or device on your network. Only signed plugins from the HolyArrs list can run.",

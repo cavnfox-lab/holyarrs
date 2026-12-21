@@ -241,7 +241,7 @@
 						<span class="av" aria-hidden="true">{(p.user_name || p.name).slice(0, 1).toUpperCase()}</span>
 						<div class="who">
 							<span class="name">{p.linked && p.user_name ? p.user_name : p.name}</span>
-							<span class="tp-sub">{p.server}{p.linked && p.user_name && p.user_name !== p.name ? ` · ${p.name}` : ''}{#if !p.linked} <span class="chip">{t('library.stats.notLinked')}</span>{/if}</span>
+							<span class="tp-sub">{p.server}{p.linked && p.user_name && p.user_name !== p.name ? ` · ${p.name}` : ''}{#if !p.linked}{' '}<span class="chip">{t('library.stats.notLinked')}</span>{/if}</span>
 						</div>
 						<span class="counts">
 							<span>{unitWord('movie', p.movies, t)}</span>
@@ -265,7 +265,7 @@
 	{#if fileRows.length}
 		<div class="check">
 			<Button variant="secondary" icon="refresh" onclick={checkFiles} disabled={checking} busy={checking} data-testid="stats-check">{t('updates.band.checkNow')}</Button>
-			<span role="status">{#if checking}{t('home.checking')} · {/if}{#if checking || results.length}{tn('mediafiles.unit.file', results.length)}{/if}</span>
+			<span role="status">{#if checking}{t('home.checking')}{' · '}{/if}{#if checking || results.length}{tn('mediafiles.unit.file', results.length)}{/if}</span>
 		</div>
 	{/if}
 	{#if results.length}

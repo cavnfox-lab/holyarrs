@@ -521,6 +521,9 @@ export function libraryCards(lib: HomeAnswer['library'], downloadsHref?: string)
 	return out;
 }
 
+/** libraryEmpty: no item of any kind has a file on disk yet, so the disk tile's 0 B says nothing on its own (#2499). */
+export const libraryEmpty = (cards: Pick<LibraryCardView, 'segments'>[]) => !cards.some((c) => c.segments.some((s) => s.key === 'on_disk' && s.count > 0));
+
 /** fallbackRows is the order used while GET /home is unreachable: only the rows the page can fill itself. */
 export function fallbackRows(owner: boolean): HomeRow[] {
 	return owner ? ['attention', 'approval', 'asks', 'soon', 'discover'] : ['asks', 'soon', 'discover'];

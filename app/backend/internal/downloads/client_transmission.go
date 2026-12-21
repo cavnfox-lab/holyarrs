@@ -16,6 +16,7 @@ import (
 	"sync"
 	"time"
 
+	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/outbound"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 )
@@ -28,6 +29,7 @@ var transmissionNames = map[string]string{
 	"metadataPercentComplete": "metadata_percent_complete", "rateDownload": "rate_download", "rateUpload": "rate_upload", "peersSendingToUs": "peers_sending_to_us", "peersGettingFromUs": "peers_getting_from_us", "bytesCompleted": "bytes_completed",
 	"isFinished": "is_finished", "errorString": "error_string", "recheckProgress": "recheck_progress",
 	"torrent-added": "torrent_added", "torrent-duplicate": "torrent_duplicate", "delete-local-data": "delete_local_data",
+	"seedRatioLimit": "seed_ratio_limit", "seedRatioMode": "seed_ratio_mode", "seedIdleLimit": "seed_idle_limit", "seedIdleMode": "seed_idle_mode",
 }
 
 // Transmission is a Client for the Transmission RPC API.
@@ -269,6 +271,28 @@ func (tr *Transmission) Add(ctx context.Context, r AddRequest) (string, error) {
 		return "", errors.Join(ErrUncertain, errors.New("the torrent belongs to another download"))
 	}
 	return got, nil
+}
+
+// setSeedGoal sets one torrent's own ratio and idle limits in Transmission
+// (mode 1 overrides the global ones). Transmission has no seed-time limit, so
+// the seed time becomes its idle limit, as the arr apps do: it never stops
+// seeding before that many minutes have passed.
+func (tr *Transmission) setSeedGoal(ctx context.Context, id string, g domain.SeedGoal) error {
+	id = strings.ToLower(id)
+	if !releasename.ValidInfoHash(id) {
+		return errBadHash
+	}
+	args := map[string]any{"ids": []string{id}}
+	if g.Ratio != nil {
+		args["seedRatioLimit"], args["seedRatioMode"] = *g.Ratio, 1
+	}
+	if g.Minutes != nil {
+		args["seedIdleLimit"], args["seedIdleMode"] = *g.Minutes, 1
+	}
+	if len(args) == 1 {
+		return nil
+	}
+	return tr.call(ctx, "torrent-set", args, nil)
 }
 
 // Remove deletes the torrent, and its data when deleteFiles is set.

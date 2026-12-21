@@ -347,8 +347,12 @@ func (s *Searcher) loadAlbum(ctx context.Context, ti mediafiles.Title, ver media
 	if err != nil {
 		return set, err
 	}
+	editions, err := mediafiles.AlbumEditionNames(ctx, db, ti.ID)
+	if err != nil {
+		return set, err
+	}
 	for _, p := range parts {
-		a := mediafiles.AlbumRef{PartID: p.ID, Name: p.Name}
+		a := mediafiles.AlbumRef{PartID: p.ID, Name: p.Name, Editions: editions[p.ID]}
 		if p.ReleaseDate != nil {
 			a.Year = p.ReleaseDate.Year()
 		}

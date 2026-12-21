@@ -54,10 +54,11 @@ type Publisher interface {
 
 // Manager sends Releases to Downloaders and keeps Download records in step.
 type Manager struct {
-	Store    *database.Store
-	Live     Publisher                                 // may be nil
-	Engine   func(d domain.Downloader) (Engine, error) // nil means the built-in adapters
-	SavePath string                                    // where the Downloader saves, as it sees it
+	diskSpace spaceManager
+	Store     *database.Store
+	Live      Publisher                                 // may be nil
+	Engine    func(d domain.Downloader) (Engine, error) // nil means the built-in adapters
+	SavePath  string                                    // where the Downloader saves, as it sees it
 	// ConfigDir is HolyArrs's own config folder. A Downloader's save root is
 	// never kept inside it or around it.
 	ConfigDir string
@@ -284,6 +285,26 @@ func (m *Manager) EngineFor(ctx context.Context, d domain.Downloader) (Engine, e
 func (m *Manager) engineWith(d domain.Downloader, secret string) (Engine, error) {
 	h := Client(d.URL, d.AllowLocal)
 	caps := m.speedCapOf(d.ID)
+	if protocol, ok := builtInProtocol(d.Adapter); ok {
+		switch protocol {
+		case "torrent":
+			q := NewBuiltInTorrent(d.URL, secret, h)
+			q.cats = d.Categories()
+			return q, nil
+		case "usenet":
+			return NewBuiltInUsenet(d.URL, secret, h), nil
+		case "soulseek":
+			e := NewBuiltInSoulseek(d.URL, secret, h)
+			e.Category, e.Others = d.Category, otherCategories(d)
+			return e, nil
+		case "direct":
+			e := NewBuiltInDirect(d.URL, secret, h)
+			e.Category, e.Others = d.Category, otherCategories(d)
+			e.PathMap, e.SaveRoot = d.PathMap, m.SavePath
+			e.Keep = m.libraryFolders
+			return e, nil
+		}
+	}
 	switch d.Adapter {
 	case "qbittorrent":
 		q := NewQbittorrentKey(d.URL, secret, h)

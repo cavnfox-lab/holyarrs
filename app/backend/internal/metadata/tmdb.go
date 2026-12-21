@@ -456,7 +456,7 @@ func stripURL(err error) error {
 // Search finds movies by name, and by year when year is not 0.
 func (t *TMDB) Search(ctx context.Context, query string, year int) ([]Movie, error) {
 	rd := MovieSearchRead(query, year)
-	b, err := t.get(ctx, rd.Path, rd.Query)
+	b, err := t.get(ctx, rd.Path, searchQuery(ctx, rd.Query))
 	if err != nil {
 		return nil, err
 	}
