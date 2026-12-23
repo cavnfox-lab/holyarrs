@@ -24,10 +24,9 @@ type ReleaseFacts struct {
 	PublishedAt    time.Time
 	InfoHash       string
 	Files          []string
-	SourcePriority int // lower wins
-	// Trusted: the Release's Source is one a person trusts (a setting); it may be posted before its air date.
-	Trusted   bool
-	Freeleech bool
+	SourcePriority int  // lower wins
+	Trusted        bool // its Source is one a person trusts; it may be posted before its air date
+	Freeleech      bool
 	// Dangerous: a Download of this Release (by info hash or name) failed
 	// before because its files were a program.
 	Dangerous bool
@@ -95,11 +94,9 @@ type Current struct {
 
 // SlotSet is the Slots a Release matched, with what judging needs about them.
 type SlotSet struct {
-	Match   Match
-	SlotIDs []int64
-	// FillIDs are the SlotIDs a trusted Source's release fills before their air date (Slots not out yet).
-	FillIDs        []int64
-	RuntimeMinutes int
+	Match            Match
+	SlotIDs, FillIDs []int64 // FillIDs: those a trusted Source's release fills before their air date
+	RuntimeMinutes   int
 	// WholeMinutes is RuntimeMinutes when it covers all the Release holds.
 	WholeMinutes  int
 	Out           bool // the ReleaseFacts gate is open (movies) or the air date passed

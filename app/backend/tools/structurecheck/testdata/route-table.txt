@@ -392,8 +392,6 @@ GET /blocklist auth=unlisted scope=admin assurance=false part=-
 GET /calendar auth=unlisted scope=admin assurance=false part=-
 GET /command auth=unlisted scope=admin assurance=false part=-
 GET /command/{id} auth=unlisted scope=admin assurance=false part=-
-GET /config/downloadclient auth=unlisted scope=admin assurance=false part=-
-GET /config/downloadclient/{id} auth=unlisted scope=admin assurance=false part=-
 GET /config/mediamanagement auth=unlisted scope=admin assurance=false part=-
 GET /config/mediamanagement/{id} auth=unlisted scope=admin assurance=false part=-
 GET /config/naming auth=unlisted scope=admin assurance=false part=-
@@ -421,7 +419,6 @@ GET /indexer auth=unlisted scope=admin assurance=false part=-
 GET /indexer/schema auth=unlisted scope=admin assurance=false part=-
 GET /indexer/{id} auth=unlisted scope=admin assurance=false part=-
 GET /language auth=unlisted scope=admin assurance=false part=-
-GET /language/{id} auth=unlisted scope=admin assurance=false part=-
 GET /languageprofile auth=unlisted scope=admin assurance=false part=-
 GET /lidarr/ auth=manage_library scope=compat assurance=false part=music
 GET /live auth=signed_in scope=read assurance=false part=core

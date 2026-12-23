@@ -269,14 +269,8 @@ type AdoptEpisodeFile struct {
 	// by_name (the numbers give another episode; the name placed it) or
 	// disagree (names or running number and numbers do not fit: left
 	// alone, or on TheTVDB kept by its numbers when the name is no
-	// episode's). In a move, a file the old app's list placed has the
-	// rule that did: list_id, list_name, list_number_date,
-	// list_number_name or list_date_name.
+	// episode's).
 	Check string `json:"check,omitempty"`
-	// OldList says the old app's own list left the file alone, as its
-	// episode there is not exactly one episode here: no scan links it by
-	// its name after.
-	OldList bool `json:"-"`
 }
 
 // StepSearchShow is the chain step after a new show's scan when it was

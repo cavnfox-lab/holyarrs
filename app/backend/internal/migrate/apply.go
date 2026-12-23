@@ -180,7 +180,7 @@ func LoadPlan(ctx context.Context, st *database.Store, ids []int64, ch Choices) 
 		in = append(in, Input{ID: id, Snap: s})
 	}
 	ch.Libraries = append(ch.Libraries, libraryFolders(ctx, st)...)
-	return BuildPlan(in, withShowSource(ctx, st, ch)), nil
+	return BuildPlan(in, ch), nil
 }
 
 // SuggestRules suggests a path rule for every old library folder that is

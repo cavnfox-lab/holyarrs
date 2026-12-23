@@ -230,7 +230,7 @@ func (r *run) title(it Item) (string, string) {
 		if fk != nil {
 			d += r.fourKDryWords(t.Kind, fk)
 		}
-		return res, d + r.oldListNote(t, lib, other != "" || noFiles || fallback != "")
+		return res, d
 	}
 	var res []library.AdoptResult
 	var err error
@@ -264,7 +264,6 @@ func (r *run) title(it Item) (string, string) {
 				c.ID, c.SeasonsDiffer, other = sid, o != "", o
 				c.Seasons, c.EpisodeOrder, c.NewSeasons, c.SeasonFolders = library.SeasonsAll, t.EpisodeOrder, t.NewSeasons, t.SeasonFolders
 			}
-			c.Old = oldShowOf(t)
 			var e error
 			actx := r.ctx
 			if r.noWait {
@@ -397,7 +396,9 @@ func (r *run) title(it Item) (string, string) {
 	if fallback != "" {
 		d = "added to " + fallback + " as wanted with no files; needs attention: its old folder " + filepath.ToSlash(dir) + " is not on this server; fix its folder or add a path rule"
 	}
-	d += adoptedFilesNote(res[0])
+	if res[0].File != "" {
+		d += ", with " + res[0].File
+	}
 	if fourKKept {
 		d += fourKOnlyKept
 	} else if !t.KeepUpToDate && other == "" {

@@ -96,14 +96,6 @@ var overrides = map[string]Group{
 	"POST /api/v1/downloaders/{id}/test":             Settings,
 	"POST /api/v1/downloaders/{id}/category":         Settings,
 	"GET /api/v1/downloaders/{id}/categories":        Settings,
-	// The Downloader's own view of a torrent: the admin scope keeps it off
-	// read-only API keys, so it is kept off See too.
-	"GET /api/v1/downloads/{id}/detail": Control,
-	// Mark failed removes the download and its files from the Downloader
-	// when Remove failed downloads is on; an import of a better copy moves
-	// the Library's old file aside, to be removed after the holding days.
-	"POST /api/v1/downloads/{id}/mark-failed":               Delete,
-	"POST /api/v1/downloads/{id}/import":                    Delete,
 	"GET /api/v1/media-servers/{id}/playback":               Admin,
 	"GET /api/v1/media-servers/{id}/playback/{play}/poster": Admin,
 	"PUT /api/v1/media-servers/{id}/playback":               Admin,
@@ -156,7 +148,7 @@ var settingsPrefixes = []string{
 	"/api/v1/schedules", "/api/v1/alerts", "/api/v1/ask-limits", "/api/v1/outside-lists", "/api/v1/my",
 	"/api/v1/account", "/api/v1/health/checks/run", "/api/v1/tags", "/api/v1/watch-services",
 	"/config", "/customformat", "/delayprofile", "/indexer", "/notification", "/qualitydefinition",
-	"/downloadclient", "/qualityprofile", "/rootfolder", "/tag", "/languageprofile", "/language",
+	"/downloadclient", "/qualityprofile", "/rootfolder", "/tag", "/languageprofile",
 }
 
 // deleteWords in a write path mean it takes something away.

@@ -93,9 +93,6 @@ type Choices struct {
 	// Names says what happens to the names of files already there and
 	// later imports: NamesKeep ("" too) or NamesRename.
 	Names string `json:"names,omitempty"`
-	// showSource is this server's show details source, which LoadPlan
-	// reads: Sonarr's anime type means absolute order only on TheTVDB.
-	showSource string
 }
 
 // Names choices: keep the files' names as they are (rename on import off),
@@ -317,9 +314,6 @@ type TitlePlan struct {
 	// OldEpisodes are the old app's episodes in each file, by the file's
 	// base name: a show whose seasons differ places a file by them.
 	OldEpisodes map[string][]OldEpisode `json:"old_episodes,omitempty"`
-	// OldSeasons is every regular episode the old app lists, with a file
-	// or not, for its seasons that match one for one.
-	OldSeasons []OldEpisode `json:"old_seasons,omitempty"`
 	// Releases are the release each file came from as the old app recorded
 	// it (scene name and group), by the file's base name.
 	Releases map[string]OldRelease `json:"releases,omitempty"`

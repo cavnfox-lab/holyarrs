@@ -353,12 +353,6 @@ type ShowAdoption struct {
 	Adopted  int
 	Episodes int
 	Unknown  []string
-	// Old is what the old app knew of the show folder (the move from other
-	// apps), nil outside a move; even with no file in its list, the show
-	// came from it, so a file it did not track is left alone. AddShow fills
-	// Overruled with the files it placed against their names.
-	Old       *library.OldShow
-	Overruled []string
 }
 
 // adoptFileInfo is the media info of one mapped file: the quality step its
@@ -404,21 +398,12 @@ func adoptEpisodesTx(ctx context.Context, tx *sql.Tx, titleID, versionID, pickRu
 	for _, af := range files {
 		if len(af.Keys) == 0 {
 			a.Unknown = append(a.Unknown, af.Path+": "+af.Why)
-			if a.SeasonsDiffer || af.OldList {
+			if a.SeasonsDiffer {
 				// Noted in this same write, so no scan links it first.
 				release := strings.TrimSuffix(path.Base(af.Path), path.Ext(af.Path))
 				reason := seasonsDiffer
-				if !a.SeasonsDiffer {
-					reason = oldListUnplaced
-				}
-				// The steps the old app's list tried go with the note, for
-				// placing the file by hand.
-				info := map[string]any{}
-				if af.OldList {
-					info[library.AdoptNoteKey] = af.Why
-				}
 				f := &mediafiles.File{SlotIDs: []int64{}, VersionID: versionID, RelativePath: af.Path, Size: af.Size, AddedAt: now, Languages: []string{},
-					MediaInfo: info, ReleaseName: &release, Origin: "found", PlacedBy: "none", Role: "main", State: "present", LeftoverReason: &reason}
+					MediaInfo: map[string]any{}, ReleaseName: &release, Origin: "found", PlacedBy: "none", Role: "main", State: "present", LeftoverReason: &reason}
 				if _, err := database.Insert(tx, "files", f, by); err != nil {
 					return err
 				}
@@ -513,12 +498,8 @@ func (s *Service) adoptShowOne(ctx context.Context, lf mediafiles.LibraryFolder,
 	if keepHave {
 		seasons = library.SeasonsFuture
 	}
-	opt := ShowAddOptions{MoreVersions: c.MoreVersions(), LibraryFolderID: lf.ID, WhyAdded: "import", Adopt: a, KeepUpToDate: keep, SeasonsDiffer: c.SeasonsDiffer,
-		EpisodeOrder: c.EpisodeOrder, NewSeasons: c.NewSeasons, SeasonFolders: c.SeasonFolders, Seasons: seasons, KeepHave: keepHave}
-	if a.Old = c.Old; c.Old != nil && opt.EpisodeOrder == "" {
-		opt.EpisodeOrder = c.Old.EpisodeOrder
-	}
-	id, _, err := s.AddShow(ctx, c.ID, opt, by)
+	id, _, err := s.AddShow(ctx, c.ID, ShowAddOptions{MoreVersions: c.MoreVersions(), LibraryFolderID: lf.ID, WhyAdded: "import", Adopt: a, KeepUpToDate: keep, SeasonsDiffer: c.SeasonsDiffer,
+		EpisodeOrder: c.EpisodeOrder, NewSeasons: c.NewSeasons, SeasonFolders: c.SeasonFolders, Seasons: seasons, KeepHave: keepHave}, by)
 	if dup := (*ShowAlreadyAddedError)(nil); errors.As(err, &dup) {
 		// In the Library from another Library folder: this one is another Version.
 		r.TitleID = dup.TitleID
@@ -527,7 +508,7 @@ func (s *Service) adoptShowOne(ctx context.Context, lf mediafiles.LibraryFolder,
 	if err != nil {
 		return r, err
 	}
-	r.TitleID, r.Episodes, r.Unknown, r.Overruled = id, a.Episodes, a.Unknown, a.Overruled
+	r.TitleID, r.Episodes, r.Unknown = id, a.Episodes, a.Unknown
 	if len(a.Unknown) > 0 {
 		s.noteLeftAlone(ctx, lf, id, by)
 	}
@@ -537,12 +518,9 @@ func (s *Service) adoptShowOne(ctx context.Context, lf mediafiles.LibraryFolder,
 	if len(a.Unknown) > 0 {
 		summary += fmt.Sprintf(", %d files left alone", len(a.Unknown))
 	}
-	data := map[string]any{"library_folder_id": lf.ID, "folder": c.Folder, "id": c.ID, "files": a.Adopted, "episodes": a.Episodes, "left_alone": a.Unknown}
-	if len(a.Overruled) > 0 {
-		summary += fmt.Sprintf(", %d files placed by the old app's list where their names disagree", len(a.Overruled))
-		data["placed_by_old_app"] = a.Overruled
-	}
-	s.Emit(ctx, &domain.Event{Actor: by, Kind: domain.EventAdopted, TitleID: &id, Summary: summary, Data: data, GroupKey: library.GroupKey(id)})
+	s.Emit(ctx, &domain.Event{Actor: by, Kind: domain.EventAdopted, TitleID: &id, Summary: summary,
+		Data:     map[string]any{"library_folder_id": lf.ID, "folder": c.Folder, "id": c.ID, "files": a.Adopted, "episodes": a.Episodes, "left_alone": a.Unknown},
+		GroupKey: library.GroupKey(id)})
 	return r, nil
 }
 
@@ -632,9 +610,8 @@ func (s *Service) recordFoundEpisodes(ctx context.Context, lf mediafiles.Library
 	// episodes are still empty gets linked.
 	// While a show's files wait to be placed because the old app numbers
 	// its seasons differently, none is linked by the numbers in its name;
-	// a file noted for that reason, or left alone by the old app's list,
-	// never is.
-	notes, oldNumbers, otherwise := map[string]int64{}, map[int64]string{}, map[int64]bool{}
+	// a file noted for that reason never is.
+	notes, oldNumbers, otherwise := map[string]int64{}, map[int64]bool{}, map[int64]bool{}
 	waiting := mediafiles.SeasonsDiffer(ctx, db, t.ID) == 1
 	found, err := mediafiles.FoundNotes(ctx, db, v.ID)
 	if err != nil {
@@ -642,9 +619,7 @@ func (s *Service) recordFoundEpisodes(ctx context.Context, lf mediafiles.Library
 	}
 	for _, f := range found {
 		notes[strings.ToLower(f.Path)] = f.ID
-		if f.Reason == seasonsDiffer || f.Reason == oldListUnplaced {
-			oldNumbers[f.ID] = f.Reason
-		}
+		oldNumbers[f.ID] = f.Reason == seasonsDiffer
 		// Its season is numbered another way: the numbers in its name
 		// never link it.
 		otherwise[f.ID] = f.Reason == mediafiles.ReasonNumberedOtherwise
@@ -675,7 +650,7 @@ func (s *Service) recordFoundEpisodes(ctx context.Context, lf mediafiles.Library
 				slotIDs = append(slotIDs, sid)
 			}
 		}
-		differ := waiting || oldNumbers[note] != ""
+		differ := waiting || oldNumbers[note]
 		if differ {
 			slotIDs = []int64{}
 		}
@@ -751,11 +726,8 @@ func (s *Service) recordFoundEpisodes(ctx context.Context, lf mediafiles.Library
 			}
 		}
 		reason := leftoverReason(af, len(slotIDs))
-		switch {
-		case waiting:
+		if differ {
 			reason = seasonsDiffer
-		case differ:
-			reason = oldNumbers[note]
 		}
 		if note != 0 {
 			if err := s.Store.Write(ctx, func(tx *sql.Tx) error { return mediafiles.SetLeftoverReason(ctx, tx, note, reason) }); err != nil {
@@ -779,6 +751,34 @@ func (s *Service) recordFoundEpisodes(ctx context.Context, lf mediafiles.Library
 		known[strings.ToLower(af.Path)] = true
 	}
 	return n, nil
+}
+
+// seasonsDiffer is the leftover reason of a file the old app numbered by
+// other seasons than the show here.
+const seasonsDiffer = "seasons_differ"
+
+// leftoverReason is the short key the app translates for why a found file
+// fills no episode; slots is how many of its episodes have a Slot.
+func leftoverReason(af library.AdoptEpisodeFile, slots int) string {
+	switch {
+	case len(af.Keys) > 0 && slots == len(af.Keys):
+		return "episode_has_file"
+	case len(af.Keys) > 0:
+		return "episode_not_listed"
+	case strings.Contains(af.Why, whyOtherLayout) || strings.Contains(af.Why, whyNumbersAlone):
+		// Other files of its season are numbered another way (outvoted, shaky).
+		return mediafiles.ReasonNumberedOtherwise
+	case strings.Contains(af.Why, "no episode numbers"):
+		return "no_episode_numbers"
+	case strings.Contains(af.Why, "whole seasons"):
+		return "whole_season"
+	case strings.Contains(af.Why, "bigger file"):
+		return "bigger_file_same_episode"
+	case af.Check == checkDisagree && !strings.Contains(af.Why, "claims"):
+		// Its episode name is another episode's, or close to one.
+		return "name_disagrees"
+	}
+	return "episode_not_listed"
 }
 
 // showFolderOK says folder is a show folder directly in the Library

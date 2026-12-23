@@ -39,7 +39,6 @@ func saveSearchSettings(tx *sql.Tx, in SearchSettings, by domain.Actor, now time
 		SettingNameShowsAudio: strconv.FormatBool(in.NameShowsAudio),
 		SettingEpisodeMinutes: strconv.Itoa(in.EpisodeDefaultMinutes), SettingMinimumAge: strconv.Itoa(in.MinimumAgeMinutes),
 		SettingRetention: strconv.Itoa(in.RetentionDays), SettingMaximumSize: strconv.Itoa(in.MaximumSizeMB),
-		SettingUpgradeFloorMB: strconv.Itoa(in.UpgradeSearchMinFreeMB), SettingRetryDays: strconv.Itoa(in.MissingSearchRetryDays),
 		SettingTrustedSources: trustedList(in.TrustedSources)} {
 		if k == SettingMissingCount && in.MissingSearchCount == 0 {
 			continue // off keeps the last count for when it is turned on again

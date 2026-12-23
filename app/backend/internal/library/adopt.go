@@ -537,8 +537,7 @@ type AdoptChoice struct {
 	// its path there with forward slashes (RecordedMovieVideo); it becomes
 	// the File instead of the biggest video when it is there. Only the move
 	// from other apps sets it.
-	File string   `json:"-"`
-	Old  *OldShow `json:"-"` // what the old app knew of a show folder; only the move sets it
+	File string `json:"-"`
 }
 
 // AdoptResult says what happened to one choice.
@@ -555,7 +554,6 @@ type AdoptResult struct {
 	// A show folder: the episodes its files filled and the files left alone.
 	Episodes int      `json:"episodes,omitempty"`
 	Unknown  []string `json:"unknown,omitempty"`
-	OldShowPlaced
 }
 
 // Adopt adds each chosen folder or collection video as a movie in place.

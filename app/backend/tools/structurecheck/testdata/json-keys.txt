@@ -142,7 +142,6 @@ airDateUtc
 airTime
 air_date
 air_date_style
-air_date_utc
 air_day
 air_time
 airdate
@@ -722,7 +721,6 @@ episodeIds
 episodeNumber
 episodeRequested
 episode_count
-episode_days
 episode_default_minutes
 episode_group
 episode_group_id
@@ -1399,7 +1397,6 @@ missing
 missing_search_better
 missing_search_count
 missing_search_music
-missing_search_retry_days
 missing_search_shows
 mode
 mode_locked
@@ -1596,7 +1593,6 @@ old_episodes
 old_id
 old_path
 old_paths
-old_seasons
 on
 on_delete
 on_disk
@@ -2610,7 +2606,6 @@ upgradeAllowed
 upgrade_allowed
 upgrade_min_points
 upgrade_over_server
-upgrade_search_min_free_mb
 upgrades
 uploadLength
 uploadSpeed

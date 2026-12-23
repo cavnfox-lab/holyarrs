@@ -11,9 +11,8 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/sources"
 )
 
-// Sonarr's episode list keeps every row: one with a file, one the user
-// switched off (watched, then deleted), and the others too, whose air days
-// count for a season matched one for one.
+// Sonarr's episode list keeps rows with a file and rows the user switched
+// off, so an off episode with no file (watched, then deleted) is not lost.
 func TestKeepEpisodeKeepsOffEpisodes(t *testing.T) {
 	cases := []struct {
 		row  map[string]any
@@ -21,8 +20,8 @@ func TestKeepEpisodeKeepsOffEpisodes(t *testing.T) {
 	}{
 		{map[string]any{"episodefileid": 7.0, "monitored": true}, true},
 		{map[string]any{"episodefileid": 0.0, "monitored": false}, true},
-		{map[string]any{"episodefileid": 0.0, "monitored": true}, true},
-		{map[string]any{"episodefileid": 0.0}, true},
+		{map[string]any{"episodefileid": 0.0, "monitored": true}, false},
+		{map[string]any{"episodefileid": 0.0}, false},
 	}
 	for _, c := range cases {
 		if got := keepEpisode(c.row) != nil; got != c.kept {

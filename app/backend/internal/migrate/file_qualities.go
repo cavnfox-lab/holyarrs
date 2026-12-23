@@ -7,7 +7,6 @@ import (
 	"path"
 	"strconv"
 	"strings"
-	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
 )
@@ -46,7 +45,7 @@ func (r arrReader) fileQualitiesAPI(ctx context.Context, c *apiClient, out *arrR
 		})
 		out.sets["filequalities"] = rows
 	case Sonarr:
-		var rows, off, days []map[string]any
+		var rows, off []map[string]any
 		skipped := 0
 		var ids []int64
 		out.eachTitle(func(m map[string]any) { ids = append(ids, num(m["id"])) })
@@ -69,7 +68,6 @@ func (r arrReader) fileQualitiesAPI(ctx context.Context, c *apiClient, out *arrR
 			}
 			byFile := oldEpisodesByFile(eps)
 			off = append(off, episodesOffRows(eps, id)...)
-			days = append(days, episodeDayRows(eps, id)...)
 			for _, f := range got {
 				rows = append(rows, fileRow(id, f, qualityName(f["quality"], nil), byFile[num(f["id"])]))
 			}
@@ -79,7 +77,6 @@ func (r arrReader) fileQualitiesAPI(ctx context.Context, c *apiClient, out *arrR
 		}
 		out.sets["filequalities"] = rows
 		out.sets["episodesoff"] = off
-		out.sets["episodedays"] = days
 	}
 }
 
@@ -99,7 +96,6 @@ func (r arrReader) fileQualitiesBackup(ctx context.Context, t table, out *arrRow
 			}
 			byFile = oldEpisodesByFile(list)
 			out.sets["episodesoff"] = episodesOffRows(list, 0)
-			out.sets["episodedays"] = episodeDayRows(list, 0)
 		}
 	}
 	if name == "" || !t.exists(ctx, name) {
@@ -212,30 +208,9 @@ func oldEpisodesByFile(rows []any) map[int64][]OldEpisode {
 		if len(day) > 10 {
 			day = day[:10]
 		}
-		e := OldEpisode{Season: int(num(m["seasonnumber"])), Number: int(num(m["episodenumber"])), Absolute: int(num(m["absoluteepisodenumber"])),
-			AirDate: day, AirDateUTC: utcDay(str(m["airdateutc"])), Title: str(m["title"])}
-		if id := num(m["tvdbid"]); id > 0 {
-			e.TVDB = strconv.FormatInt(id, 10)
-		}
-		out[num(m["episodefileid"])] = append(out[num(m["episodefileid"])], e)
+		out[num(m["episodefileid"])] = append(out[num(m["episodefileid"])], OldEpisode{Season: int(num(m["seasonnumber"])), Number: int(num(m["episodenumber"])), AirDate: day, Title: str(m["title"])})
 	}
 	return out
-}
-
-// utcDay is the UTC day, as YYYY-MM-DD, of a time the old app keeps in
-// UTC, as its API (RFC 3339) or a backup (a space for the "T") writes it;
-// "" when it is none.
-func utcDay(s string) string {
-	s = strings.TrimSpace(s)
-	for _, layout := range []string{time.RFC3339, "2006-01-02 15:04:05Z07:00", "2006-01-02T15:04:05", "2006-01-02 15:04:05"} {
-		if t, err := time.Parse(layout, s); err == nil {
-			return t.UTC().Format(time.DateOnly)
-		}
-	}
-	if t, err := time.Parse(time.DateOnly, s); err == nil {
-		return t.Format(time.DateOnly)
-	}
-	return ""
 }
 
 // fileFacts is the recorded quality and the old app's episodes of each
