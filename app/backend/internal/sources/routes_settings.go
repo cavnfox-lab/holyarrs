@@ -4,7 +4,6 @@ import (
 	"context"
 	"database/sql"
 	"net/http"
-	"slices"
 	"strconv"
 	"time"
 
@@ -18,10 +17,6 @@ type SearchSettings struct {
 	MissingSearchCount  int  `json:"missing_search_count"`  // per daily run; 0 is off, at most 500
 	MissingSearchBetter bool `json:"missing_search_better"` // the daily run also looks for better copies
 	TryNextDownloader   bool `json:"try_next_downloader"`
-	// The daily run skips better copies on a Library disk with less free MB than this; 0 is off.
-	UpgradeSearchMinFreeMB int `json:"upgrade_search_min_free_mb"`
-	// Days the daily run waits before it searches an Item again; 0 is off.
-	MissingSearchRetryDays int `json:"missing_search_retry_days"`
 	// Shows.
 	MissingSearchShows bool   `json:"missing_search_shows"` // the daily and bulk searches cover episodes
 	SeasonPackUpgrade  string `json:"season_pack_upgrade"`  // all: every episode a pack holds must gain; any: one is enough
@@ -44,8 +39,6 @@ type SearchSettings struct {
 	ImportSizeFloors       bool `json:"import_size_floors"`        // the fixed least sizes at import and the judged-size check; off leaves empty files and the sizes set above
 	HoldUnknownReleases    bool `json:"hold_unknown_releases"`     // automatic searches hold a Release of unknown size or dates for a person; off warns only
 	EpisodeDefaultMinutes  int  `json:"episode_default_minutes"`   // length taken for an episode of unknown length by the size floor; 1 to 240
-	// Source ids whose Releases may be posted early and, for a started season, hold unaired episodes. Left out keeps the list; [] clears it.
-	TrustedSources []int64 `json:"trusted_sources"`
 	// Indexer limits, 0 for none: a Usenet post younger than MinimumAgeMinutes
 	// or older than RetentionDays is refused, as is any Release over MaximumSizeMB.
 	MinimumAgeMinutes int `json:"minimum_age_minutes"` // 0 to 1440
@@ -70,8 +63,6 @@ func (h *Handlers) readSearchSettings(ctx context.Context) (SearchSettings, erro
 	}
 	st.MissingSearchBetter = Setting(ctx, db, SettingMissingBetter) == "true"
 	st.TryNextDownloader = Setting(ctx, db, "try_next_downloader") != "false"
-	st.UpgradeSearchMinFreeMB = int(UpgradeFloor(ctx, db) >> 20)
-	st.MissingSearchRetryDays = retryDays(ctx, db)
 	st.MissingSearchShows = Setting(ctx, db, SettingMissingShows) != "false"
 	st.SeasonPackUpgrade = "all"
 	if Setting(ctx, db, SettingPackUpgrade) == "any" {
@@ -97,11 +88,6 @@ func (h *Handlers) readSearchSettings(ctx context.Context) (SearchSettings, erro
 	st.ImportMinTrackKB, _ = strconv.Atoi(Setting(ctx, db, "import_min_track_kb"))
 	st.ImportSizeFloors = Setting(ctx, db, SettingImportFloors) != "false"
 	st.HoldUnknownReleases, st.EpisodeDefaultMinutes = ch.HoldUnknown, ch.EpisodeMinutes
-	st.TrustedSources = []int64{}
-	for id := range TrustedSources(ctx, db) {
-		st.TrustedSources = append(st.TrustedSources, id)
-	}
-	slices.Sort(st.TrustedSources)
 	l := readIndexerLimits(ctx, db)
 	st.MinimumAgeMinutes, st.RetentionDays, st.MaximumSizeMB = l.minAge, l.retention, l.maxSize
 	return st, nil
@@ -164,14 +150,6 @@ func (h *Handlers) putSearchSettings(w http.ResponseWriter, r *http.Request) {
 	}
 	if in.MissingSearchCount < 0 || in.MissingSearchCount > 500 {
 		webserver.Fail(w, http.StatusBadRequest, "missing_search_count is 0 (off) to 500")
-		return
-	}
-	if in.UpgradeSearchMinFreeMB < 0 || in.UpgradeSearchMinFreeMB > MaxUpgradeFloorMB {
-		webserver.Fail(w, http.StatusBadRequest, "upgrade_search_min_free_mb is 0 (off) to "+strconv.Itoa(MaxUpgradeFloorMB))
-		return
-	}
-	if in.MissingSearchRetryDays < 0 || in.MissingSearchRetryDays > MaxRetryDays {
-		webserver.Fail(w, http.StatusBadRequest, "missing_search_retry_days is 0 (off) to "+strconv.Itoa(MaxRetryDays))
 		return
 	}
 	if in.MinimumAgeMinutes < 0 || in.MinimumAgeMinutes > 1440 || in.RetentionDays < 0 || in.RetentionDays > 36500 || in.MaximumSizeMB < 0 || in.MaximumSizeMB > 10000000 {

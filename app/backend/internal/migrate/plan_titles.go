@@ -174,11 +174,6 @@ func (b *builder) showSettings(tp *TitlePlan, extra map[string]any, from, name s
 			}
 		}
 	}
-	if tp.EpisodeOrder == library.OrderAbsolute && b.showSource != "tvdb" {
-		// Running numbers are TheTVDB's; another source's are counted by place.
-		tp.EpisodeOrder = ""
-		b.not(GroupTitles, from+".show_type", clip(name, 140)+": Sonarr's anime type", "absolute order needs TheTVDB as the show details source here; the show keeps this server's default episode order")
-	}
 	if v := anyKey(extra, "season_folder"); v != nil {
 		tp.SeasonFolders = mediafiles.SeasonFoldersOff
 		if boolean(v) {
@@ -250,12 +245,6 @@ func titleDetail(tp *TitlePlan, monitored bool, gateNote string) string {
 	d := "uses the folder " + path.Join(tp.Library, tp.Folder) + " where it is"
 	if !monitored {
 		d += "; Keep up to date off"
-	}
-	switch tp.EpisodeOrder {
-	case library.OrderAbsolute:
-		d += "; episodes by running number, as Sonarr's anime type"
-	case library.OrderDaily:
-		d += "; episodes by air day, as Sonarr's daily type"
 	}
 	return d + gateNote
 }

@@ -158,7 +158,7 @@ func (h *Handlers) tools() []toolSpec {
 				"replace":       map[string]any{"type": "boolean", "description": "Import only: put the file in place of the one the title already has, deleting the old one. Asks the person first."},
 				"confirm_token": tokProp}, "slot_id", "action"),
 			off: needPerm(webserver.PermManageLibrary, always), run: toolDecide},
-	}, append(listTools(), operatorTools...)...)
+	}, listTools()...)
 }
 
 // callTool runs one tool; wait is set when the key is over its action limit.
@@ -503,14 +503,13 @@ func toolMyAsks(h *Handlers, r *http.Request, who webserver.Caller, _ map[string
 // HolyArrs and approves. Only then does a second call with the token go
 // ahead: the AI app holding the token cannot approve its own action.
 func (h *Handlers) confirmStep(r *http.Request, who webserver.Caller, tool string, args map[string]any, summary map[string]any) (map[string]any, bool, error) {
-	// A JSON list keeps the arguments apart: no text in one can pass for another.
 	// The key binds the token to the exact call: a decide token fits that
-	// slot, choice and flags only.
-	k, _ := json.Marshal([]string{tool, str(args, "tmdb_id"), str(args, "kind"), str(args, "ask_id"), str(args, "note"),
-		str(args, "download_id"), str(args, "title_id"), str(args, "season"), str(args, "item_id"),
+	// slot, choice and flags only. Older tools leave the last four empty.
+	key := strings.Join([]string{
+		tool, str(args, "tmdb_id"), str(args, "kind"), str(args, "ask_id"), str(args, "note"),
 		str(args, "slot_id"), str(args, "action"), flagArg(args, "pack"), flagArg(args, "replace"),
-		str(args, "choice"), str(args, "library_folder_id")})
-	key := string(k)
+		str(args, "choice"), str(args, "library_folder_id"),
+	}, "|")
 	if strings.HasPrefix(tool, "plugin.") {
 		// A plugin tool's arguments are its own: the token binds all of
 		// them (encoding/json sorts the keys).

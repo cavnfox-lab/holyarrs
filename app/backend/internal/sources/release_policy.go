@@ -267,23 +267,22 @@ func (s *Searcher) policySelected(ctx context.Context, provider string, slotIDs 
 
 // settleHeldFor holds the Release for the Slots: until its wait is over, or with
 // no end when a release policy holds it. A Release held only for stalling
-// leaves the Slots looking instead (errKeptLooking). fills are Slots not out
-// yet a trusted Source's release may take (homelab fork).
-func (s *Searcher) settleHeldFor(ctx context.Context, slotIDs []int64, releaseID int64, name string, v mediafiles.Verdict, by domain.Actor, fills ...int64) error {
+// leaves the Slots looking instead (errKeptLooking).
+func (s *Searcher) settleHeldFor(ctx context.Context, slotIDs []int64, releaseID int64, name string, v mediafiles.Verdict, by domain.Actor) error {
 	ctx = guarded(ctx, v)
 	if v.PolicyHold || v.HoldUntil == nil {
-		return s.settlePolicyHeld(ctx, slotIDs, releaseID, name, v.PolicyProvider, by, fills...)
+		return s.settlePolicyHeld(ctx, slotIDs, releaseID, name, v.PolicyProvider, by)
 	}
 	if stallHeld(v, time.Now()) {
 		return s.keepLooking(ctx, slotIDs, releaseID, name, *v.HoldUntil, by)
 	}
-	return s.settleHeldMany(ctx, slotIDs, releaseID, name, *v.HoldUntil, by, fills...)
+	return s.settleHeldMany(ctx, slotIDs, releaseID, name, *v.HoldUntil, by)
 }
 
 // settlePolicyHeld holds a Release for the Slots with no end time and records
 // the provider as each Slot's owner in the Release's verdict (policy_holds, Slot id
 // to provider id). Everything happens in one write, after the Slots are read again.
-func (s *Searcher) settlePolicyHeld(ctx context.Context, slotIDs []int64, releaseID int64, name, provider string, by domain.Actor, fills ...int64) error {
+func (s *Searcher) settlePolicyHeld(ctx context.Context, slotIDs []int64, releaseID int64, name, provider string, by domain.Actor) error {
 	if len(slotIDs) == 0 {
 		return errors.New("no Slot to hold the Release for")
 	}
@@ -296,7 +295,7 @@ func (s *Searcher) settlePolicyHeld(ctx context.Context, slotIDs []int64, releas
 			if err != nil {
 				return err
 			}
-			if !pickable(from, id, fills) {
+			if !slices.Contains(pickStates, from) {
 				return busyErr(from)
 			}
 		}

@@ -279,7 +279,6 @@ func (s *Searcher) judgeShow(ctx context.Context, set showSet, all []found, hand
 	}
 	tref := set.ref()
 	checks := Checks(ctx, s.Store.Read())
-	trusted := TrustedSources(ctx, s.Store.Read())
 	body := withVersionAudio(set.pr.Body, set.ver.AudioLanguages)
 	rels := make([]mediafiles.ReleaseFacts, len(all))
 	vs := make([]mediafiles.Verdict, len(all))
@@ -297,7 +296,7 @@ func (s *Searcher) judgeShow(ctx context.Context, set showSet, all []found, hand
 	for i, f := range all {
 		p := parseItem(f.item, releasename.Hints{Size: f.item.Size, Show: true, MultiLanguages: f.src.MultiLanguages, NoLanguage: f.src.NoLanguageLanguages}, tref)
 		rels[i] = mediafiles.ReleaseFacts{Name: f.item.Title, Parse: p, Size: f.item.Size, Protocol: f.item.Protocol, Seeders: f.item.Seeders, ClaimedSeeders: f.item.ClaimedSeeders,
-			PublishedAt: f.item.Published, InfoHash: f.item.InfoHash, SourcePriority: f.src.Priority, Freeleech: f.item.Freeleech, Dangerous: bad.has(listingHash(f.item.InfoHash, f.item.Link), f.item.Title), Trusted: trusted[f.src.ID]}
+			PublishedAt: f.item.Published, InfoHash: f.item.InfoHash, SourcePriority: f.src.Priority, Freeleech: f.item.Freeleech, Dangerous: bad.has(listingHash(f.item.InfoHash, f.item.Link), f.item.Title)}
 		m := mediafiles.MatchRelease(p, []mediafiles.TitleRef{tref})
 		byID := m.Title == nil && (f.byID || set.sameID(f.item))
 		if byID {
@@ -412,11 +411,9 @@ func (set showSet) lines(ss *mediafiles.SlotSet, rel mediafiles.ReleaseFacts, re
 		ss.MatchReasons = append(ss.MatchReasons, matchFail("season_pack", "a season pack; an episode search takes only that episode"))
 		return
 	}
-	// A trusted Source's release of a season that has started may hold episodes the listing has not aired yet.
-	open := !partial && set.opensUnaired(rel, covered)
 	asked := false
 	for _, e := range covered {
-		asked = asked || e.sl != nil && (set.target[e.sl.ID] || open && e.unaired())
+		asked = asked || e.sl != nil && set.target[e.sl.ID]
 	}
 	if !asked {
 		ss.MatchReasons = append(ss.MatchReasons, matchFail("not_asked", "holds "+coverLabel(covered)+", not what was searched for"))
@@ -453,10 +450,6 @@ func (set showSet) lines(ss *mediafiles.SlotSet, rel mediafiles.ReleaseFacts, re
 		ss.Out = !set.notOut[e.sl.ID]
 		if ss.Out {
 			ss.GateDetail = e.ref.Label() + " has aired"
-			if open && e.unaired() {
-				ss.FillIDs = []int64{e.sl.ID}
-				ss.GateDetail = fmt.Sprintf("season %d has started; a trusted Source has %s", e.ref.Season, e.ref.Label())
-			}
 		} else {
 			ss.GateDetail = e.ref.Label() + " has not aired yet"
 		}
@@ -465,9 +458,6 @@ func (set showSet) lines(ss *mediafiles.SlotSet, rel mediafiles.ReleaseFacts, re
 
 	if pack {
 		for _, e := range covered {
-			if open && e.unaired() {
-				continue
-			}
 			if e.kept && !e.soon && !e.placeholder {
 				ss.Out = false
 				ss.GateDetail = fmt.Sprintf("not every episode of season %d has aired (%s has not)", e.ref.Season, e.ref.Label())
@@ -476,20 +466,16 @@ func (set showSet) lines(ss *mediafiles.SlotSet, rel mediafiles.ReleaseFacts, re
 		}
 		if ss.Out {
 			ss.GateDetail = "every episode it holds has aired"
-			if open {
-				ss.GateDetail = openDetail(covered)
-			}
 		}
 	}
 	var noGain, turnedSome []string
-	targetTurned, filled := false, false
+	targetTurned := false
 	for _, e := range covered {
 		if e.sl == nil {
 			continue
 		}
 		isTarget := set.target[e.sl.ID]
-		fill := open && e.unaired() // not looking yet: the trusted release fills it too
-		if !isTarget && !fill && !(e.kept && slices.Contains(lookingNow, e.sl.State)) {
+		if !isTarget && !(e.kept && slices.Contains(lookingNow, e.sl.State)) {
 			if e.kept && e.sl.State != mediafiles.SlotNotOutYet {
 				noGain = append(noGain, e.ref.Label()+" is "+strings.ReplaceAll(string(e.sl.State), "_", " "))
 			}
@@ -513,10 +499,6 @@ func (set showSet) lines(ss *mediafiles.SlotSet, rel mediafiles.ReleaseFacts, re
 			ss.GateDetail = e.ref.Label() + " has not aired yet"
 		}
 		ss.SlotIDs = append(ss.SlotIDs, e.sl.ID)
-		filled = filled || fill
-		if fill && !isTarget {
-			ss.FillIDs = append(ss.FillIDs, e.sl.ID)
-		}
 	}
 	if len(turnedSome) > 0 {
 		ss.MatchReasons = append(ss.MatchReasons, mediafiles.Reason{Step: "match", Rule: "turned_down_some", Effect: "warn",
@@ -524,13 +506,13 @@ func (set showSet) lines(ss *mediafiles.SlotSet, rel mediafiles.ReleaseFacts, re
 	}
 	if len(noGain) > 0 {
 		r := mediafiles.Reason{Step: "match", Rule: "pack_share", Effect: "warn", Detail: "not every episode would gain: " + strings.Join(noGain, "; ")}
-		if !rules.packAny && !filled { // a fill leaves those episodes out of SlotIDs, so their files stay
+		if !rules.packAny {
 			r.Effect = "fail"
 			r.Detail += " (Settings > Search: every episode must gain)"
 		}
 		ss.MatchReasons = append(ss.MatchReasons, r)
 	}
-	hasTarget := filled
+	hasTarget := false
 	for _, id := range ss.SlotIDs {
 		hasTarget = hasTarget || set.target[id]
 	}
@@ -589,8 +571,6 @@ func (set showSet) policySlots(p releasename.Result, refs []mediafiles.EpisodeRe
 type showPick struct {
 	idx   int
 	slots []int64
-	// fills are the slots a trusted release takes before they are out.
-	fills []int64
 	held  bool
 }
 
@@ -638,7 +618,7 @@ func (s *Searcher) pickShow(ctx context.Context, all []found, vs []mediafiles.Ve
 		for _, id := range vs[i].SlotIDs {
 			taken[id] = true
 		}
-		out = append(out, showPick{idx: i, slots: vs[i].SlotIDs, fills: vs[i].FillIDs, held: held})
+		out = append(out, showPick{idx: i, slots: vs[i].SlotIDs, held: held})
 	}
 	return out
 }

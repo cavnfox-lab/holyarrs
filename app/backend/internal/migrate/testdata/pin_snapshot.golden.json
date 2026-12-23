@@ -35,17 +35,6 @@
           "episode": 7
         }
       ],
-      "episode_days": [
-        {
-          "season": 7,
-          "number": 7,
-          "absolute": 7,
-          "air_date": "s",
-          "air_date_utc": "s",
-          "title": "s",
-          "tvdb": "s"
-        }
-      ],
       "music_albums": [
         {
           "mbid": "s",
@@ -68,11 +57,8 @@
             {
               "season": 7,
               "number": 7,
-              "absolute": 7,
               "air_date": "s",
-              "air_date_utc": "s",
-              "title": "s",
-              "tvdb": "s"
+              "title": "s"
             }
           ]
         }

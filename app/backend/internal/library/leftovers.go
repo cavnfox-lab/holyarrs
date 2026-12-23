@@ -23,20 +23,14 @@ import (
 // folder.
 const KindRescanTitle = "rescan_title"
 
-// AdoptNoteKey is the media info key of a found file's note in plain
-// words: what adopting it tried, for placing it by hand.
-const AdoptNoteKey = "adopt_note"
-
 // LeftoverView is one leftover file of a title: a video in its folder that
-// fills no listed episode. Reason is a short key the app translates; Note
-// says in plain words what adopting it tried, when it noted that.
+// fills no listed episode. Reason is a short key the app translates.
 type LeftoverView struct {
 	FileID        int64          `json:"file_id"`
 	RelativePath  string         `json:"relative_path"`
 	Size          int64          `json:"size"`
 	Resolution    int            `json:"resolution,omitempty"`
 	Reason        string         `json:"reason"`
-	Note          string         `json:"note,omitempty"`
 	DroppedSeason *int           `json:"dropped_season,omitempty"`
 	Guess         *LeftoverGuess `json:"guess,omitempty"`
 	Music         *MusicLeftover `json:"music,omitempty"`
@@ -68,9 +62,6 @@ func (s *Service) Leftovers(ctx context.Context, titleID int64) ([]LeftoverView,
 			// An extra beside a movie (a trailer) noted before extras had
 			// their own reason: no episode is missing it.
 			v.Reason = "extra"
-		}
-		if n, ok := f.MediaInfo[AdoptNoteKey].(string); ok && f.Origin == "found" {
-			v.Note = n
 		}
 		if f.Origin != "found" {
 			v.Reason = "episode_not_listed"

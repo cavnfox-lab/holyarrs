@@ -10,7 +10,6 @@ import (
 	"strings"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
-	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 )
@@ -136,35 +135,21 @@ type episodeIndex struct {
 	// tvdb says the details source is TheTVDB, whose numbers Sonarr names
 	// files by. absolute says its running numbers came from that source:
 	// the ones HolyArrs counts by place (TMDB, TVmaze) are off by one after
-	// any special the old app counted, so they place no file.
+	// any special Sonarr counted, so they place no file.
 	tvdb, absolute bool
-	// place is each episode's running number: the source's, or with none
-	// from the source, its place among the regular episodes in season and
-	// episode order, as HolyArrs stores it (0 for a special). Only the old
-	// app's list, with a second signal, reads it.
-	place []int
 	// regular is the regular episodes in season and episode order, and at
 	// each episode's place in it (-1 for a special).
 	regular, at []int
-	// listed is every regular episode the old app lists, titles the names
-	// its files give by the episode they hold, and matched the seasons it
-	// lists one for one (seasonsMatch), set for its list.
-	listed  []library.OldEpisode
-	titles  map[[2]int][]string
-	matched map[int]bool
 }
 
 func newEpisodeIndex(sh metadata.Show) *episodeIndex {
-	x := &episodeIndex{eps: sh.Episodes, refs: make([]mediafiles.EpisodeRef, len(sh.Episodes)), names: make([]nameForm, len(sh.Episodes)), tvdb: sh.Source == "tvdb",
-		place: make([]int, len(sh.Episodes))}
-	given := false
+	x := &episodeIndex{eps: sh.Episodes, refs: make([]mediafiles.EpisodeRef, len(sh.Episodes)), names: make([]nameForm, len(sh.Episodes)), tvdb: sh.Source == "tvdb"}
 	var regular []int
 	for i, e := range sh.Episodes {
 		x.refs[i] = mediafiles.EpisodeRef{ItemID: int64(i + 1), Season: e.Season, Episode: e.Number, Absolute: e.Absolute, AirDay: e.AirDay, AltSeason: e.AltSeason, AltEpisode: e.AltEpisode}
 		x.names[i] = sourceForm(e.Name)
 		x.absolute = x.absolute || (x.tvdb && e.Season > 0 && e.Absolute > 0)
 		if e.Season > 0 {
-			given = given || e.Absolute > 0
 			regular = append(regular, i)
 		}
 	}
@@ -173,10 +158,7 @@ func newEpisodeIndex(sh metadata.Show) *episodeIndex {
 		x.at[i] = -1
 	}
 	for k, i := range x.regular {
-		x.at[i], x.place[i] = k, k+1
-		if given {
-			x.place[i] = x.eps[i].Absolute
-		}
+		x.at[i] = k
 	}
 	return x
 }
@@ -268,8 +250,7 @@ func (x *episodeIndex) bySeasonEpisode(season int, nums, abs []int, names fileNa
 // recap TheTVDB numbers apart, a special TheTVDB counts in, all shift its
 // numbers off TheTVDB's, and nothing in a bare number shows it. So the
 // number alone never places the file: its episode name must agree with
-// the episode the number gives, or place it by name. In a move, the old
-// app's own list places such files (oldAppWins).
+// the episode the number gives, or place it by name.
 func (x *episodeIndex) byRunningNumber(nums []int, special bool, names fileNames, why string) fileMatch {
 	label := runningLabel(nums)
 	if !names.any() {

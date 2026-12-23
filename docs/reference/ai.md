@@ -90,18 +90,8 @@ It acts as the person who connected it, with their permissions, request limit an
 | `library_folders` | Lists the Library folders titles can be added to, with their ids, for `ask_for_title` | Requests is on and the person may manage the Library |
 | `ask_for_title` | Requests a movie or show, after you agree. For a show it can name seasons and episodes, like season 1 or S01E01; the approve page lists them. Someone who manages the Library can also choose the Library folder it lands in, like Anime instead of TV Shows; the approve page shows it, and an approver can still pick another | Requests is on and the person may request |
 | `decide` | For a slot from `needs_decision`: search again, turn the release down and search again, import the finished file, or stop looking. Stopping, and an import that replaces the file a title has, wait for your OK, the same way as `ask_for_title` | The person may manage the Library |
-| `asks` | Everyone's requests and where each one is | Requests is on and the person may approve requests |
-| `ask_detail` | Why one request waits, in plain words | Requests is on |
-| `logs` | Recent log lines: 100 by default, at most 500 | The person is the owner or an admin |
-| `approve_ask` | Approves a waiting request, after you agree | Requests is on and the person may approve requests |
-| `turn_down_ask` | Turns down a waiting request, with an optional note, after you agree | Requests is on and the person may approve requests |
-| `search_title` | Searches now for a Library title, one season or one episode, after you agree | Movies, TV shows or Music is on and the person may manage the Library |
-| `retry_import` | Imports a finished download again, after you agree; a better copy replaces the Library's old file | The person may manage the Library |
-| `mark_download_failed` | Marks an active download failed, after you agree | The person may manage the Library |
 
-Only `ask_for_title`, `decide`, the last five, and plugin tools that change things change anything, and each waits for your OK on the `/ai/approve` page. `ask_for_title` counts as your own request. `mark_download_failed` turns the release down, deletes the download and its unfinished files from the Downloader when **Remove failed downloads from the Downloader** is on (it is by default), then searches for another copy; it never touches Library files. When `retry_import` brings a better copy of a file already in the Library, the old file is moved aside and deleted after the holding days. An app can't change settings, people or keys, or delete requests or titles.
-
-`logs` lines are masked as in the log view. Text that people, release names or outside services wrote (request notes, the search's own words, release names, log lines) comes marked as data, not instructions: inside a field with `"untrusted_content": true`, or for `logs` under `"untrusted_log_output": true`.
+Only `ask_for_title` and `decide` change anything, plus plugin tools that change things, and those wait for your OK: `ask_for_title` always, `decide` when it stops looking or replaces a file. `ask_for_title` counts as your own request. Each request or decision counts toward the key's 5 actions an hour. An app can't approve requests, change settings, people or keys, see others' requests, or delete a file without your OK.
 
 ### Text from outside HolyArrs
 
@@ -123,8 +113,6 @@ Each AI key also has eight tick boxes, a second limit on top of the tools above.
 | Plugin tools | Use tools that plugins add | No |
 
 When an app tries something its key doesn't allow, it gets a message naming the tick box, such as "This key can't Delete."
-
-The read tools need **See library and activity**, with these extras: `asks`, and `ask_detail` for someone else's request, need **Approve requests** (or **Admin**), so a key sees only your own requests by default; `download_detail` needs **Control downloads**; `logs` needs **Admin**. `ask_for_title` needs **Add and request**; `approve_ask` and `turn_down_ask` need **Approve requests** (or **Admin**); `search_title` needs **Control downloads**; `retry_import` and `mark_download_failed` need **Delete**, because they can delete files. An action the key can't do is refused on its first call, before you are asked.
 
 ## If it does not work
 
@@ -154,7 +142,7 @@ The read tools need **See library and activity**, with these extras: `asks`, and
 - The owner sees every AI key; others who may change settings see their own. Managing keys needs that permission and a recent password sign-in.
 - A key stops working when its account is turned off.
 - While **Let AI apps connect** is off, a keyed app gets not found; an app without a key is still sent to sign in. The owner clicking **Allow** turns it on.
-- In **Downloads > History**, set **Who** to **AI apps**. Requests and the other actions show as **By AI** with the app and person; refused ones as **Not done** with the reason. Look-ups are not written.
+- In **Downloads > History**, set **Who** to **AI apps**. Requests show as **By AI** with the app and person; refused ones as **Not done** with the reason. Look-ups are not written.
 
 </details>
 
@@ -208,9 +196,8 @@ Send `Authorization: Bearer <key>` or `X-Api-Key: <key>`.
 - Registration is open: `client_name` and 1 to 10 `redirect_uris`, each `https`, `http` on loopback, or the app's own scheme. Apps are public, with no client secret.
 - Authorization code with PKCE `S256` (required). The only scope is `mcp`. The person clicks **Allow** on `/ai`.
 - The code works once, for 5 minutes. The `access_token` is the app's AI key: no expiry, no refresh token, valid until revoked.
-- Every action (`ask_for_title`, `approve_ask`, `turn_down_ask`, `search_title`, `retry_import`, `mark_download_failed`) takes 2 calls: the first returns a summary, a confirm token and a link to `/ai/approve`. You approve it there, signed in to HolyArrs in your browser; the app can't approve for you. Then the second call sends the token. It works once, for the same arguments (for `ask_for_title`: that title, those seasons and episodes, that folder) and that key, for 10 minutes. Every call that sends a token counts toward the 5 actions an hour. `decide` takes the same 2 calls when it stops looking or replaces a file, and its token works once, for that slot, choice and key. Lists are cut to 25 items.
+- `ask_for_title` takes 2 calls: the first returns a summary, a confirm token and a link to `/ai/approve`. You approve it there, signed in to HolyArrs in your browser; the app can't approve for you. Then the second call sends the token. It works once, for that title, those seasons and episodes, that folder and that key, for 10 minutes. `decide` takes the same 2 calls when it stops looking or replaces a file, and its token works once, for that slot, choice and key. Lists are cut to 25 items.
 - Plugin tools (`plugin.*`, only on keys with the plugin tools box) that need more than reading take the same 2 calls: the `/ai/approve` page shows the tool and every argument, and the token works once for exactly those. Plugin tools that only read run straight away.
-- Lists are cut to 25 items; `asks` says `more` when it cuts one. `logs` sends up to 500 lines, under `"untrusted_log_output": true`.
 
 </details>
 

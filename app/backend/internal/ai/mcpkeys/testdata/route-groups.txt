@@ -137,7 +137,7 @@ GET /api/v1/downloads see
 GET /api/v1/downloads/clients see
 GET /api/v1/downloads/matches see
 GET /api/v1/downloads/view see
-GET /api/v1/downloads/{id}/detail control
+GET /api/v1/downloads/{id}/detail see
 GET /api/v1/downloads/{id}/files see
 GET /api/v1/downloads/{id}/piece-order see
 GET /api/v1/downloads/{id}/swarm see
@@ -392,8 +392,6 @@ GET /blocklist see
 GET /calendar see
 GET /command see
 GET /command/{id} see
-GET /config/downloadclient see
-GET /config/downloadclient/{id} see
 GET /config/mediamanagement see
 GET /config/mediamanagement/{id} see
 GET /config/naming see
@@ -421,7 +419,6 @@ GET /indexer see
 GET /indexer/schema see
 GET /indexer/{id} see
 GET /language see
-GET /language/{id} see
 GET /languageprofile see
 GET /lidarr/ see
 GET /live see
@@ -571,8 +568,8 @@ POST /api/v1/downloads/pause-all control
 POST /api/v1/downloads/refresh control
 POST /api/v1/downloads/resume-all control
 POST /api/v1/downloads/{id}/cancel-removal control
-POST /api/v1/downloads/{id}/import delete
-POST /api/v1/downloads/{id}/mark-failed delete
+POST /api/v1/downloads/{id}/import control
+POST /api/v1/downloads/{id}/mark-failed control
 POST /api/v1/downloads/{id}/pause control
 POST /api/v1/downloads/{id}/reannounce control
 POST /api/v1/downloads/{id}/recheck control

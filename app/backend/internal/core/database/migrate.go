@@ -201,9 +201,6 @@ func plan(w *writer, src fs.FS, label string) ([]migration, int, error) {
 	if err != nil {
 		return nil, 0, err
 	}
-	if err := repairHomelabHistory(w); err != nil {
-		return nil, 0, err
-	}
 	cur, err := version(w.db)
 	if err != nil {
 		return nil, 0, err

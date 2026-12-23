@@ -120,11 +120,6 @@ func (s *Searcher) HandleFeed(ctx context.Context, r *jobs.Run) error {
 	musicWanted = mediafiles.KindWanted(ctx, db, "artist", soon)
 	// A followed release group is looked for in show feeds too.
 	showsWanted = mediafiles.KindWanted(ctx, db, "show", soon) || groupsFollowed(ctx, db)
-	unairedShow, err := s.unairedShowIDs(ctx)
-	if err != nil {
-		return err
-	}
-	showsWanted = showsWanted || len(unairedShow) > 0
 	prepared, _ := r.TakePrepared().(*feedPrepared)
 	if prepared != nil && (prepared.fingerprint != feedSourceFingerprint(srcs) || prepared.showsWanted != showsWanted || prepared.musicWanted != musicWanted) {
 		prepared = nil
@@ -264,17 +259,11 @@ func (s *Searcher) HandleFeed(ctx context.Context, r *jobs.Run) error {
 		if err != nil {
 			return err
 		}
-		// A Version of a show with nothing looking is judged through one of its Slots not out yet, for a trusted release.
-		slots, fillOnly, err := trustedFillSlots(ctx, db, titleID, slots, unairedShow[titleID])
-		if err != nil {
-			return err
-		}
 		for _, sl := range slots {
 			c, err := s.loadSlot(ctx, sl.ID)
 			if err != nil {
 				return err
 			}
-			c.unaired = fillOnly[sl.ID]
 			// A copy the list does not know picks its Sources by the title's own tags.
 			if cp, ok := copies[c.ver.ID]; ok {
 				c.from = cp
@@ -439,7 +428,6 @@ func (s *Searcher) HandleGrabHeld(ctx context.Context, r *jobs.Run) error {
 
 // HandleSearchMissing queues a search for Slots still looking, least recently searched first.
 // The scheduled run takes up to missing_search_count wanted Slots, plus better_wanted ones when missing_search_better is on. A person can pass which ("missing" or "better") to search the whole list up to bulk_search_cap. Slots not out yet are skipped while bulk_search_respects_gate is on.
-// The scheduled run also skips better_wanted Slots on a disk under upgrade_search_min_free_mb, and Items searched within missing_search_retry_days that did not come out since.
 func (s *Searcher) HandleSearchMissing(ctx context.Context, r *jobs.Run) error {
 	if s.sourcesOff(r) {
 		return nil
@@ -456,8 +444,7 @@ func (s *Searcher) HandleSearchMissing(ctx context.Context, r *jobs.Run) error {
 	if Setting(ctx, db, SettingMissingBetter) == "true" {
 		states = append(states, string(mediafiles.SlotBetterWanted))
 	}
-	w, _ := r.Job.Params["which"].(string)
-	if w != "" {
+	if w, _ := r.Job.Params["which"].(string); w != "" {
 
 		limit = defaultBulkCap
 		if n, err := strconv.Atoi(Setting(ctx, db, SettingBulkCap)); err == nil && n > 0 {
@@ -522,14 +509,7 @@ func (s *Searcher) HandleSearchMissing(ctx context.Context, r *jobs.Run) error {
 		}
 		startAfter = at
 	}
-
-	// Only the daily run is held back by the upgrade floor and the retry wait.
-	// A person's bulk search and a one-title search are not.
-	turn, paused, noUpgrade, err := s.dailyHoldBack(ctx, db, filter, w == "" && titleID == 0)
-	if err != nil {
-		return err
-	}
-	list, err := missingSlots(ctx, db, turn, shows, music, askTitles, limit)
+	list, err := missingSlots(ctx, db, filter, shows, music, askTitles, limit)
 	if err != nil {
 		return err
 	}
@@ -578,11 +558,6 @@ func (s *Searcher) HandleSearchMissing(ctx context.Context, r *jobs.Run) error {
 			kind, subject = jobs.KindSearchAlbum, &domain.Subject{Type: "part", ID: f.part}
 			key = fmt.Sprintf("search_album:%d:%d", f.part, f.ver)
 		}
-		// A season or album on a disk under the upgrade floor is searched for
-		// its missing copies only.
-		if kind != jobs.KindSearchSlot && noUpgrade[f.folder] {
-			params["missing_only"] = true
-		}
 
 		// Spread the searches so Sources are not asked all at once. The time goes in with the Job, so no worker starts it early.
 		if _, created, err := s.Queue.EnqueueAt(ctx, kind, subject, params, key, jobActor(r), start.Add(time.Duration(queued)*bulkStagger)); err != nil {
@@ -597,7 +572,7 @@ func (s *Searcher) HandleSearchMissing(ctx context.Context, r *jobs.Run) error {
 			}
 		}
 	}
-	r.SetResult(withPaused(map[string]any{"slots": len(ids), "queued": queued, "seasons": seasons, "albums": albums, "asks": asked}, paused))
+	r.SetResult(map[string]any{"slots": len(ids), "queued": queued, "seasons": seasons, "albums": albums, "asks": asked})
 	return nil
 }
 
@@ -630,10 +605,6 @@ func (s *Searcher) wantedTitleRefs(ctx context.Context) ([]mediafiles.TitleRef, 
 	}
 	ruleTags, err := mediafiles.LookingRuleTags(ctx, s.Store.Read(), lookingStateNames(), soon)
 	if err != nil {
-		return nil, nil, err
-	}
-	// A trusted Source's release may fill Slots not out yet, so shows with such Slots are matched too.
-	if titles, err = s.withUnairedTitles(ctx, titles, ruleTags); err != nil {
 		return nil, nil, err
 	}
 	srcs, err := database.Select[domain.Source](ctx, s.Store.Read(), "sources", anyState)

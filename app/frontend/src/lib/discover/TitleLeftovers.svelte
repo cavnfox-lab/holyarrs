@@ -264,7 +264,6 @@
 					<span class="lo-text">
 						<b title={l.relative_path}>{fileName(l.relative_path)}</b>
 						<small>{bytes(l.size)}{l.resolution ? ` · ${l.resolution}p` : ''} · {copyLine(l, o.kind) ? t(...copyLine(l, o.kind)!) : t(reasonKey(l), { n: l.dropped_season ?? 0 })}</small>
-						{#if l.note}<small data-testid="leftover-note" dir="auto">{l.note}</small>{/if}
 					</span>
 					<span class="lo-acts">
 						<Button size="sm" variant="secondary" onclick={() => dismiss(l, true)}>{t('discover.leftovers.leaveAlone')}</Button>

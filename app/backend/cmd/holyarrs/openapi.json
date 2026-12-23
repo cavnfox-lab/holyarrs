@@ -292,10 +292,6 @@
       "AdoptCandidate": {
         "description": "One folder in the Library folder. status: matched (score 0.9 or more, no close runner-up), unsure, unmatched, not_looked_up (the metadata server did not answer for it), no_video, in_library, version (in the Library from another Library folder; adopting adds this folder as another Version), never_add.",
         "properties": {
-          "agree": {
-            "description": "A show folder: files whose episode name (or, with none, running number) agrees with the episodes their numbers give.",
-            "type": "integer"
-          },
           "albums": {
             "description": "An artist folder: each album folder, the album and Pressing it fits, and the track each file holds.",
             "items": {
@@ -307,10 +303,6 @@
             "description": "An artist folder: files lists only the first 40 loose files.",
             "type": "boolean"
           },
-          "disagree": {
-            "description": "A show folder: files whose numbers and episode name do not fit, placed by the name, kept by TheTVDB's numbers or left alone.",
-            "type": "integer"
-          },
           "episodes": {
             "description": "A show folder: episodes found in its files.",
             "type": "integer"
@@ -319,10 +311,6 @@
             "description": "A show folder: every video and the episodes its name gives. An artist folder: its audio files outside album folders, left alone.",
             "items": {
               "properties": {
-                "check": {
-                  "description": "A show folder: how the episodes were found. agree: the episode name in the file name (or, with none, its running number) agrees with them, the same or close enough to confirm them; number: by the numbers alone; by_name: the numbers give another episode or none, and the episode name (exactly one episode's) placed it; disagree: the numbers and the episode name, or the running number beside them, do not fit, so the file is left alone, or on TheTVDB kept by its numbers when the name or running number is no episode's and most files of its season agree.",
-                  "type": "string"
-                },
                 "episodes": {
                   "description": "Such as S01E02; empty when the file gives no episode.",
                   "items": {
@@ -5470,12 +5458,6 @@
             "description": "The daily and bulk searches cover albums, one search per album (default true).",
             "type": "boolean"
           },
-          "missing_search_retry_days": {
-            "description": "Days the daily search waits before it looks again for something it searched. Something that came out since its last search (an episode aired, a release day passed) is looked for at once. A person's own searches never wait. 0 is off (the default).",
-            "maximum": 365,
-            "minimum": 0,
-            "type": "integer"
-          },
           "missing_search_shows": {
             "description": "The daily and bulk searches cover aired episodes, a season at a time when several are missing (default true).",
             "type": "boolean"
@@ -5512,22 +5494,9 @@
             ],
             "type": "string"
           },
-          "trusted_sources": {
-            "description": "Ids of Sources whose Releases may be posted before their air date, and, for a show, may hold unaired episodes of a season that has started. Left out keeps the list; [] clears it.",
-            "items": {
-              "type": "integer"
-            },
-            "type": "array"
-          },
           "try_next_downloader": {
             "description": "When a Downloader cannot take a Release, try the next of the same protocol (default true).",
             "type": "boolean"
-          },
-          "upgrade_search_min_free_mb": {
-            "description": "Free space in MB a Library disk must keep for the daily search to look for better copies of what is on it. Under it, missing copies are still looked for, a person's own searches are not held back, and Health notes the pause on that disk's free-space row. 0 is off (the default).",
-            "maximum": 16777216,
-            "minimum": 0,
-            "type": "integer"
           }
         },
         "type": "object"

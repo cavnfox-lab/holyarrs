@@ -13,8 +13,6 @@ import (
 // Sonarr's series type becomes the show's episode order and its new items
 // choice the show's new seasons choice, from the API's words or a backup's
 // numbers; neither is left on the not moved list, and an unknown value is.
-// The anime type's absolute order needs TheTVDB as the show details source
-// (TestMoveAnimeTypeNeedsTheTVDB covers another source).
 func TestPlanSonarrSeriesTypeAndNewSeasons(t *testing.T) {
 	show := func(id int64, tvdb string, extra map[string]any) Title {
 		n := strconv.FormatInt(id, 10)
@@ -28,7 +26,7 @@ func TestPlanSonarrSeriesTypeAndNewSeasons(t *testing.T) {
 		show(5, "105", map[string]any{"show_type": "cartoon", "new_seasons": "some"}),
 	}}
 	sonarr.finish()
-	p := BuildPlan([]Input{{1, sonarr}}, Choices{showSource: "tvdb"})
+	p := BuildPlan([]Input{{1, sonarr}}, Choices{})
 	for _, c := range []struct{ tvdb, order, seasons, detail string }{
 		{"101", library.OrderAbsolute, "none", "episode order: absolute; new seasons: none"},
 		{"102", library.OrderDaily, "all", "episode order: daily"},
@@ -57,11 +55,9 @@ func TestPlanSonarrSeriesTypeAndNewSeasons(t *testing.T) {
 	}
 }
 
-// A moved anime show takes Sonarr's new seasons choice, with its folder
-// and with none. On TMDB (this lab's source) the anime type keeps this
-// server's default order; Sonarr lists none of the files, so none is
-// linked (TestMoveShowSeriesTypeAndSonarrList covers TheTVDB, absolute
-// order and placed files). This server's defaults stay.
+// A moved anime show takes the absolute order and Sonarr's new seasons
+// choice, with its folder and with none; its files named by season and
+// episode are still placed, and this server's defaults stay.
 func TestMoveShowTakesSonarrSeriesType(t *testing.T) {
 	saved := cunkExtra
 	cunkExtra = map[string]any{"show_type": "anime", "new_seasons": "none"}
@@ -78,11 +74,11 @@ func TestMoveShowTakesSonarrSeriesType(t *testing.T) {
 		if err := l.st.Read().QueryRow(`SELECT episode_order, new_parts_policy FROM titles WHERE json_extract(source_ids, '$.tvdb') = '414217'`).Scan(&order, &seasons); err != nil {
 			t.Fatalf("files %v: %v", files, err)
 		}
-		if order != library.OrderAired || seasons != "none" {
+		if order != library.OrderAbsolute || seasons != "none" {
 			t.Fatalf("files %v: order %q new seasons %q", files, order, seasons)
 		}
-		// Files the old app does not track are never linked.
-		if n := l.count(t, showFilled); n != 0 {
+		// Files named by season and episode still find their episodes.
+		if n := l.count(t, showFilled); n != len(files) {
 			t.Fatalf("files %v: %d episodes have a file", files, n)
 		}
 		defs, err := library.ReadShowDefaults(t.Context(), l.st.Read())

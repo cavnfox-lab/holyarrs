@@ -18,33 +18,10 @@ import (
 // OldEpisode is one episode as the old app lists it: its numbers there,
 // the day it aired and its name.
 type OldEpisode struct {
-	Season     int    `json:"season"`
-	Number     int    `json:"number"`
-	Absolute   int    `json:"absolute,omitempty"`     // its running number there, when it has one
-	AirDate    string `json:"air_date,omitempty"`     // YYYY-MM-DD, where it aired
-	AirDateUTC string `json:"air_date_utc,omitempty"` // YYYY-MM-DD, in UTC
-	Title      string `json:"title,omitempty"`
-	TVDB       string `json:"tvdb,omitempty"` // TheTVDB's id of the episode, when the old app gave it
-}
-
-// OldShow is what the old app that kept a show folder knew of it: the
-// episode order its series type means ("" for this server's default) and
-// the episodes it filed each video under, by the video's base name. The
-// old app organised the folder, so where its list and a file's name
-// disagree, its list wins.
-type OldShow struct {
-	EpisodeOrder string
-	Episodes     map[string][]OldEpisode
-	// Seasons is every regular episode the old app lists, with a file or
-	// not: a season it lists one for one with the same air days is
-	// numbered as here.
-	Seasons []OldEpisode
-}
-
-// OldShowPlaced lists, for a show folder adopted with an OldShow, each
-// file the old app's list placed on other episodes than its name gave.
-type OldShowPlaced struct {
-	Overruled []string `json:"-"`
+	Season  int    `json:"season"`
+	Number  int    `json:"number"`
+	AirDate string `json:"air_date,omitempty"` // YYYY-MM-DD
+	Title   string `json:"title,omitempty"`
 }
 
 // PlaceByOldEpisodes ties a show's files to the episodes the old app says

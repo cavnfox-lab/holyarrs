@@ -10,7 +10,7 @@ import (
 )
 
 // Episode names, as the file matcher compares them: a name read from a
-// file against the names the details source (or the old app) gives.
+// file against the names the details source gives.
 
 const (
 	// minClose is how many letters and digits both names need before a
@@ -71,37 +71,6 @@ func (x *episodeIndex) startsAnother(f nameForm, i int) bool {
 		}
 	}
 	return false
-}
-
-// confirms says a name from the old app's list confirms episode i for the
-// list's rules: as agree, but a name with no part number confirms no part
-// of an episode in several parts here ("Pilot" is neither "Pilot (1)" nor
-// "Pilot (2)" when both are listed).
-func (x *episodeIndex) confirms(f nameForm, i int) bool {
-	e := x.names[i]
-	if f.Part == 0 && e.Part > 0 && slices.ContainsFunc(x.names, func(o nameForm) bool { return o.Part > 0 && o.Part != e.Part && o.Base == e.Base }) {
-		return false
-	}
-	return x.agree(f, i)
-}
-
-// namedBy is the episodes here the name f is: the same, or confirming
-// them (see confirms).
-func (x *episodeIndex) namedBy(f nameForm) []int {
-	var out []int
-	for i := range x.names {
-		if f.Plain != "" && (f.Same(x.names[i]) || x.confirms(f, i)) {
-			out = append(out, i)
-		}
-	}
-	return out
-}
-
-// agreesHere is confirms without close names: the same name, a part
-// number written another way or left off, or a start no other episode's
-// name has. Moving a file against its numbers needs this much.
-func (x *episodeIndex) agreesHere(f nameForm, i int) bool {
-	return f.Agrees(x.names[i]) && x.confirms(f, i)
 }
 
 // close says a name read from a file is close to episode i's name, though

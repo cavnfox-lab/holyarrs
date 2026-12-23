@@ -177,7 +177,6 @@ func (r arrReader) build(in *arrRows) *Snapshot {
 	movieFiles := movieFileNames(in.sets["filequalities"])
 	past := pastByTitle(in.sets["past"])
 	off := episodesOffByTitle(in.sets["episodesoff"])
-	days := episodeDaysByTitle(in.sets["episodedays"])
 	in.eachTitle(func(m map[string]any) {
 		t := r.title(m, profileName, labels)
 		t.Files = files[num(m["id"])]
@@ -193,7 +192,7 @@ func (r arrReader) build(in *arrRows) *Snapshot {
 			}
 		}
 		t.History = past[num(m["id"])]
-		t.EpisodesOff, t.EpisodeDays = off[num(m["id"])], days[num(m["id"])]
+		t.EpisodesOff = off[num(m["id"])]
 		if t.Folder == "" {
 			t.Folder = folderOf(t.Path, s.Folders)
 		}
