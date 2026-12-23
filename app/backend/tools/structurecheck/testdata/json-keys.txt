@@ -2532,6 +2532,7 @@ trigger
 trimmed
 trusted
 trusted_proxies
+trusted_sources
 try_next_downloader
 tsnet_name
 turn_down

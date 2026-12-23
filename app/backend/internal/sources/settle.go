@@ -39,9 +39,9 @@ func (s *Searcher) settlePicks(ctx context.Context, by domain.Actor, jobID *int6
 		name := all[pk.idx].item.Title
 		var err error
 		if pk.held {
-			err = s.settleHeldFor(ctx, pk.slots, ids[pk.idx], name, vs[pk.idx], by)
+			err = s.settleHeldFor(ctx, pk.slots, ids[pk.idx], name, vs[pk.idx], by, pk.fills...)
 		} else {
-			err = s.settleChosenMany(guarded(ctx, vs[pk.idx]), pk.slots, ids[pk.idx], name, by)
+			err = s.settleChosenMany(guarded(ctx, vs[pk.idx]), pk.slots, ids[pk.idx], name, by, pk.fills...)
 		}
 		if errors.Is(err, ErrBusy) && s.slotTaken(ctx, pk.slots) {
 			lost = true
@@ -114,12 +114,12 @@ func (s *Searcher) pickAgain(ctx context.Context, all []found, vs []mediafiles.V
 // for a season pack: one release, one Download, many Slots. Every Slot is read
 // again inside the write, and when one is no longer looking it returns ErrBusy
 // and nothing changes.
-func (s *Searcher) settleChosenMany(ctx context.Context, slotIDs []int64, releaseID int64, name string, by domain.Actor) error {
+func (s *Searcher) settleChosenMany(ctx context.Context, slotIDs []int64, releaseID int64, name string, by domain.Actor, fills ...int64) error {
 	if len(slotIDs) == 0 {
 		return errors.New("no Slot to choose the Release for")
 	}
 	if len(slotIDs) == 1 {
-		return s.settleChosen(ctx, slotIDs[0], releaseID, name, by)
+		return s.settleChosen(ctx, slotIDs[0], releaseID, name, by, fills...)
 	}
 	err := s.Store.Write(ctx, func(tx *sql.Tx) error {
 		if err := s.policyTx(ctx, tx, slotIDs); err != nil {
@@ -130,7 +130,7 @@ func (s *Searcher) settleChosenMany(ctx context.Context, slotIDs []int64, releas
 			if err != nil {
 				return err
 			}
-			if !slices.Contains(pickStates, from) {
+			if !pickable(from, id, fills) {
 				return busyErr(from)
 			}
 		}
@@ -149,9 +149,9 @@ func (s *Searcher) settleChosenMany(ctx context.Context, slotIDs []int64, releas
 }
 
 // settleHeldMany holds a release for several Slots until its wait is over.
-func (s *Searcher) settleHeldMany(ctx context.Context, slotIDs []int64, releaseID int64, name string, until time.Time, by domain.Actor) error {
+func (s *Searcher) settleHeldMany(ctx context.Context, slotIDs []int64, releaseID int64, name string, until time.Time, by domain.Actor, fills ...int64) error {
 	if len(slotIDs) == 1 {
-		return s.settleHeld(ctx, slotIDs[0], releaseID, name, until, by)
+		return s.settleHeld(ctx, slotIDs[0], releaseID, name, until, by, fills...)
 	}
 	err := s.Store.Write(ctx, func(tx *sql.Tx) error {
 		if err := s.policyTx(ctx, tx, slotIDs); err != nil {
@@ -162,7 +162,7 @@ func (s *Searcher) settleHeldMany(ctx context.Context, slotIDs []int64, releaseI
 			if err != nil {
 				return err
 			}
-			if !slices.Contains(pickStates, from) {
+			if !pickable(from, id, fills) {
 				return busyErr(from)
 			}
 		}

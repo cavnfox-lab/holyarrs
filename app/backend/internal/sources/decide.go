@@ -36,6 +36,11 @@ var beforeSettle func(slotID int64)
 // pickStates are the Slot states a search may pick from. Anything else means another pick got there first.
 var pickStates = []mediafiles.SlotState{mediafiles.SlotSearching, mediafiles.SlotWanted, mediafiles.SlotBetterWanted, mediafiles.SlotHeld}
 
+// pickable says a Slot in this state may be picked now: one of pickStates, or not out yet when the pick is a trusted fill of it.
+func pickable(from mediafiles.SlotState, id int64, fills []int64) bool {
+	return slices.Contains(pickStates, from) || from == mediafiles.SlotNotOutYet && slices.Contains(fills, id)
+}
+
 // slotCtx is a Slot with the Version, Item, Title and pick rules it is judged against, and the copy it holds now.
 type slotCtx struct {
 	sl      mediafiles.Slot
@@ -53,6 +58,8 @@ type slotCtx struct {
 	searched bool
 	// from is how the Slot's copy picks its Sources; a feed sets it.
 	from copySources
+	// unaired marks a Slot a feed loads only to judge a show for a trusted release; it is not looked for.
+	unaired bool
 	// note is what a feed pick for the Slot says about the Sources it was matched from.
 	note string
 }
@@ -177,6 +184,7 @@ func (s *Searcher) judgeAll(ctx context.Context, c slotCtx, all []found, out, ha
 	}
 	ref := c.ref()
 	checks := Checks(ctx, s.Store.Read())
+	trusted := TrustedSources(ctx, s.Store.Read())
 	var outSince *time.Time
 	if c.ti.Kind == "" || c.ti.Kind == "movie" {
 		outSince = movieOut(c.ti)
@@ -191,7 +199,7 @@ func (s *Searcher) judgeAll(ctx context.Context, c slotCtx, all []found, out, ha
 	for i, f := range all {
 		p := parseItem(f.item, releasename.Hints{Size: f.item.Size, MultiLanguages: f.src.MultiLanguages, NoLanguage: f.src.NoLanguageLanguages})
 		rels[i] = mediafiles.ReleaseFacts{Name: f.item.Title, Parse: p, Size: f.item.Size, Protocol: f.item.Protocol, Seeders: f.item.Seeders, ClaimedSeeders: f.item.ClaimedSeeders,
-			PublishedAt: f.item.Published, InfoHash: f.item.InfoHash, SourcePriority: f.src.Priority, Freeleech: f.item.Freeleech, Dangerous: bad.has(listingHash(f.item.InfoHash, f.item.Link), f.item.Title)}
+			PublishedAt: f.item.Published, InfoHash: f.item.InfoHash, SourcePriority: f.src.Priority, Freeleech: f.item.Freeleech, Dangerous: bad.has(listingHash(f.item.InfoHash, f.item.Link), f.item.Title), Trusted: trusted[f.src.ID]}
 		m := mediafiles.MatchRelease(p, []mediafiles.TitleRef{ref})
 		if m.Conf == releasename.Guess && m.Title != nil && p.Year.Value == 0 && c.searched && !p.IsShow() && (c.ti.Kind == "" || c.ti.Kind == "movie") {
 			m = s.nameShared(ctx, c.ti.ID, p, m)
@@ -507,7 +515,7 @@ func moveSlotTx(tx *sql.Tx, slotID int64, to mediafiles.SlotState, reason string
 }
 
 // settleChosen makes the Release the Slot's pick. It fails with ErrBusy when the Slot, its Title or its copy no longer allows it, and then the Release is marked passed over.
-func (s *Searcher) settleChosen(ctx context.Context, slotID, releaseID int64, name string, by domain.Actor) error {
+func (s *Searcher) settleChosen(ctx context.Context, slotID, releaseID int64, name string, by domain.Actor, fills ...int64) error {
 	err := s.Store.Write(ctx, func(tx *sql.Tx) error {
 		if err := s.policyTx(ctx, tx, []int64{slotID}); err != nil {
 			return err
@@ -516,7 +524,7 @@ func (s *Searcher) settleChosen(ctx context.Context, slotID, releaseID int64, na
 		if err != nil {
 			return err
 		}
-		if from != mediafiles.SlotChosen && !slices.Contains(pickStates, from) {
+		if from != mediafiles.SlotChosen && !pickable(from, slotID, fills) {
 			return busyErr(from)
 		}
 		if err := moveSlotTx(tx, slotID, mediafiles.SlotChosen, "chose "+name, by, releaseID); err != nil {
@@ -532,7 +540,7 @@ func (s *Searcher) settleChosen(ctx context.Context, slotID, releaseID int64, na
 }
 
 // settleHeld holds the Release for the Slot until the given time. It fails with ErrBusy when the Slot no longer allows it.
-func (s *Searcher) settleHeld(ctx context.Context, slotID, releaseID int64, name string, until time.Time, by domain.Actor) error {
+func (s *Searcher) settleHeld(ctx context.Context, slotID, releaseID int64, name string, until time.Time, by domain.Actor, fills ...int64) error {
 	err := s.Store.Write(ctx, func(tx *sql.Tx) error {
 		if err := s.policyTx(ctx, tx, []int64{slotID}); err != nil {
 			return err
@@ -541,7 +549,7 @@ func (s *Searcher) settleHeld(ctx context.Context, slotID, releaseID int64, name
 		if err != nil {
 			return err
 		}
-		if !slices.Contains(pickStates, from) {
+		if !pickable(from, slotID, fills) {
 			return busyErr(from)
 		}
 		if err := passOverHeldTx(tx, slotID, releaseID, by); err != nil {

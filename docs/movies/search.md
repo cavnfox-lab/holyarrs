@@ -135,6 +135,7 @@ The page also has **Check feeds now** and **Find a better copy for all**, which 
 | Also find better copies each night | The nightly search also covers titles below Good enough. | Off | You want upgrades without waiting for feeds. |
 | Check Indexer feeds every (minutes) | 10 to 120. 0 turns them off. | 15 | An Indexer limits requests. |
 | Turn down Releases posted before release | The early check. | On | Rarely. |
+| Trusted Sources (`trusted_sources`, API only) | Source ids whose Releases skip the early check. For a show, their release of a season that has started may also fill episodes not aired yet (not in a pack taken a few episodes at a time). Such a pack is taken even when "every episode must gain" is set and an aired episode already has a copy as good; that file is kept. | None | A Source posts whole seasons before the listed air dates. |
 | Hours a Release may be early | Grace for time zones, 0 to 720. | 24 | Good releases get turned away as early. |
 | Turn down fakes by size and file type | Size and file kind checks, and the empty and cut-off file checks at import. | On | Rarely. |
 | Turn down downloads with the wrong audio | When every audio track names its language and the Version's languages are not all there, the Release is turned down for that movie or episode, removed like a failed download and the search runs again. A file with an unnamed or unreadable track still waits in Review, and so does a Release you chose yourself. | Off | Names like MULTi or DUAL often bring files without your language. |

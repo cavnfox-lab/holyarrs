@@ -120,6 +120,11 @@ func (s *Searcher) HandleFeed(ctx context.Context, r *jobs.Run) error {
 	musicWanted = mediafiles.KindWanted(ctx, db, "artist", soon)
 	// A followed release group is looked for in show feeds too.
 	showsWanted = mediafiles.KindWanted(ctx, db, "show", soon) || groupsFollowed(ctx, db)
+	unairedShow, err := s.unairedShowIDs(ctx)
+	if err != nil {
+		return err
+	}
+	showsWanted = showsWanted || len(unairedShow) > 0
 	prepared, _ := r.TakePrepared().(*feedPrepared)
 	if prepared != nil && (prepared.fingerprint != feedSourceFingerprint(srcs) || prepared.showsWanted != showsWanted || prepared.musicWanted != musicWanted) {
 		prepared = nil
@@ -259,11 +264,17 @@ func (s *Searcher) HandleFeed(ctx context.Context, r *jobs.Run) error {
 		if err != nil {
 			return err
 		}
+		// A Version of a show with nothing looking is judged through one of its Slots not out yet, for a trusted release.
+		slots, fillOnly, err := trustedFillSlots(ctx, db, titleID, slots, unairedShow[titleID])
+		if err != nil {
+			return err
+		}
 		for _, sl := range slots {
 			c, err := s.loadSlot(ctx, sl.ID)
 			if err != nil {
 				return err
 			}
+			c.unaired = fillOnly[sl.ID]
 			// A copy the list does not know picks its Sources by the title's own tags.
 			if cp, ok := copies[c.ver.ID]; ok {
 				c.from = cp
@@ -605,6 +616,10 @@ func (s *Searcher) wantedTitleRefs(ctx context.Context) ([]mediafiles.TitleRef, 
 	}
 	ruleTags, err := mediafiles.LookingRuleTags(ctx, s.Store.Read(), lookingStateNames(), soon)
 	if err != nil {
+		return nil, nil, err
+	}
+	// A trusted Source's release may fill Slots not out yet, so shows with such Slots are matched too.
+	if titles, err = s.withUnairedTitles(ctx, titles, ruleTags); err != nil {
 		return nil, nil, err
 	}
 	srcs, err := database.Select[domain.Source](ctx, s.Store.Read(), "sources", anyState)
