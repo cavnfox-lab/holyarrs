@@ -56,10 +56,19 @@ func (e *Checker) CanInstall() bool {
 	return e.Installer != nil && !NoUpdater && e.listMode() && execSupported
 }
 
+// installsOn says updates install in the app: this build can, and the mode
+// is not Off.
+func (e *Checker) installsOn(ctx context.Context) bool {
+	mode, _ := e.Mode(ctx)
+	return mode != ModeOff && e.CanInstall()
+}
+
 // offered gets a release ready when the mode allows it: Ask me downloads
 // and checks it so "Update now" is quick; Automatic also installs it, but
-// only when the release is marked safe for that and is not one way.
-func (e *Checker) offered(ctx context.Context, l *List, data, sig []byte, c Channel) {
+// only when the release is marked safe for that and is not one way. An
+// unwanted one is left alone; the list is still kept, so a version withdrawn
+// later is known at the next start.
+func (e *Checker) offered(ctx context.Context, l *List, data, sig []byte, c Channel, wanted bool) {
 	if !e.CanInstall() {
 		return
 	}
@@ -68,6 +77,12 @@ func (e *Checker) offered(ctx context.Context, l *List, data, sig []byte, c Chan
 		return
 	}
 	in := e.Installer
+	if !wanted {
+		if err := in.keepList(data, sig); err != nil {
+			log.Printf("updates: the update list could not be kept: %v", err)
+		}
+		return
+	}
 	go func() {
 		ctx := context.WithoutCancel(ctx)
 		if err := in.Prepare(ctx, l, data, sig, c); err != nil {

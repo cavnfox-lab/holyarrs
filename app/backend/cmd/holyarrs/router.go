@@ -70,6 +70,7 @@ func (a *handlers) Routes(rt *webserver.Router) {
 		return discover.VersionViewOf(ctx, db, v)
 	}, Fail: library.WriteError, DownloadPaths: a.downloadPaths}).Routes(m)
 	th.RefreshRoutes(m)
+	th.MatchRoutes(m)
 	m.HandleFunc("GET /api/v1/artwork/{name}", a.artwork)
 	m.HandleFunc("GET /api/v1/artwork/tmdb/{size}/{file}", a.tmdbArtwork)
 	m.HandleFunc("GET /api/v1/artwork/tvdb", a.tvdbArtwork)

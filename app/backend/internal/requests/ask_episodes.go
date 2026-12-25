@@ -89,9 +89,10 @@ func coversParts(o domain.Ask, want []int, wantEps []domain.AskEpisodes) bool {
 }
 
 // widenParts joins what an ask asks for with more seasons and episodes;
-// either being the whole show gives the whole show.
+// either being the whole show gives the whole show. So does adding to a
+// future-only ask, which cannot name seasons or episodes beside the future.
 func widenParts(a *domain.Ask, want []int, wantEps []domain.AskEpisodes) {
-	if wholeShow(*a) || (len(want) == 0 && len(wantEps) == 0) {
+	if wholeShow(*a) || a.FutureOnly || (len(want) == 0 && len(wantEps) == 0) {
 		a.Seasons, a.Episodes = []int{}, []domain.AskEpisodes{}
 		return
 	}

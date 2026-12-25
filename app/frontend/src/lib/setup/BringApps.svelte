@@ -175,7 +175,7 @@
 	.app.look .app-count, .look-btn { color: rgb(255 179 64); font: 500 15px/1.3 var(--font-ui); }
 	.look-btn { position: relative; z-index: 2; padding: 0; border: 0; background: none; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 	.look-btn:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: calc(4px * var(--radius-scale, 1)); }
-	:global(.light) .app.look .app-count, :global(.light) .look-btn { color: rgb(180 83 9); }
+	:global(.light) .app.look .app-count, :global(.light) .look-btn { color: var(--wait-text); }
 	.app-hint { display: block; margin-top: 2px; font: 400 13px/1.3 var(--font-ui); color: rgb(var(--ink-rgb, 255 255 255) / 0.72); overflow-wrap: anywhere; }
 	/* One size for the line under the name in every state; the state shows in its colour only. */
 	.app-count, .app-hint, .app.look .app-count { font: 400 15px/1.3 var(--font-ui); }
@@ -225,6 +225,10 @@
 		:global(.sheet.glass > .card.bring) > .apps { grid-template-columns: 1fr; gap: 10px; }
 		:global(.card.bring) .app { flex-wrap: nowrap; padding: 0 28px; gap: 24px; font-size: 20px; }
 		:global(.card.bring) .app-logo { width: 56px; height: 56px; }
+		/* Import, in a short window: the rows get smaller together, like the media servers'. Past that the list scrolls, so no row ever lies over Continue; it keeps room for one whole row. The 4 px keep the last row's focus ring whole. */
+		:global(.sheet.glass > .card.bring) > .apps[data-testid='welcome-import'] { min-height: 96px; overflow-y: auto; gap: clamp(4px, 1.1vh, 10px); margin-bottom: -4px !important; padding-bottom: 4px; }
+		:global(.card.bring) .apps[data-testid='welcome-import'] .app { min-height: 44px; font-size: clamp(16px, 2.3vh, 20px); }
+		:global(.card.bring) .apps[data-testid='welcome-import'] .app-logo { width: clamp(28px, 10vh - 36px, 56px); height: clamp(28px, 10vh - 36px, 56px); }
 	}
 	.acts button { min-height: 40px; }
 	.acts button:disabled, .pb:disabled { opacity: 0.5; cursor: not-allowed; }

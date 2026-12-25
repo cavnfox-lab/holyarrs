@@ -124,6 +124,7 @@ type Manager struct {
 	emptySince       map[int64]time.Time     // Downloaders that answer with none of the followed jobs, since when
 	takenFromDisk    map[int64]bool          // finished downloads imported from disk after the Downloader dropped them
 	polls            map[int64]pollMark      // the last good read of a Downloader and whether one failed since, by Downloader id
+	checked          map[int64]time.Time     // when each Downloader last answered a check, by id
 	sessions         map[int64]string        // a Downloader's client run id, by Downloader id
 	restarts         map[int64]time.Time     // when that client last started again, by Downloader id
 	caps             map[int64]speedCap      // speed caps set by a person, by Downloader id

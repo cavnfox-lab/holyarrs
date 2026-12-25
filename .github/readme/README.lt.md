@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.12: tvarkingesni telefono puslapiai, saugesnis išpakavimas.** Papildinių mygtukai, rūšiavimo mygtukai, muzikos sąrašas ir Naršyti anonsas geriau telpa telefone, o atsisiuntimai prieš išpakuodami laukia laisvos vietos. [Žiūrėti, kas naujo](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.14: greitesnis su didelėmis bibliotekomis, daugiau programėlės jūsų kalba.** Pakartotiniai nuskaitymai, importavimas ir Nustatymai užtrunka daug trumpiau, failai, kuriuose sezonas įvardytas jo pavadinimu, patenka į reikiamą epizodą, ir galite pakeisti, su kuriuo filmu, serialu ar atlikėju susietas pavadinimas. [Žiūrėti, kas naujo](https://holyarrs.com/whats-new/)
 
 > Kiekvienas tavo HolyArrs plakatas, anonsas ir įvertinimas ateina iš serverio, kurį pats laikau ir apmoku, todėl visiems tai lieka nemokama. Jei HolyArrs padarė tavo filmų vakarą šiek tiek geresnį, rėmėjas padeda mums visiems išlaikyti šviesą 💛
 >

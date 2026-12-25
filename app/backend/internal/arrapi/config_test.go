@@ -125,6 +125,25 @@ func TestConfig_MediaManagement(t *testing.T) {
 	}
 }
 
+// Download handling: both sides answer the settings with both switches on,
+// with and without the id. A client reads autoRedownloadFailed to tell a
+// failed download that will be retried from one that is final.
+func TestConfig_DownloadClient(t *testing.T) {
+	h := newHookRig(t)
+	for _, side := range []string{"sonarr", "radarr"} {
+		for _, p := range []string{"config/downloadclient", "config/downloadclient/1"} {
+			st, out := h.do(side, "GET", p, "")
+			m := decodeObj(t, st, out, 200)
+			if m["id"].(float64) != 1 || m["autoRedownloadFailed"] != true || m["enableCompletedDownloadHandling"] != true {
+				t.Fatalf("%s %s: %v", side, p, m)
+			}
+		}
+		if st, out := h.do(side, "GET", "config/downloadclient/2", ""); st != 404 {
+			t.Fatalf("%s other id: %d %s", side, st, out)
+		}
+	}
+}
+
 // Naming: the rename switch, colon and illegal-character choices reach
 // HolyArrs naming; patterns (written in the old apps' words) are kept and
 // read back but not used.

@@ -66,9 +66,6 @@ func SecondCopy(ctx context.Context, db *sql.DB, kind string, c Copies, mainRule
 	}
 	mainIsFourK = mainFourK || mainRules == rules
 	if !mainIsFourK {
-		if rules, err = FourKRulesBeside(ctx, db, rules); err != nil {
-			return VersionInput{}, mainIsFourK, false, err
-		}
 		v = VersionInput{Label: mediafiles.FourKName, FourK: true, PickRulesID: rules, LibraryFolderID: c.FourKFolder}
 	} else {
 		v = VersionInput{Label: PlainCopyLabel, PickRulesID: c.Rules, LibraryFolderID: c.Folder}

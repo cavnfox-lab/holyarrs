@@ -2,6 +2,8 @@ package mediafiles
 
 import (
 	"context"
+	"database/sql"
+	"errors"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 )
@@ -36,10 +38,13 @@ func ActiveDownloadFolders(ctx context.Context, q database.Lister) (map[int64][]
 	return out, rows.Err()
 }
 
-// SlotCopyFolder returns the destination when an import needs another copy.
-func SlotCopyFolder(ctx context.Context, db database.Querier, slot int64) string {
-	var path string
-	_ = db.QueryRowContext(ctx, `SELECT f.path FROM slots s JOIN versions v ON v.id=s.version_id JOIN library_folders f ON f.id=v.library_folder_id
- WHERE s.id=? AND (f.copies_expected OR f.health='no_hardlink')`, slot).Scan(&path)
-	return path
+// SlotFolder returns the Library folder a Slot's files land in, and whether
+// they are known to be copied there. The path is empty when the Slot is gone.
+func SlotFolder(ctx context.Context, db database.Querier, slot int64) (path string, copies bool, err error) {
+	err = db.QueryRowContext(ctx, `SELECT f.path, f.copies_expected OR f.health='no_hardlink' FROM slots s JOIN versions v ON v.id=s.version_id JOIN library_folders f ON f.id=v.library_folder_id
+ WHERE s.id=?`, slot).Scan(&path, &copies)
+	if errors.Is(err, sql.ErrNoRows) {
+		return "", false, nil
+	}
+	return path, copies, err
 }

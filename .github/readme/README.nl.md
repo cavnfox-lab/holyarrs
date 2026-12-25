@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.12: nettere telefoonpagina's, veiliger uitpakken.** Plugin-knoppen, sorteerknoppen, de muzieklijst en de Ontdekken-trailer passen beter op telefoons, en downloads wachten op vrije ruimte voordat ze worden uitgepakt. [Wat is er nieuw](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.14: sneller bij grote bibliotheken, meer van de app in je eigen taal.** Opnieuw scannen, importeren en Instellingen kosten veel minder tijd, bestanden die een seizoen bij zijn naam noemen komen bij de juiste aflevering terecht, en je kunt wijzigen aan welke film, serie of artiest een titel is gekoppeld. [Wat is er nieuw](https://holyarrs.com/whats-new/)
 
 > Elke poster, trailer en score in je HolyArrs komt van een server die ik zelf draai en betaal, zodat het voor iedereen gratis blijft. Heeft HolyArrs je filmavond een beetje beter gemaakt? Met een sponsor blijven de lichten aan voor ons allemaal 💛
 >

@@ -81,6 +81,9 @@ func (s *Service) refreshShow(ctx context.Context, titleID int64, switchTo strin
 		// "Not found" fetched nothing, so the fetch time stays as it was,
 		// as for movies and music: a never-fetched show is asked again.
 		err := s.Store.Write(ctx, func(tx *sql.Tx) error {
+			if err := library.StillMatchedTx(ctx, tx, &t); err != nil {
+				return err
+			}
 			_, err := tx.Exec("UPDATE titles SET dropped_at = COALESCE(dropped_at, ?), updated_at = ?, updated_by = ? WHERE id = ?",
 				database.FormatTime(now), database.FormatTime(now), library.ActorText(by), titleID)
 			return err
@@ -112,9 +115,10 @@ func (s *Service) refreshShow(ctx context.Context, titleID int64, switchTo strin
 	out.AltStale = sh.AltStale
 	was := t.MetadataSource
 	err = s.Store.Write(ctx, func(tx *sql.Tx) error {
-		if err := database.Get(ctx, tx, "titles", titleID, &t); err != nil {
+		if err := library.StillMatchedTx(ctx, tx, &t); err != nil {
 			return err
 		}
+		original := t.Original()
 		applyShow(&t, sh)
 		t.MetadataSource = source
 		if was != source && source != "tmdb" {
@@ -124,6 +128,11 @@ func (s *Service) refreshShow(ctx context.Context, titleID int64, switchTo strin
 		t.RefreshedAt = &now
 		if err := database.Update(tx, "titles", &t, by); err != nil {
 			return err
+		}
+		if t.Original() != original {
+			if err := mediafiles.RepickMainAudioTx(ctx, tx, t, now, by); err != nil {
+				return err
+			}
 		}
 		var err error
 		out.ShowSync, err = syncShowTx(ctx, tx, t, sh, defs, "", now, by)
@@ -209,6 +218,9 @@ func (s *Service) Regroup(ctx context.Context, titleID int64, prev *string, by d
 	out, err := s.RefreshShow(ctx, titleID, by, nil)
 	if err == nil && out.AltStale {
 		err = library.ErrEpisodeGroupUnread
+	}
+	if errors.Is(err, library.ErrMatchChanged) {
+		return out, err // it is another show now: the old order is not its own
 	}
 	if err != nil {
 		if rerr := library.SetEpisodeGroup(ctx, s.Store, titleID, prev, by); rerr != nil {

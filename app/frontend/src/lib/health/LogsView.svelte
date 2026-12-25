@@ -1,6 +1,6 @@
 <script lang="ts">
 	// The Status page's Logs tab: what gets written, and the lines to read or download.
-	import { t } from '#lib/core/i18n/i18n.svelte.ts';
+	import { appLocale, t } from '#lib/core/i18n/i18n.svelte.ts';
 	import { SkSettings } from '#lib/ui/sk/index.ts';
 	import Field from '#lib/ui/Field.svelte';
 	import '#lib/ui/plate.css';
@@ -203,7 +203,7 @@
 		h12 = v;
 		try { localStorage.setItem('holyarrs.logs.h12', v ? '1' : '0'); } catch { /* not saved; the choice still works for now */ }
 	}
-	const stampFmt = $derived(new Intl.DateTimeFormat(undefined, { year: 'numeric', month: 'short', day: 'numeric', hour: h12 ? 'numeric' : '2-digit', minute: '2-digit', second: '2-digit', hourCycle: h12 ? 'h12' : 'h23', timeZoneName: 'short' }));
+	const stampFmt = $derived(new Intl.DateTimeFormat(appLocale(), { year: 'numeric', month: 'short', day: 'numeric', hour: h12 ? 'numeric' : '2-digit', minute: '2-digit', second: '2-digit', hourCycle: h12 ? 'h12' : 'h23', timeZoneName: 'short' }));
 	function clock(at: string): string {
 		const d = new Date(at);
 		return Number.isNaN(d.getTime()) ? '' : stampFmt.format(d).replace(/(\d{4}),/, '$1');

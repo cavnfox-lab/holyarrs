@@ -331,11 +331,11 @@
 	.conn .row-acts { padding: 0 0 12px; }
 	:global(.glass) .field > label, :global(.glass) .way legend { font: 600 13px/1.3 var(--font-ui); color: rgb(var(--ink-rgb) / 0.85); }
 	:global(.glass) .way legend { width: 100%; text-align: center; }
-	:global(.glass) .hint { color: rgb(var(--ink-rgb) / 0.55); }
+	:global(.glass) .hint { color: var(--ink-2); }
 	:global(.glass) .conn { border-color: rgb(var(--ink-rgb) / 0.1); }
 	:global(.glass) .conn > li { border-color: rgb(var(--ink-rgb) / 0.1); }
 	:global(.glass) .conn-text b { color: var(--ink); }
-	:global(.glass) .conn-text .addr, :global(.glass) .conn-text .found { color: rgb(var(--ink-rgb) / 0.6); }
+	:global(.glass) .conn-text .addr, :global(.glass) .conn-text .found { color: var(--ink-2); }
 	:global(.glass) .add-row { border-color: rgb(var(--ink-rgb) / 0.18); color: rgb(var(--ink-rgb) / 0.7); }
 	/* Choice tiles: outlined, see-through, a faint fill on hover. */
 	:global(.glass) .tile { border-color: rgb(var(--ink-rgb) / 0.14); background: transparent; color: rgb(var(--ink-rgb) / 0.75); }

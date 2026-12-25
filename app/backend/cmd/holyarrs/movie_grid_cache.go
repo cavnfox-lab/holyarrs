@@ -15,9 +15,9 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 )
 
-// movieRevision follows every main database write except queue and sign-in
-// bookkeeping (Store.HomeTag, #2283). Translated names live in the provider
-// cache, so other languages also change with the minute, as Home does (#2287).
+// movieRevision follows every main database write except queue, sign-in and
+// provider cache bookkeeping (Store.HomeTag). Translated names live in the
+// provider cache, so other languages also change with the minute, as Home does.
 func (a *handlers) movieRevision(r *http.Request) string {
 	rev := a.s.Store.HomeTag()
 	if rev == "" {

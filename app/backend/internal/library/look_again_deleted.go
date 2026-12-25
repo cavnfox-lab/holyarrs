@@ -3,6 +3,7 @@ package library
 import (
 	"context"
 	"database/sql"
+	"os"
 
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/importer"
@@ -29,6 +30,26 @@ func (s *Service) lookAgainDeleted(ctx context.Context, lf mediafiles.LibraryFol
 		_, err := mediafiles.LookAgainMissingTx(ctx, tx, f.ID, s.now(), by)
 		return err
 	})
+}
+
+// lookAgainMissing makes what a File marked missing earlier filled wanted
+// again, because the owner asked for it in the disk check. A File that
+// changed since, or is on disk after all, is left alone. It reports whether
+// it did.
+func (s *Service) lookAgainMissing(ctx context.Context, lf mediafiles.LibraryFolder, f mediafiles.File, dirs map[string][]os.DirEntry, by domain.Actor) (bool, error) {
+	if f.State != "missing" || f.Role != "main" {
+		return false, nil
+	}
+	cur, ok, err := s.unchangedFile(ctx, f, lf.ID)
+	if err != nil || !ok || lookOnDisk(lf.Path, cur.RelativePath, dirs) != diskGone {
+		return false, err
+	}
+	freed := false
+	err = s.Store.Write(ctx, func(tx *sql.Tx) error {
+		freed, err = mediafiles.LookAgainMissingTx(ctx, tx, cur.ID, s.now(), by)
+		return err
+	})
+	return freed, err
 }
 
 // lookAgainFor and unkeepFor read the owner's deleted-file choice for a

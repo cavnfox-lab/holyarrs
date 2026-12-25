@@ -107,6 +107,28 @@ func earlyPack(dr domain.Downloader, d domain.Download) bool {
 	return dr.Adapter == "qbittorrent" && dr.Protocol == "torrent" && d.PackFiles == nil && len(d.SlotIDs) > 1 && !domain.HasLinkPair(dr.PathMap)
 }
 
+// keepEarlyMarks forgets the marks of downloads that are no longer active.
+func (m *Manager) keepEarlyMarks(dls []domain.Download) {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	if len(m.early) == 0 {
+		return
+	}
+	if len(dls) == 0 {
+		m.early = nil
+		return
+	}
+	keep := make(map[int64]bool, len(dls))
+	for _, d := range dls {
+		keep[d.ID] = true
+	}
+	for id := range m.early {
+		if !keep[id] {
+			delete(m.early, id)
+		}
+	}
+}
+
 // packEarly runs for a multi-episode torrent that is still downloading. It
 // puts the lowest unfinished episode files first in the Downloader, records
 // each file's progress on the Download, and asks for an Import when another

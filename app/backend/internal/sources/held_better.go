@@ -157,5 +157,8 @@ func (s *Searcher) ChooseFor(ctx context.Context, releaseID int64, slotIDs []int
 	case 1:
 		return s.Choose(ctx, releaseID, ids[0], force, by)
 	}
+	if isDiscography(rel.Name, rel.Size) {
+		defer s.lockDiscography(ctx)()
+	}
 	return s.chooseMany(ctx, rel, ids, nil, false, force, nil, by)
 }

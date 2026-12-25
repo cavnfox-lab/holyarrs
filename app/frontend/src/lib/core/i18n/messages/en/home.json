@@ -301,5 +301,22 @@
 	"home.requestInLibrary": "In the Library",
 	"home.requestAdding": "Adding it now",
 	"home.requestLooking": "Looking for a release",
-	"home.requestMore": "+{n} more"
+	"home.requestMore": "+{n} more",
+	"home.newTitlesTwoWeeks": "new titles in two weeks",
+	"home.newTitles": "new titles",
+	"home.workingLow": "working",
+	"home.ofTotal": "of {n}",
+	"home.nFailing": "{n} failing",
+	"home.failing": "Failing",
+	"home.failingLow": "failing",
+	"home.warnings": "Warnings",
+	"home.warnShort": "Warn",
+	"home.notices": "Notices",
+	"home.moreWaiting": "{n} more waiting",
+	"home.sizeOnDisk": "{size} on disk",
+	"home.carousel": "carousel",
+	"home.grabbedToday": "{n} grabbed today",
+	"home.importedLow": "imported",
+	"home.failedLow": "failed",
+	"home.nIndexer": "{n} indexer"
 }

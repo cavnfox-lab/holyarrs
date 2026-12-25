@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { tmdbPort } from '../fakes/index.mjs';
 import { noSidewaysScroll, owner, signIn, openAdvanced } from '../helpers/helpers.ts';
 
 // The rest of the app frame (3.4.3, 3.5.7-3.5.12): signed-in devices, This
@@ -16,8 +17,8 @@ test.beforeAll(async ({ browser }) => {
 });
 
 async function axe(p: Page, where: string) {
-	// Scan settled screens: toasts and sheets animate in.
-	await p.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => undefined))));
+	// Scan settled screens: toasts and sheets animate in. The log's Live dot never stops.
+	await p.evaluate(() => Promise.all(document.getAnimations().filter((a) => a.effect?.getComputedTiming().iterations !== Infinity).map((a) => a.finished.catch(() => undefined))));
 	const r = await new AxeBuilder({ page: p }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
 	expect(r.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`), where).toEqual([]);
 }
@@ -74,14 +75,16 @@ test('This app shows where things are kept, and the log', async () => {
 	const [file] = await Promise.all([page.waitForEvent('download'), dl.click()]);
 	expect(file.suggestedFilename()).toMatch(/^holyarrs-log-.*\.txt$/);
 	await expect(page.getByTestId('log-line').first()).toBeVisible();
-	await page.getByLabel('Text').fill('listening on');
-	await page.getByRole('button', { name: 'Apply', exact: true }).click();
+	await page.getByRole('searchbox', { name: 'Search' }).fill('listening on');
+	// Wait for the lines that answer the search, not the ones shown before.
+	await expect(page.getByTestId('log-lines')).toHaveAttribute('data-query', /(^|&)q=listening\+on(&|$)/);
 	await expect(page.getByTestId('log-line').first()).toContainText('listening on');
-	await page.getByLabel('Level', { exact: true }).selectOption('error');
-	// Wait for the lines that answer the Level filter, not the ones shown before.
-	await expect(page.getByTestId('log-lines')).toHaveAttribute('data-query', /(^|&)level=error(&|$)/);
-	await expect(page.getByTestId('log-lines')).toHaveAttribute('aria-busy', 'false');
-	for (const l of await page.getByTestId('log-line').all()) await expect(l).toHaveAttribute('data-level', 'error');
+	// That line is Info: gone with Info switched off, back with it on.
+	const info = page.getByRole('group', { name: 'Level' }).getByRole('button', { name: /^Info/ });
+	await info.click();
+	await expect(page.getByTestId('log-line')).toHaveCount(0);
+	await info.click();
+	await expect(page.getByTestId('log-line').first()).toHaveAttribute('data-level', 'info');
 	await axe(page, '/settings/logs');
 	await phone(page, '/settings/logs');
 	await axe(page, '/settings/this-app');
@@ -119,7 +122,7 @@ test('Schedules: next feed check, run it now, change how often', async () => {
 	await phone(page, '/settings/schedules');
 });
 
-test('a newer release shows a notice, and the check is always on', async () => {
+test('a newer release on your own feed shows a notice, and the check is always on', async () => {
 	// The update check settings moved to System > Health checks; the notice stays on This app.
 	const saved = async () => {
 		await page.getByRole('button', { name: 'Save' }).click();
@@ -129,15 +132,16 @@ test('a newer release shows a notice, and the check is always on', async () => {
 	// The page shows its settings once they load; then open Advanced.
 	await page.locator('details.advanced').first().waitFor();
 	await openAdvanced(page);
+	await page.getByLabel('Release feed', { exact: true }).fill(`http://127.0.0.1:${tmdbPort}/releases/latest`);
 	await page.getByLabel('Feed may be on the local network').check();
 	await saved();
 	await page.goto('/health?tab=updates');
 	const upd = page.getByTestId('status-updates');
 	await upd.getByRole('button', { name: /^Check (now|again)$/ }).click();
 	await expect(upd).toContainText('9.9.9');
-	await expect(upd.getByRole('link', { name: 'What changed' })).toHaveAttribute('href', 'https://github.com/HolyArrs/HolyArrs/releases/tag/v9.9.9');
+	await expect(upd.getByRole('link', { name: "What's new" })).toHaveAttribute('href', 'https://github.com/HolyArrs/HolyArrs/releases/tag/v9.9.9');
 	await page.goto('/settings/health');
-	await expect(page.getByTestId('update-privacy')).toContainText('api.github.com');
+	await expect(page.getByTestId('update-privacy')).toContainText('updates.holyarrs.com');
 	await expect(page.getByLabel('Check for a newer HolyArrs')).toHaveCount(0);
 	await axe(page, '/settings/health');
 	await page.goto('/settings/this-app');

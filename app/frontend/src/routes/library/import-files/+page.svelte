@@ -16,6 +16,7 @@
 	import type { AlbumSummary, EpisodeView, TitleView } from '#lib/core/types.ts';
 	import { pressingLabel, type PressingView, type TrackView } from '#lib/music/index.ts';
 	import { appLocale, ltr, t as tr } from '#lib/core/i18n/i18n.svelte.ts';
+	import { serverWords } from '#lib/core/i18n/server-words.ts';
 	import { page } from '$app/state';
 	import { onMount } from 'svelte';
 
@@ -344,7 +345,7 @@
 									<span class="small">{tr('mediafiles.byHand.replace')}</span>
 								</label>
 							{/if}
-							{#if done?.outcome !== 'placed'}{#if why}<p class="xs muted">{why}</p>{:else if f.note}<p class="xs muted">{f.note}</p>{:else if held[f.path] && !ticked[f.path] && !done}<p class="xs muted">{tr('mediafiles.byHand.music.sameTrack')}</p>{/if}{/if}
+							{#if done?.outcome !== 'placed'}{#if why}<p class="xs muted">{why}</p>{:else if f.note}<p class="xs muted">{serverWords(f.note)}</p>{:else if held[f.path] && !ticked[f.path] && !done}<p class="xs muted">{tr('mediafiles.byHand.music.sameTrack')}</p>{/if}{/if}
 							{#if done}
 								<p class="xs" class:ok-text={done.outcome === 'placed'} class:bad-text={done.outcome !== 'placed'} role="status">
 									{resultLine(done)}{#if done.title_id && done.outcome === 'placed'}{' · '}<a href={to(`/library/${done.title_id}`)}>{tr('mediafiles.poster.open')}</a>{/if}

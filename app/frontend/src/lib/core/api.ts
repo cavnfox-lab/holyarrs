@@ -88,7 +88,7 @@ export function isIncomplete(v: unknown): boolean {
 }
 
 // Browsing answers that leave out hidden titles.
-const BROWSING = /^\/(explore|discover|search|metadata|titles\/lookup|shows\/lookup)/;
+const BROWSING = /^\/(explore|discover|search|metadata|titles\/lookup|shows\/lookup|music\/artists)/;
 
 // One shared client per page; same-path GETs in flight or fresh are answered from one request.
 export function createClient(fetchFn: FetchFn = (i, o) => fetch(i, o), early: () => EarlyAsks | undefined = bootAsks) {
@@ -267,8 +267,9 @@ export function createClient(fetchFn: FetchFn = (i, o) => fetch(i, o), early: ()
 			shared.clear();
 		},
 		changes: () => changes,
-		forget: () => {
-			shared.clear();
+		/** Clears the shared answers; addresses starting with one of `keep` stay. */
+		forget: (keep: readonly string[] = []) => {
+			for (const k of shared.keys()) if (!keep.some((p) => k.startsWith(p))) shared.delete(k);
 			dropEarly();
 		},
 		/** With `lend`, a finished answer is shared even when the server said no-cache (a warm-up the page will use at once); unfinished answers never are. */

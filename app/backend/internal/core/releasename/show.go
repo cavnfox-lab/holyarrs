@@ -35,7 +35,7 @@ var (
 	reEpisodes = regexp.MustCompile(`(?i)(?:\b|(?-i:[a-z]))S` + seasonNum + seGap + `Ep?\.?(\d{1,4})(?-i:[ab])?((?:(?:` + sep + `?[-+&]?` + sep + `?|\s-\s)(?:S\d{1,4})?Ep?\d{1,4}|-\d{1,4})*)(?:v(\d))?\b`)
 	reEpMore   = regexp.MustCompile(`(?i)(-)?` + sep + `?(?:S(\d{1,4}))?(?:Ep?)?(\d{1,4})`)
 	// "Season 1 Episode 5".
-	reSeasonEpisode = regexp.MustCompile(`(?i)\bSeason` + sep + `?(\d{1,3})` + sep + `?(?:-` + sep + `?)?Episode` + sep + `?(\d{1,4})\b`)
+	reSeasonEpisode = regexp.MustCompile(`(?i)\bSeason` + sep + `?(\d{1,3})` + sep + `?(?:-` + sep + `?)?Episode` + sep + `?(\d{1,4})(?:v(\d))?\b`)
 	// 1x05, 1x5, 2016x05, then -06, x06, " - 1x06".
 	// The second letter in [xх] is Cyrillic; Russian trackers write it.
 	reCross      = regexp.MustCompile(`(?i)(?:^|[\s._\-\[(])(\d{1,2}|(?:19|20)\d\d)[xх](\d{1,3})((?:-[xх]?\d{1,3}|[xх]\d{1,3}|(?:\s?-\s?|[._])\d{1,2}[xх]\d{1,3})*)\b`)
@@ -67,8 +67,8 @@ var (
 	// reSeasonBefore is a season named before such a range ("Show S2 (13-24)"),
 	// which makes it a pack of that season instead.
 	reSeasonBefore = regexp.MustCompile(`(?i)\b(?:S\d{1,2}|Season\s?\d{1,2}|\d{1,2}(?:st|nd|rd|th)\s+Season)\b`)
-	// "E02", "Ep02", "Episode 2" with no season.
-	reBareEp = regexp.MustCompile(`(?i)\b(?:E|Ep|Episode` + sep + `?)(\d{1,4})\b`)
+	// "E02", "Ep02", "Episode 2" with no season, "E02v2" for its second version.
+	reBareEp = regexp.MustCompile(`(?i)\b(?:E|Ep|Episode` + sep + `?)(\d{1,4})(?:v(\d))?\b`)
 	// "2of6", "2.of.6".
 	reOf = regexp.MustCompile(`(?i)\b(\d{1,2})` + sep + `?of` + sep + `?(\d{1,2})\b`)
 	// Spanish "[Cap.105]" (season 1, episode 05), Turkish "1.Sezon.05.Bolum".
@@ -111,6 +111,15 @@ type showHit struct {
 	n    ShowNumbers
 	fix  int
 	note string
+}
+
+// version gives a hit the fix of the version glued to its episode number, at
+// loc in s: "v2" is the first fix. loc is negative when there is none.
+func (h showHit) version(s string, loc []int) showHit {
+	if loc[0] >= 0 {
+		h.fix = atoi(s[loc[0]:loc[1]]) - 1
+	}
+	return h
 }
 
 func atoi(s string) int { n, _ := strconv.Atoi(s); return n }
@@ -314,16 +323,12 @@ func findNumbers(s string, anime, show bool) (showHit, int, int, bool) {
 	if m := reEpisodes.FindStringSubmatchIndex(s); m != nil {
 		season, first := atoi(s[m[2]:m[3]]), atoi(s[m[4]:m[5]])
 		if eps := episodeRun(s[m[6]:m[7]], season, first); eps != nil {
-			h := episodeHit(season, eps)
 			// "S01E01v2": an anime group's second version of the episode.
-			if m[8] >= 0 {
-				h.fix = atoi(s[m[8]:m[9]]) - 1
-			}
-			return h, m[2] - 1, m[1], true // m[2]-1: the S, not a title letter before it
+			return episodeHit(season, eps).version(s, m[8:10]), m[2] - 1, m[1], true // m[2]-1: the S, not a title letter before it
 		}
 	}
 	if m := reSeasonEpisode.FindStringSubmatchIndex(s); m != nil {
-		return episodeHit(atoi(s[m[2]:m[3]]), []int{atoi(s[m[4]:m[5]])}), m[0], m[1], true
+		return episodeHit(atoi(s[m[2]:m[3]]), []int{atoi(s[m[4]:m[5]])}).version(s, m[6:8]), m[0], m[1], true
 	}
 	for _, m := range reCross.FindAllStringSubmatchIndex(s, -1) {
 		season, ep := atoi(s[m[2]:m[3]]), atoi(s[m[4]:m[5]])
@@ -449,7 +454,8 @@ func findNumbers(s string, anime, show bool) (showHit, int, int, bool) {
 			}
 		}
 		if m := reBareEp.FindStringSubmatchIndex(s); m != nil {
-			return showHit{kind: KindAbsolute, n: ShowNumbers{Absolute: []int{atoi(s[m[2]:m[3]])}}}, m[0], m[1], true
+			h := showHit{kind: KindAbsolute, n: ShowNumbers{Absolute: []int{atoi(s[m[2]:m[3]])}}}
+			return h.version(s, m[4:6]), m[0], m[1], true
 		}
 		if m := reAnimeBare.FindStringSubmatchIndex(s); m != nil && !isYearNum(s[m[2]:m[3]]) && !tagNumbers[atoi(s[m[2]:m[3]])] {
 			h := showHit{kind: KindAbsolute, n: ShowNumbers{Absolute: []int{atoi(s[m[2]:m[3]])}}}
@@ -481,7 +487,7 @@ func findNumbers(s string, anime, show bool) (showHit, int, int, bool) {
 	// and a title comes first (a file named just "E05" needs its folder).
 	if show {
 		if m := reBareEp.FindStringSubmatchIndex(s); m != nil && strings.TrimSpace(s[:m[0]]) != "" {
-			return episodeHit(1, []int{atoi(s[m[2]:m[3]])}), m[0], m[1], true
+			return episodeHit(1, []int{atoi(s[m[2]:m[3]])}).version(s, m[4:6]), m[0], m[1], true
 		}
 		if m := reOf.FindStringSubmatchIndex(s); m != nil && atoi(s[m[2]:m[3]]) <= atoi(s[m[4]:m[5]]) {
 			return episodeHit(1, []int{atoi(s[m[2]:m[3]])}), m[0], m[1], true

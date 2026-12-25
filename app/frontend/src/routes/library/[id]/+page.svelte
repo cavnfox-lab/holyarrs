@@ -8,7 +8,7 @@
 	import { createTitleChoose } from '#lib/mediafiles/index.ts';
 	import { createTitleRemove } from '#lib/mediafiles/index.ts';
 	import { createTitleSearch } from '#lib/mediafiles/index.ts';
-	import { LeavingBadge } from '#lib/mediafiles/index.ts';
+	import { ChangeMatchSheet, LeavingBadge } from '#lib/mediafiles/index.ts';
 	import '#lib/ui/title-page.css';
 	import { extrasIdOf } from '#lib/ui/library-art.ts';
 	import PageLoader from '#lib/ui/PageLoader.svelte';
@@ -169,26 +169,41 @@
 	$effect(() => {
 		if (!Number.isFinite(id)) return;
 		void load();
+		let timer: ReturnType<typeof setTimeout> | undefined;
+		let full = false;
+		const soon = (which: 'all' | 'title' = 'all') => {
+			if (which === 'all') full = true;
+			if (timer) return;
+			timer = setTimeout(() => {
+				const w = full ? 'all' : 'title';
+				timer = undefined;
+				full = false;
+				void load(w);
+			}, 250);
+		};
 		const offs = [
-			live.on('title', () => load('title')),
-			live.on('slot', () => load('title')),
+			live.on('title', () => soon('title')),
+			live.on('slot', () => soon('title')),
 			live.on('download', (d) => {
 				const dl = d as { ID?: number; id?: number };
 				const dlID = dl?.ID ?? dl?.id;
-				if (dlID && title?.slots.some((s) => s.active_download_id === dlID)) void load('title');
+				if (dlID && title?.slots.some((s) => s.active_download_id === dlID)) soon('title');
 			}),
-			live.on('releases', () => load()),
+			live.on('releases', () => soon()),
 			live.on('event', (d) => {
 				const e = d as { TitleID?: number | null };
-				if (e?.TitleID === id) void load('title');
+				if (e?.TitleID === id) soon('title');
 			}),
 			live.on('job', (d) => {
 				const j = d as { id?: number; state?: string };
 				if (j?.id && running.includes(j.id) && j.state !== 'running' && j.state !== 'queued') void load('releases');
 			}),
-			live.on('resync', () => load())
+			live.on('resync', () => soon())
 		];
-		return () => offs.forEach((off) => off());
+		return () => {
+			clearTimeout(timer);
+			offs.forEach((off) => off());
+		};
 	});
 
 	// Rename and delete.
@@ -250,12 +265,14 @@
 		{ label: tr('shows.page.renameFiles'), icon: 'copy', onselect: removeFlow.openRename },
 		{ label: tr('movies.versions.add'), icon: 'plus', onselect: versionsFlow.openVersion },
 		{ label: tr('library.title.refreshDetails'), icon: 'refresh', onselect: searchFlow.refresh, disabled: refreshing },
+		{ label: tr('mediafiles.match.title'), icon: 'pencil', onselect: () => (matchOpen = true) },
 		{ label: tr('shows.page.allHistory'), icon: 'clock', href: to(`/downloads/history?title=${id}`) },
 		{ kind: 'separator' },
 		{ label: tr('library.title.deleteMovie'), icon: 'trash', destructive: true, onselect: removeFlow.openDelete }
 	]);
 	// Report a problem: anyone, once the movie has a file; members get it as their only More item.
 	let reportOpen = $state(false);
+	let matchOpen = $state(false);
 	const mayReport = $derived(!!title && files.length > 0);
 	let actionPages = $state<PluginPageEntry[]>([]);
 	void pluginPages().then((p) => (actionPages = p));
@@ -336,6 +353,7 @@
 				<FollowButton titleId={title!.id} kind="movie" />
 			{/snippet}
 		</TitleHero>
+		{#if manage && title}<ChangeMatchSheet bind:open={matchOpen} titleId={title.id} name={title.provider_name || title.name} year={title.year} kind="movie" ondone={(t) => (title = t)} />{/if}
 		{#if mayReport && title}<ReportSheet bind:open={reportOpen} {title} />{/if}
 
 		{#if title.slots.some((s) => s.download)}
@@ -678,7 +696,7 @@
 				{#if removeFlow.delPlan.kept.length}
 					<p class="xs muted">{tr('library.title.staying')}</p>
 					<ul class="files">
-						{#each removeFlow.delPlan.kept as f (f.file_id)}<li class="xs"><span class="mono path">{f.path}</span> <span class="muted">({f.why})</span></li>{/each}
+						{#each removeFlow.delPlan.kept as f (f.file_id)}<li class="xs"><span class="mono path">{f.path}</span> <span class="muted">({serverWords(f.why)})</span></li>{/each}
 					</ul>
 				{/if}
 			{/if}

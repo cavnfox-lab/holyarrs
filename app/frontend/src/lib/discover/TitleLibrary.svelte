@@ -619,7 +619,7 @@
 	@keyframes pulse { to { opacity: .5; } }
 	.epr-still { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: var(--r-btn); overflow: hidden; background: var(--surface-2); }
 	.epr-still img { width: 100%; height: 100%; object-fit: cover; display: block; }
-	.epr-n { position: absolute; left: 6px; bottom: 6px; min-width: 22px; height: 22px; padding: 0 6px; display: grid; place-items: center; border-radius: var(--r-sm); background: rgb(0 0 0 / 62%); color: #fff; font: 700 12px/1 var(--font-ui); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+	.epr-n { position: absolute; left: 6px; bottom: 6px; min-width: 22px; height: 22px; padding: 0 6px; display: grid; place-items: center; border-radius: var(--r-sm); background: rgb(0 0 0 / 62%); color: #fff; font: 700 12px/1 var(--font-ui); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
 	.epr-text { display: grid; gap: 4px; min-width: 0; }
 	.epr-text b { font: 600 15px/1.25 var(--font-ui); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	.epr-text small { color: var(--text-muted); font: 500 13px/1.2 var(--font-ui); }

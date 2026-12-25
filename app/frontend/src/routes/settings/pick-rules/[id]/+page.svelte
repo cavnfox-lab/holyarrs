@@ -13,7 +13,7 @@
 	import TagInput from '#lib/ui/TagInput.svelte';
 	import EmptyState from '#lib/ui/EmptyState.svelte';
 	import LoadError from '#lib/ui/LoadError.svelte';
-	import { addBlockedGroup, applySize, applyStepSizes, moveStepBlock, stepBlocks, toggleEqualAbove, moveTrait, blankBody, deviceFamilies, checkBody, copyName, fieldKey, frenchVersions, spanishVersions, isMusic, isOwnTrait, kindChoices, languages, maxPoints, neverChoices, orderChoices, preferChoices, properChoices, sizeFields, stepLabel, stepSizeRows, tidyBody, toggleKind, traitLabel, traitsFor, usedWords, type RulesKind, type SizeFields, type StepSizeRow } from '#lib/downloads/index.ts';
+	import { addBlockedGroup, applySize, applyStepSizes, moveStepBlock, stepBlocks, toggleEqualAbove, moveTrait, blankBody, deviceFamilies, checkBody, copyBody, copyName, fieldKey, frenchVersions, spanishVersions, isMusic, isOwnTrait, kindChoices, languages, maxPoints, neverChoices, orderChoices, preferChoices, properChoices, sizeFields, stepLabel, stepSizeRows, tidyBody, toggleKind, traitLabel, traitsFor, usedWords, type RulesKind, type SizeFields, type StepSizeRow } from '#lib/downloads/index.ts';
 	import type { OwnTrait, PickRulesBody, PickRulesDetail, PickRulesUse, TrashProfile, TrashResult } from '#lib/downloads/index.ts';
 	import { tick, untrack } from 'svelte';
 	import { page } from '$app/state';
@@ -124,7 +124,7 @@
 				savedName = '';
 				if (from) {
 					const d = await api.get<PickRulesDetail>(`/pick-rules/${encodeURIComponent(from)}`);
-					start({ name: copyName(d.name), kinds: [...d.kinds], body: structuredClone(d.body), ...sizesOf(d.body), movieFolder: d.movie_folder_id ?? 0, showFolder: d.show_folder_id ?? 0 });
+					start({ name: copyName(d.name), kinds: [...d.kinds], body: copyBody(d.body), ...sizesOf(d.body), movieFolder: d.movie_folder_id ?? 0, showFolder: d.show_folder_id ?? 0 });
 				} else {
 					start({ name: '', kinds: ['movie', 'show'], body: blankBody('movie'), ...sizesOf(blankBody('movie')), movieFolder: 0, showFolder: 0 });
 				}

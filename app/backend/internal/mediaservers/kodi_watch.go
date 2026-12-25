@@ -119,7 +119,13 @@ func (l *Linker) kodiPaths(ctx context.Context, m domain.MediaServer, keys map[s
 		v := byVersion[f.VersionID]
 		if root := roots[v.LibraryFolderID]; root != "" {
 			path := kodiPathKey(MapPath(m, filepath.Join(root, filepath.FromSlash(f.RelativePath))))
-			out[kinds[v.TitleID]+"|"+path] = v.TitleID
+			key := kinds[v.TitleID] + "|" + path
+			// Once different titles share a path, even a later copy cannot resolve it.
+			if prev, ok := out[key]; ok && prev != v.TitleID {
+				out[key] = 0
+			} else {
+				out[key] = v.TitleID
+			}
 		}
 	}
 	return out, nil

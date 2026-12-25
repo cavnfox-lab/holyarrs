@@ -52,8 +52,8 @@
 	.xbn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 	.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--wait); }
 	.dot.ok { background: var(--ok); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 25%, transparent); }
-	.mo { margin: 0; padding: 6px; display: grid; gap: 8px; font: var(--t-footnote); font-variant-numeric: tabular-nums; }
-	.mnote { margin: 0; padding: 0 4px; color: var(--text-muted); }
+	.mo { margin: 0; padding: 6px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; font: var(--t-footnote); font-variant-numeric: tabular-nums; }
+	.mnote { margin: 0; padding: 0 4px; color: var(--text-muted); white-space: normal; overflow-wrap: anywhere; }
 	.mc { display: grid; gap: 8px; padding: 10px 12px; border-radius: var(--r-card); background: var(--surface-1); box-shadow: 0 0 0 1px var(--line); }
 	.mc.warn { box-shadow: 0 0 0 1px color-mix(in srgb, var(--wait) 45%, transparent); }
 	.mch { display: flex; align-items: center; gap: 8px; min-width: 0; }

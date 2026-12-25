@@ -3,8 +3,12 @@
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import { serverWords } from '#lib/core/i18n/server-words.ts';
 	import '#lib/ui/sections.css';
+	import { ask } from '#lib/ui/ask.svelte.ts';
+	import Confirm from '#lib/ui/Confirm.svelte';
 	import SegmentedControl from '#lib/ui/SegmentedControl.svelte';
-	import { api, message } from '../core/api.ts';
+	import { api, ApiError, message } from '../core/api.ts';
+	import { dateTime } from '../core/format.ts';
+	import { session } from '../core/session.svelte.ts';
 	import { toasts } from '../core/toasts.svelte.ts';
 	import { plainVersion } from './update-notice.ts';
 
@@ -19,7 +23,7 @@
 		source: 'image' | 'update';
 		previous?: string;
 		launch: { rollback?: string; exec_error?: string; chosen?: boolean; left?: string; to?: string };
-		progress: { phase: string; version?: string; message?: string };
+		progress: { phase: string; version?: string; message?: string; /** About going back, not an update. */ back?: boolean };
 		ready?: string;
 		one_way?: boolean;
 		running: string;
@@ -31,6 +35,7 @@
 	let busy = $state(false);
 	let mode = $state<Mode>('off');
 	let checkOn = $state(true);
+	let proof = $state(false); // going back waits for the owner's password
 
 	async function load() {
 		try {
@@ -97,6 +102,32 @@
 		}
 	}
 
+	// An older version may not read what the update made of the data. The data
+	// from before it then goes back too, which undoes changes: asked first, and
+	// like a restore it wants a recent password.
+	async function goBack(data = false) {
+		let when = '';
+		busy = true;
+		proof = false;
+		try {
+			view = await api.post<View>('/app/update/go-back', data ? { data } : undefined);
+		} catch (e) {
+			const said = e instanceof ApiError ? e.body : {};
+			if (typeof said.data_from === 'string') when = dateTime(said.data_from);
+			else if (said.code === 'reauth') {
+				session.s.localRecent = false;
+				proof = true;
+			} else toasts.push(t('updates.inApp.goBackFailed'), 'fail', { body: message(e) });
+		} finally {
+			busy = false;
+		}
+		const version = plainVersion(view?.previous ?? '');
+		if (when && (await ask(t('updates.inApp.goBackData', { version, when }), { yes: t('updates.inApp.goBack', { version }), danger: true }))) await goBack(true);
+	}
+	$effect(() => {
+		if (proof && session.s.localRecent) void goBack(true);
+	});
+
 	const phaseSays = $derived.by(() => {
 		const p = view?.progress;
 		if (!p) return '';
@@ -105,9 +136,9 @@
 			case 'downloading': return t('updates.inApp.downloading', { version });
 			case 'checking': return t('updates.inApp.checking', { version });
 			case 'waiting': return t('updates.inApp.waiting', { what: serverWords(p.message ?? '') });
-			case 'copying': return t('updates.inApp.copying');
+			case 'copying': return t(p.back ? 'updates.inApp.goingBack' : 'updates.inApp.copying');
 			case 'restarting': return t('updates.inApp.restarting');
-			case 'failed': return t('updates.inApp.failed', { message: serverWords(p.message ?? '') });
+			case 'failed': return t(p.back ? 'updates.inApp.goBackStopped' : 'updates.inApp.failed', { message: serverWords(p.message ?? '') });
 			default: return '';
 		}
 	});
@@ -156,9 +187,13 @@
 				<div class="sx-row"><i class="sx-dot" aria-hidden="true"></i><div class="sx-tx"><small class="am">{t('updates.inApp.oneWay')}</small></div></div>
 			{/if}
 			{#if view.previous && !moving}
-				<div class="sx-row">
+				<div class="sx-row" class:wrap={proof}>
 					<div class="sx-tx"><b>{t('updates.inApp.goBack', { version: plainVersion(view.previous) })}</b></div>
-					<span class="sx-ac"><button type="button" class="sx-b q" disabled={busy} aria-busy={busy} onclick={() => act('/app/update/go-back', t('updates.inApp.goBackFailed'))} data-testid="in-app-go-back">{t('updates.inApp.goBack', { version: plainVersion(view.previous) })}</button></span>
+					{#if proof}
+						<Confirm action="link" onCancel={() => (proof = false)}>{#snippet children()}{/snippet}</Confirm>
+					{:else}
+						<span class="sx-ac"><button type="button" class="sx-b q" disabled={busy} aria-busy={busy} onclick={() => goBack()} data-testid="in-app-go-back">{t('updates.inApp.goBack', { version: plainVersion(view.previous) })}</button></span>
+					{/if}
 				</div>
 			{/if}
 		</div>

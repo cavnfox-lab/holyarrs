@@ -116,7 +116,7 @@ func (in *Installer) stage(ctx context.Context, c Channel) (Installed, error) {
 	}
 	syncDir(dir)
 	in.progress(PhaseChecking, c.Version, "")
-	if err := in.dryRun(ctx, final); err != nil {
+	if err := in.dryRun(ctx, final, in.ConfigDir); err != nil {
 		return fail(fmt.Errorf("the new version could not open your data, so it was not installed: %v", err))
 	}
 	return Installed{Version: c.Version, Path: final, SHA256: sum, Migrates: c.Migrates}, nil
@@ -195,23 +195,27 @@ func (in *Installer) get(ctx context.Context, link string) (*http.Response, erro
 	return resp, nil
 }
 
-// dryRun starts the new program read-only against this config folder; it
-// must exit 0. A volume that cannot run programs fails here, before any
-// switch.
-func (in *Installer) dryRun(ctx context.Context, bin string) error {
+// dryRun starts a program read-only against the data in dir; it must exit 0
+// (*DataTooNew when the data is newer than it reads). A volume that cannot
+// run programs fails here, before any switch.
+func (in *Installer) dryRun(ctx context.Context, bin, dir string) error {
 	if in.Check != nil {
-		return in.Check(ctx, bin)
+		return in.Check(ctx, bin, dir)
 	}
-	cmd := exec.CommandContext(ctx, bin, CheckCommand, "-config", in.ConfigDir)
+	cmd := exec.CommandContext(ctx, bin, CheckCommand, "-config", dir)
 	cmd.Env = append(withoutEnv(os.Environ(), envFromVolume), envFromVolume+"=1")
 	out, err := cmd.CombinedOutput()
-	if err != nil {
-		if s := strings.TrimSpace(string(out)); s != "" {
-			return fmt.Errorf("%v: %s", err, lastLine(s))
-		}
-		return err
+	if err == nil {
+		return nil
 	}
-	return nil
+	if s := strings.TrimSpace(string(out)); s != "" {
+		err = fmt.Errorf("%w: %s", err, lastLine(s))
+	}
+	var exit *exec.ExitError
+	if errors.As(err, &exit) && exit.ExitCode() == ExitDataTooNew {
+		return dataTooNew(err.Error())
+	}
+	return err
 }
 
 func lastLine(s string) string {

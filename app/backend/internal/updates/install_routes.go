@@ -6,6 +6,7 @@ import (
 	"log"
 	"net/http"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/accounts"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/outbound"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
 )
@@ -87,17 +88,56 @@ func (h *Handlers) installNow(w http.ResponseWriter, r *http.Request) {
 	webserver.WriteJSON(w, http.StatusAccepted, h.View(r.Context()))
 }
 
+// goBack returns to the previous version. When that version cannot read the
+// data any more, the data from before the update goes back too: the answer is
+// then 409 with that data's time until the owner agrees to it.
 func (h *Handlers) goBack(w http.ResponseWriter, r *http.Request) {
 	in := h.Checker.Installer
 	if in == nil {
 		webserver.Fail(w, http.StatusConflict, "In-app updates are not available in this build.")
 		return
 	}
-	if err := in.GoBack(); err != nil {
+	var body struct {
+		Data bool `json:"data"`
+	}
+	if !webserver.DecodeOptional(w, r, &body, `send nothing, or {"data": true} to put back the data from before the update too`) {
+		return
+	}
+	old, err := in.BackNeeds(r.Context())
+	if err != nil {
+		webserver.Fail(w, http.StatusConflict, err.Error())
+		return
+	}
+	if old != nil {
+		if !mayPutBack(w, r) {
+			return
+		}
+		if !body.Data {
+			webserver.WriteJSON(w, http.StatusConflict, map[string]any{"data_from": old.At,
+				"error": `the update changed how the data is stored, so the data from before it has to go back too; send {"data": true} to agree`})
+			return
+		}
+		if who, ok := webserver.From(r.Context()); ok && who.Via == "session" && !accounts.RecentLocal(r) {
+			webserver.WriteJSON(w, http.StatusForbidden, map[string]string{"error": "confirm your local password again before using this route", "code": "reauth"})
+			return
+		}
+	}
+	if err := in.GoBack(r.Context(), old); err != nil {
 		webserver.Fail(w, http.StatusConflict, err.Error())
 		return
 	}
 	webserver.WriteJSON(w, http.StatusAccepted, h.View(r.Context()))
+}
+
+// mayPutBack says the caller may put older data in place, as for restoring a
+// backup: the owner, signed in. Otherwise it has answered. As there, a browser
+// session confirms its password too, once the owner has said yes.
+func mayPutBack(w http.ResponseWriter, r *http.Request) bool {
+	if who, ok := webserver.From(r.Context()); ok && who.Role != webserver.RoleOwner {
+		webserver.Fail(w, http.StatusForbidden, "only the owner can put back the data from before the update")
+		return false
+	}
+	return webserver.RequireStrong(w, r)
 }
 
 func (h *Handlers) setMode(w http.ResponseWriter, r *http.Request) {

@@ -207,11 +207,14 @@ func mediaInfoOf(f mediafiles.File) map[string]any {
 		}
 		return 0
 	}
-	info := map[string]any{"audioBitrate": 0, "audioChannels": num("audio_channels"), "audioCodec": f.Quality.Audio, "audioLanguages": "",
+	// Both come from the main audio track, as the file name does; channels
+	// are stored as words such as "5.1".
+	channels, _ := strconv.ParseFloat(str("audio_channels"), 64)
+	info := map[string]any{"audioBitrate": 0, "audioChannels": channels, "audioCodec": str("audio_codec"), "audioLanguages": "",
 		"audioStreamCount": 0, "videoBitDepth": 0, "videoBitrate": 0, "videoCodec": f.Quality.Codec, "videoFps": 0, "videoDynamicRange": "",
 		"videoDynamicRangeType": "", "resolution": "", "runTime": "", "scanType": "", "subtitles": ""}
 	if info["audioCodec"] == "" {
-		info["audioCodec"] = str("audio_codec")
+		info["audioCodec"] = f.Quality.Audio
 	}
 	if info["videoCodec"] == "" {
 		info["videoCodec"] = str("video_codec")

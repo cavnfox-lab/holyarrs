@@ -1,5 +1,6 @@
 // Types and helpers for naming, adopting and removing files in the Library.
 import { appLocale, t } from '../core/i18n/i18n.svelte.ts';
+import { serverWords } from '../core/i18n/server-words.ts';
 
 /** A counted noun in the person's language, like "3 files". */
 export function unit(name: 'track' | 'album' | 'file' | 'episode' | 'download' | 'day', n: number): string {
@@ -377,7 +378,7 @@ export function albumFolderLine(a: AdoptAlbum): string {
 	const n = a.cut ? a.matched + a.unknown : a.files.length;
 	if (!a.match) return t('mediafiles.organise.noAlbumFits', { files: unit('file', n) });
 	const name = `${a.match.name}${a.match.year ? ` (${a.match.year})` : ''} · ${score(a.match.score)}`;
-	if (!a.pressing) return `${name} · ${a.why}`;
+	if (!a.pressing) return `${name} · ${serverWords(a.why)}`;
 	return `${name} · ${t('mediafiles.organise.holdTrack', { matched: a.matched, files: unit('file', n), pressing: a.pressing })}`;
 }
 
@@ -388,7 +389,7 @@ export function cutFilesLine(a: AdoptAlbum): string {
 }
 
 export function trackFileLine(f: AdoptTrackFile): string {
-	return f.track ? f.track : t('mediafiles.organise.leftAlone', { why: f.why ?? t('mediafiles.organise.noTrack') });
+	return f.track ? f.track : t('mediafiles.organise.leftAlone', { why: serverWords(f.why) ?? t('mediafiles.organise.noTrack') });
 }
 
 export function episodeExampleRows(ex: EpisodeExamples | undefined): [string, string][] {
@@ -483,7 +484,7 @@ export function showIdOf(s: { source: string; ids: Record<string, string> }): st
 }
 
 export function episodeFileLine(f: AdoptEpisodeFile): string {
-	return f.episodes.length ? f.episodes.join(', ') : t('mediafiles.organise.leftAlone', { why: f.why ?? t('mediafiles.organise.noEpisode') });
+	return f.episodes.length ? f.episodes.join(', ') : t('mediafiles.organise.leftAlone', { why: serverWords(f.why) ?? t('mediafiles.organise.noEpisode') });
 }
 
 export function showFolderLine(c: Pick<AdoptCandidate, 'episodes' | 'unknown' | 'files'>): string {

@@ -51,7 +51,7 @@ var (
 
 // IsInputError says err is a refusal of what was sent.
 func IsInputError(err error) bool {
-	for _, e := range []error{ErrName, ErrNoUser, ErrNoKodiUser, ErrPlainHTTP, ErrPluginAddress, ErrKind, ErrURL, ErrNoKey, ErrPathMap, ErrWebURL, ErrKeyAgain} {
+	for _, e := range []error{ErrName, ErrNoUser, ErrNoKodiUser, ErrPlainHTTP, ErrPluginAddress, ErrKind, ErrURL, ErrNoKey, ErrPathMap, ErrFirstPath, ErrDuplicatePath, ErrWebURL, ErrKeyAgain} {
 		if errors.Is(err, e) {
 			return true
 		}
@@ -99,15 +99,14 @@ func fill(in Input, m *domain.MediaServer, isNew bool) error {
 	if isNew && in.Token == "" && !isPlugin(*m) {
 		return ErrNoKey
 	}
-	from, to := strings.TrimSpace(in.PathFrom), strings.TrimSpace(in.PathTo)
-	if (from == "") != (to == "") {
-		return ErrPathMap
+	if err := setPathMappings(m, in); err != nil {
+		return err
 	}
 	web := strings.TrimRight(strings.TrimSpace(in.WebURL), "/")
 	if web != "" && checkURL(web) != nil {
 		return ErrWebURL
 	}
-	m.Name, m.PathFrom, m.PathTo, m.WebURL = name, from, to, web
+	m.Name, m.WebURL = name, web
 	m.Enabled = orKeep(in.Enabled, m.Enabled)
 	m.MonitorPlayback = monitorsPlayback(m.Kind) && orKeep(in.MonitorPlayback, m.MonitorPlayback)
 	m.OnImport, m.OnRename, m.OnDelete = orKeep(in.OnImport, m.OnImport), orKeep(in.OnRename, m.OnRename), orKeep(in.OnDelete, m.OnDelete)
@@ -293,7 +292,7 @@ type Linker struct {
 	// A first snapshot after startup cannot count time while HolyArrs was stopped.
 	playbackSeen sync.Map
 	// playbackShows keeps each playing show's outside ids, by server and Plex key.
-	playbackShows sync.Map
+	playbackShows playbackCache
 
 	// formPost keeps whether each Subsonic-style server takes form POSTs.
 	formPost sync.Map
@@ -607,9 +606,7 @@ func (l *Linker) record(ctx context.Context, m domain.MediaServer, sent []Update
 	msg := ""
 	if sendErr != nil {
 		msg = sendErr.Error()
-	}
-	if sendErr != nil {
-		markError(ctx, l.Store, m.ID, msg)
+		markError(ctx, l.Store, m.ID, failLine(sendErr))
 	} else {
 		markOK(ctx, l.Store, m.ID, now)
 	}
@@ -639,7 +636,7 @@ func (l *Linker) record(ctx context.Context, m domain.MediaServer, sent []Update
 				e.Data["folder"] = scan.folder
 			}
 		}
-		log.Printf("media servers: %s: %s", m.Name, msg)
+		log.Printf("media servers: %s: %s", m.Name, failLine(sendErr))
 	}
 	_ = l.Store.AddEvent(context.WithoutCancel(ctx), e)
 }
@@ -778,7 +775,7 @@ func (l *Linker) Test(ctx context.Context, m domain.MediaServer) (string, error)
 	if errors.Is(err, outbound.ErrSuppressed) {
 		// Calls are held back after recent failures: say the last known
 		// cause in plain words and keep it stored.
-		if c := doctor.OfText(m.LastError); c != doctor.Unknown {
+		if c := doctor.OfText(m.LastError); c != doctor.Unknown && c != doctor.Folder {
 			return res, &held{doctor.Mark(c, nil)}
 		}
 		return res, &held{doctor.Mark(doctor.Timeout, nil)}

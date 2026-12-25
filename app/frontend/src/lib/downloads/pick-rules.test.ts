@@ -10,6 +10,7 @@ import {
 	checkBody,
 	checkOwnTrait,
 	checkSizeTrait,
+	copyBody,
 	copyName,
 	fieldKey,
 	gbPerHour,
@@ -388,6 +389,12 @@ describe('server fields', () => {
 	it('names a copy', () => {
 		expect(copyName('Standard')).toBe('Standard copy');
 		expect(copyName('x'.repeat(199))).toHaveLength(200);
+	});
+
+	it('unlinks a copy from the profile it was imported from', () => {
+		const from = { ...blankBody('movie'), synced: { from: 'import', app: 'radarr', profile_id: 'radarr:host:1', name: 'HD', at: '' } } satisfies PickRulesBody;
+		expect(copyBody(from).synced).toMatchObject({ from: 'import', profile_id: '' });
+		expect(from.synced?.profile_id).toBe('radarr:host:1');
 	});
 });
 

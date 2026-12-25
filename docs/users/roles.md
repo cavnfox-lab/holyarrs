@@ -125,7 +125,7 @@ These changes need a password sign-in. If you came in through the local network 
 
 ### Hide a whole library
 
-Select **Change** next to the member and turn off a library under **Library access** (movies, TV shows or music). They never see it.
+Select **Change** next to the member and turn off a library under **Library access** (movies, TV shows or music). They never see it, not even in Explore, and can't request it, even with **Request titles** on.
 
 ### Show a member only their own titles
 

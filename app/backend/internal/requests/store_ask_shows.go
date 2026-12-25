@@ -15,4 +15,7 @@ const (
 		WHERE i.title_id = ? AND i.kind = 'episode' AND i.dropped_at IS NULL AND (`
 	addShowForAskSQL  = "SELECT keep_up_to_date FROM titles WHERE id = ?"
 	addShowForAskSQL2 = "SELECT keep_up_to_date FROM parts WHERE title_id = ? AND kind = 'season' AND number = ?"
+	readyShowsSQL     = `kind = 'show' AND state = 'approved' AND title_id IS NOT NULL AND future_only = 0
+		AND EXISTS (SELECT 1 FROM items i CROSS JOIN slots sl ON sl.item_id = i.id WHERE i.title_id = asks.title_id AND sl.state IN ('in_library', 'better_wanted'))
+		ORDER BY id`
 )

@@ -39,13 +39,15 @@ var slotMoves = map[SlotState][]SlotState{
 	// nothing else that passes (stage 4.0.3).
 	// searching -> in_library: a hand search for a copy whose file is gone
 	// from disk found nothing, so the Slot goes back to where it was.
-	SlotSearching: {SlotChosen, SlotHeld, SlotWanted, SlotBetterWanted, SlotNotOutYet, SlotNeedsADecision, SlotInLibrary},
+	// searching, chosen -> stalled: nothing else was sent, and the stalled
+	// download the search started from is still in the Downloader.
+	SlotSearching: {SlotChosen, SlotHeld, SlotWanted, SlotBetterWanted, SlotNotOutYet, SlotNeedsADecision, SlotInLibrary, SlotStalled},
 	// held -> searching: a hand search or hand choice; held -> wanted or
 	// better_wanted: the Held Release was removed by hand.
 	SlotHeld: {SlotChosen, SlotSearching, SlotWanted, SlotBetterWanted},
 	// An abandoned send with an unknown outcome needs a person's decision;
 	// returning it to wanted would let automation choose it again.
-	SlotChosen:      {SlotDownloading, SlotWanted, SlotNeedsADecision},
+	SlotChosen:      {SlotDownloading, SlotWanted, SlotNeedsADecision, SlotStalled},
 	SlotDownloading: {SlotStalled, SlotFailed, SlotImporting},
 	// stalled -> failed: marked failed by hand, or acted on after the
 	// act-after time (stage 4.0.4).

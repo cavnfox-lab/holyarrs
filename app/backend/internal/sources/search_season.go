@@ -189,7 +189,7 @@ func (s *Searcher) HandleSeason(ctx context.Context, r *jobs.Run) error {
 		if e.sl == nil {
 			continue
 		}
-		ok := show || slices.Contains([]mediafiles.SlotState{mediafiles.SlotWanted, mediafiles.SlotBetterWanted, mediafiles.SlotFailed, mediafiles.SlotRejected, mediafiles.SlotStalled}, e.sl.State)
+		ok := show || slices.Contains([]mediafiles.SlotState{mediafiles.SlotWanted, mediafiles.SlotBetterWanted, mediafiles.SlotFailed, mediafiles.SlotRejected}, e.sl.State) || (hand && e.sl.State == mediafiles.SlotStalled)
 		if ok && (e.kept || anyEp || show) {
 			looking = append(looking, e)
 		}
@@ -265,7 +265,7 @@ func (s *Searcher) HandleSeason(ctx context.Context, r *jobs.Run) error {
 			if !set.target[e.sl.ID] {
 				continue
 			}
-			to := restSlotState(e.sl.State, e.hasFile)
+			to := s.restSlot(ctx, e.sl, e.sl.State, e.hasFile)
 			if st := s.slotState(ctx, e.sl.ID); st == mediafiles.SlotSearching {
 				_ = mediafiles.MoveSlot(ctx, s.Store, e.sl.ID, to, reason, by)
 				s.publish("slot", map[string]any{"id": e.sl.ID, "state": to, "reason": reason})
@@ -290,6 +290,9 @@ func (s *Searcher) HandleSeason(ctx context.Context, r *jobs.Run) error {
 	sq.other = s.nameAsk(ctx, ti, hand)
 	s.addNames(ctx, &sq, ti, ver.AudioLanguages)
 	pinWords(&sq, words)
+	if !show && !hand {
+		sq.slots = targets
+	}
 	// ask runs every search of this season against one pass of Sources.
 	ask := func(pass askPass) (asked, error) {
 		var a asked
@@ -409,7 +412,7 @@ func (s *Searcher) HandleSeason(ctx context.Context, r *jobs.Run) error {
 		}
 	}
 	answered, note := got.answered, got.note
-	if reason, data, ok, failed := noAnswer(got.failures, answered, got.skipped); ok {
+	if reason, data, ok, failed := noAnswer(got.failures, answered, got.skipped); ok && len(picks) == 0 {
 		rest(reason)
 		return s.endNoAnswer(ctx, r, by, ti.ID, targets[0], reason, noted(data, note), got.skipped, failed, hand || show)
 	}
@@ -442,7 +445,7 @@ func (s *Searcher) HandleSeason(ctx context.Context, r *jobs.Run) error {
 		r.SetResult(result)
 		return nil
 	}
-	chosen, held, took, picks := s.settlePicks(ctx, by, &jobID, set.ti.ID, set.labels(), all, vs, ids, picks, "Season search", note)
+	chosen, held, took, picks := s.settlePicks(ctx, by, &jobID, set.ti.ID, set.labels(), all, vs, ids, picks, "Season search", note, s.OnChosen)
 	if chosen > 0 {
 		for _, pk := range picks {
 			if took[pk.slots[0]] && !pk.held {

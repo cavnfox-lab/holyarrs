@@ -47,9 +47,15 @@ func (m *Manager) ClearFinished(ctx context.Context, downloadID int64) {
 	}
 	e, err := m.engine(ctx, dr)
 	var folder string
+	var seen bool // the files were on disk here before the clear
+	look := func() error {
+		_, err := os.Lstat(filepath.Clean(mapLocal(folder, dr.PathMap)))
+		return err
+	}
 	if err == nil {
 		if j, gerr := e.Get(ctx, d.ExternalID); gerr == nil {
 			folder = j.ContentPath
+			seen = folder != "" && look() == nil
 		}
 		err = e.Remove(ctx, d.ExternalID, true)
 	}
@@ -85,6 +91,9 @@ func (m *Manager) ClearFinished(ctx context.Context, downloadID int64) {
 			m.event(ctx, &d, "download_not_removed", fmt.Sprintf("Cleared the imported download from %s, but its files could not be deleted: %v", dr.Name, firstLine(rerr.Error())))
 			return
 		}
+		said = "Cleared the imported download and its files from " + dr.Name
+	} else if seen && errors.Is(look(), os.ErrNotExist) {
+		// Some Downloaders, such as Decypharr, delete the files themselves.
 		said = "Cleared the imported download and its files from " + dr.Name
 	} else if folder != "" {
 		// The Downloader keeps a finished job's files when its history row

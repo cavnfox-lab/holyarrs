@@ -449,7 +449,7 @@
 	.album.minimal .tracks li + li::before { background: var(--line); }
 	.album.minimal .tracks li:hover, .album.minimal .tracks li:focus-within { background: var(--surface-2); }
 	.album.minimal .band { border-top-color: var(--line); }
-	:global(html:not([data-theme='dark'])) .album.minimal .actions :global(.ui-act) { background: color-mix(in srgb, var(--text) 7%, transparent); border-color: var(--line); color: var(--text); backdrop-filter: none; -webkit-backdrop-filter: none; }
+	:global(html:not([data-theme='dark'])) .album.minimal .actions :global(.ui-act) { background: color-mix(in srgb, var(--text) 7%, transparent); border-color: var(--line); color: var(--text); -webkit-backdrop-filter: none; backdrop-filter: none; }
 	:global(html:not([data-theme='dark'])) .album.minimal .actions :global(.ui-act.primary), :global(html:not([data-theme='dark'])) .album.minimal .actions :global(.ui-act[aria-pressed='true']) { background: var(--text); border-color: var(--text); color: var(--bg); box-shadow: none; }
 	:global(html:not([data-theme='dark'])) .album.minimal .actions :global(.ui-act:focus-visible) { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--text); }
 	@media (max-width: 767px) {

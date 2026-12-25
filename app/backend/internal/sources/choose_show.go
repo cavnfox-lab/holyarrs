@@ -81,8 +81,7 @@ func (s *Searcher) showSearchSlots(ctx context.Context, rel domain.Release) (out
 		return nil, nil, nil, false
 	}
 	lib := []mediafiles.TitleRef{set.ref()}
-	// The report's audio counts here too, as it did when the Release was judged.
-	p := withSourceAudio(mediafiles.ParseForLibrary(rel.Name, releasename.Hints{Size: rel.Size, Show: true}, lib), Item{Audio: storedAudio(rel.Parsed)})
+	p := asJudged(mediafiles.ParseForLibrary(rel.Name, releasename.Hints{Size: rel.Size, Show: true}, lib), rel.Parsed)
 	if mediafiles.MatchRelease(p, lib).Title != nil {
 		return nil, nil, nil, false
 	}
@@ -116,7 +115,7 @@ func (s *Searcher) showSearchSlots(ctx context.Context, rel domain.Release) (out
 	ups := s.policyUpgrades(ctx, rel.Name, heldSlots)
 	for _, e := range held {
 		sl := slots[e.ItemID]
-		if sl == nil || !canTakePick(sl.State) && !StuckChoice(*sl, time.Now()) || turnedDownFor(rel, sl.ID) {
+		if sl == nil || !canTakePick(sl.State) && !StuckChoice(*sl, time.Now()) || TurnedDownFor(rel, sl.ID) {
 			continue
 		}
 		if slotHasProtectedCopy(ctx, db, sl.ID) {

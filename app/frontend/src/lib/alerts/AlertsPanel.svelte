@@ -11,7 +11,7 @@
 	import { settingsNow } from './settings-status.svelte.ts';
 	import { session } from '../core/session.svelte.ts';
 	import { to } from '../core/paths.ts';
-	import { t, tn } from '#lib/core/i18n/i18n.svelte.ts';
+	import { appLocale, t, tn } from '#lib/core/i18n/i18n.svelte.ts';
 
 	let { before = [], after = [] }: { before?: PinnedAlert[]; after?: PinnedAlert[] } = $props();
 
@@ -72,15 +72,15 @@
 	function clock(at: number) {
 		const d = new Date(at);
 		// A phone drops AM/PM (the rows are already in day order), as the design does, to leave the title room.
-		if (phone) return d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }).replace(/\s?[AaPp]\.?[Mm]\.?$/, '');
-		return d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+		if (phone) return d.toLocaleTimeString(appLocale(), { hour: 'numeric', minute: '2-digit' }).replace(/\s?[AaPp]\.?[Mm]\.?$/, '');
+		return d.toLocaleTimeString(appLocale(), { hour: 'numeric', minute: '2-digit' });
 	}
 	function dayLabel(at: number) {
 		const d = new Date(at).setHours(0, 0, 0, 0);
 		const today = new Date(now).setHours(0, 0, 0, 0);
 		if (d === today) return t('alerts.panel.today');
 		if (d === today - 86400000) return t('alerts.panel.yesterday');
-		return new Date(at).toLocaleDateString([], { month: 'short', day: 'numeric' });
+		return new Date(at).toLocaleDateString(appLocale(), { month: 'short', day: 'numeric' });
 	}
 	const days = $derived.by(() => {
 		const out: { label: string; rows: typeof toasts.past }[] = [];

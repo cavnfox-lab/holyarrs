@@ -175,7 +175,7 @@ func (l *Linker) readPlexWatch(ctx context.Context, m domain.MediaServer, keys m
 		return err
 	}
 	return l.Store.Write(ctx, func(tx *sql.Tx) error {
-		if !WatchHistoryOn(ctx, tx) {
+		if !keepWatchTx(ctx, tx) {
 			return nil
 		}
 		if err := database.PutSetting(tx, watchGroup, watchMarkKey+id, string(raw), domain.System, now); err != nil {

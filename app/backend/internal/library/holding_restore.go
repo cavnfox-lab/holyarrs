@@ -79,7 +79,7 @@ func (s *Service) heldFiles(ctx context.Context, id, titleID int64) ([]heldRow, 
 	}
 	defer rows.Close()
 	var out []heldRow
-	var emptied []int64            // rows whose file is gone from a Library folder that is there
+	var emptied []int64                               // rows whose file is gone from a Library folder that is there
 	emptiedIn := map[int64]mediafiles.LibraryFolder{} // their Library folders, checked once the rows are read
 	for rows.Next() {
 		var h heldRow
@@ -290,7 +290,7 @@ func (s *Service) restoreOne(ctx context.Context, h *heldRow, how string, by dom
 func (s *Service) fileAt(ctx context.Context, root, rel string, titleID int64) int64 {
 	var id int64
 	_ = s.Store.Read().QueryRowContext(ctx, `SELECT f.id FROM files f JOIN versions v ON v.id = f.version_id JOIN library_folders lf ON lf.id = v.library_folder_id
-		WHERE lf.path = ? AND f.relative_path = ? AND f.state = 'present' AND v.title_id = ? LIMIT 1`, root, rel, titleID).Scan(&id)
+		WHERE lf.path = ? AND lower(f.relative_path) = lower(?) AND f.relative_path = ? AND f.state IN ('present', 'missing') AND f.state = 'present' AND v.title_id = ? LIMIT 1`, root, rel, rel, titleID).Scan(&id)
 	return id
 }
 
@@ -471,7 +471,8 @@ func (s *Service) restoreFile(ctx context.Context, h *heldRow, how string, by do
 				return err
 			}
 		}
-		return nil
+		// A found file that fills a Slot now is no leftover any more.
+		return mediafiles.AdoptFilledNotesTx(ctx, tx, h.lfID, h.TitleID, s.now(), by)
 	})
 	if err != nil {
 		_ = moveFile(to, from)

@@ -168,3 +168,18 @@ func TestLeftoverHoldReadsNamesLikeImport(t *testing.T) {
 		})
 	}
 }
+
+// A leftover that gives its season by name holds that season's episode back.
+func TestLeftoverReadsSeasonNames(t *testing.T) {
+	f := seedShow(t, "http://127.0.0.1:1/api", nil)
+	if err := f.s.Write(context.Background(), func(tx *sql.Tx) error {
+		_, err := tx.Exec("UPDATE parts SET name = 'Rising' WHERE title_id = ? AND number = 1", f.titleID)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	addLeftoverFile(t, f, "[Grp] Copper Valley Rising - E02 (1080p)")
+	if held, err := leftoverHeld(t, f); err != nil || len(held) != 1 || !held[f.items["S01E02"]] {
+		t.Fatalf("held %v %v", held, err)
+	}
+}

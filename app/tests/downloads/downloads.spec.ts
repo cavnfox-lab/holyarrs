@@ -75,6 +75,35 @@ test('Held files opens from next to the speeds, with Turned down one tab over', 
 	await page.goto('/downloads');
 });
 
+// A grab held for space has no row yet, so the page itself says why (#2712): the
+// status button on a wide screen, the list on top on a phone.
+test('a grab waiting for space says why on a wide screen and on a phone', async () => {
+	const wait = { name: 'Quiet.Meridian.2024.1080p.WEB-DL.x264-GROUP', unknown: true };
+	await page.route('**/api/v1/downloads/view**', async (route) => {
+		const res = await route.fetch();
+		await route.fulfill({ response: res, json: { ...(await res.json()), space_waits: [wait, { ...wait }] } });
+	});
+	const why = `${wait.name} · Cannot check space. Check the folders in Settings > Download Handling.`;
+	await page.goto('/downloads');
+	await expect(page.getByTestId('space-waits')).toBeHidden();
+	await page.getByRole('button', { name: 'More status' }).click();
+	await page.waitForTimeout(400);
+	await page.screenshot({ path: test.info().outputPath('space-wait-desktop.png') });
+	const line = page.getByTestId('dl-note').filter({ hasText: why });
+	await expect(line).toHaveCount(1);
+	// A long release name wraps instead of running out of the box.
+	expect((await line.boundingBox())!.width).toBeLessThanOrEqual(400);
+	await page.keyboard.press('Escape');
+	const size = page.viewportSize()!;
+	for (const width of [700, 390]) {
+		await page.setViewportSize({ width, height: 800 });
+		await expect(page.getByTestId('space-waits').getByText(wait.name).first()).toBeVisible();
+	}
+	await page.screenshot({ path: test.info().outputPath('space-wait-phone.png') });
+	await page.setViewportSize(size);
+	await page.unroute('**/api/v1/downloads/view**');
+});
+
 test('Seeding rules: the sheet opens from the details, sets a ratio and saves it to qBittorrent', async () => {
 	const r = iron();
 	await openRow(r);

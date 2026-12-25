@@ -161,6 +161,23 @@ func TestAIAppSignsInWithoutAPastedKey(t *testing.T) {
 	if loc := resp.Header.Get("Location"); resp.StatusCode != 302 || loc != "/ai?"+q.Encode() {
 		t.Fatalf("signed in: %d %q", resp.StatusCode, loc)
 	}
+	// Under a URL base both go below it, with the base there once.
+	under := webserver.UnderURLBase("/holyarrs", f.srv.Config.Handler)
+	for want, from := range map[string]*http.Client{"/holyarrs/login?next=%2Fai%3F": bare, "/holyarrs/ai?": c} {
+		req := httptest.NewRequest("GET", "/holyarrs/oauth/authorize?"+q.Encode(), nil)
+		at, _ := url.Parse(f.srv.URL)
+		req.Host = at.Host
+		if from.Jar != nil {
+			for _, ck := range from.Jar.Cookies(at) {
+				req.AddCookie(ck)
+			}
+		}
+		rec := httptest.NewRecorder()
+		under.ServeHTTP(rec, req)
+		if loc := rec.Header().Get("Location"); rec.Code != 302 || !strings.HasPrefix(loc, want) {
+			t.Fatalf("under a URL base: %d %q, want %s", rec.Code, loc, want)
+		}
+	}
 	// A return address it never registered is shown, not followed.
 	bad := url.Values{}
 	for k, v := range q {

@@ -259,7 +259,7 @@
 		</SettingsCard>
 		{#if error}<p class="form-error" role="alert">{error}</p>{/if}
 	</form>
-	<SettingsCard id="followed-groups" title="Followed release groups" description="Follow a release group by name. Its new releases show up in History, under From groups you follow.">
+	<SettingsCard id="followed-groups" title={t('settings.search.groups')} description={t('settings.search.groupsHint', { tab: t('downloads.hpage.groups') })}>
 		<FollowedGroups part="manage" />
 	</SettingsCard>
 	<SaveBar {dirty} form="search-form" saving={busy} ondiscard={() => (settings = JSON.parse(saved))} />

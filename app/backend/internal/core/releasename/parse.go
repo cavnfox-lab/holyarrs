@@ -202,6 +202,10 @@ type Result struct {
 	// knows them; Parse leaves both unset.
 	OriginalLanguage string   `json:"-"`
 	AudioLanguages   []string `json:"-"`
+	// AudioUnlabelled says an audio track of a library file names no language,
+	// and VersionLanguages are those the Version it is in asks for.
+	AudioUnlabelled  bool     `json:"-"`
+	VersionLanguages []string `json:"-"`
 	// SourceLanguages are the audio languages the Source sent.
 	SourceLanguages []string `json:"source_languages,omitempty"`
 	// SourceAudio is the main audio track the Source's own report named;
@@ -402,6 +406,14 @@ func Parse(name string, h Hints) Result {
 			r.Group = sure(after[0])
 			trailing = after[1:]
 			s = s[:i]
+		}
+	}
+	// "(2160p WEB-DL English - GROUP)": the group ends a bracket of tags. The
+	// " - GROUP" part is cut so the tags before it still read.
+	if r.Group.Value == "" {
+		if g, start, end := creditGroup(s); g != "" {
+			r.Group = sure(g)
+			s = s[:start] + s[end:]
 		}
 	}
 	bracketGroup := false

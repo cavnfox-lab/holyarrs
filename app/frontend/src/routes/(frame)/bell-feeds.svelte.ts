@@ -7,6 +7,7 @@ import { goto } from '$app/navigation';
 import { api } from '#lib/core/api.ts';
 import { live } from '#lib/core/live.svelte.ts';
 import { to } from '#lib/core/paths.ts';
+import { pollVisible } from '#lib/core/loader.ts';
 import { inbox } from '#lib/core/inbox.svelte.ts';
 import { toasts } from '#lib/core/toasts.svelte.ts';
 import type { UpdateInfo } from '#lib/core/types.ts';
@@ -82,8 +83,7 @@ export function startBellFeeds(canManage: boolean): () => void {
 				})
 				.catch(() => {});
 		void check();
-		const timer = setInterval(check, 6 * 3600_000);
-		stops.push(() => clearInterval(timer));
+		stops.push(pollVisible(check, 6 * 3600_000));
 
 		// Imported downloads the Downloader has not cleared yet: one pinned row with Clear now. Read from the Health checks every few minutes and soon after a download changes.
 		const readClear = () =>
@@ -102,17 +102,14 @@ export function startBellFeeds(canManage: boolean): () => void {
 			await readClear();
 		};
 		void readClear();
-		const clearTimer = setInterval(readClear, 5 * 60_000);
+		stops.push(pollVisible(readClear, 5 * 60_000));
 		let soon: ReturnType<typeof setTimeout> | undefined;
 		stops.push(
 			live.on('download', () => {
 				clearTimeout(soon);
 				soon = setTimeout(readClear, 5_000);
 			}),
-			() => {
-				clearInterval(clearTimer);
-				clearTimeout(soon);
-			}
+			() => clearTimeout(soon)
 		);
 	}
 

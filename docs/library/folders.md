@@ -200,9 +200,10 @@ Only the owner, or an admin signed in with a password, can change the list. An A
 
 If files were moved or deleted outside HolyArrs, it may still think they are there, and a folder cannot be removed. On **Settings > Libraries > Folders**, press **Check files against disk** on the folder.
 
-The check only looks. It lists files that are gone, files that are back, and titles with no file left on the disk. You choose what to fix, and confirm each step:
+The check only looks. It lists files that are gone, files that are back, files marked missing earlier that are still gone, and titles with no file left on the disk. You choose what to fix, and confirm each step:
 
 - **Mark as missing** and **Mark as found** update the records, as a rescan does.
+- **Look for them again** makes the movies, episodes or tracks of files marked missing earlier wanted again. Protected copies, and anything with **Keep up to date** off, are not listed; the check only counts them.
 - **Remove from Library** removes the titles you tick. No file on disk is deleted.
 
 If a drive or share is not mounted, mount it first and check again.

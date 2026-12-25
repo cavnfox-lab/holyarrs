@@ -22,7 +22,8 @@ import (
 // for this search or not. When none has, the untagged Sources are asked too
 // and note says so. When they have but this search has no Source left to ask
 // (a Source taken through the Pick rules' tags counts), nobody is asked and
-// note is the line that says why (keptApart tells the two apart).
+// note is the line that says why (keptApart tells the two apart). RSS Sources
+// cannot be asked: what they still have for q.slots comes from feedLosers.
 func (s *Searcher) askAll(ctx context.Context, r *jobs.Run, q Query, hand, tv bool, ti mediafiles.Title, versionID int64, ruleTags []string) (all []found, failures []string, answered int, skipped []skippedSource, note string, err error) {
 	ruleTags = mediafiles.CleanTags(ruleTags) // Source tags are stored this way
 	now := time.Now().UTC()
@@ -34,12 +35,16 @@ func (s *Searcher) askAll(ctx context.Context, r *jobs.Run, q Query, hand, tv bo
 	if err != nil {
 		return nil, nil, 0, nil, "", err
 	}
+	lost, err := s.feedLosers(ctx, ti, versionID, q.slots, q.pass, ruleTags)
+	if err != nil {
+		return nil, nil, 0, nil, "", err
+	}
 	every := slices.Clone(srcs)
 	srcs = slices.DeleteFunc(srcs, func(src domain.Source) bool {
 		// Untagged Sources are no part of a search kept to tagged ones; nothing is said about them.
 		return src.State == "disabled" || cp.only && len(src.Tags) == 0 || src.Format == "rss" || hand && !src.UseFor.HandSearch || !hand && !src.UseFor.AutoSearch || tv && !handlesTV(src) || q.Music && !handlesMusic(src) || !tv && !q.Music && !handlesMovies(src)
 	})
-	if cp.only && !slices.ContainsFunc(srcs, func(src domain.Source) bool {
+	if cp.only && len(lost) == 0 && !slices.ContainsFunc(srcs, func(src domain.Source) bool {
 		return cp.takes(src.Tags, ruleTags) && mediafiles.RulesTakeSource(src.Tags, ruleTags) && !pausedNow(src, now)
 	}) {
 		if line := cp.keptApartLine(every, ti.Kind, hand, now); line != "" {
@@ -124,7 +129,8 @@ func (s *Searcher) askAll(ctx context.Context, r *jobs.Run, q Query, hand, tv bo
 			all = append(all, found{src: src, item: item, keys: secretValues(cl.cfg)})
 		}
 	}
-	return all, failures, answered, skipped, note, nil
+	// Last, so a Release a Source just listed wins over its stored copy.
+	return append(all, lost...), failures, answered, skipped, note, nil
 }
 
 // skippedSource is a Source a search could not use: paused, or failed this

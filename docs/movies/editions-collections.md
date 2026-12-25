@@ -16,7 +16,7 @@ Each Version of a movie asks for its own edition. One movie can have a Theatrica
 
 You should see the edition on the Version. Searches for that Version look for that cut, and imports check it again before HolyArrs places the file. A Version with no edition takes any cut.
 
-An upgrade keeps the cut already in place. If the copy in place names a cut, such as Director's Cut, a new file that does not name the same cut waits under **Review**. Remastered and Theatrical name the cut a plain release already has, so a copy named either one does not stop an upgrade.
+An upgrade keeps the cut already in place. If the copy in place names a cut, such as Director's Cut, a new file that does not name the same cut waits under **Review**. Remastered, Theatrical and Criterion name the cut a plain release already has, so a copy named any of them does not stop an upgrade.
 
 Upgrading HolyArrs does not relabel existing Versions or files as theatrical.
 

@@ -3,7 +3,9 @@ package main
 import (
 	"bytes"
 	"crypto/ed25519"
+	"encoding/json"
 	"errors"
+	"fmt"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -11,29 +13,83 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/accounts"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/plugins"
 )
+
+// publishTools finds Python and the folder with the publishing script, or skips the test.
+func publishTools(t *testing.T) (py, tools string) {
+	t.Helper()
+	_, here, _, _ := runtime.Caller(0)
+	tools = filepath.Join(filepath.Dir(here), "..", "..", "..", "..", "deploy", "release", "plugins")
+	if _, err := os.Stat(filepath.Join(tools, "publish.py")); err != nil {
+		t.Skip("deploy/release/plugins not in this checkout")
+	}
+	for _, name := range []string{"python3", "python"} {
+		// Windows has a python3 shortcut that only opens the Store.
+		if p, err := exec.LookPath(name); err == nil && exec.Command(p, "--version").Run() == nil {
+			return p, tools
+		}
+	}
+	t.Skip("python not installed")
+	return "", ""
+}
+
+// TestPublishLimits asks the publishing script and the app about the same
+// plugins. A plugin the app takes must publish, or it fails after it was
+// approved, and one the app refuses must not get that far.
+func TestPublishLimits(t *testing.T) {
+	py, tools := publishTools(t)
+	const most = 100
+	plugin := func(hosts, folders, settings int) []byte {
+		t.Helper()
+		access := map[string][]string{"hosts": {}, "folders": {}, "actions": accounts.PluginScopeList()}
+		for i := range hosts {
+			access["hosts"] = append(access["hosts"], fmt.Sprintf("h%d.example.com", i))
+		}
+		for i := range folders {
+			access["folders"] = append(access["folders"], fmt.Sprintf("folder%d", i))
+		}
+		fields := []map[string]string{}
+		for i := range settings {
+			fields = append(fields, map[string]string{"key": fmt.Sprintf("s%d", i), "label": "Setting", "type": "text"})
+		}
+		b, err := json.Marshal(map[string]any{"id": "example", "name": "Example", "version": "1.0.0", "author": "HolyArrs",
+			"access": access, "settings": fields, "min_app_version": "1.3.0", "sha256": strings.Repeat("0", 64)})
+		if err != nil {
+			t.Fatal(err)
+		}
+		return b
+	}
+	for _, c := range []struct {
+		name                     string
+		hosts, folders, settings int
+		takes                    bool
+	}{
+		{"as much as the app takes, and every permission", most, most, most, true},
+		{"one website more", most + 1, 0, 0, false},
+		{"one folder more", 0, most + 1, 0, false},
+		{"one setting more", 0, 0, most + 1, false},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			b := plugin(c.hosts, c.folders, c.settings)
+			if _, err := plugins.ParseManifest(b); (err == nil) != c.takes {
+				t.Errorf("the app: %v", err)
+			}
+			script := exec.Command(py, "-B", "-c", "import json, sys; sys.path.insert(0, sys.argv[1]); import publish; publish.check_lengths(json.load(sys.stdin))", tools)
+			script.Stdin = bytes.NewReader(b)
+			if out, err := script.CombinedOutput(); (err == nil) != c.takes || (err != nil && !strings.Contains(string(out), fmt.Sprintf("the most is %d", most))) {
+				t.Errorf("publish.py: %v\n%s", err, out)
+			}
+		})
+	}
+}
 
 // TestPublishJob runs the release-tools publishing script in dry-run mode
 // with a throwaway key and checks its output with the engine's own code:
 // empty first lists, two publishes, then a block.
 func TestPublishJob(t *testing.T) {
-	_, here, _, _ := runtime.Caller(0)
-	tools := filepath.Join(filepath.Dir(here), "..", "..", "..", "..", "deploy", "release", "plugins")
-	if _, err := os.Stat(filepath.Join(tools, "publish.py")); err != nil {
-		t.Skip("deploy/release/plugins not in this checkout")
-	}
-	py := ""
-	for _, name := range []string{"python3", "python"} {
-		// Windows has a python3 shortcut that only opens the Store.
-		if p, err := exec.LookPath(name); err == nil && exec.Command(p, "--version").Run() == nil {
-			py = p
-			break
-		}
-	}
-	if py == "" {
-		t.Skip("python not installed")
-	}
+	py, tools := publishTools(t)
 	tmp := t.TempDir()
 	bin := filepath.Join(tmp, "pluginkey")
 	if runtime.GOOS == "windows" {

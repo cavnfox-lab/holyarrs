@@ -30,7 +30,7 @@
 	.ui-tabbar {
 		position: fixed; z-index: 35; inset: auto 0 0; display: none; padding: var(--tabbar-pad) 6px env(safe-area-inset-bottom);
 		background: var(--sidebar-bg); border-top: 1px solid var(--line);
-		backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px);
+		-webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
 	}
 	@media (max-width: 767px) { .ui-tabbar { display: flex; } }
 	.tab { flex: 1; min-width: 0; min-height: var(--tabbar, 56px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; border-radius: var(--r-btn); color: var(--text); font: 500 11px/1.1 var(--font-ui); }

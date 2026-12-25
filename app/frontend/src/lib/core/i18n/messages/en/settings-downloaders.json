@@ -5,7 +5,7 @@
 	"settings.downloaders.estimate": "Estimated unpacked size as a percentage of the archive",
 	"settings.downloaders.spaceFrom": "Download folder",
 	"settings.downloaders.spaceTo": "Unpack folder",
-	"settings.downloaders.copy": "Allow room for an extra copy on the unpack drive during import.",
+	"settings.downloaders.copy": "Allow room for an extra copy on the unpack drive when no copy to the Library drive is known.",
 	"settings.downloaders.catSab": "Must already exist in SABnzbd.",
 	"settings.downloaders.catTransmission": "Stored as a Transmission label; Transmission 4 or newer is required.",
 	"settings.downloaders.catDeluge": "Stored as a Deluge label; the connected daemon needs the Label plugin.",
@@ -206,5 +206,6 @@
 	"settings.downloaders.completedKeep": "Keep it and keep showing it",
 	"settings.downloaders.folderPaths": "Path mapping",
 	"settings.downloaders.colTheirs": "What {app} sees",
-	"settings.downloaders.colOurs": "What HolyArrs sees"
+	"settings.downloaders.colOurs": "What HolyArrs sees",
+	"settings.downloaders.builtInHead": "HolyArrs Built-in"
 }

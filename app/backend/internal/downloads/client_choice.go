@@ -126,7 +126,9 @@ func (m *Manager) Check(ctx context.Context, d domain.Downloader) (Health, error
 	if errors.Is(err, ErrNoCategory) {
 		// The client answers; only one category is missing. Health names it,
 		// but the Downloader keeps taking grabs for its other categories.
-		m.noteCategory(ctx, d.ID, err)
+		if firstLine(err.Error()) != d.LastError { // the same line again needs no write
+			m.noteCategory(ctx, d.ID, err)
+		}
 		return h, err
 	}
 	if err != nil {
@@ -137,13 +139,30 @@ func (m *Manager) Check(ctx context.Context, d domain.Downloader) (Health, error
 	if m.Sync != nil && !m.Sync.View(d.ID).Fresh {
 		m.Kick(d.ID) // The client answers again, so let the reader catch up now.
 	}
-	if d.CheckedAt == nil || m.now().Sub(*d.CheckedAt) > time.Minute {
-		_ = m.Store.Write(ctx, func(tx *sql.Tx) error {
-			_, err := tx.Exec("UPDATE downloaders SET checked_at = ? WHERE id = ?", database.FormatTime(m.now()), d.ID)
-			return err
-		})
-	}
+	m.noteChecked(d.ID)
 	return h, nil
+}
+
+// noteChecked keeps when a Downloader last answered, in memory: a write each
+// minute would make Home and the Movies counts build again.
+func (m *Manager) noteChecked(id int64) {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	if m.checked == nil {
+		m.checked = map[int64]time.Time{}
+	}
+	m.checked[id] = m.now().UTC()
+}
+
+// lastChecked is the later of the saved check, which a change of state
+// writes, and the last good answer since the start.
+func (m *Manager) lastChecked(d domain.Downloader) *time.Time {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	if at, ok := m.checked[d.ID]; ok && (d.CheckedAt == nil || at.After(*d.CheckedAt)) {
+		return &at
+	}
+	return d.CheckedAt
 }
 
 // CheckNow is a person's own test of a Downloader. It goes through even while

@@ -97,7 +97,16 @@ func (im *Importer) WatchPass(ctx context.Context) error {
 		if _, err := os.Stat(root); err != nil {
 			continue // not there (yet): nothing to do
 		}
-		scan, err := im.ScanByHand(ctx, root)
+		scan, err := im.scanByHand(ctx, root, func(p string, fi os.FileInfo) bool {
+			if now.Sub(fi.ModTime()) < watchSettle {
+				return true
+			}
+			mark := watchMark(fi)
+			watchSeen.Lock()
+			seen := watchSeen.m[p] == mark
+			watchSeen.Unlock()
+			return seen
+		})
 		if err != nil {
 			log.Printf("watched folder %s: %v", root, err)
 			continue

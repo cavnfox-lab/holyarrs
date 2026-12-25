@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Borge"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.12: netjiesser foonbladsye, veiliger uitpak.** Plugin-knoppies, sorteerknoppies, die musieklys en die Verken-lokprent pas beter op foons, en aflaaie wag vir vrye spasie voor uitpak. [Kyk wat is nuut](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.14: vinniger met groot biblioteke, meer van die app in jou taal.** Herskanderings, invoere en Instellings neem baie minder tyd, lêers wat 'n seisoen by sy naam noem, land by die regte episode, en jy kan verander by watter fliek, reeks of kunstenaar 'n titel gepas is. [Kyk wat is nuut](https://holyarrs.com/whats-new/)
 
 > Elke plakkaat, voorskou en telling in jou HolyArrs kom van 'n bediener wat ek self bestuur en self voor betaal, sodat dit vir almal gratis bly. As HolyArrs fliekaand 'n bietjie beter gemaak het, hou 'n borg die ligte aan vir ons almal 💛
 >

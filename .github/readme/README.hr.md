@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.12: urednije stranice za mobitel, sigurnije raspakiravanje.** Gumbi za dodatke, gumbi za sortiranje, glazbeni popis i najava u Istraži bolje stoje na mobitelu, a preuzimanja čekaju slobodan prostor prije raspakiravanja. [Pogledaj što je novo](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.14: brže velike biblioteke, više aplikacije na tvom jeziku.** Ponovna skeniranja, uvozi i Postavke traju puno kraće, datoteke u kojima je sezona nazvana po imenu dolaze na pravu epizodu, i možeš promijeniti s kojim je filmom, serijom ili izvođačem naslov uparen. [Pogledaj što je novo](https://holyarrs.com/whats-new/)
 
 > Svaki poster, trailer i ocjena u tvom HolyArrsu dolazi sa servera koji sâm vodim i plaćam, da ostane besplatan za sve. Ako ti je HolyArrs malo uljepšao filmsku večer, sponzorstvo drži svjetla upaljenima za sve nas 💛
 >

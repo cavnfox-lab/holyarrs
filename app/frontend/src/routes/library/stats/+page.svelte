@@ -175,7 +175,7 @@
 	{#snippet bar()}
 		<span class="tp-gap"></span>
 		{#if tab === 'files' && !error && loaded && kinds.length > 1 && !(shown.files === 0 && kinds.every((k) => k.files === 0))}
-			<div class="sm-kind"><SegmentedControl size="sm" label={t('library.stats.kind')} options={kinds.map((k) => ({ value: k.kind, label: t('library.stats.kind.' + k.kind), icon: ({ movies: 'film', shows: 'tv', music: 'music' } as Record<string, IconName>)[k.kind] }))} bind:value={kind} testid="stats-kind" /></div>
+			<div class="sm-kind"><SegmentedControl size="sm" fit label={t('library.stats.kind')} options={kinds.map((k) => ({ value: k.kind, label: t('library.stats.kind.' + k.kind), icon: ({ movies: 'film', shows: 'tv', music: 'music' } as Record<string, IconName>)[k.kind] }))} bind:value={kind} testid="stats-kind" /></div>
 		{/if}
 		<div class="sm-mode" bind:this={modeEl}><SegmentedControl size="sm" label={t('library.stats.title')} options={[{ value: 'files', label: short ? t('library.stats.filesShort') : t('library.stats.files') }, { value: 'watched', label: short ? t('library.stats.watchedShort') : t('library.stats.watched') }] as { value: Tab; label: string }[]} value={tab} onchange={pickTab} testid="stats-tab" /></div>
 	{/snippet}

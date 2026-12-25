@@ -502,13 +502,13 @@ html[data-motion='reduce'] :not(#hl, #hl *), html[data-motion='reduce'] :not(#hl
    shadows that press in, square switches, joined tabs, dotted focus and striped
    title bars. Edges are rings (box-shadow) or recoloured 1px borders, so no size moves. */
 :root[data-controls] { --r-sm: 0px; --r-btn: 0px; --r-pill: 0px; }
-:root[data-controls] :is(.ui-btn, .ui-btn.sm, .ui-ibtn, .ui-chip, .ui-chip .main, .ui-chip .rm, .ui-pill, .ui-badge, .ui-seg, .ui-seg button, .ui-seg .thumb, .ui-ibtn .count, .ui-pop .panel, .ui-pop .icon, .ui-pop .button, .ui-pop .row, .ui-menu .item, .input, .switch .sw) { border-radius: 0; }
+:root[data-controls] :is(.ui-btn, .ui-btn.sm, .ui-ibtn, .ui-chip, .ui-chip .main, .ui-chip .rm, .ui-pill, .ui-badge, .ui-seg, .ui-seg button, .ui-seg .thumb, .addon-seg, .addon-seg > button, .addon-seg .smore .trigger, .ui-ibtn .count, .ui-pop .panel, .ui-pop .icon, .ui-pop .button, .ui-pop .row, .ui-menu .item, .input, .switch .sw) { border-radius: 0; }
 :root[data-controls] .switch .sw.sw::after, :root[data-controls] .ui-ibtn[data-tip]::after { border-radius: 0; }
 :root[data-controls] .ui-avatar:not(.bare) { border-radius: calc(2px * var(--radius-scale, 1)); }
 :root[data-controls] .ui-pill i { border-radius: 0; }
 :root[data-controls] .ui-btn:is(.secondary, .destructive) { border-color: var(--line-strong); }
 :root[data-controls] :is(.ui-chip, .ui-pill) { box-shadow: inset 0 0 0 1px var(--line-strong); }
-:root[data-controls] .ui-seg { box-shadow: inset 0 0 0 1px var(--line-strong); }
+:root[data-controls] :is(.ui-seg, .addon-seg) { box-shadow: inset 0 0 0 1px var(--line-strong); }
 :root[data-controls] .ui-seg .thumb, :root[data-controls] .ui-seg .wrap button[aria-checked='true'] { box-shadow: inset 0 0 0 1px var(--line-strong); }
 :root[data-controls] .input { border-color: var(--line-strong); }
 :root[data-controls] .switch .sw { box-shadow: inset 0 0 0 1px var(--line-strong); }
@@ -558,8 +558,8 @@ html[data-motion='reduce'] :not(#hl, #hl *), html[data-motion='reduce'] :not(#hl
 :root[data-controls='classic'] .input:focus-visible { border-color: var(--cl-ink); box-shadow: inset 2px 2px 0 var(--cl-lo); }
 
 /* Segmented: joined tabs; the chosen one is pressed in. */
-:root[data-controls='classic'] .ui-seg { background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--cl-ink); }
-:root[data-controls='classic'] .ui-seg button + button { box-shadow: inset 1px 0 0 var(--line); }
+:root[data-controls='classic'] :is(.ui-seg, .addon-seg) { background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--cl-ink); }
+:root[data-controls='classic'] :is(.ui-seg, .addon-seg) button + button { box-shadow: inset 1px 0 0 var(--line); }
 :root[data-controls='classic'] .ui-seg .thumb, :root[data-controls='classic'] .ui-seg.wrap button[aria-checked='true'] { background: var(--text); box-shadow: none; }
 :root[data-controls='classic'] .ui-seg button[aria-checked='true'] { color: var(--bg); }
 

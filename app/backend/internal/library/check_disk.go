@@ -49,6 +49,16 @@ type DiskReport struct {
 	GoneN      int         `json:"gone_total"`
 	BackN      int         `json:"back_total"`
 	TitlesN    int         `json:"titles_total"`
+	// Still lists files marked missing earlier and still gone that can be
+	// looked for again: kept up to date, not protected and not busy.
+	Still  []DiskEntry `json:"still_missing"`
+	StillN int         `json:"still_missing_total"`
+	// StillLeft counts the other files marked missing and still gone: Keep up
+	// to date is off, or the copy is protected or busy.
+	StillLeft int `json:"still_left"`
+	// StillMostlyGone: most files are off disk, those marked missing earlier
+	// counted too, so looking for them again needs the drive checked first.
+	StillMostlyGone bool `json:"still_mostly_gone"`
 	// NoFiles counts titles that use this folder and have no File record.
 	NoFiles int `json:"no_files"`
 }
@@ -57,10 +67,14 @@ type DiskReport struct {
 type DiskFix struct {
 	Missing []int64 `json:"missing"`
 	Present []int64 `json:"present"`
+	// LookAgain are files marked missing whose movie, episode or track is
+	// wanted again, whatever the deleted-file choice in the settings is.
+	LookAgain []int64 `json:"look_again"`
 	// Remove are titles to take out of the Library, files left on disk.
 	Remove []int64 `json:"remove"`
 	// Mounted says the owner checked the drive or share is mounted; needed to
-	// mark files missing or remove titles in an empty or mostly gone folder.
+	// mark files missing, look for them again or remove titles in an empty or
+	// mostly gone folder.
 	Mounted bool `json:"mounted"`
 }
 
@@ -69,6 +83,7 @@ type DiskFix struct {
 type DiskFixed struct {
 	Missing    int      `json:"missing"`
 	Present    int      `json:"present"`
+	LookAgain  int      `json:"look_again"`
 	Removed    int      `json:"removed"`
 	Skipped    int      `json:"skipped"`
 	NotRemoved []string `json:"not_removed"`
@@ -114,7 +129,7 @@ func mostlyGone(gone, known int) bool {
 // reads: nothing on disk or in the database changes.
 func (s *Service) CheckDisk(ctx context.Context, folderID int64) (DiskReport, error) {
 	db := s.Store.Read()
-	r := DiskReport{FolderID: folderID, Gone: []DiskEntry{}, Back: []DiskEntry{}, Titles: []DiskTitle{}}
+	r := DiskReport{FolderID: folderID, Gone: []DiskEntry{}, Back: []DiskEntry{}, Titles: []DiskTitle{}, Still: []DiskEntry{}}
 	var lf mediafiles.LibraryFolder
 	if err := database.Get(ctx, db, "library_folders", folderID, &lf); err != nil {
 		return r, err
@@ -134,6 +149,10 @@ func (s *Service) CheckDisk(ctx context.Context, folderID int64) (DiskReport, er
 		r.Reason = "the folder is not there or cannot be read"
 		return r, nil
 	}
+	again, err := mediafiles.LookAgainFiles(ctx, db, folderID)
+	if err != nil {
+		return r, err
+	}
 	titles := map[int64]mediafiles.Title{} // by Version
 	titleOf := func(versionID int64) (mediafiles.Title, error) {
 		if t, ok := titles[versionID]; ok {
@@ -152,6 +171,7 @@ func (s *Service) CheckDisk(ctx context.Context, folderID int64) (DiskReport, er
 	var lost []int64 // titles with a file off disk here, in the order found
 	seen := map[int64]bool{}
 	present := 0 // files recorded present that could be looked at
+	offDisk := 0 // files not there, whatever is recorded
 	for _, f := range files {
 		if err := ctx.Err(); err != nil {
 			return r, err
@@ -169,6 +189,9 @@ func (s *Service) CheckDisk(ctx context.Context, folderID int64) (DiskReport, er
 		if err != nil {
 			return r, err
 		}
+		if at == diskGone {
+			offDisk++
+		}
 		if at == diskGone && !seen[t.ID] {
 			seen[t.ID] = true
 			lost = append(lost, t.ID)
@@ -185,9 +208,17 @@ func (s *Service) CheckDisk(ctx context.Context, folderID int64) (DiskReport, er
 			if len(r.Back) < diskListMax {
 				r.Back = append(r.Back, e)
 			}
+		case at == diskGone && again[f.ID]:
+			r.StillN++
+			if len(r.Still) < diskListMax {
+				r.Still = append(r.Still, e)
+			}
+		case at == diskGone && f.Role == "main" && len(f.SlotIDs) > 0:
+			r.StillLeft++
 		}
 	}
 	r.MostlyGone = !r.Empty && mostlyGone(r.GoneN, present)
+	r.StillMostlyGone = !r.Empty && mostlyGone(offDisk, r.Checked-r.Unread)
 	for _, id := range lost {
 		name, n, err := s.titleOffDisk(ctx, id, dirs)
 		if err != nil {
@@ -227,7 +258,8 @@ func (s *Service) titleOffDisk(ctx context.Context, titleID int64, dirs map[stri
 
 // FixDisk brings the named records in line with the disk, after looking at
 // each again: files are marked missing or present as a rescan would, and
-// titles with no file left are removed from the Library. No file is touched.
+// titles with no file left are removed from the Library. Files marked missing
+// earlier can be looked for again. No file is touched.
 func (s *Service) FixDisk(ctx context.Context, folderID int64, fix DiskFix, by domain.Actor) (DiskFixed, error) {
 	res := DiskFixed{NotRemoved: []string{}}
 	db := s.Store.Read()
@@ -241,25 +273,35 @@ func (s *Service) FixDisk(ctx context.Context, folderID int64, fix DiskFix, by d
 	}
 	why := unreachable(lf.Path, len(files))
 	if why != "" && why != "the folder is empty" {
-		res.Skipped = len(fix.Missing) + len(fix.Present) + len(fix.Remove)
+		res.Skipped = len(fix.Missing) + len(fix.Present) + len(fix.LookAgain) + len(fix.Remove)
 		return res, nil
 	}
 	// The dropped-mount guard is decided here, without the locks, so a share
 	// that hangs is never looked at while imports and renames wait.
 	dirs := map[string][]os.DirEntry{}
-	gone, present := 0, 0
+	gone, present, offDisk := 0, 0, 0
 	byID := map[int64]mediafiles.File{}
 	for _, f := range files {
 		byID[f.ID] = f
+		if f.State != "present" && len(fix.LookAgain) == 0 {
+			continue
+		}
+		off := lookOnDisk(lf.Path, f.RelativePath, dirs) == diskGone
+		if off {
+			offDisk++
+		}
 		if f.State == "present" {
 			present++
-			if lookOnDisk(lf.Path, f.RelativePath, dirs) == diskGone {
+			if off {
 				gone++
 			}
 		}
 	}
 	risky := why == "the folder is empty" || mostlyGone(gone, present)
-	if risky && len(fix.Missing)+len(fix.Remove) > 0 && !fix.Mounted {
+	// Files marked missing while a drive was away count here too: looking for
+	// them again would download all of them.
+	riskyAgain := len(fix.LookAgain) > 0 && (risky || mostlyGone(offDisk, len(files)))
+	if (risky && len(fix.Missing)+len(fix.Remove) > 0 || riskyAgain) && !fix.Mounted {
 		return res, ErrNotMounted
 	}
 	err = s.withRescanLocks(ctx, func() error {
@@ -295,6 +337,17 @@ func (s *Service) FixDisk(ctx context.Context, folderID int64, fix DiskFix, by d
 						return err
 					}
 				}
+			}
+		}
+		for _, id := range fix.LookAgain {
+			freed, err := s.lookAgainMissing(ctx, lf, byID[id], dirs, by)
+			if err != nil {
+				return err
+			}
+			if freed {
+				res.LookAgain++
+			} else {
+				res.Skipped++
 			}
 		}
 		return nil

@@ -525,20 +525,29 @@ type HealthCheck struct {
 	Confirmed string    `db:"confirmed" json:"confirmed"` // the state Alerts were told about; Home shows this one
 }
 
+// MediaServerPath maps one HolyArrs folder to the same folder on a media server.
+type MediaServerPath struct {
+	PathFrom string `json:"path_from"`
+	PathTo   string `json:"path_to"`
+}
+
 // MediaServer is a Plex, Jellyfin or Emby server HolyArrs tells to look at
 // a movie folder again after an import, rename or delete.
 type MediaServer struct {
 	Meta
-	Name          string     `db:"name"`
-	Kind          string     `db:"kind"` // plex, jellyfin, emby
-	URL           string     `db:"url"`
-	TokenSecretID *int64     `db:"token_secret_id"`
-	Enabled       bool       `db:"enabled"`
-	OnImport      bool       `db:"on_import"`
-	OnRename      bool       `db:"on_rename"`
-	OnDelete      bool       `db:"on_delete"`
-	PathFrom      string     `db:"path_from"` // HolyArrs' start of a path ...
-	PathTo        string     `db:"path_to"`   // ... as the media server sees it
+	Name          string `db:"name"`
+	Kind          string `db:"kind"` // plex, jellyfin, emby
+	URL           string `db:"url"`
+	TokenSecretID *int64 `db:"token_secret_id"`
+	Enabled       bool   `db:"enabled"`
+	OnImport      bool   `db:"on_import"`
+	OnRename      bool   `db:"on_rename"`
+	OnDelete      bool   `db:"on_delete"`
+	PathFrom      string `db:"path_from"` // HolyArrs' start of a path ...
+	PathTo        string `db:"path_to"`   // ... as the media server sees it
+
+	ExtraPathMappings []MediaServerPath `db:"extra_path_mappings,json"`
+
 	AllowLocal    bool       `db:"allow_local_network"`
 	WebURL        string     `db:"web_url"`        // where browsers open it; empty: no Open in button
 	PlainPassword bool       `db:"plain_password"` // Subsonic: send the password itself (owner's choice, LDAP)

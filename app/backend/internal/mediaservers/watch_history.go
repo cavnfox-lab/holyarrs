@@ -97,6 +97,7 @@ func (l *Linker) ReadWatchHistory(ctx context.Context) error {
 	if len(ms) == 0 && len(trakt) == 0 && len(simkl) == 0 {
 		return nil
 	}
+	ctx = withMatchGen(ctx, l.Store.Read())
 	keys, err := mediafiles.TitlesBySourceID(ctx, l.Store.Read())
 	if err != nil {
 		return err

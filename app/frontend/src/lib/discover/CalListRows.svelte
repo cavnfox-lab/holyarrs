@@ -11,7 +11,6 @@
 	import CalWindow from './CalWindow.svelte';
 	import type { CalendarEntry } from '#lib/core/types.ts';
 	import { to } from '#lib/core/paths.ts';
-	import { date } from '#lib/core/format.ts';
 	import { SvelteSet } from 'svelte/reactivity';
 	import { onDestroy } from 'svelte';
 
@@ -37,7 +36,28 @@
 	} = $props();
 
 	const dotWord = $derived({ have: t('discover.calListRows.inTheLibrary'), missing: t('discover.calListRows.missing'), getting: t('discover.calListRows.downloading'), problem: t('discover.calListRows.needsAttention'), upcoming: t('discover.calListRows.comingUp'), notkept: t('discover.titleLibrary.notKeptUpToDate') });
-	const rows = $derived(days.map((d, i) => ({ day: d.day, groups: groupDates(d.items), newMonth: i === 0 || d.day.slice(0, 7) !== days[i - 1].day.slice(0, 7) })));
+	const locale = $derived(appLocale());
+	// Reuse date formatters across all days so large libraries avoid rebuilding Intl objects per row.
+	const fmt = $derived({
+		monthYear: new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric' }),
+		weekday: new Intl.DateTimeFormat(locale, { weekday: 'short' }),
+		monthShort: new Intl.DateTimeFormat(locale, { month: 'short' }),
+		fullDate: new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', year: 'numeric' })
+	});
+	const rows = $derived(days.map((d, i) => {
+		const when = at(d.day);
+		const newMonth = i === 0 || d.day.slice(0, 7) !== days[i - 1].day.slice(0, 7);
+		return {
+			day: d.day,
+			groups: groupDates(d.items),
+			newMonth,
+			monthLabel: newMonth ? fmt.monthYear.format(when) : '',
+			dow: fmt.weekday.format(when),
+			mon: fmt.monthShort.format(when),
+			dayNum: when.getDate(),
+			fullDate: fmt.fullDate.format(when)
+		};
+	}));
 	let sel = $state<CalGroup | null>(null);
 	let open = $state(false);
 
@@ -89,14 +109,13 @@
 
 <div class="lr lay{layout}" data-testid="cal-list" data-layout={layout}>
 	{#each rows as d (d.day)}
-		{@const when = at(d.day)}
-		{#if d.newMonth}<h3 class="mh">{when.toLocaleDateString(appLocale(), { month: 'long', year: 'numeric' })}</h3>{/if}
+		{#if d.newMonth}<h3 class="mh">{d.monthLabel}</h3>{/if}
 		<section class="day" use:near class:today={d.day === today} data-day={d.day}>
 			<header class="dh">
-				<p class="sr-only">{date(d.day + 'T12:00:00')}{d.day === today ? `, ${t('discover.calListRows.today2')}` : ''}</p>
-				<span class="dow" aria-hidden="true">{when.toLocaleDateString(appLocale(), { weekday: 'short' })}</span>
-				<b aria-hidden="true">{when.getDate()}</b>
-				<span class="mon" aria-hidden="true">{when.toLocaleDateString(appLocale(), { month: 'short' })}</span>
+				<p class="sr-only">{d.fullDate}{d.day === today ? `, ${t('discover.calListRows.today2')}` : ''}</p>
+				<span class="dow" aria-hidden="true">{d.dow}</span>
+				<b aria-hidden="true">{d.dayNum}</b>
+				<span class="mon" aria-hidden="true">{d.mon}</span>
 				{#if d.day === today}<span class="tag"><Badge label={t('discover.calListRows.today')} /></span>{/if}
 				{#if d.groups.length > 1}<span class="n" aria-hidden="true">{d.groups.length}</span>{/if}
 			</header>

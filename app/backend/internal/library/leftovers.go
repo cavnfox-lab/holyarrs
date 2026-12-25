@@ -333,7 +333,7 @@ func (s *Service) matchEpisodesTx(ctx context.Context, tx *sql.Tx, f mediafiles.
 		}
 		ge = mediafiles.ReachesGoodEnough(release, pr.Body)
 	} else {
-		ge = mediafiles.OwnedReachesGoodEnoughFor(release, f.MediaInfo, t, pr.Body)
+		ge = mediafiles.OwnedFileReachesGoodEnough(f, release, v, t, pr.Body)
 		// A found note has no Quality until it is linked; the name and the
 		// inspected facts give it, so the row shows the copy's quality.
 		if f.Quality.Resolution == 0 && f.Quality.Source == "" && f.Quality.Codec == "" && len(f.Quality.HDR) == 0 {

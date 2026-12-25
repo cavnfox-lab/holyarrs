@@ -13,7 +13,7 @@ export { oneByOne } from './manage.ts';
 export { byDownload } from './imports.ts';
 export { checkBody } from './pick-rules.ts';
 export { checkOwnTrait } from './pick-rules.ts';
-export { copyName } from './pick-rules.ts';
+export { copyBody, copyName } from './pick-rules.ts';
 export { createLatestOnly } from './history.ts';
 export { decisionName } from './downloaders.ts';
 export { decisions } from './decisions.svelte.ts';

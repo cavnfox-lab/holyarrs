@@ -180,6 +180,14 @@ func rank(rels []ReleaseFacts, vs []Verdict, rules PickRulesBody, packsFirst boo
 			}
 			return 1, "on Source priority"
 		}
+		// Seeders only tell torrents apart. A Usenet Release has none to give, so
+		// a tie goes to it instead of to any torrent that lists a count.
+		if x, y := rels[a].Protocol == "usenet", rels[b].Protocol == "usenet"; x != y {
+			if x {
+				return -1, "on protocol (Usenet needs no seeders)"
+			}
+			return 1, "on protocol (Usenet needs no seeders)"
+		}
 		// The exact count, not its band: 190 seeders beat 60 before size or
 		// age decide. A missing count ranks below any known one.
 		if x, y := seederCount(rels[a].Seeders), seederCount(rels[b].Seeders); x != y {

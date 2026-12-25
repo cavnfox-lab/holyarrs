@@ -5,6 +5,7 @@ import (
 	"errors"
 	"io/fs"
 	"os"
+	"path"
 	"path/filepath"
 	"sort"
 	"strings"
@@ -141,6 +142,66 @@ func newDirIndex(ents []os.DirEntry) *dirIndex {
 	}
 	sort.Slice(d.order, func(a, b int) bool { return d.lower[d.order[a]] < d.lower[d.order[b]] })
 	return d
+}
+
+// entry checks name in the cached folder listing. ok is false when the
+// listing or name is non-ASCII, so callers fall back to the filesystem for
+// Unicode case folding.
+func (d *dirIndex) entry(name string) (exact os.DirEntry, anyCase bool, ok bool) {
+	if !d.ascii || !isASCII(name) {
+		return nil, false, false
+	}
+	p := strings.ToLower(name)
+	i := sort.Search(len(d.order), func(i int) bool { return d.lower[d.order[i]] >= p })
+	for ; i < len(d.order) && d.lower[d.order[i]] == p; i++ {
+		anyCase = true
+		e := d.ents[d.order[i]]
+		if e.Name() == name {
+			return e, true, true
+		}
+	}
+	return nil, anyCase, true
+}
+
+// checkRenamePaths checks that fromRel exists inside root and toRel does not
+// name a different file, reusing cached folder listings when safe and falling
+// back to os.Stat for unreadable folders, non-ASCII names, symlinks, or
+// matching target names. os.Stat follows links on purpose: a Library file may
+// be a link into a streaming mount, which os.Root refuses.
+func (r *planRows) checkRenamePaths(root, fromRel, toRel string) string {
+	fromAbs := filepath.Join(root, filepath.FromSlash(fromRel))
+	toAbs := filepath.Join(root, filepath.FromSlash(toRel))
+	fromExists := false
+	if d := r.index(filepath.Dir(fromAbs)); d != nil {
+		if e, anyCase, ok := d.entry(filepath.Base(fromAbs)); ok {
+			switch {
+			case !anyCase:
+				return "the file is not on disk"
+			case e != nil && e.Type()&os.ModeSymlink == 0:
+				fromExists = true
+			}
+		}
+	}
+	targetKnownAbsent := false
+	if d := r.index(filepath.Dir(toAbs)); d != nil {
+		if _, anyCase, ok := d.entry(filepath.Base(toAbs)); ok && !anyCase {
+			targetKnownAbsent = true
+		}
+	}
+	if fromExists && targetKnownAbsent {
+		return ""
+	}
+	self, err := os.Stat(fromAbs)
+	if err != nil {
+		return "the file is not on disk"
+	}
+	if targetKnownAbsent {
+		return ""
+	}
+	if other, err := os.Stat(toAbs); err == nil && !os.SameFile(self, other) {
+		return "a file named " + path.Base(toRel) + " is already there"
+	}
+	return ""
 }
 
 // startingWith is the entries whose name starts with prefix in any case,

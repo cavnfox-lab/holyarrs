@@ -48,7 +48,7 @@ Silo is still before its first stable release, so its API may change. HolyArrs m
 - **API key**: make a key in Silo with full access, with no scopes. HolyArrs starts scans, and Silo has no scope for that yet, so a scoped key is turned down. In the first-run wizard you can sign in with a Silo admin account instead: HolyArrs then makes a key named HolyArrs on Silo. A Silo profile with a PIN stops that; paste a key then.
 - **Movies and shows only**: Silo has no music, so music folders are never sent.
 - **Libraries**: movie and TV libraries can be picked and scanned. Mixed libraries are not listed, but their folders still get updates.
-- **Docker and Unraid**: Silo's Unraid template mounts your media under its own path. Set the [path pair](#paths) to match.
+- **Docker and Unraid**: Silo's Unraid template mounts your media under its own path. Set the [path pair](#paths) to match. **Test** names each movie and show Library folder that no Silo library holds.
 
 People can [sign in with Silo](../users/sign-in.md#sign-in-with-silo-preview), and be linked to their Silo account. Silo also gets the [Open in Silo](#address-for-browsers) button and can [count libraries as owned](#count-libraries-as-owned).
 
@@ -80,6 +80,12 @@ Pick which changes the server hears about: **An import**, **A rename**, **A dele
 ### Paths
 
 Fill **HolyArrs path** and **Same folder on the server** only when the two see files under different paths. If HolyArrs sees `/movies` and the server sees `/media/movies`, enter `/movies` first and `/media/movies` second. Fill both or neither.
+
+Choose **Add a path pair** for each additional folder. For example, the same server can see `/tv-i` as `/mnt/media/i/data/tv` and `/movies-h` as `/mnt/media/h/data/movies`. Use the remove button beside a pair to drop it, then select **Save**.
+
+HolyArrs uses the most specific matching folder, regardless of row order. A pair for `/tv/kids` takes priority over `/tv` for shows under `/tv/kids`. Neither matches `/tv-old`. Paths without a match stay as they are. Changing a pair leaves files in place.
+
+If the card shows an error, saving a change tests the server again. HolyArrs does not ask again for folders the server refused before, so scan the library once on the server.
 
 ### Address for browsers
 
@@ -181,11 +187,13 @@ The card shows the last check or the last error. Each update also lands in [Hist
 | "the server has no movie, TV or music library" | Add a library in Plex, then test again |
 | "type the token again when the server address changes" | Paste the token again and save |
 | "give both sides of the path map, or neither" | Fill both path boxes, or clear both |
+| "use each HolyArrs path only once" | Two path pairs have the same HolyArrs path. Change or remove one |
 | "the browser address must be an http or https link with a host" | Enter the full address with `http://` or `https://` |
 | No Open in button on a title page | The server lacks that title, or its address for browsers is empty, or the server did not answer |
 | A title on the server does not show as owned | The server has no TMDB, TVDB or IMDb id for it (fix the match on the server), or its library is not counted as owned, or the next read has not run yet |
 | "only Plex, Jellyfin, Emby and Silo libraries can count as owned" | Kodi and Navidrome servers are only told to look again; they cannot count as owned |
 | The server scans, but nothing new shows | The paths differ. Set the path pair |
+| "Not found on the server" with a folder, on a Silo card | No Silo library holds that folder, or it is not on Silo's disk. If Silo sees it under another path, add a [path pair](#paths). If Silo should have it, add it to a library there |
 | "Silo rejected the folder scan (HTTP 400)" in History | Open the Event and check **Folder** against the path inside Silo. If they differ, set the [path pair](#paths). A 400 can have other causes. Check the error code under **Why** if shown |
 | "Another app answered" when testing Silo | The address points at Silo's Jellyfin-compatible port. Use the port of Silo's web app |
 | "Key or password refused" when testing Silo | The key is scoped or not an admin's. Make a full-access key |

@@ -40,6 +40,9 @@ func startLibraryChores(ctx context.Context, lib *library.Service, q *jobs.Queue
 			log.Printf("library: linking multi-episode files: %v", err)
 		}
 	}()
+	if err := lib.QueueRecheckWantedLanguage(ctx); err != nil {
+		log.Printf("queue %s: %v", library.KindRecheckPickRules, err)
+	}
 	// Artists still without a picture get one soon after start, apart from
 	// the slower MusicBrainz refresh.
 	if _, _, err := q.Enqueue(ctx, library.KindArtistPictures, nil, map[string]any{"startup": true}, library.KindArtistPictures, domain.System); err != nil {

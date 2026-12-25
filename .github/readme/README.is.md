@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.12: snyrtilegri símasíður, öruggari afpökkun.** Viðbótarhnappar, raðhnappar, tónlistarlistinn og stiklan í Skoða passa betur á símum og niðurhal bíður eftir lausu plássi áður en það er afpakkað. [Sjáðu hvað er nýtt](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.14: hraðvirkara með stór söfn, meira af appinu á þínu tungumáli.** Endurskannanir, innflutningur og Stillingar taka mun minni tíma, skrár sem nefna þáttaröð með nafni hennar lenda á réttum þætti, og þú getur breytt því við hvaða kvikmynd, þátt eða listamann titill er paraður. [Sjáðu hvað er nýtt](https://holyarrs.com/whats-new/)
 
 > Hvert veggspjald, hver stikla og hver einkunn í HolyArrs kemur frá server sem ég rek og borga sjálfur, svo að það haldist ókeypis fyrir alla. Ef HolyArrs gerði bíókvöldið aðeins betra heldur styrktaraðili ljósunum kveiktum fyrir okkur öll 💛
 >

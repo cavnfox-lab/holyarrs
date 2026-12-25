@@ -189,7 +189,8 @@ func WithShowResolutions(ctx context.Context, db database.Lister, selection medi
 func extraCopies(ctx context.Context, db database.Lister, selection mediafiles.TitleSelection) (map[int64]int, error) {
 	rows, err := db.QueryContext(ctx, `SELECT v.title_id, count(*) FROM files f JOIN versions v ON v.id = f.version_id
 		WHERE f.origin = 'found' AND f.state = 'present' AND f.leftover_dismissed = 0
-		AND f.leftover_reason IN ('movie_has_file', 'episode_has_file', 'bigger_file_same_episode', 'movie_more_than_one')`+selection.And("v.title_id")+` GROUP BY v.title_id`, selection.Args()...)
+		AND f.leftover_reason IN ('movie_has_file', 'episode_has_file', 'bigger_file_same_episode', 'movie_more_than_one')
+		AND NOT `+mediafiles.FillsListed("f")+selection.And("v.title_id")+` GROUP BY v.title_id`, selection.Args()...)
 	if err != nil {
 		return nil, err
 	}

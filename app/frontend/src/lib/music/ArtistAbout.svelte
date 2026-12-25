@@ -117,7 +117,7 @@
 	.acard.minimal .disc { position: static; flex: none; box-shadow: none; }
 	.acard.minimal .a-foot { position: static; min-width: 0; }
 	.acard.minimal .a-bio { color: var(--text); text-shadow: none; }
-	.acard.minimal .a-more { background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); backdrop-filter: none; -webkit-backdrop-filter: none; }
+	.acard.minimal .a-more { background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); -webkit-backdrop-filter: none; backdrop-filter: none; }
 	.acard.minimal:hover .a-more { background: var(--line); }
 	:global(html[data-look='minimal'] .ui-sheet:has(.sheet[data-testid='artist-about-sheet'])) { --bg: inherit; --text: inherit; --text-muted: inherit; --surface-1: inherit; --surface-2: inherit; --line: inherit; --border: inherit; color-scheme: inherit; color: var(--text); background: var(--surface-1); box-shadow: var(--shadow-modal); }
 	:global(html[data-look='minimal']) .chips span { background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); }

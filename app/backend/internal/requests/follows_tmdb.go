@@ -323,7 +323,7 @@ func (s *Service) TellMovieFollows(ctx context.Context) (int, error) {
 func (s *Service) WatchTMDBFollows() {
 	s.WatchRelink()
 	s.Store.OnEvent(func(e domain.Event) {
-		if e.Kind != domain.EventTitleAdded || e.TitleID == nil {
+		if (e.Kind != domain.EventTitleAdded && e.Kind != domain.EventMatchChanged) || e.TitleID == nil {
 			return
 		}
 		id := *e.TitleID

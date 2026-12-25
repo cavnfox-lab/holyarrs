@@ -53,7 +53,7 @@ func EditionFileName(name, edition string) string {
 }
 
 // InspectFacts reads the media facts of a file.
-func InspectFacts(file string) map[string]any {
+func InspectFacts(file, original string) map[string]any {
 	i, err := mediafiles.Inspect(file)
 	if err != nil {
 		i = mediafiles.Info{Status: "error", AudioUnknown: true}
@@ -78,6 +78,7 @@ func InspectFacts(file string) map[string]any {
 		i.AudioLanguages = []string{}
 	}
 	facts := factsOf(i)
+	mediafiles.SetMainAudio(facts, original)
 	if len(i.AudioLanguages) == 0 || i.AudioUnknown {
 		// Untagged audio (all or some tracks): the name's language (ITA,
 		// GERMAN...) is the best guess, as the old apps read it.
@@ -94,12 +95,13 @@ func InspectFacts(file string) map[string]any {
 // FactsVersion is bumped when the stored fact keys change or the reader
 // learns a new container (4: AVI and MPEG-TS/M2TS; 5: untagged Matroska
 // tracks read as eng; 6: a cover stored as a video track is skipped; 7: the Dolby
-// Vision profile), so old facts get read again.
-const FactsVersion = 7
+// Vision profile; 8: the audio track list, and the codec and channels of the main track), so
+// old facts get read again.
+const FactsVersion = 8
 
 // HeaderFactKeys lists the fact keys that come from the file header.
 var HeaderFactKeys = []string{"resolution", "width", "height", "display_width", "runtime_seconds", "audio_channels", "audio_codec",
-	"hdr", "dv_profile", "bit_depth", "frame_rate", "bitrate"}
+	"hdr", "dv_profile", "bit_depth", "frame_rate", "bitrate", "audio_track_list"}
 
 func factsOf(i mediafiles.Info) map[string]any {
 	facts := map[string]any{"inspection_status": i.Status, "container": i.Container, "video_codec": i.VideoCodec,
@@ -146,6 +148,9 @@ func factsOf(i mediafiles.Info) map[string]any {
 	if len(i.Tracks) > 0 {
 		facts["video_tracks"] = videos
 	}
+	if list := audioTrackList(i.Tracks); list != nil {
+		facts["audio_track_list"] = list
+	}
 	if firstAudio != "" {
 		facts["first_audio_language"] = firstAudio
 	}
@@ -174,6 +179,28 @@ func factsOf(i mediafiles.Info) map[string]any {
 		facts["bitrate"] = i.Bitrate
 	}
 	return facts
+}
+
+// audioTrackList is each audio track's codec, channels and language, in file
+// order, and whether it is extra (a commentary or a description), so the
+// main track can be picked when another one comes first (SetMainAudio). A language the
+// file does not name, or names only by the container's default, is "".
+func audioTrackList(tracks []mediafiles.Track) []map[string]any {
+	var list []map[string]any
+	for _, t := range tracks {
+		if t.Kind != "audio" {
+			continue
+		}
+		channels, language := "", ""
+		if t.Channels > 0 {
+			channels = channelWords(t.Channels)
+		}
+		if l, ok := mediafiles.NormalizeLanguage(t.Language); ok && !t.Untagged {
+			language = l
+		}
+		list = append(list, map[string]any{"codec": t.Format, "channels": channels, "language": language, "extra": mediafiles.ExtraAudio(t)})
+	}
+	return list
 }
 
 func channelWords(n int) string {

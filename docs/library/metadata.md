@@ -78,6 +78,8 @@ Every outside address HolyArrs contacts, and how your own TMDB key changes what 
 
 On a movie or show's **Library** tab, press **Change** next to **Your title**. HolyArrs shows your name everywhere; searches and other apps still use the original. Files keep their names until you rename them.
 
+If the title is the wrong movie, show or artist, [change the match](../movies/organise.md#change-the-match) instead.
+
 ## If it does not work
 
 **Symptom:** you set `HOLYARRS_METADATA_URL` and nothing loads.

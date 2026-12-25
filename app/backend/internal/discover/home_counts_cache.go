@@ -39,7 +39,7 @@ type homeCountsEntry struct {
 	counts  map[string]homeLibraryKind
 }
 
-// homeCountsCache keeps Your Library counts in memory for one Store.HomeTag
+// homeCountsCache keeps Your Library counts in memory for one Store.LibraryTag
 // revision until either a relevant write lands or an episode air_date passes.
 type homeCountsCache struct {
 	mu    sync.Mutex
@@ -95,7 +95,7 @@ func (c *homeCountsCache) put(rev string, key homeCountsKey, at, nextAir string,
 func (h *Handlers) cachedHomeLibraryCounts(ctx context.Context, where string, args []any, now time.Time, kinds []string, max metadata.View) (map[string]homeLibraryKind, error) {
 	nowStr := database.FormatTime(now)
 	key := makeHomeCountsKey(kinds, max)
-	rev := h.Store.HomeTag()
+	rev := h.Store.LibraryTag()
 	if counts, ok := h.libCounts.get(rev, key, nowStr); ok {
 		return counts, nil
 	}
@@ -108,7 +108,7 @@ func (h *Handlers) cachedHomeLibraryCounts(ctx context.Context, where string, ar
 		return nil, err
 	}
 	// Publish only when no relevant write started or finished during the read.
-	if rev != "" && h.Store.HomeTag() == rev {
+	if rev != "" && h.Store.LibraryTag() == rev {
 		h.libCounts.put(rev, key, nowStr, nextAir, counts)
 	}
 	return counts, nil

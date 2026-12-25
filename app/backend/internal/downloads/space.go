@@ -97,9 +97,8 @@ func (b *spaceBudget) disk(path string) *volume {
 			return v
 		}
 	}
-	if remote, _, err := files.IsNetworkShare(path); err != nil || remote {
-		return nil
-	}
+	// Shares count too (NAS, FUSE, Windows drives in WSL2): what matters here
+	// is how much fits, and imports already go by the same number.
 	probe := b.free
 	if probe == nil {
 		probe = files.DiskFree
@@ -168,7 +167,7 @@ func (r spaceRow) amounts(percent int, total, written int64) (remaining, output,
 	return remaining, max(output-written, 0), copySize
 }
 
-func (m *Manager) cost(ctx context.Context, b *spaceBudget, c SpaceSettings, r spaceRow) map[*volume]int64 {
+func (m *Manager) cost(ctx context.Context, b *spaceBudget, c SpaceSettings, r spaceRow) (map[*volume]int64, error) {
 	p := c.Paths[r.client]
 	if p.Download == "" && len(r.maps) == 1 {
 		p.Download = r.maps[0].Ours
@@ -184,7 +183,7 @@ func (m *Manager) cost(ctx context.Context, b *spaceBudget, c SpaceSettings, r s
 	copySize = max(0, copySize-importer.CopiedBytes(r.id))
 	need := map[*volume]int64{}
 	if r.size <= 0 {
-		return map[*volume]int64{nil: 0}
+		return map[*volume]int64{nil: 0}, nil
 	}
 	if left > 0 {
 		need[b.disk(p.Download)] += left
@@ -192,12 +191,29 @@ func (m *Manager) cost(ctx context.Context, b *spaceBudget, c SpaceSettings, r s
 	if output > 0 {
 		need[b.disk(p.Unpack)] += output
 	}
-	if p.Copy {
-		need[b.disk(p.Unpack)] += copySize
-	} else if folder := mediafiles.SlotCopyFolder(ctx, m.Store.Read(), r.slot); folder != "" {
-		need[b.disk(folder)] += copySize
+	folder, copies, err := mediafiles.SlotFolder(ctx, m.Store.Read(), r.slot)
+	if err != nil {
+		return nil, err
 	}
-	return need
+	var target *volume
+	if copies {
+		target = b.disk(folder)
+	} else if folder != "" && r.protocol == "usenet" && !domain.HasLinkPair(r.maps) {
+		// A Library folder's health leaves Usenet out, since its files are
+		// moved. A move to another drive is still a full copy.
+		if v := b.disk(folder); v != b.disk(p.Download) && v != b.disk(p.Unpack) {
+			target = v
+		}
+	}
+	// The option's room on the unpack drive stands in for a copy whose own
+	// drive is not known or cannot be measured.
+	if target == nil && p.Copy {
+		target = b.disk(p.Unpack)
+	}
+	if target != nil || copies || p.Copy {
+		need[target] += copySize
+	}
+	return need, nil
 }
 
 func beforeSpace(a, b spaceRow) int {
@@ -263,7 +279,10 @@ func (m *Manager) budget(ctx context.Context, c SpaceSettings) (map[int64]*space
 		if r.state == "paused" && !r.owned && !r.complete() {
 			continue
 		}
-		need := m.cost(ctx, b, c, r)
+		need, err := m.cost(ctx, b, c, r)
+		if err != nil {
+			return nil, nil, nil
+		}
 		// Keep counting a transfer until it pauses. A paused transfer
 		// gets first choice, but yields if it still cannot fit.
 		wait := charge(r.name, need, !r.owned || r.complete())
@@ -290,7 +309,11 @@ func (m *Manager) reserveSend(ctx context.Context, d domain.Downloader, rel doma
 		return nil, unknown
 	}
 	r := &spaceRow{client: d.ID, release: rel.ID, name: rel.Name, protocol: d.Protocol, maps: d.PathMap, size: rel.Size, slot: slot}
-	if wait := charge(r.name, m.cost(ctx, b, c, *r), false); wait != nil {
+	need, err := m.cost(ctx, b, c, *r)
+	if err != nil {
+		return nil, unknown
+	}
+	if wait := charge(r.name, need, false); wait != nil {
 		return nil, wait
 	}
 	if m.diskSpace.sending == nil {

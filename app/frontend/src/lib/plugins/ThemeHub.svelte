@@ -15,7 +15,7 @@
 <script lang="ts">
 	import { onMount, tick, untrack } from 'svelte';
 	import { copyText } from '#lib/ui/clipboard.ts';
-	import { t, appLocale } from '#lib/core/i18n/i18n.svelte.ts';
+	import { t, appLocale, lang } from '#lib/core/i18n/i18n.svelte.ts';
 	import { api } from '#lib/core/api.ts';
 	import { plainMessage as message } from '#lib/core/settings.ts';
 	import { toasts } from '#lib/core/toasts.svelte.ts';
@@ -111,7 +111,6 @@
 	onMount(() => {
 		pluginScope.on = true;
 		pluginScope.term = '';
-		pluginScope.placeholder = t('accounts.theme.hub.search');
 		void reload();
 		return () => {
 			barTools.snippet = null;
@@ -120,6 +119,10 @@
 			pluginScope.term = '';
 			pluginScope.placeholder = '';
 		};
+	});
+	// In an effect, so it follows the language: its words may arrive after the page.
+	$effect(() => {
+		pluginScope.placeholder = t('accounts.theme.hub.search');
 	});
 	$effect(() => {
 		barTools.snippet = vw >= 768 ? pageTools : null;
@@ -159,7 +162,8 @@
 		christmas: 'accounts.theme.about.christmas',
 		ocean: 'accounts.theme.about.ocean'
 	};
-	const aboutOf = (it: Item) => it.file?.description || (ABOUT[it.id] ? t(ABOUT[it.id]) : about(it));
+	// Our own themes' words in the picked language; English, and a copy someone made, keeps the theme file's own.
+	const ours = (it: Item) => (lang.value !== 'en' && ABOUT[it.id] && it.author.toLowerCase() === 'holyarrs' && (it.kind === 'builtin' || it.kind === 'pack') ? t(ABOUT[it.id]) : '');
 	const contactOf = (it: Item) => it.file?.contact || (it.author.toLowerCase() === 'holyarrs' ? 'support@holyarrs.com' : '');
 
 	// Every theme as one list: built in, packs (installed or on the list), your own, and plugins' themes.
@@ -229,7 +233,9 @@
 
 	// The words under a theme's name.
 	function about(it: Item): string {
-		if (it.file?.description) return it.file.description;
+		const said = ours(it) || it.file?.description;
+		if (said) return said;
+		if (ABOUT[it.id]) return t(ABOUT[it.id]);
 		const modes = it.file ? (it.file.light && it.file.dark ? t('accounts.theme.lightDark') : it.file.light ? t('accounts.theme.lightOnly') : t('accounts.theme.darkOnly')) : '';
 		const from = it.kind === 'builtin' ? t('accounts.theme.hub.fromApp') : it.kind === 'mine' ? t('accounts.theme.hub.fromYou') : it.kind === 'plugin' ? t('accounts.theme.hub.fromPlugin', { name: it.author }) : it.row?.source === 'unsigned' ? t('accounts.theme.hub.fromHand') : t('accounts.theme.hub.fromList');
 		return modes ? t('accounts.theme.hub.aboutLine', { modes, from }) : from;
@@ -253,7 +259,7 @@
 		editMine = it.mine;
 		modalOpen = false;
 		editCopy = false;
-		editBlurb = aboutOf(it);
+		editBlurb = about(it);
 		editFile = shownFile(it);
 		editInfo = { name: it.name, author: it.author, avatar: devPicture(it.author), bare: isProject(it.author) || it.author.toLowerCase() === 'holyarrs', contact: contactOf(it), cats: catsOf(it).map((c) => catLabel(c)), builtin: it.kind === 'builtin', customized: customized(it), version: it.version, downloads: it.row?.downloads, owned: it.kind === 'mine', modes: modeOf(it) };
 		editing = true;
@@ -286,7 +292,7 @@
 	function resetTheme(it: Item) {
 		clearOverride(ovKey(it));
 		if (inUse(it)) setThemePick({});
-		toasts.push(`${it.name} is back to the original`, 'ok');
+		toasts.push(t('accounts.theme.hub.resetDone', { name: it.name }), 'ok');
 	}
 	const canRemove = (it: Item) => (it.kind === 'pack' && canManage) || it.kind === 'mine';
 	// The gear: Share, Reset to original (only with changes) and Remove (never for built-ins).
@@ -301,7 +307,7 @@
 		const reason = listFailed || list?.error || '';
 		if (!reason || toldErrors.has(reason)) return;
 		toldErrors.add(reason);
-		toasts.record("Couldn't read the theme list", 'fail', { body: reason });
+		toasts.record(t('accounts.theme.hub.listFailed'), 'fail', { body: reason });
 	});
 	// Share shows the theme it was opened from; it does not switch the page to it.
 	let shareFile = $state<ThemeFile | null>(null);
@@ -565,7 +571,7 @@
 				<div class="tacts">{@render acts(sel)}</div>
 				<span class="shut"><IconButton icon="x" label={t('ui.sheet.close')} variant="tinted" size="sm" tooltip={false} onclick={() => (modalOpen = false)} /></span>
 			</header>
-			<section class="tabout"><h3>{t('accounts.theme.hub.description')}</h3><p class="small" dir="auto">{aboutOf(sel)}</p></section>
+			<section class="tabout"><h3>{t('accounts.theme.hub.description')}</h3><p class="small" dir="auto">{about(sel)}</p></section>
 		</div>
 	{/if}
 </Sheet>

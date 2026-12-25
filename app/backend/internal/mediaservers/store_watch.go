@@ -84,7 +84,7 @@ type watchRow struct {
 // owner turned watch history off while it was read.
 func replaceWatchState(ctx context.Context, s *database.Store, serverID int64, rows []watchRow, at time.Time) error {
 	return s.Write(ctx, func(tx *sql.Tx) error {
-		if !WatchHistoryOn(ctx, tx) {
+		if !keepWatchTx(ctx, tx) {
 			return nil
 		}
 		return replaceWatchRows(tx, serverID, rows, at)
