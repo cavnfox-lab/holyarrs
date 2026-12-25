@@ -286,8 +286,8 @@
 					</Field>
 					<Field id="al-sec" label={t('settings.alerts.security')}>
 						<select id="al-sec" class="input" bind:value={form.smtp_security}>
-							<option value="starttls">STARTTLS (port 587)</option>
-							<option value="tls">TLS (port 465)</option>
+							<option value="starttls">{t('settings.alerts.secPort', { name: 'STARTTLS', port: 587 })}</option>
+							<option value="tls">{t('settings.alerts.secPort', { name: 'TLS', port: 465 })}</option>
 							<option value="none">{t('settings.alerts.secNone')}</option>
 						</select>
 					</Field>

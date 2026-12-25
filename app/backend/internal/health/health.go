@@ -688,7 +688,7 @@ func (e *Engine) configFolder(context.Context) ([]Result, error) {
 }
 
 // backups warns when the newest backup is older than two backup periods
-// (and a day), or the last scheduled backup failed.
+// (and a day), or the last backup it makes by itself failed.
 func (e *Engine) backups(ctx context.Context) ([]Result, error) {
 	if e.Backups == nil {
 		return nil, nil
@@ -700,7 +700,7 @@ func (e *Engine) backups(ctx context.Context) ([]Result, error) {
 		r.State, r.Message = Warning, "The backups folder cannot be read"
 	case b.Off:
 	case b.LastErr != "":
-		r.State, r.Message = Error, "The last scheduled backup failed: "+b.LastErr
+		r.State, r.Message = Error, "The last backup failed: "+b.LastErr
 	case b.Newest.IsZero() && !b.Started:
 		// Right after start: the first scheduled backup is still being made.
 	case b.Newest.IsZero():

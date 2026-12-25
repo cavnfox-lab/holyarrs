@@ -234,6 +234,19 @@ func dropTracksTx(tx *sql.Tx, partID int64, keep map[int64]bool, now time.Time, 
 	return out, nil
 }
 
+// syncAlbumPressingsTx is syncPressingsTx for an album read earlier: it
+// refuses when the row is another album by now, as after a changed match.
+func syncAlbumPressingsTx(ctx context.Context, tx *sql.Tx, t mediafiles.Title, al mediafiles.Part, ps []metadata.Pressing, cut bool, rule string, now time.Time, by domain.Actor) (ArtistSync, error) {
+	var cur mediafiles.Part
+	if err := database.Get(ctx, tx, "parts", al.ID, &cur); err != nil {
+		return ArtistSync{}, err
+	}
+	if cur.TitleID != al.TitleID || cur.SourceIDs["musicbrainz"] != al.SourceIDs["musicbrainz"] {
+		return ArtistSync{}, ErrMatchChanged
+	}
+	return syncPressingsTx(ctx, tx, t, al.ID, ps, cut, rule, now, by)
+}
+
 // syncPressingsTx brings an album's Pressings in line with ps, keeps the
 // chosen Pressing (a person's choice, or the rule's earlier pick) while the
 // source lists it, else chooses by rule, and makes the album's tracks the

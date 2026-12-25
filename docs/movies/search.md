@@ -55,7 +55,7 @@ Releases and files under those words now count as this movie. Each one is one mo
 | --- | --- |
 | Every 15 min | Reads the newest releases from each Indexer with its feed on. A release that fits a movie you want is judged by its Quality Rules, then chosen or held. Releases for other movies, and for movies with **Keep up to date** off, are dropped. |
 | Each night | Searches up to 20 missing titles, longest unsearched first. Skips movies not out yet, movies already downloading, and movies with **Keep up to date** off. |
-| Always | A copy below **Good enough** keeps looking. A better release replaces it. The release your copy came from, found again on another Indexer or over Usenet instead of torrent, never counts as better. |
+| Always | A copy below **Good enough** keeps looking. A better release replaces it. A copy in none of the audio languages its Quality Rules want is never good enough, whatever its points. A release in one of them replaces it at the same or a better quality. The release your copy came from, found again on another Indexer or over Usenet instead of torrent, never counts as better. |
 
 To search every missing title now, open **Library**, filter to **Missing** and press **Search all missing**. HolyArrs says how many titles it will search and asks first.
 
@@ -82,7 +82,7 @@ Both lists have **Clear all**, which asks first.
 
 ### Usenet or torrent first
 
-**Prefer** in the Quality Rules' **Waiting** card makes Usenet or torrent win a tie. Turn on **Preferred protocol first** to make it win over a higher step or more points too. The other protocol is then used only when nothing on the preferred one passes. A wanted language and normal audio still come first, and a file that came on the preferred protocol is not replaced by a release on the other one.
+**Prefer** in the Quality Rules' **Waiting** card makes Usenet or torrent win a tie. With **Either**, the Indexer's priority decides, then Usenet wins, because a torrent also needs seeders. Turn on **Preferred protocol first** to make it win over a higher step or more points too. The other protocol is then used only when nothing on the preferred one passes. A wanted language and normal audio still come first, and a file that came on the preferred protocol is not replaced by a release on the other one.
 
 ## Fake and early releases
 
@@ -139,6 +139,7 @@ The page also has **Check feeds now** and **Find a better copy for all**, which 
 | Hours a Release may be early | Grace for time zones, 0 to 720. | 24 | Good releases get turned away as early. |
 | Turn down fakes by size and file type | Size and file kind checks, and the empty and cut-off file checks at import. | On | Rarely. |
 | Turn down downloads with the wrong audio | When every audio track names its language and the Version's languages are not all there, the Release is turned down for that movie or episode, removed like a failed download and the search runs again. A file with an unnamed or unreadable track still waits in Review, and so does a Release you chose yourself. | Off | Names like MULTi or DUAL often bring files without your language. |
+| Skip Releases that don't name the audio language | When a Version, or the Quality Rules it follows, need an audio language, a name with only MULTI or DUAL, or with no language and an unknown original one, is never picked on its own. Rules where **The original language is fine** is on still take them. Off: names that show the language come first. | Off | DUAL or MULTI names keep bringing files without your language. |
 | Check file sizes at import | Smallest sizes and the release size check at import. | On | Rarely. |
 | Smallest video file to import (MB) | 0 uses 1 MB per minute of the movie. Any other value replaces that. | 0 | Short films get refused. |
 | Hold Releases of unknown size or date for you | Automatic searches keep such releases for your choice. | Off | Your Indexers often omit size or date. |

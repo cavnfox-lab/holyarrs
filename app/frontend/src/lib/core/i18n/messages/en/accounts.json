@@ -981,5 +981,7 @@
 	"accounts.wetrakr.movies": "Request movies from my watchlist",
 	"accounts.wetrakr.shows": "Request TV shows from my watchlist",
 	"accounts.wetrakr.onSite": "Open WeTrakr",
-	"accounts.wetrakr.reading": "Reading WeTrakr watchlist"
+	"accounts.wetrakr.reading": "Reading WeTrakr watchlist",
+	"accounts.theme.hub.resetDone": "{name} is back to the original",
+	"accounts.theme.hub.listFailed": "Couldn't read the theme list"
 }

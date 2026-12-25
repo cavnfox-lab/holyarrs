@@ -172,3 +172,66 @@ test('status: the Why HolyArrs note ends with the same four ways to help', async
 	if (shots) { const box = dialog.locator('.thanks'); await box.scrollIntoViewIfNeeded(); await box.screenshot({ path: join(shots, 'why-thanks-1280.png') }); }
 	await page.context().close();
 });
+
+// No update installs in the app here, so the server's answers stand in: the
+// older version needs its own data, and nothing goes back before a yes.
+for (const width of [1280, 390]) {
+	test(`status: going back asks before the older data comes back at ${width}`, async ({ browser }) => {
+		const page = await (await browser.newContext({ viewport: { width, height: 844 } })).newPage();
+		await signIn(page, owner());
+		const sent: unknown[] = [];
+		let progress: Record<string, unknown> = { phase: 'idle' };
+		const view = () => ({ available: true, mode: 'ask', mode_locked: false, check_on: true, source: 'update', previous: '1.2.0', launch: {}, running: '1.3.0', progress });
+		await page.route('**/api/v1/app/update/install', (route) => route.fulfill({ json: view() }));
+		await page.route('**/api/v1/app/update/go-back', (route) => {
+			const body = route.request().postDataJSON() as { data?: boolean } | null;
+			sent.push(body);
+			if (!body?.data) return route.fulfill({ status: 409, json: { error: 'the data has to go back too', data_from: '2026-12-01T09:30:00Z' } });
+			if (!fresh) return route.fulfill({ status: 403, json: { error: 'confirm your local password again before using this route', code: 'reauth' } });
+			progress = { phase: 'copying', version: '1.3.0', back: true };
+			return route.fulfill({ status: 202, json: view() });
+		});
+		// The sign-in counts as an old one until the password is typed again.
+		let fresh = false;
+		await page.route('**/api/v1/auth/me', async (route) => {
+			const response = await route.fetch();
+			await route.fulfill({ response, json: { ...((await response.json()) as object), recent_proof: fresh } });
+		});
+		await page.route('**/api/v1/auth/reauth', async (route) => {
+			const response = await route.fetch();
+			fresh = response.ok();
+			await route.fulfill({ response });
+		});
+		await open(page, '/health?tab=updates');
+		const back = page.getByTestId('in-app-go-back');
+		await back.click();
+		await expect(page.getByTestId('ask-text')).toHaveText(/^Go back to 1\.2\.0\? HolyArrs restarts with your data from just before the update \(.*Dec 1.*\)\. Changes since then are lost\.$/);
+		await noSidewaysScroll(page);
+		await page.getByTestId('ask-no').click();
+		await expect(page.getByTestId('ask-text')).toBeHidden();
+		await expect(back).toBeEnabled();
+		expect(sent).toEqual([null]);
+		// After the yes comes the password, and then it goes on by itself.
+		const prompt = page.getByTestId('confirm-sign-in');
+		for (const last of [false, true]) {
+			await back.click();
+			await expect(page.getByTestId('ask-yes')).toHaveText('Go back to 1.2.0');
+			await page.getByTestId('ask-yes').click();
+			await expect(page.getByTestId('ask-text')).toBeHidden();
+			await expect(prompt).toBeVisible();
+			await noSidewaysScroll(page);
+			if (last) await prompt.locator('input[type=password]').fill(pw);
+			await prompt.getByRole('button', { name: last ? 'Confirm' : 'Cancel', exact: true }).click();
+			await expect(prompt).toHaveCount(0);
+		}
+		const phase = page.getByTestId('in-app-phase');
+		await expect(phase).toHaveText('Putting back your data from before the update…');
+		await expect(back).toHaveCount(0);
+		expect(sent).toEqual([null, null, { data: true }, null, { data: true }, { data: true }]);
+		progress = { phase: 'failed', version: '1.3.0', back: true, message: 'the older version cannot read the data from before the update, so nothing was changed; see the log' };
+		await expect(phase).toHaveText("Couldn't go back: the older version cannot read the data from before the update, so nothing was changed; see the log");
+		await expect(back).toBeEnabled();
+		await noSidewaysScroll(page);
+		await page.context().close();
+	});
+}

@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.12: 手机页面更整洁，解压更安全。** 插件按钮、排序按钮、音乐列表和探索里的预告片在手机上更合适，下载会先等有足够空间再解压。 [查看新功能](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.14: 大型媒体库更快，应用里更多内容有你的语言。** 重新扫描、导入和设置所需的时间大幅缩短，用季名称标注季的文件能对上正确的单集，还可以更改作品匹配到的电影、剧集或艺人。 [查看新功能](https://holyarrs.com/whats-new/)
 
 > 你的 HolyArrs 里每一张海报、每一段预告片和每一个评分，都来自我自己运营、自己付费的服务器，所以它对所有人都免费。如果 HolyArrs 让你的电影之夜更好了一点，赞助一下，就能为我们所有人留着这盏灯 💛
 >

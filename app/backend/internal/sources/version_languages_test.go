@@ -191,3 +191,67 @@ func TestAudioChoiceVerdict_UnsureMarks(t *testing.T) {
 		}
 	}
 }
+
+// A file in place is asked for the languages its Version names, not for those
+// of the Pick rules: a pack fills only the episodes whose file lacks them, and
+// a movie's file without them is replaced even though it is good enough.
+func TestJudge_FileLacksTheVersionsLanguages(t *testing.T) {
+	const german = `UPDATE pick_rules SET body = json_set(body, '$.language', json('{"wanted":["de"],"original_ok":false}'))`
+	file := func(t *testing.T, f fixture, verID, slotID int64, name, lang string) {
+		t.Helper()
+		exec(t, f, `INSERT INTO files (slot_ids, version_id, relative_path, size, added_at, quality, languages, media_info, origin, placed_by, role, state, created_at, updated_at, created_by, updated_by)
+			VALUES ('[]', ?, ?, 900000000, '2020-01-01T00:00:00Z', '{}', '[]', json_object('audio_languages', json_array(?), 'audio_unknown', json('false')), 'imported', 'move', 'main', 'present', '2020-01-01T00:00:00Z', '2020-01-01T00:00:00Z', ?, ?)`,
+			verID, name+".mkv", lang, actorText(domain.System), actorText(domain.System))
+		exec(t, f, `UPDATE slots SET state = 'better_wanted', file_id = (SELECT max(id) FROM files) WHERE id = ?`, slotID)
+	}
+	ctx := context.Background()
+	t.Run("pack", func(t *testing.T) {
+		f := seedShow(t, "http://127.0.0.1:1/api", nil)
+		exec(t, f.fixture, german)
+		exec(t, f.fixture, `UPDATE versions SET audio_languages = '["fr"]' WHERE id = ?`, f.verID)
+		for ep, lang := range map[string]string{"S01E01": "fr", "S01E02": "en", "S01E03": "de"} {
+			file(t, f.fixture, f.verID, f.slots[ep], "Copper.Valley."+ep+".720p.HDTV.x264-OXBOW", lang)
+		}
+		sr := &Searcher{Store: f.s}
+		set, err := sr.loadShow(ctx, mustTitle(t, f), mustVersion(t, f))
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, ep := range []string{"S01E01", "S01E02", "S01E03"} {
+			set.target[f.slots[ep]] = true
+		}
+		all := []found{{src: domain.Source{ID: f.srcID}, item: Item{Title: "Copper.Valley.S01.FRENCH.720p.HDTV.x264-OTHER", Size: 1800 << 20, Protocol: "torrent", Published: time.Now().Add(-time.Hour)}}}
+		_, vs, err := sr.judgeShow(ctx, set, all, true, true, sr.showRules(ctx))
+		if err != nil {
+			t.Fatal(err)
+		}
+		want := []int64{f.slots["S01E02"], f.slots["S01E03"]}
+		if got := vs[0].SlotIDs; !slices.Equal(got, want) {
+			t.Fatalf("pack for slots %v, want %v: %+v", got, want, vs[0])
+		}
+	})
+	t.Run("movie", func(t *testing.T) {
+		f := seed(t, "http://127.0.0.1:1/api")
+		exec(t, f, german)
+		exec(t, f, `UPDATE versions SET audio_languages = '["fr"]'`)
+		sr := &Searcher{Store: f.s}
+		c, err := sr.loadSlot(ctx, f.slotID)
+		if err != nil {
+			t.Fatal(err)
+		}
+		for lang, passed := range map[string]bool{"en": true, "de": true, "fr": false} {
+			file(t, f, c.ver.ID, f.slotID, "Dune.Part.Two.2024.1080p.WEB.H264-"+lang, lang)
+			c, err := sr.loadSlot(ctx, f.slotID)
+			if err != nil {
+				t.Fatal(err)
+			}
+			_, vs, err := sr.judgeAll(ctx, c, []found{{src: domain.Source{ID: f.srcID}, item: Item{Title: "Dune.Part.Two.2024.FRENCH.1080p.WEB.H264-GROUP", Protocol: "torrent"}}}, true, true, false)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if vs[0].Passed != passed {
+				t.Errorf("over a file in %s: passed %v, want %v: %+v", lang, vs[0].Passed, passed, vs[0].Reasons)
+			}
+		}
+	})
+}

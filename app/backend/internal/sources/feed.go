@@ -328,7 +328,7 @@ func (s *Searcher) HandleFeed(ctx context.Context, r *jobs.Run) error {
 				}
 			}
 			if c.sl.State == mediafiles.SlotHeld && c.sl.HeldReleaseID != nil {
-				if f, ok := s.storedFound(ctx, *c.sl.HeldReleaseID); ok && c.from.takes(f.src.Tags, c.pr.Body.Tags) {
+				if f, ok := s.storedFound(ctx, *c.sl.HeldReleaseID, false); ok && c.from.takes(f.src.Tags, c.pr.Body.Tags) {
 					cands = append(cands, f)
 				}
 			}
@@ -636,7 +636,7 @@ func (s *Searcher) wantedTitleRefs(ctx context.Context) ([]mediafiles.TitleRef, 
 	}
 	copies := map[int64]copySources{}
 	refs := titleRefs(titles)
-	s.withSeasonNames(ctx, refs)
+	mediafiles.AddSeasonNames(ctx, s.Store.Read(), refs)
 	for i := range refs {
 		refs[i].RuleTags = ruleTags[refs[i].ID]
 		kind := titles[i].Kind
@@ -672,7 +672,7 @@ func (s *Searcher) dropUnmatched(ctx context.Context, fs []found, drops *feedDro
 		return err
 	}
 	refs := titleRefs(titles)
-	s.withSeasonNames(ctx, refs)
+	mediafiles.AddSeasonNames(ctx, s.Store.Read(), refs)
 	hasShow := slices.ContainsFunc(refs, func(r mediafiles.TitleRef) bool { return r.Kind == "show" })
 	hasArtist := slices.ContainsFunc(refs, func(r mediafiles.TitleRef) bool { return r.Kind == "artist" })
 	for _, f := range fs {
@@ -685,10 +685,11 @@ func (s *Searcher) dropUnmatched(ctx context.Context, fs []found, drops *feedDro
 	return nil
 }
 
-// storedFound turns a held Release back into a candidate. Its link is already stored without keys.
-func (s *Searcher) storedFound(ctx context.Context, id int64) (found, bool) {
+// storedFound turns a held Release back into a candidate, or with took one that
+// was just chosen. Its link is already stored without keys.
+func (s *Searcher) storedFound(ctx context.Context, id int64, took bool) (found, bool) {
 	var rel domain.Release
-	if err := database.Get(ctx, s.Store.Read(), "releases", id, &rel); err != nil || rel.State != "held" {
+	if err := database.Get(ctx, s.Store.Read(), "releases", id, &rel); err != nil || rel.State != "held" && !(took && rel.State == "chosen") {
 		return found{}, false
 	}
 	var src domain.Source

@@ -18,13 +18,39 @@ type Leftover struct {
 	DroppedSeason int
 }
 
+// FillsListed is the SQL that says a Slot of a listed item points at a File;
+// file is the files table's name in the query. Only the Slot's own link
+// counts: the slot_ids kept on a File can name Slots another file fills.
+func FillsListed(file string) string {
+	return `EXISTS (SELECT 1 FROM slots fs JOIN items fi ON fi.id = fs.item_id WHERE fs.file_id = ` + file + `.id AND fi.dropped_at IS NULL)`
+}
+
+// FileFillsListed says a Slot of a listed item points at the File, so it is
+// no leftover whatever its origin says.
+func FileFillsListed(ctx context.Context, q database.Querier, fileID int64) (bool, error) {
+	var fills bool
+	err := q.QueryRowContext(ctx, `SELECT `+FillsListed("files")+` FROM files WHERE id = ?`, fileID).Scan(&fills)
+	return fills, err
+}
+
+// AdoptFilledNotesTx makes the found notes of a Library folder (of one title,
+// or titleID 0 for all) that fill a listed item adopted Files holding the Slots
+// that point at them, so they can be renamed and deleted like any other copy.
+func AdoptFilledNotesTx(ctx context.Context, tx *sql.Tx, libraryFolderID, titleID int64, now time.Time, by database.Actor) error {
+	_, err := tx.ExecContext(ctx, `UPDATE files SET origin = 'adopted', leftover_reason = NULL, leftover_dismissed = 0,
+		slot_ids = (SELECT json_group_array(id) FROM slots WHERE file_id = files.id), updated_at = ?, updated_by = ?
+		WHERE origin = 'found' AND state = 'present' AND role = 'main'
+		AND version_id IN (SELECT id FROM versions WHERE library_folder_id = ? AND (? = 0 OR title_id = ?)) AND `+FillsListed("files"),
+		database.FormatTime(now), actorJSON(by), libraryFolderID, titleID, titleID)
+	return err
+}
+
 // TitleLeftovers lists a title's leftovers, by path.
 func TitleLeftovers(ctx context.Context, q database.Lister, titleID int64) ([]Leftover, error) {
 	fs, err := database.Select[File](ctx, q, "files", `state = 'present' AND role = 'main'
 		AND version_id IN (SELECT id FROM versions WHERE title_id = ?)
-		AND (origin = 'found' OR (EXISTS (SELECT 1 FROM slots s WHERE s.file_id = files.id)
-			AND NOT EXISTS (SELECT 1 FROM slots s JOIN items i ON i.id = s.item_id WHERE s.file_id = files.id AND i.dropped_at IS NULL)))
-		ORDER BY relative_path`, titleID)
+		AND (origin = 'found' OR EXISTS (SELECT 1 FROM slots s WHERE s.file_id = files.id))
+		AND NOT `+FillsListed("files")+` ORDER BY relative_path`, titleID)
 	if err != nil {
 		return nil, err
 	}

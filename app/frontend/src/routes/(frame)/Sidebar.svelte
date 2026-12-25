@@ -148,7 +148,7 @@
 		--w: var(--sidebar-expanded);
 		position: fixed; z-index: 40; inset-block: 0; inset-inline: 0 auto; width: var(--w); display: flex; flex-direction: column;
 		padding: 10px 10px 10px; background: var(--sidebar-bg); border-inline-end: 1px solid var(--line);
-		backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px);
+		-webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
 		/* Folding and opening is one move: the width, the content beside it (AppShell), the frosted frame and the section headings all
 		   start on the same frame with the same duration and curve. Icons and the logo stay put at the left; only words fade.
 		   Opening: the words fade in a beat later, once there is room for them. Folding: they fade out quickly, at once. */

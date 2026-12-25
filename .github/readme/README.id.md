@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.12: halaman ponsel lebih rapi, pembongkaran lebih aman.** Tombol plugin, tombol urutkan, daftar musik, dan trailer Jelajahi kini lebih pas di ponsel, dan unduhan menunggu ruang kosong sebelum dibongkar. [Lihat yang baru](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.14: pustaka besar lebih cepat, lebih banyak bagian aplikasi dalam bahasa Anda.** Pemindaian ulang, impor, dan Pengaturan jauh lebih cepat, file yang menyebut musim dengan namanya masuk ke episode yang tepat, dan Anda bisa mengubah film, serial, atau artis yang dicocokkan dengan sebuah judul. [Lihat yang baru](https://holyarrs.com/whats-new/)
 
 > Setiap poster, trailer, dan skor di HolyArrs kamu berasal dari server yang saya jalankan dan bayar sendiri, supaya tetap gratis untuk semua orang. Kalau HolyArrs membuat malam nonton kamu sedikit lebih menyenangkan, sponsor membantu menjaga semuanya tetap menyala untuk kita semua 💛
 >

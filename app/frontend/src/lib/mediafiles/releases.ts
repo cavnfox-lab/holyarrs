@@ -188,6 +188,8 @@ export interface ReleaseCheck {
 	search(): Promise<number[]>;
 	/** Adds the movie and sends the release; rejects to keep the sheet open. */
 	pick(r: ReleaseView): Promise<void>;
+	/** The address that lists a checked release's files, read from its own .torrent. */
+	filesPath(r: ReleaseView): string;
 }
 
 // Rough age words for a release row: minutes under 1 hour, hours under 72 hours, then days, months and years.

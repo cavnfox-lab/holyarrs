@@ -91,13 +91,15 @@ class Fail(Exception):
     pass
 
 
-# Length limits, in characters, so a plugin's card, dialog and settings stay tidy whatever its author types.
-# The app accepts a little more (its own checks guard safety, not looks); a listing must stay inside these.
+# Limits so a plugin's card, dialog and settings stay tidy whatever its author types. Text, in characters, stays a
+# little under what the app accepts (its own checks guard safety, not looks). Websites, folders and settings can be
+# as many as the app accepts. The check in the plugins repo (.github/scripts/check.py) has the same numbers, because
+# a plugin it passes has to publish.
 LIMITS = {
     "name": 40, "author": 40, "description": 160, "long_description": 2000, "whats_new": 300, "category": 24,
     "step": 160, "steps": 8, "developers": 5,
-    "host": 80, "hosts": 10, "folder": 60, "folders": 10, "actions": 12,
-    "settings": 20, "label": 48, "help": 160, "option": 40, "options": 12,
+    "host": 80, "hosts": 100, "folder": 60, "folders": 100, "actions": 200,
+    "settings": 100, "label": 48, "help": 160, "option": 40, "options": 12,
     "version": 16,
 }
 

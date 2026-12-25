@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
+	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 )
 
 // ReleaseFacts is what the old apps' History and hooks tell of a Release.
@@ -53,3 +54,33 @@ func ReleaseFactsOf(ctx context.Context, q database.Lister, ids []int64) (map[in
 // DownloadReleaseSQL lets the send journal and active downloads read the
 // same release details in a single snapshot.
 const DownloadReleaseSQL = `SELECT id, created_at, name, size FROM releases`
+
+// listingKey names a listing that carries no info hash.
+type listingKey struct {
+	sourceID int64
+	name     string
+	size     int64
+}
+
+// listingKeys reads the listings these Releases came from.
+func listingKeys(ctx context.Context, q database.Lister, ids []int64) map[listingKey]bool {
+	out := map[listingKey]bool{}
+	in, _ := json.Marshal(ids)
+	rows, err := q.QueryContext(ctx, `SELECT source_id, name, size FROM releases WHERE id IN (SELECT value FROM json_each(?))`, string(in))
+	if err != nil {
+		return out
+	}
+	defer rows.Close()
+	for rows.Next() {
+		var k listingKey
+		if rows.Scan(&k.sourceID, &k.name, &k.size) == nil {
+			out[k] = true
+		}
+	}
+	return out
+}
+
+// heldReleases reads those of the Releases that are held, oldest first.
+func heldReleases(ctx context.Context, q database.Lister, ids []int64) ([]domain.Release, error) {
+	return database.Select[domain.Release](ctx, q, "releases", "state = 'held' AND id IN (SELECT value FROM json_each(?)) ORDER BY id", jsonText(ids))
+}

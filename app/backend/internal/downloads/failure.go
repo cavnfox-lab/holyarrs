@@ -19,6 +19,7 @@ import (
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/outbound"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/importer"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/sources"
 )
 
 const (
@@ -266,9 +267,7 @@ func (m *Manager) RemoveSaid(ctx context.Context, downloadID int64, c RemoveChoi
 			}
 		}
 		if c.TurnDown && next.ReleaseID != nil {
-			if _, err := tx.Exec(`UPDATE releases SET state = 'turned_down', hold_until = NULL,
-				verdict = json_set(COALESCE(verdict, '{}'), '$.turned_down_reason', ?), updated_at = ? WHERE id = ?`,
-				"the download was "+reason, database.FormatTime(m.now()), *next.ReleaseID); err != nil {
+			if err := sources.TurnDownWholeTx(tx, *next.ReleaseID, "the download was "+reason, by); err != nil {
 				return err
 			}
 		}
@@ -533,8 +532,11 @@ func (m *Manager) failed(ctx context.Context, dr domain.Downloader, old, next do
 			}
 		}
 		if replace && !stalled && next.ReleaseID != nil {
+			// Turned down already, by a person or an import: that reason stays. The
+			// failure counts for every Slot, so a turn-down for some no longer limits it.
 			if _, err := tx.Exec(`UPDATE releases SET state = 'turned_down', hold_until = NULL,
-				verdict = json_set(COALESCE(verdict, '{}'), '$.turned_down_reason', ?), updated_at = ? WHERE id = ?`,
+				verdict = json_remove(CASE WHEN state = 'turned_down' AND json_extract(verdict, '$.turned_down_reason') IS NOT NULL THEN verdict
+					ELSE json_set(COALESCE(verdict, '{}'), '$.turned_down_reason', ?) END, '$.turned_down_slot_ids'), updated_at = ? WHERE id = ?`,
 				turnedDownWhy(next.State, reason), database.FormatTime(m.now()), *next.ReleaseID); err != nil {
 				return err
 			}

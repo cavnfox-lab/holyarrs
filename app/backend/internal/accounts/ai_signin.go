@@ -421,13 +421,13 @@ func (a *Auth) aiAuthorize(w http.ResponseWriter, r *http.Request) {
 		aiErrorPage(w, msg)
 		return
 	}
-	base := webserver.URLBaseFrom(r.Context())
+	// No URL base here: UnderURLBase puts it on every redirect.
 	page := aiConnectPage + "?" + r.URL.RawQuery
 	if _, ok := a.session(w, r); !ok {
-		http.Redirect(w, r, base+"/login?next="+url.QueryEscape(page), http.StatusFound)
+		http.Redirect(w, r, "/login?next="+url.QueryEscape(page), http.StatusFound)
 		return
 	}
-	http.Redirect(w, r, base+page, http.StatusFound)
+	http.Redirect(w, r, page, http.StatusFound)
 }
 
 // aiConnectInfo tells the allow page what is asking.

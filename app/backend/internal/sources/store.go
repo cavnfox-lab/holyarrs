@@ -133,7 +133,8 @@ type missingFilter struct {
 
 // from is the FROM and WHERE of the Slots that may be searched; arguments come from args.
 // A Slot keeps pointing at its last Download after that one ends; only one it
-// still waits on keeps it out (see Searcher.NoDownloadWaited).
+// still waits on keeps it out (see Searcher.NoDownloadWaited). An artist whose
+// match was just changed waits until its files are placed on the new tracks.
 func (f missingFilter) from() string {
 	free := "s.active_download_id IS NULL"
 	if f.NotWaited != nil {
@@ -145,6 +146,7 @@ func (f missingFilter) from() string {
 		WHERE s.state IN (` + ph + `) AND (? = '' OR t.kind = ?) AND (? = 0 OR t.id = ?) AND (? = 0 OR v.library_folder_id = ?) AND ` + mediafiles.SlotKeptSQL("i.keep_up_to_date = 1") + ` AND t.state = 'active'
 		AND ` + free + `
 		AND NOT ` + mediafiles.LookOnlySQL + `
+		AND NOT (t.kind = 'artist' AND t.id IN (SELECT json_extract(j.subject, '$.id') FROM jobs j WHERE j.kind = 'refresh_title' AND j.state IN ('queued', 'running') AND j.dedupe_key LIKE '%:match'))
 		AND (t.kind = 'movie' OR (? AND t.kind = 'show' AND t.keep_up_to_date = 1 AND s.state != 'not_out_yet' AND i.dropped_at IS NULL
 			AND (i.part_id IS NULL OR EXISTS (SELECT 1 FROM parts p WHERE p.id = i.part_id AND (p.keep_up_to_date = 1 OR s.keep_up_to_date = 1) AND p.dropped_at IS NULL)))
 			OR (? AND t.kind = 'artist' AND t.keep_up_to_date = 1 AND s.state != 'not_out_yet' AND i.dropped_at IS NULL

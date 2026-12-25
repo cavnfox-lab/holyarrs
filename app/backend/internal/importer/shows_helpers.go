@@ -64,14 +64,19 @@ func jsonIDs(ids []int64) string {
 	return "[" + strings.Join(parts, ",") + "]"
 }
 
-// turnDownForTx turns the Release down for these Slots, keeping why as the reason it shows.
+// turnDownForTx turns the Release down for these Slots, keeping why as the reason
+// it shows. One already turned down whole stays so.
 func turnDownForTx(tx *sql.Tx, releaseID int64, slotIDs []int64, why string, by domain.Actor) error {
 	var cur sql.NullString
-	if err := tx.QueryRow("SELECT json_extract(verdict, '$.turned_down_slot_ids') FROM releases WHERE id = ?", releaseID).Scan(&cur); err != nil {
+	var state string
+	if err := tx.QueryRow("SELECT json_extract(verdict, '$.turned_down_slot_ids'), state FROM releases WHERE id = ?", releaseID).Scan(&cur, &state); err != nil {
 		if errors.Is(err, sql.ErrNoRows) {
 			return nil
 		}
 		return err
+	}
+	if state == "turned_down" && !cur.Valid {
+		return nil
 	}
 	ids := []int64{}
 	if cur.Valid {
@@ -176,14 +181,39 @@ func readShowSlots(ctx context.Context, db *sql.DB, d domain.Download) (map[int6
 	slots := map[int64]*showSlot{}
 	var ver mediafiles.Version
 	var ti mediafiles.Title
+	if len(d.SlotIDs) == 0 {
+		return slots, ver, ti, nil
+	}
+	slotRows, err := database.Select[mediafiles.Slot](ctx, db, "slots", "id IN (SELECT value FROM json_each(?))", jsonIDs(d.SlotIDs))
+	if err != nil {
+		return nil, ver, ti, err
+	}
+	slotByID := make(map[int64]mediafiles.Slot, len(slotRows))
+	itemIDs := make([]int64, 0, len(slotRows))
+	for _, sl := range slotRows {
+		slotByID[sl.ID] = sl
+		itemIDs = append(itemIDs, sl.ItemID)
+	}
+	itemByID := make(map[int64]mediafiles.Item, len(itemIDs))
+	if len(itemIDs) > 0 {
+		itemRows, err := database.Select[mediafiles.Item](ctx, db, "items", "id IN (SELECT value FROM json_each(?))", jsonIDs(itemIDs))
+		if err != nil {
+			return nil, ver, ti, err
+		}
+		for _, it := range itemRows {
+			itemByID[it.ID] = it
+		}
+	}
 	for i, id := range d.SlotIDs {
-		ss := &showSlot{step: -1}
-		if err := database.Get(ctx, db, "slots", id, &ss.sl); err != nil {
-			return nil, ver, ti, err
+		sl, ok := slotByID[id]
+		if !ok {
+			return nil, ver, ti, database.ErrNotFound
 		}
-		if err := database.Get(ctx, db, "items", ss.sl.ItemID, &ss.it); err != nil {
-			return nil, ver, ti, err
+		it, ok := itemByID[sl.ItemID]
+		if !ok {
+			return nil, ver, ti, database.ErrNotFound
 		}
+		ss := &showSlot{sl: sl, it: it, step: -1}
 		if i == 0 {
 			if err := database.Get(ctx, db, "versions", ss.sl.VersionID, &ver); err != nil {
 				return nil, ver, ti, err
@@ -209,6 +239,7 @@ func showEpisodes(items []mediafiles.Item, slotOf map[int64]int64, slots map[int
 	var out []Episode
 	for _, it := range items {
 		e := Episode{Ref: mediafiles.EpisodeRef{ItemID: it.ID}, SlotID: slotOf[it.ID]}
+		e.asked = slots[e.SlotID] != nil
 		if it.Numbers.Season != nil {
 			e.Ref.Season = *it.Numbers.Season
 		}

@@ -282,6 +282,7 @@ const StepSearchShow = "search_show"
 // search and the show Jobs. The shows package fills them in with UseShows.
 type ShowParts interface {
 	Refresh(ctx context.Context, titleID int64, by domain.Actor, jobID *int64) (RefreshOutcome, error)
+	ChangeMatch(ctx context.Context, titleID int64, id string, by domain.Actor) error
 	PlanAdopt(ctx context.Context, folderID int64, after string) (AdoptPlan, error)
 	AdoptOne(ctx context.Context, lf mediafiles.LibraryFolder, c AdoptChoice, by domain.Actor) (AdoptResult, error)
 	RecordFound(ctx context.Context, lf mediafiles.LibraryFolder, v mediafiles.Version, known map[string]bool, by domain.Actor) (int, error)
@@ -315,6 +316,7 @@ type noShows struct{}
 func (noShows) Refresh(context.Context, int64, domain.Actor, *int64) (RefreshOutcome, error) {
 	return RefreshOutcome{}, ErrNoShows
 }
+func (noShows) ChangeMatch(context.Context, int64, string, domain.Actor) error { return ErrNoShows }
 func (noShows) PlanAdopt(context.Context, int64, string) (AdoptPlan, error) {
 	return AdoptPlan{}, ErrNoShows
 }

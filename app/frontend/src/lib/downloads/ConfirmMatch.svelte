@@ -4,7 +4,7 @@
 	// Sheet for downloads added outside HolyArrs that could not be matched to one title for sure (never other apps' Usenet categories). Picking a choice adds the title if missing and links the download. Reads only from HolyArrs, no outside lookups.
 	import Sheet from '#lib/ui/Sheet.svelte';
 	import Button from '#lib/ui/Button.svelte';
-	import { bannerWords, candidateLine, type Match, type Matches } from './matches.ts';
+	import { bannerWords, candidateLine, findMatches, type Match, type Matches } from './matches.ts';
 	import { api, message } from '../core/api.ts';
 	import { toasts } from '../core/toasts.svelte.ts';
 	import { matchBar } from './match-bar.svelte.ts';
@@ -20,7 +20,12 @@
 		if (!open) clearTimeout(later);
 		return () => clearTimeout(later);
 	});
+	const PAGE = 50;
+	let shownCount = $state(PAGE);
 	const list = $derived(data?.matches ?? []);
+	let q = $state('');
+	const found = $derived(findMatches(list, q));
+	const visible = $derived(found.slice(0, shownCount));
 	const count = $derived(data?.counts?.unsure ?? list.length);
 	const words = $derived(bannerWords(count));
 
@@ -95,10 +100,13 @@
 	}
 </script>
 
-<Sheet bind:open title={t('downloads.cm.title')} description={t('downloads.cm.desc')} size="md" onclose={() => { seq++; shown = full = false; }}>
+<Sheet bind:open title={t('downloads.cm.title')} description={t('downloads.cm.desc')} size="md" onclose={() => { seq++; shown = full = false; shownCount = PAGE; q = ''; }}>
 	{#if shown && full}
+		{#if list.length > PAGE || q}
+			<input class="q" type="search" bind:value={q} oninput={() => (shownCount = PAGE)} placeholder={t('downloads.list.search')} aria-label={t('downloads.list.search')} data-testid="dl-match-search" />
+		{/if}
 		<ul class="ml" data-testid="dl-match-list">
-			{#each list as m (m.id)}
+			{#each visible as m (m.id)}
 				<li class="mi">
 					<p class="mn" title={m.name}>{m.name}</p>
 					{#if m.candidates.length}
@@ -120,9 +128,14 @@
 					</div>
 				</li>
 			{:else}
-				<li class="none">{t('downloads.cm.every')}</li>
+				<li class="none">{t(list.length ? 'downloads.hf.noMatch' : 'downloads.cm.every')}</li>
 			{/each}
 		</ul>
+		{#if found.length > visible.length}
+			<div class="more">
+				<Button variant="plain" onclick={() => (shownCount += PAGE)} data-testid="dl-match-more">{t('downloads.cm.showMore', { shown: visible.length, total: found.length })}</Button>
+			</div>
+		{/if}
 	{/if}
 	{#snippet footer()}
 		<Button variant="plain" onclick={matchNow} busy={running} disabled={running}>{t('downloads.cm.matchNow')}</Button>
@@ -146,4 +159,8 @@
 	.ma { display: flex; gap: 14px; }
 	.lk { min-height: 32px; padding: 0; border: 0; background: none; color: var(--accent-text, var(--accent)); font: var(--t-subhead, var(--t-callout)); cursor: pointer; }
 	.none { margin: 0; color: var(--text-muted); font: var(--t-subhead, var(--t-callout)); }
+	.q { width: 100%; min-height: 40px; margin: 0 0 16px; padding: 0 12px; border: 1px solid var(--line); border-radius: var(--r-btn); background: var(--surface-1); color: var(--text); font: var(--t-callout); }
+	.q:focus-visible { outline: 2px solid color-mix(in srgb, var(--text, #fff) 35%, transparent); outline-offset: 2px; }
+	@media (max-width: 767px) { .q { font-size: 16px; } }
+	.more { display: flex; justify-content: center; margin-top: 14px; }
 </style>

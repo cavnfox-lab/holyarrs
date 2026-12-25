@@ -304,13 +304,10 @@ func covers(have, want []int) bool {
 	return true
 }
 
-// widen joins two season lists; either being the whole show gives the
-// whole show.
+// widen joins two season lists. An empty one adds nothing here: it is the
+// whole show only on an ask with no episodes, which widenParts checks.
 func widen(a, b []int) []int {
-	if len(a) == 0 || len(b) == 0 {
-		return []int{}
-	}
-	out := slices.Clone(a)
+	out := append([]int{}, a...)
 	for _, n := range b {
 		if !slices.Contains(out, n) {
 			out = append(out, n)
@@ -614,9 +611,12 @@ func (s *Service) addShowForAsk(ctx context.Context, a domain.Ask, set Settings,
 // readyShows finds approved show asks whose asked-for seasons are all in
 // the Library (every aired episode has a file).
 func (s *Service) readyShows(ctx context.Context) ([]domain.Ask, error) {
-	as, err := database.Select[domain.Ask](ctx, s.Store.Read(), "asks", "kind = 'show' AND state = 'approved' AND title_id IS NOT NULL ORDER BY id")
+	as, err := database.Select[domain.Ask](ctx, s.Store.Read(), "asks", readyShowsSQL)
 	if err != nil {
 		return nil, err
+	}
+	if len(as) == 0 {
+		return nil, nil
 	}
 	var out []domain.Ask
 	own, err := ownCopyLines(ctx, s.Store.Read(), "show")
@@ -624,9 +624,6 @@ func (s *Service) readyShows(ctx context.Context) ([]domain.Ask, error) {
 		return nil, err
 	}
 	for _, a := range as {
-		if a.FutureOnly {
-			continue // keeps up with what airs; there is no "all in" moment
-		}
 		vid, err := copyFor(ctx, s.Store.Read(), *a.TitleID, askTarget(a), own)
 		if err != nil {
 			return nil, err

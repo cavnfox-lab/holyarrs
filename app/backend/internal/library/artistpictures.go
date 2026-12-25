@@ -73,7 +73,7 @@ func (s *Service) FillArtistPictures(ctx context.Context, titleID int64, by doma
 			logo = s.serverLink(ctx, titleID, "logo", mbid, "1200.png")
 		}
 		if wide != "" || logo != "" {
-			s.fillWide(ctx, titleID, wide, logo, by)
+			s.fillWide(ctx, titleID, mbid, wide, logo, by)
 		}
 	}
 	filled := ""
@@ -81,7 +81,7 @@ func (s *Service) FillArtistPictures(ctx context.Context, titleID int64, by doma
 		filled = SourceServer
 	}
 	if needArt {
-		if name := s.artistPoster(ctx, titleID, mbid); name != "" && s.fillArt(ctx, titleID, name, by) {
+		if name := s.artistPoster(ctx, titleID, mbid); name != "" && s.fillArt(ctx, titleID, mbid, name, by) {
 			filled = SourceServer
 		}
 	}
@@ -123,12 +123,13 @@ func (s *Service) serverLink(ctx context.Context, titleID int64, kind, mbid, fil
 }
 
 // fillArt keeps a stored picture (its cache name) as the artwork if the
-// artwork is still empty; it says whether the picture is now the artwork.
-func (s *Service) fillArt(ctx context.Context, titleID int64, name string, by domain.Actor) bool {
+// artwork is still empty and the title still is the artist it shows; it says
+// whether the picture is now the artwork.
+func (s *Service) fillArt(ctx context.Context, titleID int64, mbid, name string, by domain.Actor) bool {
 	var n int64
 	err := s.Store.Write(ctx, func(tx *sql.Tx) error {
-		res, err := tx.Exec("UPDATE titles SET artwork = ?, updated_at = ?, updated_by = ? WHERE id = ? AND "+emptyArtwork,
-			`["poster:`+name+`"]`, database.FormatTime(s.now()), ActorText(by), titleID)
+		res, err := tx.Exec("UPDATE titles SET artwork = ?, updated_at = ?, updated_by = ? WHERE id = ? AND json_extract(source_ids, '$.musicbrainz') = ? AND "+emptyArtwork,
+			`["poster:`+name+`"]`, database.FormatTime(s.now()), ActorText(by), titleID, mbid)
 		if err == nil {
 			n, err = res.RowsAffected()
 		}
@@ -141,12 +142,12 @@ func (s *Service) fillArt(ctx context.Context, titleID int64, name string, by do
 }
 
 // fillWide keeps a backdrop and logo where the artist has none yet.
-func (s *Service) fillWide(ctx context.Context, titleID int64, backdrop, logo string, by domain.Actor) {
+func (s *Service) fillWide(ctx context.Context, titleID int64, mbid, backdrop, logo string, by domain.Actor) {
 	err := s.Store.Write(ctx, func(tx *sql.Tx) error {
 		_, err := tx.Exec(`UPDATE titles SET backdrop = CASE WHEN backdrop = '' THEN ? ELSE backdrop END,
 			logo = CASE WHEN logo = '' THEN ? ELSE logo END, updated_at = ?, updated_by = ?
-			WHERE id = ? AND ((backdrop = '' AND ? != '') OR (logo = '' AND ? != ''))`,
-			backdrop, logo, database.FormatTime(s.now()), ActorText(by), titleID, backdrop, logo)
+			WHERE id = ? AND json_extract(source_ids, '$.musicbrainz') = ? AND ((backdrop = '' AND ? != '') OR (logo = '' AND ? != ''))`,
+			backdrop, logo, database.FormatTime(s.now()), ActorText(by), titleID, mbid, backdrop, logo)
 		return err
 	})
 	if err != nil {

@@ -252,7 +252,7 @@
 
 <style>
 	.es { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
-	.es-chip { position: absolute; right: 16px; bottom: 16px; display: inline-flex; align-items: center; gap: 7px; height: 28px; padding: 0 12px; border-radius: var(--r-pill); background: rgb(0 0 0 / 45%); color: #fff; font: 600 12.5px/1 var(--font-ui); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+	.es-chip { position: absolute; right: 16px; bottom: 16px; display: inline-flex; align-items: center; gap: 7px; height: 28px; padding: 0 12px; border-radius: var(--r-pill); background: rgb(0 0 0 / 45%); color: #fff; font: 600 12.5px/1 var(--font-ui); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 	.es-chip .es-dot { background: var(--ok); }
 	.es-subs :global(.card) { padding: 0; background: none; box-shadow: none; border: 0; }
 	.es-subs { position: relative; display: grid; gap: 16px; padding-top: 34px; }

@@ -31,7 +31,7 @@ const items = new Set([
 // the slot name says (a known genre, a number, a "Jan 2" date), so a plain English title such as "Popular now" is never half-matched.
 const shaped = new Set([
 	'server.suggest.because-you-asked-for', 'server.suggest.because-you-have', 'server.suggest.more-from', 'server.suggest.picks-for-you', 'server.suggest.popular', 'server.suggest.popular-s',
-	'server.suggest.s', 'server.suggest.this-week-mostly', 'server.discover.trending', 'server.discover.best-new', 'server.discover.top-rated-classics',
+	'server.suggest.s', 'server.suggest.this-week-mostly', 'server.discover.trending', 'server.discover.just-out-in', 'server.discover.best-new', 'server.discover.top-rated-classics',
 	'server.discover.out', 'server.discover.added-d-ago', 'server.discover.season-2', 'server.discover.s-e', 'server.discover.season',
 	// Card strips and a download's episode or track line: days, dates and counts only.
 	'server.suggest.coming', 'server.suggest.premieres', 'server.suggest.season-coming',
@@ -40,6 +40,8 @@ const shaped = new Set([
 	'server.mediafiles.is-the-original-language', 'server.mediafiles.is-wanted', 'server.mediafiles.language-not-wanted',
 	'server.mediafiles.multi-or-dual-may-hold-audio', 'server.mediafiles.no-language-in-the-name-assumed-2',
 	'server.mediafiles.release-names-do-not-show-audio', 'server.mediafiles.the-name-has-no-audio-which',
+	// A music card's words and row lines: chart places, a song's name, a genre, a country.
+	'server.music.line', 'server.music.album-this-week', 'server.music.new-entry', 'server.music.up', 'server.music.known-for', 'server.music.new-releases-tagged', 'server.music.chart-this-week-in',
 	// A show's season count ("S01 (8 episodes)"): numbers only, so a download's "S01E01, S01E03 (2 episodes)" is not read as it.
 	'server.shows.s-episodes',
 	// A Release's points lines: their gaps are numbers, so no other line ending in "points" is half-matched.

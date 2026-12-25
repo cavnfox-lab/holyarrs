@@ -23,6 +23,8 @@ type Episode struct {
 	Name   string
 	SlotID int64
 	Wanted bool
+	// asked says the download was grabbed for it, placed already or not.
+	asked bool
 }
 
 // ShowTarget describes the show a download is placed into.
@@ -36,10 +38,16 @@ type ShowTarget struct {
 	ReleaseName string
 	Protocol    string // the Downloader's protocol, stored on the File
 	Naming      *mediafiles.NamingSettings
+	// OriginalLanguage is the show's original language (see Target).
+	OriginalLanguage string
 	// ByOrder names files by the show's chosen episode order.
 	ByOrder bool
 	// oneVideo says the download holds a single video (episodeName).
 	oneVideo bool
+	// seen is every file the Downloader lists, those still to come included.
+	seen []Candidate
+	// numbering is how its files count episodes after a season's name.
+	numbering mediafiles.Numbering
 	// videosComing counts the videos of the download that are not here yet.
 	videosComing int
 	// Others are the library's other shows (see Target.Others).
@@ -64,7 +72,7 @@ func (t ShowTarget) episodePath(p releasename.Result, source string, eps []Episo
 		f.AddFrenchVersion(FrenchVersionOf(source))
 	}
 	if ns.RenameOnImport && f.NeedsMedia(ns.EpisodePattern, ns.DailyPattern, ns.AnimePattern) {
-		f.AddMedia(InspectFacts(source)) // as Rename files does later, so both agree
+		f.AddMedia(InspectFacts(source, t.OriginalLanguage)) // as Rename files does later, so both agree
 	}
 	season := ExistingSeasonFolder(filepath.Join(t.LibraryPath, filepath.FromSlash(t.FolderName)), f.Season, mediafiles.SeasonFolder(ns, f.NameFacts, f.Season))
 	if !ns.RenameOnImport {
@@ -182,13 +190,17 @@ func labels(eps []Episode) string {
 // that release to them, so the file holds them too, whatever numbers its
 // name uses. A release may hold more episodes than were picked (a double
 // release picked for one); it gives nothing when more were picked than it holds.
-func (t ShowTarget) grabbed(p releasename.Result) []Episode {
+func (t ShowTarget) grabbed(p releasename.Result, refs []mediafiles.EpisodeRef) []Episode {
 	if t.ReleaseName == "" || p.Show == nil {
 		return nil
 	}
-	rel := releasename.Parse(t.ReleaseName, releasename.Hints{Show: true})
-	if rel.Show == nil || rel.Kind.Value != p.Kind.Value || mediafiles.IsPack(rel) || !slices.Equal(rel.Show.Seasons, p.Show.Seasons) ||
-		!slices.Equal(rel.Show.Episodes, p.Show.Episodes) || !slices.Equal(rel.Show.Absolute, p.Show.Absolute) || rel.Show.AirDate != p.Show.AirDate {
+	same := func(rel releasename.Result) bool {
+		return rel.Show != nil && rel.Kind.Value == p.Kind.Value && !mediafiles.IsPack(rel) && slices.Equal(rel.Show.Seasons, p.Show.Seasons) &&
+			slices.Equal(rel.Show.Episodes, p.Show.Episodes) && slices.Equal(rel.Show.Absolute, p.Show.Absolute) && rel.Show.AirDate == p.Show.AirDate
+	}
+	// The file may leave the season's name out ("Show - 05"), so the release's
+	// numbers count as they stand too.
+	if !same(releasename.Parse(t.ReleaseName, releasename.Hints{Show: true})) && !same(t.parse(t.ReleaseName, 0, refs)) {
 		return nil
 	}
 	var want []Episode
@@ -201,6 +213,12 @@ func (t ShowTarget) grabbed(p releasename.Result) []Episode {
 		return nil
 	}
 	return want
+}
+
+// parse reads a file or release name of the download, seasons named by their
+// name included, as search reads them.
+func (t ShowTarget) parse(name string, size int64, refs []mediafiles.EpisodeRef) releasename.Result {
+	return mediafiles.ParseForShow(name, releasename.Hints{Size: size}, t.Show, t.Others, t.Order, refs, t.numbering)
 }
 
 // extraName reports a file named as a bonus video (featurette, trailer,
@@ -251,16 +269,17 @@ func PlanEpisodes(cands []Candidate, t ShowTarget) []mediafiles.PlanStep {
 	}
 	videos := videoFiles(cands) + t.videosComing
 	t.oneVideo = videos == 1
+	t.numbering = mediafiles.NumberingOf(EpisodeFileNames(slices.Concat(t.seen, cands)), t.Show, t.Others, t.Order, refs, func(id int64) bool { return byItem[id].Wanted || byItem[id].asked })
 	var steps []mediafiles.PlanStep
 	for _, c := range cands {
 		ext := candidateExt(c.Path)
 		s := mediafiles.PlanStep{SourceFile: c.Path, TargetSlotIDs: []int64{}, Why: []string{}}
-		p := releasename.Parse(filepath.Base(c.Path), releasename.Hints{Size: c.Size, Show: true})
+		p := t.parse(filepath.Base(c.Path), c.Size, refs)
 		if videos == 1 && videoExt[ext] && !p.IsShow() && !isSample(c.Path, p) && !extraName(c.Path) {
 			// Usenet posts often hide the file name; the job folder or the
 			// grabbed release still names the episode, so read it from there.
 			for _, alt := range []string{t.ReleaseName, filepath.Base(filepath.Dir(c.Path))} {
-				if ap := releasename.Parse(alt, releasename.Hints{Size: c.Size, Show: true}); alt != "" && ap.IsShow() && !mediafiles.IsPack(ap) {
+				if ap := t.parse(alt, c.Size, refs); alt != "" && ap.IsShow() && !mediafiles.IsPack(ap) {
 					p = ap
 					break
 				}
@@ -319,7 +338,7 @@ func PlanEpisodes(cands []Candidate, t ShowTarget) []mediafiles.PlanStep {
 			}
 			grabbedAs := ""
 			if len(want) == 0 {
-				if g := t.grabbed(p); len(g) > 0 {
+				if g := t.grabbed(p, refs); len(g) > 0 {
 					// Search took this release for these episodes (scene or
 					// running numbers); the import keeps that choice.
 					grabbedAs = releaseLabel(p)

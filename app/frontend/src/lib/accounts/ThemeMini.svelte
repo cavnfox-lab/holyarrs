@@ -55,7 +55,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import Icon from '#lib/ui/Icon.svelte';
-	import { t } from '#lib/core/i18n/i18n.svelte.ts';
+	import { lang, t } from '#lib/core/i18n/i18n.svelte.ts';
 	import { miniShell } from '#lib/ui/mini-shell.svelte.ts';
 	import ThemeBackdrop from './ThemeBackdrop.svelte';
 	import MiniParticles from './MiniParticles.svelte';
@@ -154,7 +154,7 @@
 						<div class="mtoast" data-part="toast"><b>{t('accounts.theme.mini.toast')}</b><span>{t('accounts.theme.mini.toastTitle')}</span></div>
 					{/if}
 				{/snippet}
-				{#if miniShell.part}<miniShell.part {id} {k} small={!big} {topbar} />{/if}
+				{#if miniShell.part}<!-- The demo Home makes its words once: drawn again when a language's words arrive. -->{#key lang.words}<miniShell.part {id} {k} small={!big} {topbar} />{/key}{/if}
 			</div>
 		</div>
 	{/if}

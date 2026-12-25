@@ -44,11 +44,18 @@ type Installer struct {
 	Keys []PublicKey
 	// Client downloads (tests); nil uses a client limited to allowed hosts.
 	Client *http.Client
-	// Check replaces the dry run (tests).
-	Check func(ctx context.Context, bin string) error
+	// Check replaces the dry run of bin on the data in dir (tests).
+	Check func(ctx context.Context, bin, dir string) error
 	// Snapshot copies the databases into dir before a release that
 	// changes them.
 	Snapshot func(dir string) error
+	// BackupFor finds the newest backup from before an update for a version
+	// that reads the main and events data only up to these (0: as they are);
+	// nil when none is kept.
+	BackupFor func(main, events int) (*Backup, error)
+	// PutBack checks a backup and puts it in place for the next start, once
+	// reads finds it readable in the folder it was unpacked in.
+	PutBack func(name string, reads func(dir string) error) error
 	// Busy says what still runs that an update must wait for ("" when idle).
 	Busy func() string
 	// Restart stops the app cleanly and starts the launcher again.
@@ -57,8 +64,10 @@ type Installer struct {
 	IdleWait time.Duration
 
 	mu         sync.Mutex
-	installing bool
+	installing bool // a switch to another version is under way
+	goingBack  bool // and it is one back
 	preparing  string
+	unwanted   bool // the download under way is no longer offered
 	prog       Progress
 	staged     *Installed
 	offer      Channel
@@ -66,10 +75,12 @@ type Installer struct {
 
 // Progress is the install's current step.
 type Progress struct {
-	Phase   string    `json:"phase"`
-	Version string    `json:"version,omitempty"`
-	Message string    `json:"message,omitempty"`
-	At      time.Time `json:"at"`
+	Phase   string `json:"phase"`
+	Version string `json:"version,omitempty"`
+	Message string `json:"message,omitempty"`
+	// Back says this is about going back, not about an update.
+	Back bool      `json:"back,omitempty"`
+	At   time.Time `json:"at"`
 }
 
 // ErrNotReady says there is no checked download to install.
@@ -81,15 +92,10 @@ func (in *Installer) Prepare(ctx context.Context, l *List, data, sig []byte, c C
 	if NoUpdater {
 		return errors.New("this build is updated by its package manager")
 	}
-	f := in.folder()
-	if err := os.MkdirAll(string(f), 0o750); err != nil {
+	if err := in.keepList(data, sig); err != nil {
 		return err
 	}
-	if data != nil {
-		_ = writeAtomic(f.path(keptListFile+SigSuffix), sig, 0o600)
-		_ = writeAtomic(f.path(keptListFile), data, 0o600)
-	}
-	if why := whyNot(l, c, in.Version, f.skip()); why != "" {
+	if why := whyNot(l, c, in.Version, in.folder().skip()); why != "" {
 		return errors.New(why)
 	}
 	in.mu.Lock()
@@ -98,14 +104,22 @@ func (in *Installer) Prepare(ctx context.Context, l *List, data, sig []byte, c C
 		return nil
 	}
 	if in.preparing != "" {
+		if in.preparing == c.Version {
+			in.unwanted = false // offered again
+		}
 		in.mu.Unlock()
 		return errors.New("a download is already running")
 	}
-	in.preparing = c.Version
+	in.preparing, in.unwanted = c.Version, false
 	in.mu.Unlock()
 	got, err := in.stage(ctx, c)
 	in.mu.Lock()
 	in.preparing = ""
+	if in.unwanted {
+		in.mu.Unlock()
+		in.progress(PhaseIdle, "", "")
+		return errors.New("the release feed does not name it")
+	}
 	if err == nil {
 		in.staged, in.offer = &got, c
 	}
@@ -118,11 +132,35 @@ func (in *Installer) Prepare(ctx context.Context, l *List, data, sig []byte, c C
 	return nil
 }
 
+// keepList keeps the signed list for the launcher's withdrawn check.
+func (in *Installer) keepList(data, sig []byte) error {
+	f := in.folder()
+	if err := os.MkdirAll(string(f), 0o750); err != nil {
+		return err
+	}
+	if data != nil {
+		_ = writeAtomic(f.path(keptListFile+SigSuffix), sig, 0o600)
+		_ = writeAtomic(f.path(keptListFile), data, 0o600)
+	}
+	return nil
+}
+
 // Staged is the downloaded, checked release, if any.
 func (in *Installer) Staged() (Channel, bool) {
 	in.mu.Lock()
 	defer in.mu.Unlock()
 	return in.offer, in.staged != nil
+}
+
+// keepReady forgets a release got ready to install, or still being got ready,
+// unless it is version.
+func (in *Installer) keepReady(version string) {
+	in.mu.Lock()
+	defer in.mu.Unlock()
+	in.unwanted = in.preparing != "" && !sameVersion(in.preparing, version)
+	if in.staged != nil && !in.installing && !sameVersion(in.staged.Version, version) {
+		in.staged, in.offer, in.prog = nil, Channel{}, Progress{}
+	}
 }
 
 // Install waits until nothing important runs, copies the database when the
@@ -179,26 +217,6 @@ func (in *Installer) Install(ctx context.Context) (err error) {
 	f.setStatus(func(s *LaunchStatus) { s.Rollback, s.RollbackAt, s.Chosen, s.Left, s.To = "", nil, false, "", "" })
 	in.progress(PhaseRestarting, st.Version, "")
 	log.Printf("updates: switching from %s to %s", in.Version, st.Version)
-	if in.Restart != nil {
-		in.Restart()
-	}
-	return nil
-}
-
-// GoBack leaves the running downloaded version: it goes on the skip list
-// and the launcher returns to the previous version (or the image's),
-// putting the database copy back when one was made.
-func (in *Installer) GoBack() error {
-	if os.Getenv(envFromVolume) != "1" {
-		return errors.New("this is the image's own version; there is nothing to go back to")
-	}
-	if !in.canGoBack() {
-		return errNoCopy
-	}
-	f := in.folder()
-	f.addSkip(in.Version)
-	_ = f.write(goBackFile, Installed{Version: in.Version})
-	in.progress(PhaseRestarting, in.Version, "")
 	if in.Restart != nil {
 		in.Restart()
 	}
@@ -291,25 +309,12 @@ func (in *Installer) copyDB(f folder, version string) error {
 	return nil
 }
 
-var errNoCopy = errors.New("this version changed the database and no copy from before it is kept, so going back is not safe")
-
-// canGoBack is false when going back would reach the image's version on a
-// database the running version changed, with no copy to put back.
-func (in *Installer) canGoBack() bool {
-	f := in.folder()
-	var p, cur Installed
-	if f.read(previousFile, &p) && p.Version != "" {
-		return true
-	}
-	if !f.read(currentFile, &cur) || cur.Version != in.Version || !cur.Migrates {
-		return true
-	}
-	return copyFor(f) == in.Version
-}
-
 func (in *Installer) progress(phase, version, msg string) {
 	in.mu.Lock()
 	defer in.mu.Unlock()
+	if in.goingBack {
+		return // a download that still runs has no say any more
+	}
 	in.prog = Progress{Phase: phase, Version: version, Message: msg, At: time.Now().UTC()}
 }
 

@@ -788,7 +788,7 @@ import ReadWay from './ReadWay.svelte';
 	.conn-ok { box-sizing: border-box; min-height: 56px; width: 100%; display: flex; align-items: center; gap: 12px; padding-block: 6px; padding-inline: 14px 8px; border-radius: var(--g-r, 14px); border: 1px solid var(--g-line, rgb(255 255 255 / 0.1)); background: var(--g-bg, rgb(255 255 255 / 0.06)); }
 	.conn-tick { display: flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: rgb(52 199 89 / 0.18); color: rgb(52 199 89); flex: none; }
 	.conn-text { flex: 1 1 auto; min-width: 0; text-align: start; } .conn-title { font: 600 15px/1.3 var(--font-ui); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-	.conn-meta { font: 400 13px/1.3 var(--font-ui); opacity: 0.7; }
+	.conn-meta { font: 400 13px/1.3 var(--font-ui); opacity: 0.75; }
 	.reconnect { flex: none; min-height: 44px; padding: 0 12px; border: 0; border-radius: var(--r-btn); background: none; color: var(--accent-text, var(--accent)); font: 500 14px/1 var(--font-ui); cursor: pointer; }
 	@media (hover: hover) { .reconnect:hover:not(:disabled) { background: rgb(var(--ink-rgb, 255 255 255) / 0.08); } }
 	.saved-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: start; cursor: pointer; } .saved-txt { display: flex; flex-direction: column; gap: 1px; }

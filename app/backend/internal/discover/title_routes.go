@@ -37,6 +37,7 @@ type TitleHandlers struct {
 	// Fail answers a library refusal; ShowError a show edit's refusal.
 	Fail            func(http.ResponseWriter, error)
 	ShowError       func(http.ResponseWriter, error)
+	MusicError      func(http.ResponseWriter, error) // answers an artist's refusal
 	KindDefaultsFor func(ctx context.Context, kind string, sent map[string]json.RawMessage,
 		folder, rules *int64, keep **bool, search *bool) error
 	TitleID          func(http.ResponseWriter, *http.Request) (mediafiles.Title, bool)

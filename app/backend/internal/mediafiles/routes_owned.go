@@ -3,6 +3,7 @@ package mediafiles
 import (
 	"database/sql"
 	"encoding/json"
+	"fmt"
 	"math"
 	"net/http"
 	"strings"
@@ -62,19 +63,33 @@ func (a *OwnedHandlers) Routes(m *http.ServeMux) {
 }
 
 // titlesOwned answers GET /api/v1/titles/owned in one query, with the same
-// part and Kid filters as /titles, an ETag and 304.
+// part and Kid filters as /titles, an ETag and 304. A revalidation answers
+// 304 before the query when nothing the reply depends on has changed.
 func (a *OwnedHandlers) titlesOwned(w http.ResponseWriter, r *http.Request) {
+	// The parts are read once, so the reply and its key agree.
+	kinds := map[string]bool{}
+	for _, k := range []string{"movie", "show", "artist"} {
+		kinds[k] = a.KindOn(k)
+	}
 	on := func(kind string) bool {
 		if kind == "album" {
 			kind = "artist"
 		}
-		return a.KindOn(kind)
+		// The rows are only movies, shows, artists and albums, so any other
+		// kind has no part, is not in the key and is left out.
+		return kinds[kind]
 	}
 	max := a.KidMax(r)
 	// As titleAsks: without the right to approve, only the caller's own
 	// asks mark a title requested (the body, so the ETag, is per person).
 	who, signed := webserver.From(r.Context())
 	all := !signed || who.Has(webserver.PermApprove)
+	w.Header().Set("Vary", "Cookie, Authorization, X-Api-Key, X-Holyarrs-For-User")
+	rev := a.Store.HomeTag()
+	key := ownedKey(rev, all, who.UserID, max, kinds)
+	if key != "" && webserver.Unchanged(w, r, key) {
+		return
+	}
 	rows, err := a.Store.Read().QueryContext(r.Context(), ownedSQL, all, who.UserID)
 	if err != nil {
 		webserver.Internal(w, "api", err)
@@ -131,8 +146,30 @@ func (a *OwnedHandlers) titlesOwned(w http.ResponseWriter, r *http.Request) {
 		webserver.Internal(w, "api", err)
 		return
 	}
-	w.Header().Set("Vary", "Cookie, Authorization")
-	webserver.WriteTaggedJSON(w, r, map[string]any{"items": out})
+	body := map[string]any{"items": out}
+	// Remember the reply only when no library write began or ended during
+	// the read, so a key never points at an older body.
+	if key != "" && a.Store.HomeTag() == rev {
+		webserver.WriteKeyedJSON(w, r, key, body)
+		return
+	}
+	webserver.WriteTaggedJSON(w, r, body)
+}
+
+// ownedKey holds everything the owned list depends on: the library
+// revision, whose asks count, the Kid limit and hidden parts, and which
+// parts are on. It is empty while a library write is in progress.
+func ownedKey(rev string, all bool, userID int64, max metadata.View, kinds map[string]bool) string {
+	if rev == "" {
+		return ""
+	}
+	if all {
+		userID = 0
+	}
+	return webserver.TagFor("titles-owned", rev,
+		fmt.Sprintf("%t:%d", all, userID),
+		max.Max+":"+strings.Join(max.Hidden, ","),
+		fmt.Sprintf("%t:%t:%t", kinds["movie"], kinds["show"], kinds["artist"]))
 }
 
 func max64(a, b float64) float64 {

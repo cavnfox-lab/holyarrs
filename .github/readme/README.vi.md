@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.12: trang trên điện thoại gọn hơn, giải nén an toàn hơn.** Nút plugin, nút sắp xếp, danh sách nhạc và trailer của Khám phá vừa vặn hơn trên điện thoại, và các bản tải xuống chờ có chỗ trống trước khi giải nén. [Xem có gì mới](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.14: thư viện lớn nhanh hơn, thêm nhiều phần ứng dụng bằng ngôn ngữ của bạn.** Quét lại, nhập và Cài đặt tốn ít thời gian hơn nhiều, tệp gọi mùa bằng tên mùa sẽ vào đúng tập, và bạn có thể đổi phim lẻ, phim bộ hoặc nghệ sĩ mà một tựa được khớp. [Xem có gì mới](https://holyarrs.com/whats-new/)
 
 > Mọi poster, trailer và điểm đánh giá trong HolyArrs của bạn đều đến từ một máy chủ do chính tôi vận hành và trả tiền, để nó luôn miễn phí cho mọi người. Nếu HolyArrs làm buổi xem phim của bạn vui hơn một chút, một lượt tài trợ sẽ giúp giữ đèn sáng cho tất cả chúng ta 💛
 >

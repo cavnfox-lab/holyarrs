@@ -143,6 +143,7 @@ func (m *Manager) grabDecision(ctx context.Context, slotID, releaseID int64, rea
 		return err
 	}
 	m.publish("slot", map[string]any{"id": slotID, "state": mediafiles.SlotNeedsADecision, "reason": reason.Error(), "not_sent": true})
+	m.freeOthers(ctx, slotID, releaseID, strings.TrimPrefix(reason.Error(), "not sent: "), by)
 	return nil
 }
 

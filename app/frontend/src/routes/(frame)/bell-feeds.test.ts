@@ -22,6 +22,8 @@ vi.mock('#lib/core/toasts.svelte.ts', () => ({ toasts: { push: vi.fn(), record: 
 const { startBellFeeds, decisionPins } = await import('./bell-feeds.svelte.ts');
 const { decisions } = await import('#lib/downloads/index.ts');
 const { toasts } = await import('#lib/core/toasts.svelte.ts');
+// The feeds' polls listen for the tab coming back.
+vi.stubGlobal('document', new EventTarget());
 
 // The live stream hands every topic listener null on a resync (server restart, missed events).
 const fire = (data: unknown) => listeners.get('download')?.forEach((fn) => fn(data, 'resync'));

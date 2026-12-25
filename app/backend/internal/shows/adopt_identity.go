@@ -192,6 +192,9 @@ func (x *episodeIndex) matchFile(p releasename.Result, base, order string) fileM
 	case p.Kind.Value == releasename.KindAbsolute:
 		return x.byRunningNumber(n.Absolute, n.Special, names, why)
 	case len(n.Seasons) == 1 && len(n.Episodes) > 0:
+		if plain := releasename.Parse(base, releasename.Hints{Show: true}).Show; plain != nil && len(plain.Seasons) == 0 {
+			abs = nil // "Show Rising - 03": the season's third, not a running number beside it
+		}
 		m := x.bySeasonEpisode(n.Seasons[0], n.Episodes, abs, names, why)
 		m.season, m.numbered = n.Seasons[0], true
 		return m

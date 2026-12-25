@@ -16,7 +16,7 @@
 	import { dropAiTwins, partOf, rowExtra, rowStep } from './history-search.ts';
 	import { sysSplit } from './history-panel.ts';
 	import { rowText, type LineContext } from './history-lines.ts';
-	import { onMount, tick, untrack, type Snippet } from 'svelte';
+	import { tick, untrack, type Snippet } from 'svelte';
 	import { dateTime } from '../core/format.ts';
 	import type { EventRecord, TitleView } from '../core/types.ts';
 
@@ -71,11 +71,18 @@
 	const reload = () => feed.load(filter, kinds);
 	// One reload re-reads every page on screen, so the list never shrinks and grows back.
 	const refresh = () => feed.load(filter, kinds, 0, false, Math.min(Math.max(SIZE, feed.events.length), SIZE * 5));
+	const queryKey = $derived(JSON.stringify([filter, kinds]));
+	let lastQuery = '';
 	$effect(() => {
-		void [filter, kinds];
+		const key = queryKey;
+		if (key === lastQuery) return;
+		lastQuery = key;
 		untrack(reload);
 	});
-	onMount(() => feed.watch(() => !paused && refresh()));
+	$effect(() => {
+		if (paused) return;
+		return feed.watch(refresh);
+	});
 	// Turning Live back on catches up once.
 	$effect(() => {
 		if (!paused) untrack(() => feed.loaded && void refresh());

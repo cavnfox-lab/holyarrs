@@ -144,8 +144,10 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	if _, err := backups.ApplyStaged(c.ConfigDir); err != nil {
 		return fmt.Errorf("restore: %w", err)
 	}
-	s, err := database.Open(c.ConfigDir, database.Options{OnUpdating: func() { updating.Store(true) }, CacheKiB: startup.LowMemoryPick(0, 4000), ReaderCacheKiB: startup.LowMemoryPick(0, 2000),
+	release := func() {}
+	s, err := database.Open(c.ConfigDir, database.Options{OnUpdating: func() { updating.Store(true); release = updateRun.Hold() }, CacheKiB: startup.LowMemoryPick(0, 4000), ReaderCacheKiB: startup.LowMemoryPick(0, 2000),
 		WriteCap: startup.WriteCap()})
+	release()
 	if err != nil {
 		if !needsPerson(err) {
 			return err
@@ -255,13 +257,12 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	loop(jobs.Loop{Name: "log_secrets", Label: "Log masking", Every: time.Minute, Run: refreshLogSecrets})
 	bm := &backups.Manager{Store: s, Dir: c.ConfigDir, Version: version, CheckKey: func(p string) error { return secrets.CheckFile(p, key) },
 		Key: key, KeyFromEnv: os.Getenv(secrets.EnvKeyFile) != "", Stop: ctx}
-	if _, err := bm.AdoptMigrationCopies(); err != nil {
-		log.Printf("backup: %v", err)
-	}
-	if err := bm.AfterStart(ctx); err != nil {
+	if err := bm.Began(ctx); err != nil {
 		return err
 	}
-	loop(jobs.Loop{Name: "backups", Label: "Backups", Every: 10 * time.Minute, Deadline: 2 * time.Hour, Run: bm.Pass})
+	// Run also makes the backups an update leaves to do, so the app serves
+	// while they are made: hours, on a large library and a hard disk.
+	loop(jobs.Loop{Name: "backups", Label: "Backups", Every: 10 * time.Minute, Deadline: 6 * time.Hour, Run: bm.Run})
 	if err := ensure(ctx, s, c); err != nil {
 		return fmt.Errorf("setup: %w", err)
 	}
@@ -317,9 +318,11 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	}
 	// Safe mode holds every part's work already; it says nothing about Sources.
 	sourcesOn := func() bool { return c.SafeMode || pc.On(parts.Sources) }
-	sr := &sources.Searcher{Store: s, Live: hub, Secrets: vault, Queue: q, PackReady: dm.PackReady, HasDownloader: dm.HasDownloader, DeadRoutes: dm.DeadRoutes, SettleGone: dm.SettleGone, NoDownloadWaited: downloads.NoDownloadWaitedSQL, SourcesOn: sourcesOn, SendOutside: sendOutside(dm), SendWait: 20 * time.Second, OnChosen: func(ctx context.Context, slotID, releaseID int64) {
+	sr := &sources.Searcher{Store: s, Live: hub, Secrets: vault, Queue: q, PackReady: dm.PackReady, HasDownloader: dm.HasDownloader, DeadRoutes: dm.DeadRoutes, SettleGone: dm.SettleGone, OnTurnedDown: dm.OnTurnedDown, NoDownloadWaited: downloads.NoDownloadWaitedSQL, LiveTorrents: dm.LiveTorrents, DownloadLive: dm.IsLive, SourcesOn: sourcesOn, SendOutside: sendOutside(dm), SendWait: 20 * time.Second, OnChosen: func(ctx context.Context, slotID, releaseID int64) {
 		enqueue(ctx, downloads.KindGrab, domain.Subject{Type: "slot", ID: slotID}, map[string]any{"release_id": releaseID}, downloads.GrabKey(slotID, releaseID))
 	}}
+	// Check releases reads a checked torrent's files the way the stored ones are read.
+	sr.ReleaseFiles = func(ctx context.Context, rel domain.Release) (any, error) { return dm.ReleaseFilesOf(ctx, rel) }
 	// A rejected Import turned its Release down: remove the Download from
 	// its Downloader (when failed downloads are removed) and search that
 	// Slot again. The Download comes from the importer, since the Slot no
@@ -469,6 +472,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 		return m.AltNames(name)
 	}
 	lib.Artists, lib.DownloadRunning, lib.UnlinkDownloads = artistMD, downloads.RunningTx, downloads.UnlinkTitleTx
+	lib.SlotsDownloading, lib.ForgetMatch = downloads.SlotsDownloadingTx, forgetMatch
 	library.SetPendingDownloads(downloads.PendingDownloads(s.Read())) // storage groups count what running downloads will take
 	lib.Register(q)
 	startLibraryChores(ctx, lib, q)
@@ -493,7 +497,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	he := &health.Engine{Store: s, Version: version, StartedAt: time.Now(), UnreadUserLists: func(ctx context.Context) map[string]string { return accounts.UnreadUserLists(ctx, s.Read()) }, ConfigUnmapped: unmapped, ConfigDir: c.ConfigDir, Publish: func(topic string, data any) { hub.Publish(topic, data) },
 		Backups: backupsHealth(bm), SourcesOn: sourcesOn, SavePath: c.SavePath}
 	uc := newUpdateChecker(s)
-	switching := wireInstaller(c, s, uc, stop)
+	switching := wireInstaller(c, s, uc, bm, stop)
 	WireUpdateChecks(he, uc)
 	he.Register(q)
 	// A Source or Downloader that answers again clears its Health row at once.
@@ -539,6 +543,11 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	// Subtitles: searches after imports and better copies, two schedules.
 	subs := &subtitles.Service{Store: s, Live: hub, Vault: vault}
 	subs.Register(q)
+	lib.VideoReplaced = func(ctx context.Context) {
+		if pc.On(parts.Subtitles) {
+			_ = subs.QueueLook(ctx) // a timed look finds it too
+		}
+	}
 	proc := newProcessor(s, q, hub, c.SafeMode, pc, subs) // a plugin changes new files after import (held back)
 	im.OnLowSpace = he.LowSpace
 	// Slots a crash left searching go back to looking before any Job runs
@@ -758,7 +767,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	if o.ready != nil {
 		o.ready(reg, ln.Addr().String())
 	}
-	markReady(ctx, ln.Addr().String()+c.URLBase)
+	markReady(ctx, ln.Addr().String())
 	if err := <-served; err != nil && !errors.Is(err, http.ErrServerClosed) {
 		return err
 	}

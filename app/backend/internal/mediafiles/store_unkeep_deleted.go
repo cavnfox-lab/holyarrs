@@ -158,6 +158,38 @@ func stopLookingTx(ctx context.Context, tx *sql.Tx, query string, arg any, by da
 	return nil
 }
 
+// lookAgainFrom joins what decides whether a missing File's Slots may be
+// wanted again; lookAgainKept and lookAgainBusy count the Slots kept up to
+// date and those busy with a download or an import.
+const lookAgainFrom = ` FROM slots s JOIN items i ON i.id = s.item_id JOIN titles t ON t.id = i.title_id JOIN versions v ON v.id = s.version_id `
+
+var (
+	lookAgainKept = `COALESCE(SUM(t.state = 'active' AND ` + SlotKeptSQL("i.keep_up_to_date = 1") + `), 0)`
+	lookAgainBusy = `COALESCE(SUM(s.state NOT IN ('in_library', 'better_wanted')), 0)`
+)
+
+// LookAgainFiles are the main Files of a Library folder marked missing whose
+// Slots LookAgainMissingTx would free.
+func LookAgainFiles(ctx context.Context, db database.Lister, folderID int64) (map[int64]bool, error) {
+	rows, err := db.QueryContext(ctx, `SELECT s.file_id`+lookAgainFrom+`WHERE s.file_id IN
+		(SELECT f.id FROM files f JOIN versions w ON w.id = f.version_id
+			WHERE w.library_folder_id = ? AND f.state = 'missing' AND f.protected = 0 AND f.role = 'main')
+		GROUP BY s.file_id HAVING `+lookAgainKept+` > 0 AND `+lookAgainBusy+` = 0`, folderID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	out := map[int64]bool{}
+	for rows.Next() {
+		var id int64
+		if err := rows.Scan(&id); err != nil {
+			return nil, err
+		}
+		out[id] = true
+	}
+	return out, rows.Err()
+}
+
 // LookAgainMissingTx frees the Slots of a File a rescan found gone from disk,
 // so they are wanted again, as UnlinkMissingTx does: the File stays as a
 // found note and can come back. It does so only when one of its Slots is
@@ -173,10 +205,7 @@ func LookAgainMissingTx(ctx context.Context, tx *sql.Tx, fileID int64, now time.
 		return false, nil
 	}
 	var kept, busy int
-	err := tx.QueryRowContext(ctx, `SELECT COALESCE(SUM(t.state = 'active' AND `+SlotKeptSQL("i.keep_up_to_date = 1")+`), 0),
-		COALESCE(SUM(s.state NOT IN ('in_library', 'better_wanted')), 0)
-		FROM slots s JOIN items i ON i.id = s.item_id JOIN titles t ON t.id = i.title_id JOIN versions v ON v.id = s.version_id
-		WHERE s.file_id = ?`, fileID).Scan(&kept, &busy)
+	err := tx.QueryRowContext(ctx, `SELECT `+lookAgainKept+`, `+lookAgainBusy+lookAgainFrom+`WHERE s.file_id = ?`, fileID).Scan(&kept, &busy)
 	if err != nil || kept == 0 || busy > 0 {
 		return false, err
 	}

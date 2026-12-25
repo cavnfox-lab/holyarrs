@@ -553,12 +553,18 @@ func (s *PackageSync) want(mbid string) {
 	if at, ok := s.wanted[mbid]; ok && time.Since(at) < wantAgain {
 		return
 	}
+	now := time.Now()
+	for k, at := range s.wanted {
+		if now.Sub(at) >= wantAgain {
+			delete(s.wanted, k)
+		}
+	}
 	if s.wants == nil {
 		return
 	}
 	select {
 	case s.wants <- mbid:
-		s.wanted[mbid] = time.Now()
+		s.wanted[mbid] = now
 	default:
 	}
 }

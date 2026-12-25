@@ -102,10 +102,11 @@ A new Quality Rules entry needs a complete `body`. Make the rules in the app, th
 - What HolyArrs lacks is added. What differs is changed to match the file.
 - Nothing is removed. Delete an entry in the app, and also from the file, or the next start adds it again.
 - A field you leave out keeps its saved value.
+- If a media server has several path pairs, put all of them in the file: the first as `path_from` and `path_to`, the others under `extra_path_mappings`. A file with only one pair replaces the first pair in the app. The entry is refused, and the log says why, if the app has the same HolyArrs path in a later pair, or if the pair in the file is blank while the app has several.
 - A change made in the app to something the file names is undone at the next start.
 - A renamed entry is a new one. Remove the old one in the app.
 - What did not change is left alone, so a restart adds nothing to History. A new key or password in the file is saved at the next start.
-- A key or password changed only in the app stays, as a saved one cannot be read back to compare. Change it in the file too.
+- A key or password changed only in the app stays until something else about that entry changes, as a saved one cannot be read back to compare. Change it in the file too.
 - A file that cannot be read, has a key HolyArrs does not know or names a missing secret stops the start. The page says why.
 - An entry HolyArrs refuses, such as a folder that does not exist, is logged and the rest still apply.
 - When everything applied, the first-run wizard counts as done. Add `finish_setup: false` to keep it.

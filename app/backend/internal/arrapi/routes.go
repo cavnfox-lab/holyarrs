@@ -184,6 +184,7 @@ func (h *handler) common(mux *http.ServeMux) {
 	mux.HandleFunc("PUT /qualityprofile/{id}", h.putProfile)
 	mux.HandleFunc("DELETE /qualityprofile/{id}", h.deleteProfile)
 	mux.HandleFunc("GET /language", h.languages)
+	mux.HandleFunc("GET /language/{id}", h.oneLanguage)
 	mux.HandleFunc("GET /customformat", h.listFormats)
 	mux.HandleFunc("GET /customformat/{id}", h.getFormat)
 	mux.HandleFunc("POST /customformat", h.addFormat)

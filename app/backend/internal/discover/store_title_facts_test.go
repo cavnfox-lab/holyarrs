@@ -178,6 +178,11 @@ func TestExtraCopiesCountCopiesOnly(t *testing.T) {
 			ex(`INSERT INTO files (created_at, created_by, updated_at, updated_by, slot_ids, version_id, relative_path, size, added_at, origin, placed_by, quality, state, role, leftover_reason, leftover_dismissed)
 				VALUES (?, ?, ?, ?, '[]', ?, ?, 1, ?, 'found', 'none', '{}', ?, 'main', ?, ?)`, ts, by, ts, by, ver, fmt.Sprintf("m/%d.mkv", i), ts, f.state, f.reason, f.dismissed)
 		}
+		// The movie's own copy, though its row still says found.
+		own := ex(`INSERT INTO files (created_at, created_by, updated_at, updated_by, slot_ids, version_id, relative_path, size, added_at, origin, placed_by, quality, state, role, leftover_reason)
+			VALUES (?, ?, ?, ?, '[]', ?, 'm/own.mkv', 1, ?, 'found', 'none', '{}', 'present', 'main', 'movie_has_file')`, ts, by, ts, by, ver, ts)
+		item := ex(`INSERT INTO items (created_at, created_by, updated_at, updated_by, title_id, kind, numbers, source_ids) VALUES (?, ?, ?, ?, ?, 'movie', '{}', '{}')`, ts, by, ts, by, id)
+		ex(`INSERT INTO slots (created_at, created_by, updated_at, updated_by, item_id, version_id, state, file_id) VALUES (?, ?, ?, ?, ?, ?, 'in_library', ?)`, ts, by, ts, by, item, ver, own)
 		return nil
 	})
 	if err != nil {

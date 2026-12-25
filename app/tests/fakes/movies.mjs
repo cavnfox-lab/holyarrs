@@ -66,6 +66,9 @@ export const tmdbMovies = [
 	// On a member's Plex watchlist only: the first is asked, the second held back by their weekly limit of one.
 	{ id: 900105, title: 'Juniper Lantern', release_date: '2013-05-05', imdb_id: 'tt9001050', overview: 'A lantern that lights only the paths nobody took.', dates: [[3, '2013-05-05'], [4, '2013-07-01']] },
 	{ id: 900106, title: 'Quill Aqueduct', release_date: '2014-08-08', imdb_id: 'tt9001060', overview: 'Water that writes letters as it runs downhill.', dates: [[3, '2014-08-08'], [4, '2014-10-01']] },
+	// Only change-match.spec.ts uses these: two movies with one name, the wrong one adopted first.
+	{ id: 900721, title: 'Tin Observatory', release_date: '1972-04-04', imdb_id: 'tt9007210', overview: 'A tin dome that sees only the stars of 1972.', dates: [[3, '1972-04-04'], [4, '1999-05-01']] },
+	{ id: 900722, title: 'Tin Observatory', release_date: '2024-04-04', imdb_id: 'tt9007220', overview: 'The tin dome opens again, onto a new sky.', dates: [[3, '2024-04-04'], [4, '2024-06-01']] },
 	// Only trailers.spec.ts uses these, the only movies with trailers. videos: [YouTube key, name, official];
 	// trailer is the metadata server's pick. How the fake YouTube answers each key is in fakeYouTube.
 	{ id: 900501, title: 'Lumen Cistern', release_date: '2016-03-03', imdb_id: 'tt9005010', overview: 'A cistern that fills with light instead of rain.', dates: [[3, '2016-03-03'], [4, '2016-05-01']], trailer: 'lumenCist01', videos: [['lumenCist01', 'Lumen Cistern official trailer', true]] },

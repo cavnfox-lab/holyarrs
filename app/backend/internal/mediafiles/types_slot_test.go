@@ -12,7 +12,7 @@ func TestSlotTransitionsAllowed(t *testing.T) {
 		{SlotHeld, SlotChosen},
 		{SlotChosen, SlotDownloading}, {SlotChosen, SlotWanted}, {SlotChosen, SlotNeedsADecision},
 		{SlotDownloading, SlotStalled}, {SlotDownloading, SlotFailed}, {SlotDownloading, SlotImporting},
-		{SlotStalled, SlotDownloading}, {SlotStalled, SlotSearching}, {SlotStalled, SlotFailed}, {SlotSearching, SlotNeedsADecision},
+		{SlotStalled, SlotDownloading}, {SlotStalled, SlotSearching}, {SlotStalled, SlotFailed}, {SlotSearching, SlotNeedsADecision}, {SlotSearching, SlotStalled}, {SlotChosen, SlotStalled},
 		{SlotFailed, SlotSearching}, {SlotFailed, SlotNeedsADecision},
 		{SlotImporting, SlotNeedsADecision}, {SlotImporting, SlotRejected}, {SlotImporting, SlotInLibrary},
 		{SlotNeedsADecision, SlotImporting}, {SlotNeedsADecision, SlotWanted},

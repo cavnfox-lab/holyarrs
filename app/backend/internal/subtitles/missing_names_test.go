@@ -116,3 +116,88 @@ func TestMissingSubtitlesIDsOnly(t *testing.T) {
 	}
 	get("/api/v1/subtitles/missing?kind=album&ids_only=1", http.StatusBadRequest)
 }
+
+// The rows page can leave out the filter's title list, and the filter can
+// read the list on its own; with neither flag the reply keeps both.
+func TestMissingSubtitlesTitleListApart(t *testing.T) {
+	f := newFix(t)
+	ts := database.FormatTime(now())
+	for _, id := range []int64{f.movieFile, f.ep1File} {
+		subPinExec(t, f.st, `INSERT INTO subtitles (created_at, created_by, updated_at, updated_by, file_id, language, place, origin, state)
+			VALUES (?, ?, ?, ?, ?, 'es', 'wish', 'fetched', 'wanted')`, ts, sysActor, ts, sysActor, id)
+	}
+	// The year tells same-named titles apart; a title with no year leaves it out.
+	subPinExec(t, f.st, `UPDATE titles SET year = NULL WHERE id = ?`, f.show)
+	h := NewHandlers(f.st, nil, &Service{Store: f.st})
+	h.Metadata = spanishNames{metadata.Lab()}
+	m := http.NewServeMux()
+	h.Routes(m)
+	get := func(path string) map[string]json.RawMessage {
+		t.Helper()
+		r := httptest.NewRequest("GET", path, nil)
+		r.Header.Set("X-HolyArrs-Language", "es")
+		rec := httptest.NewRecorder()
+		m.ServeHTTP(rec, r)
+		if rec.Code != http.StatusOK {
+			t.Fatalf("%s: status %d: %s", path, rec.Code, rec.Body.String())
+		}
+		var raw map[string]json.RawMessage
+		if err := json.Unmarshal(rec.Body.Bytes(), &raw); err != nil {
+			t.Fatal(err)
+		}
+		return raw
+	}
+	keys := func(raw map[string]json.RawMessage) []string {
+		out := make([]string, 0, len(raw))
+		for k := range raw {
+			out = append(out, k)
+		}
+		slices.Sort(out)
+		return out
+	}
+	if got := keys(get("/api/v1/subtitles/missing")); !slices.Equal(got, []string{"missing", "titles", "total"}) {
+		t.Fatalf("plain reply keys %v", got)
+	}
+	rows := get("/api/v1/subtitles/missing?titles=0")
+	if got := keys(rows); !slices.Equal(got, []string{"missing", "total"}) {
+		t.Fatalf("titles=0 keys %v", got)
+	}
+	if !strings.Contains(string(rows["missing"]), "Título 101") || string(rows["total"]) != "2" {
+		t.Fatalf("titles=0 rows %s total %s", rows["missing"], rows["total"])
+	}
+	// ids_only=1 still wins over titles_only=1.
+	if got := keys(get("/api/v1/subtitles/missing?titles_only=1&ids_only=1")); !slices.Equal(got, []string{"title_ids"}) {
+		t.Fatalf("ids_only with titles_only keys %v", got)
+	}
+	list := get("/api/v1/subtitles/missing?titles_only=1&limit=1")
+	if got := keys(list); !slices.Equal(got, []string{"titles"}) {
+		t.Fatalf("titles_only keys %v", got)
+	}
+	var titles []MissingTitle
+	if err := json.Unmarshal(list["titles"], &titles); err != nil {
+		t.Fatal(err)
+	}
+	if len(titles) != 2 || !strings.Contains(string(list["titles"]), "Título 101") {
+		t.Fatalf("titles_only list %s", list["titles"])
+	}
+	years := map[int64]int{}
+	for _, x := range titles {
+		years[x.ID] = x.Year
+	}
+	if years[f.movie] != 2010 || years[f.show] != 0 || strings.Contains(string(list["titles"]), `"year":0`) {
+		t.Fatalf("titles_only years %s", list["titles"])
+	}
+	// titles_only still checks the other filters but does not narrow the list by them.
+	rec := httptest.NewRecorder()
+	m.ServeHTTP(rec, httptest.NewRequest("GET", "/api/v1/subtitles/missing?titles_only=1&kind=album", nil))
+	if rec.Code != http.StatusBadRequest {
+		t.Fatalf("titles_only with kind=album: status %d, want 400", rec.Code)
+	}
+	var movieOnly []MissingTitle
+	if err := json.Unmarshal(get("/api/v1/subtitles/missing?titles_only=1&kind=movie")["titles"], &movieOnly); err != nil {
+		t.Fatal(err)
+	}
+	if len(movieOnly) != 2 {
+		t.Fatalf("titles_only with kind=movie: %d titles, want both", len(movieOnly))
+	}
+}

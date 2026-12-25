@@ -21,8 +21,8 @@ Each published version has a `manifest.json`. The release tools build it from `h
 | `name` | Shown on the Plugins page |
 | `version` | Plain `X.Y.Z`. A published version never changes |
 | `author` | Who made it |
-| `access.hosts` | Websites the plugin may reach, up to 10. Plain lowercase names; `*.example.com` covers every name under `example.com` but not `example.com` itself. No addresses, ports or paths |
-| `access.folders` | Folders the owner picks for it at install, up to 10. Either a name (read only), or `{"name": "music", "mode": "read" or "read_write", "why": "...", "required": true}` |
+| `access.hosts` | Websites the plugin may reach, up to 100. Plain lowercase names; `*.example.com` covers every name under `example.com` but not `example.com` itself. No addresses, ports or paths |
+| `access.folders` | Folders the owner picks for it at install, up to 100. Either a name (read only), or `{"name": "music", "mode": "read" or "read_write", "why": "...", "required": true}` |
 | `access.actions` | HolyArrs actions it may call |
 | `access.events` | Optional. What happens in HolyArrs that the plugin wants to be told, such as `["library.add"]`. See [Events](#events) |
 | `min_app_version` | Oldest HolyArrs that may install it |
@@ -603,10 +603,10 @@ A plugin that asks for the `system.gpu` action can use the graphics card once th
 - open `/dev/nvidia*`, `/dev/dri` and `/dev/dxg` (Docker Desktop on Windows);
 - read and run files in the system library folders (`/lib`, `/lib64`, `/usr/lib`, `/usr/lib64`), so a driver and a dynamically linked program load;
 - read `/proc` and the hardware folders under `/sys` that drivers look at;
-- write files that already exist under `/proc`, because NVIDIA's library names its threads there. HolyArrs marks itself not dumpable while such a plugin runs, so its own files there belong to root and the plugin cannot change it. Other plugins of the same user stay reachable for small settings such as their thread names or which is stopped first when memory runs out, never their memory or files;
+- write files that already exist under `/proc`, because NVIDIA's library names its threads there. HolyArrs marks itself not dumpable while such a plugin runs, so its own files there belong to root and the plugin cannot change it. In rootless Docker or Podman with `PUID=0` the plugin is that root, so it can also change small settings of HolyArrs, such as having it stopped first when memory runs out, never its memory or files. Other plugins of the same user stay reachable for small settings such as their thread names or which is stopped first when memory runs out, never their memory or files;
 - call `listen()`, which NVIDIA's library needs on a local socket as it starts. The filter cannot tell socket kinds apart, so HolyArrs makes such a plugin's TCP sockets itself, bound to the loopback address: a listening one can be reached only from the same machine (inside the container, unless HolyArrs uses the host's network), never from the network. Without the network lock (the owner turned it off) it can also accept network connections.
 
-HolyArrs gives no card while it runs as root (`PUID=0`): as root, `/proc` reaches the kernel's own settings.
+HolyArrs gives no card while it runs as root (`PUID=0`): as root, `/proc` reaches the kernel's own settings. In rootless Docker or Podman, `PUID=0` is an ordinary account of the host, which cannot change those settings, so the card works there.
 
 This reaches well beyond the normal sandbox, so ask for it only when the plugin needs the card.
 

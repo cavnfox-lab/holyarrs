@@ -52,20 +52,22 @@ func LeftoverEpisodes(ctx context.Context, q database.Lister, versionID int64, o
 	}
 	out := map[int64]bool{}
 	var refs []EpisodeRef
+	var show TitleRef
 	for _, f := range fs {
 		if len(f.SlotIDs) > 0 {
 			continue
 		}
 		base := path.Base(f.RelativePath)
-		p := releasename.Parse(strings.TrimSuffix(base, path.Ext(base)), releasename.Hints{Size: f.Size, Show: true})
-		if p.Show == nil || p.Show.Conf == releasename.Guess || isPack(p) {
-			continue
-		}
 		if refs == nil {
 			// The show's episodes are read only once a leftover needs them.
 			if refs, err = refsOf(); err != nil {
 				return nil, err
 			}
+			show = ShowOfVersion(ctx, q, versionID)
+		}
+		p := ParseForShow(strings.TrimSuffix(base, path.Ext(base)), releasename.Hints{Size: f.Size}, show, nil, order, refs, NumberingUnsure)
+		if p.Show == nil || p.Show.Conf == releasename.Guess || isPack(p) {
+			continue
 		}
 		found, _ := MatchEpisodes(p, order, refs)
 		for _, e := range found {

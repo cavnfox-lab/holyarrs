@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.12: pagine per telefono più ordinate, decompressione più sicura.** I pulsanti dei plugin, i pulsanti di ordinamento, l'elenco musicale e il trailer di Esplora si adattano meglio ai telefoni, e i download aspettano spazio libero prima di decomprimere. [Novità](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.14: più veloce con le librerie grandi, più parti dell'app nella tua lingua.** Le nuove scansioni, le importazioni e Impostazioni richiedono molto meno tempo, i file che indicano una stagione con il suo nome finiscono sull'episodio giusto, e puoi cambiare a quale film, serie o artista è abbinato un titolo. [Novità](https://holyarrs.com/whats-new/)
 
 > Ogni locandina, trailer e voto del tuo HolyArrs arriva da un server che gestisco e pago di tasca mia, così resta gratis per tutti. Se HolyArrs ha reso la tua serata film un po' più bella, una sponsorizzazione tiene le luci accese per tutti noi 💛
 >

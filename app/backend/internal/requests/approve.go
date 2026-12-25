@@ -621,12 +621,6 @@ func (s *Service) addCopy(ctx context.Context, tid int64, a domain.Ask, opt Appr
 		return opt.PickRulesID == 0 || rules != opt.PickRulesID, nil
 	}
 	in := library.VersionInput{Label: mediafiles.FourKName, PickRulesID: opt.PickRulesID, LibraryFolderID: opt.LibraryFolderID, FourK: fourK}
-	if fourK {
-		var err error
-		if in.PickRulesID, err = library.FourKRulesBeside(ctx, db, in.PickRulesID); err != nil {
-			return false, err
-		}
-	}
 	if !fourK {
 		in.Label = plainCopyLabel
 		switch {

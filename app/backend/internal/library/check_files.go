@@ -35,8 +35,8 @@ type CheckedFile struct {
 
 // inspectFile reads a video file's details and stores them when they changed.
 // It gives the file's details now (nil when the file cannot be reached) and whether they were stored.
-func (s *Service) inspectFile(ctx context.Context, lf mediafiles.LibraryFolder, f mediafiles.File, again bool, by domain.Actor) (map[string]any, bool, error) {
-	info, changed := InspectLibraryVideo(lf.Path, f.RelativePath, f.MediaInfo, again)
+func (s *Service) inspectFile(ctx context.Context, lf mediafiles.LibraryFolder, f mediafiles.File, again bool, original string, by domain.Actor) (map[string]any, bool, error) {
+	info, changed := InspectLibraryVideo(lf.Path, f.RelativePath, f.MediaInfo, again, original)
 	replaced := changed && fileReplacedInPlace(f, info) || info != nil && namesOtherResolution(f, info)
 	if !changed && !replaced {
 		return info, false, nil
@@ -101,7 +101,7 @@ func (s *Service) checkFile(ctx context.Context, id int64, by domain.Actor) (Che
 	var err error
 	if lf.Kind == "music" {
 		info, c.Reason, err = s.inspectMusic(ctx, c.Path, f, by)
-	} else if info, _, err = s.inspectFile(ctx, lf, f, true, by); err == nil {
+	} else if info, _, err = s.inspectFile(ctx, lf, f, true, ti.Original(), by); err == nil {
 		c.Reason = videoReason(info, c.Path)
 	}
 	if err != nil {

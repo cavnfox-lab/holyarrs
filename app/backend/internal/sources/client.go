@@ -497,13 +497,13 @@ type Query struct {
 	Album  string
 	// feed asks a built-in site for its newest releases.
 	feed bool
-	// running is the running number the title ends in, for the second search
-	// of an episode in absolute order.
+	// running is the running number the title ends in, for the second search of an episode in absolute order.
 	running int
 	// hand is a person's search: an id answer is topped up by a search by
 	// words, so a release the site did not tag with the id is still listed.
-	hand bool
-	pass askPass // which Sources, see ask_reserve.go
+	hand  bool
+	pass  askPass // which Sources, see ask_reserve.go
+	slots []int64 // the Slots an automatic search picks for, see feedLosers
 	// drops, when set, counts the id answers a Source sent that were not
 	// for the title, by Source name.
 	drops *dropTally

@@ -116,6 +116,7 @@
 	"downloads.cm.matching": "Matching downloads",
 	"downloads.cm.none": "No title found for this name.",
 	"downloads.cm.notMedia": "Not media",
+	"downloads.cm.showMore": "Show more ({shown} of {total})",
 	"downloads.cm.skip": "Skip",
 	"downloads.cm.startFailed": "Couldn't start matching",
 	"downloads.cm.sure": "Sure matches link on their own",
@@ -479,6 +480,7 @@
 	"downloads.hl.notKept": "No longer kept up to date",
 	"downloads.hl.notRemoved": "Could not remove it from the downloader",
 	"downloads.hl.nothingChanged": "nothing changed",
+	"downloads.hl.matchChanged": "Now matched to {to}, it was {from}",
 	"downloads.hl.nothingFound": "nothing found yet",
 	"downloads.hl.nothingGood": "nothing good enough was found",
 	"downloads.hl.nothingNew": "nothing new",
@@ -599,7 +601,7 @@
 	"downloads.hp.signInFailed": "Sign-in failed",
 	"downloads.hp.signedIn": "Signed in",
 	"downloads.hp.signedOut": "Signed out",
-	"downloads.hp.siloPaths": "Check that Silo can see this folder. If the paths differ, check the path mapping in Settings > Media servers.",
+	"downloads.hp.siloPaths": "Check that Silo can see this folder. If its path is different there, add a path pair in Settings > Media servers.",
 	"downloads.hp.todayAt": "Today, {time}",
 	"downloads.hp.when": "When",
 	"downloads.hp.why": "Why",
@@ -1429,6 +1431,7 @@
 	"downloads.filePoints.stepBelow": "Quality is {have}; good enough starts at {need}",
 	"downloads.filePoints.pointsBelow": "{n} points short of good enough",
 	"downloads.filePoints.version": "Misses this version's edition or audio languages",
+	"downloads.filePoints.language": "Misses the Pick rules' wanted language",
 	"downloads.filePoints.noTraits": "No traits with points fit this file",
 	"downloads.filePoints.unknownStep": "not known",
 	"downloads.brought.hiddenKey": "{app} doesn't share this key. Paste it once: {where}.",
@@ -1571,5 +1574,9 @@
 	"downloads.hsum.request": "1 request",
 	"downloads.hsum.requests": "{n} requests",
 	"downloads.hsum.change": "1 change",
-	"downloads.hsum.changes": "{n} changes"
+	"downloads.hsum.changes": "{n} changes",
+	"downloads.hl.addedYou": "Added to the Library by you",
+	"downloads.hl.addedAskYou": "Added after an ask by you",
+	"downloads.hpage.view": "History view",
+	"downloads.hpage.groups": "From groups you follow"
 }

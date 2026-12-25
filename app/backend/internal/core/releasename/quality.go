@@ -95,6 +95,17 @@ var codecWords = map[string]string{"hevc": "h265", "avc": "h264", "av1": "av1", 
 var audioRank = map[string]int{"mp3": 1, "aac": 2, "opus": 3, "ac3": 3, "dts": 4, "eac3": 4, "dts_es": 5,
 	"dts_hd_hra": 6, "flac": 7, "lpcm": 8, "dts_hd_ma": 8, "truehd": 9, "dts_x": 9}
 
+// AudioRank orders an audio format as a release name lists the better of
+// two: 0 for one it does not know. It reads the media inspection's "pcm" as
+// lpcm, so a file's tracks can be ranked on the same scale.
+func AudioRank(format string) int {
+	f := strings.ToLower(strings.TrimSpace(format))
+	if f == "pcm" {
+		f = "lpcm"
+	}
+	return audioRank[f]
+}
+
 // audioWords map audio words with no channel count glued on.
 var audioWords = map[string]string{"dts-x": "dts_x", "dtsx": "dts_x", "dts-es": "dts_es", "dts-hd": "dts_hd_ma",
 	"dtshd": "dts_hd_ma", "dts-hdma": "dts_hd_ma", "dts-ma": "dts_hd_ma", "he-aac": "aac", "e-ac-3": "eac3", "pcm": "lpcm"}
@@ -192,7 +203,11 @@ func readQuality(r *Result, low []string, flags map[string]bool) {
 				r.Resolution = likely(480)
 			}
 		case "tv", "screener", "regional":
-			r.Resolution = likely(480)
+			if hasAny(low, "rawhd") {
+				r.Resolution = likely(1080)
+			} else {
+				r.Resolution = likely(480)
+			}
 		case "web_rip":
 			if hasAny(low, "hdrip") {
 				r.Resolution = likely(720)

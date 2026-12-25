@@ -143,7 +143,7 @@ func (l *Launcher) refuse(f folder, cur Installed) string {
 // revert points the launcher back at the previous version (or the image),
 // restores the database copy when one was made, and skips bad from now on.
 func (l *Launcher) revert(f folder, bad, why string) {
-	f.addSkip(bad)
+	_ = f.addSkip(bad)
 	_ = os.RemoveAll(f.path(bad))
 	to, toVersion := "the image's "+l.ImageVersion, l.ImageVersion
 	var prev Installed

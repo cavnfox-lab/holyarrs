@@ -138,6 +138,7 @@ func (a *Web) listDownloaders(w http.ResponseWriter, r *http.Request) {
 	stalled, _, _ := a.Manager().StalledDownloaders(ctx, time.Now()) // no answer leaves the health as it is
 	out := []DownloaderView{}
 	for _, d := range dls {
+		d.CheckedAt = a.Manager().lastChecked(d)
 		v := downloaderView(d, counts[d.ID])
 		v.Health = StalledHealth(v.Health, stalled[d.ID])
 		out = append(out, v)

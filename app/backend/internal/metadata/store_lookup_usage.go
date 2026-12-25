@@ -20,10 +20,17 @@ type CacheUse struct {
 // held for long.
 const clearBatch = 1000
 
+// lookupCacheUsageSQL works the sizes out first. Grouping the rows directly
+// makes SQLite copy every kept answer into its sort, which took 20 seconds
+// for 300 MB on a slow machine (#2397).
+const lookupCacheUsageSQL = `WITH sizes AS MATERIALIZED (
+		SELECT CASE WHEN instr(key,'|')>0 THEN substr(key,1,instr(key,'|')-1) ELSE 'other' END AS kind,
+			length(body)+length(key) AS n FROM lookup_cache)
+	SELECT kind, count(*), coalesce(sum(n),0) FROM sizes GROUP BY kind ORDER BY 3 DESC`
+
 // Usage lists what each kind of kept answer takes (stored bytes).
 func (c LookupCache) Usage(ctx context.Context) ([]CacheUse, error) {
-	rows, err := c.Store.Read().QueryContext(ctx, `SELECT CASE WHEN instr(key,'|')>0 THEN substr(key,1,instr(key,'|')-1) ELSE 'other' END AS kind,
-		count(*), coalesce(sum(length(body)+length(key)),0) FROM lookup_cache GROUP BY kind ORDER BY 3 DESC`)
+	rows, err := c.Store.Read().QueryContext(ctx, lookupCacheUsageSQL)
 	if err != nil {
 		return nil, err
 	}
@@ -131,17 +138,17 @@ func (c LookupCache) CapTo(ctx context.Context, max int64) (int64, error) {
 // existed, and returns how many it packed (0: nothing is left to do).
 func (c LookupCache) PackOld(ctx context.Context, limit int) (int, error) {
 	type row struct {
-		key  string
-		body []byte
+		key, fetched string
+		body         []byte
 	}
 	var todo []row
-	rows, err := c.Store.Read().QueryContext(ctx, "SELECT key, body FROM lookup_cache WHERE length(body) >= ? AND substr(body,1,2) <> x'1f8b' LIMIT ?", packMin, limit)
+	rows, err := c.Store.Read().QueryContext(ctx, "SELECT key, fetched_at, body FROM lookup_cache WHERE length(body) >= ? AND substr(body,1,2) <> x'1f8b' LIMIT ?", packMin, limit)
 	if err != nil {
 		return 0, err
 	}
 	for rows.Next() {
 		var r row
-		if err := rows.Scan(&r.key, &r.body); err != nil {
+		if err := rows.Scan(&r.key, &r.fetched, &r.body); err != nil {
 			_ = rows.Close()
 			return 0, err
 		}
@@ -158,18 +165,23 @@ func (c LookupCache) PackOld(ctx context.Context, limit int) (int, error) {
 	if len(todo) == 0 {
 		return 0, nil
 	}
+	var packed int64
 	err = c.Store.Write(ctx, func(tx *sql.Tx) error {
 		for _, r := range todo {
-			if _, err := tx.Exec("UPDATE lookup_cache SET body = ? WHERE key = ?", r.body, r.key); err != nil {
+			// An answer saved again since it was read stays.
+			res, err := tx.Exec("UPDATE lookup_cache SET body = ? WHERE key = ? AND fetched_at = ?", r.body, r.key, r.fetched)
+			if err != nil {
 				return err
 			}
+			n, _ := res.RowsAffected()
+			packed += n
 		}
 		return nil
 	})
 	if err != nil {
 		return 0, err
 	}
-	return len(todo), nil
+	return int(packed), nil
 }
 
 // PoolUsage is what the members' Explore suggestions take.

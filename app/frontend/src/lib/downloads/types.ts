@@ -77,7 +77,7 @@ export interface OwnSpec {
 
 /** The TRaSH Guides profile last applied to a set of Pick rules. */
 export interface SyncedProfile {
-	from: 'trash';
+	from: 'trash' | 'import' | 'arrapi';
 	app: 'sonarr' | 'radarr';
 	profile_id: string;
 	name: string;

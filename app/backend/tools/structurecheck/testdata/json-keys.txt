@@ -780,6 +780,7 @@ externals
 extra
 extra_copies
 extra_folders
+extra_path_mappings
 extract
 extras
 f
@@ -1351,6 +1352,7 @@ media_server
 media_server_name
 media_type
 mediatype
+meets_language
 meets_version
 member
 members
@@ -2332,6 +2334,10 @@ step_s
 steps
 steps_edited
 still
+still_left
+still_missing
+still_missing_total
+still_mostly_gone
 still_path
 stopped
 stops_at

@@ -29,3 +29,17 @@ export function libraryIndexedSearch(state: () => { query: string; kind: Kind; r
 	});
 	return { get ids() { return ids; }, get error() { return error; }, get pending() { return pending; } };
 }
+
+/** The movie search, held for 200 ms after each key so typing reads the list once. Call `typed` before the search changes. A search from the address (opened, Back, a side menu link) and an emptied box count at once. */
+export function settledSearch(query: () => string) {
+	let held = $state<string>();
+	let timer: ReturnType<typeof setTimeout> | undefined;
+	return {
+		get words() { return query() && (held ?? query()); },
+		typed() {
+			held ??= query();
+			clearTimeout(timer);
+			timer = setTimeout(() => (held = undefined), 200);
+		}
+	};
+}

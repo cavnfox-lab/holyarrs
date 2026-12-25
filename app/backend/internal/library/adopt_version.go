@@ -174,7 +174,7 @@ func (s *Service) recordExtraCopies(ctx context.Context, lf mediafiles.LibraryFo
 			continue
 		}
 		release := strings.TrimSuffix(filepath.Base(vid.Path), filepath.Ext(vid.Path))
-		info, _ := InspectLibraryVideo(lf.Path, vid.Path, nil, false)
+		info, _ := InspectLibraryVideo(lf.Path, vid.Path, nil, false, mediafiles.OriginalLanguageOf(ctx, s.Store.Read(), v.ID))
 		if info == nil {
 			info = map[string]any{}
 		}

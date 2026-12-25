@@ -56,15 +56,19 @@ func refuseCopyChoice(v mediafiles.Verdict, rule, detail string) mediafiles.Verd
 	return v
 }
 
-// copyChoiceVerdict adds the checks that depend on the Version a movie or show is chosen for, and on the edition of the copy in place. A wrong or unclear edition refuses a movie Release. A name that clearly lacks an audio language the Version needs is refused; an unclear one only warns, because the media inspected at import decides.
-func copyChoiceVerdict(ti mediafiles.Title, ver mediafiles.Version, copyEdition string, rel mediafiles.ReleaseFacts, v mediafiles.Verdict, strict bool) mediafiles.Verdict {
+// copyChoiceVerdict adds the checks that depend on the Version a movie or show is chosen for, and on the edition of the copy in place. A wrong or unclear edition refuses a movie Release. A name that clearly lacks an audio language the Version needs is refused; an unclear one only warns, because the media inspected at import decides. A Version with no languages of its own follows those its Quality Rules want.
+func copyChoiceVerdict(ti mediafiles.Title, ver mediafiles.Version, rules mediafiles.LanguageRule, copyEdition string, rel mediafiles.ReleaseFacts, v mediafiles.Verdict, strict bool) mediafiles.Verdict {
 	movie := ti.Kind == "" || ti.Kind == "movie"
 	if !movie && ti.Kind != "show" {
 		return v
 	}
 	if movie {
 		// The importer refuses an upgrade whose edition differs from the copy in
-		// place even when it fits the Version, so both are checked here first.
+		// place even when it fits the Version, so both are checked here first. A
+		// copy that names no cut (Remastered, Theatrical, Criterion) stops neither.
+		if importer.CutKey(copyEdition) == "" {
+			copyEdition = ""
+		}
 		for _, w := range []struct{ edition, this, sel string }{
 			{strings.TrimSpace(ver.Edition), "this Version", "the selected Version"},
 			{strings.TrimSpace(copyEdition), "the copy in place", "the copy in place"},
@@ -89,7 +93,33 @@ func copyChoiceVerdict(ti mediafiles.Title, ver mediafiles.Version, copyEdition 
 	if ti.OriginalLanguage != nil {
 		original = *ti.OriginalLanguage
 	}
+	if len(ver.AudioLanguages) == 0 {
+		return rulesAudioVerdict(rules, original, rel.Parse, v, strict)
+	}
 	return audioChoiceVerdict(ver.AudioLanguages, original, rel.Parse, v, strict)
+}
+
+// rulesAudioVerdict is audioChoiceVerdict for a Version that follows its Quality Rules: any one language they want is enough. Judge already refused names clearly in another language, so what is left to doubt is DUAL, MULTI or no language word. When the original language is fine too, those names hold it: they are never refused, and rank last only while the rules wait for a wanted language.
+func rulesAudioVerdict(r mediafiles.LanguageRule, original string, p releasename.Result, v mediafiles.Verdict, strict bool) mediafiles.Verdict {
+	if !v.Passed || !r.AsksLanguage() || r.NameShows(p, original) {
+		return v
+	}
+	if r.OriginalOK {
+		v.AudioUnsure = r.WaitDays > 0
+		return v
+	}
+	v.AudioUnsure = true
+	names := make([]string, len(r.Wanted))
+	for i, l := range r.Wanted {
+		if !releasename.ReadsLanguage(l) {
+			return v // no name can show this one
+		}
+		names[i] = mediafiles.LanguageName(l)
+	}
+	if strict {
+		return refuseCopyChoice(v, "audio_language_unclear", "the name does not show "+strings.Join(names, " or ")+" audio, and Search settings ask for names that show it")
+	}
+	return v
 }
 
 // audioChoiceVerdict checks the audio languages a Version needs against the languages a Release name claims. A name with no language is read as the original language. MULTI, or a DUAL name that names no language, may hold any language, so a gap there only warns; a MULTI whose Source says what MULTi means there holds those languages only.

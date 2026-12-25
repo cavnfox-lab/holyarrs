@@ -223,19 +223,25 @@ func setupTwin(ctx context.Context, s *database.Store, in Input) (int64, bool) {
 	return id, err == nil
 }
 
-const inputHelp = `send name, kind (plex, jellyfin, emby or subsonic), url, token (for subsonic the password, with username), and optionally plain_password (subsonic, LDAP; https or local only), enabled, monitor_playback (Plex, Jellyfin and Emby, owner only), on_import, on_rename, on_delete, path_from and path_to, allow_local_network, web_url`
+const inputHelp = `send name, kind (plex, jellyfin, emby or subsonic), url, token (for subsonic the password, with username), and optionally plain_password (subsonic, LDAP; https or local only), enabled, monitor_playback (Plex, Jellyfin and Emby, owner only), on_import, on_rename, on_delete, path_from and path_to (omit both to keep the first pair), extra_path_mappings (additional path_from and path_to pairs, omit to keep them or send [] to clear them), allow_local_network, web_url`
 
 func readInput(w http.ResponseWriter, r *http.Request) (Input, bool) {
 	var in Input
-	err := json.NewDecoder(http.MaxBytesReader(w, r.Body, 1<<16)).Decode(&in)
+	var body json.RawMessage
+	err := json.NewDecoder(http.MaxBytesReader(w, r.Body, 1<<16)).Decode(&body)
 	if mb := (*http.MaxBytesError)(nil); errors.As(err, &mb) {
 		webserver.Fail(w, http.StatusRequestEntityTooLarge, "request body too large")
 		return in, false
 	}
-	if err != nil {
+	var fields map[string]json.RawMessage
+	if err != nil || json.Unmarshal(body, &in) != nil || json.Unmarshal(body, &fields) != nil {
 		webserver.Fail(w, http.StatusBadRequest, inputHelp)
 		return in, false
 	}
+	// A blank line in a config file arrives as null, which reads as empty text.
+	_, from := fields["path_from"]
+	_, to := fields["path_to"]
+	in.pathPairSet = from || to
 	if in.Token == secrets.Masked {
 		in.Token = ""
 	}

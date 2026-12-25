@@ -71,12 +71,27 @@ func sizedPath(target string, real int) string {
 	return filepath.Join(filepath.Dir(target), sizedName(filepath.Base(target), real))
 }
 
-// notAgainForTx keeps the same pack from being grabbed again as the better
-// copy of the episodes it just filled with less than its name said.
-func notAgainForTx(tx *sql.Tx, releaseID int64, slotIDs []int64) error {
+// lessThanAsked says why a file just placed is less than its release was
+// taken for: smaller than its name says (packLower), or without the audio
+// asked for. "" when it is neither.
+func lessThanAsked(lower int, holdsAudio bool) string {
+	switch {
+	case lower > 0:
+		return "these episodes are smaller in it than its name says"
+	case !holdsAudio:
+		return "its file does not have the audio language asked for"
+	}
+	return ""
+}
+
+// notAgainForTx keeps the same release from being grabbed again as the better
+// copy of the Slots it just filled with less than was asked for. One already turned
+// down whole stays so.
+func notAgainForTx(tx *sql.Tx, releaseID int64, slotIDs []int64, why string) error {
 	_, err := tx.Exec(`UPDATE releases SET verdict = json_set(COALESCE(verdict, '{}'), '$.turned_down_reason',
-		COALESCE(json_extract(verdict, '$.turned_down_reason'), 'these episodes are smaller in it than its name says'), '$.turned_down_slot_ids',
+		COALESCE(json_extract(verdict, '$.turned_down_reason'), ?), '$.turned_down_slot_ids',
 		(SELECT json_group_array(value) FROM (SELECT value FROM json_each(COALESCE(json_extract(verdict, '$.turned_down_slot_ids'), '[]'))
-		UNION SELECT value FROM json_each(?)))), updated_at = ? WHERE id = ?`, jsonIDs(slotIDs), database.FormatTime(time.Now()), releaseID)
+		UNION SELECT value FROM json_each(?)))), updated_at = ?
+		WHERE id = ? AND (state != 'turned_down' OR json_extract(verdict, '$.turned_down_slot_ids') IS NOT NULL)`, why, jsonIDs(slotIDs), database.FormatTime(time.Now()), releaseID)
 	return err
 }

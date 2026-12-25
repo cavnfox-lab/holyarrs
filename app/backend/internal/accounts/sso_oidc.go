@@ -628,7 +628,7 @@ func (a *Auth) oidcCallback(w http.ResponseWriter, r *http.Request) {
 		logOIDCRefusal(a.now(), why)
 		a.setOIDCCookie(w, o, "", -1)
 		if oidcBrowserNavigation(r) {
-			http.Redirect(w, r, webserver.URLBaseFrom(r.Context())+"/login?sso=elsewhere", http.StatusSeeOther)
+			http.Redirect(w, r, "/login?sso=elsewhere", http.StatusSeeOther)
 			return
 		}
 		fail(w, http.StatusBadRequest, "OIDC callback was not accepted")
@@ -657,7 +657,7 @@ func (a *Auth) oidcCallback(w http.ResponseWriter, r *http.Request) {
 	failed := func(why string) {
 		logOIDCFailure(a.now(), why)
 		a.setOIDCCookie(w, o, "", -1)
-		http.Redirect(w, r, webserver.URLBaseFrom(r.Context())+"/login?sso=failed", http.StatusSeeOther)
+		http.Redirect(w, r, "/login?sso=failed", http.StatusSeeOther)
 	}
 	query := r.URL.Query()
 	codes, providerErrors := query["code"], query["error"]
@@ -688,8 +688,7 @@ func (a *Auth) oidcCallback(w http.ResponseWriter, r *http.Request) {
 	if tx.userID != 0 {
 		to = "/account?sso=finish"
 	}
-	// Under a URL base the pages live below it too.
-	http.Redirect(w, r, webserver.URLBaseFrom(r.Context())+to, http.StatusSeeOther)
+	http.Redirect(w, r, to, http.StatusSeeOther)
 }
 
 func (a *Auth) oidcFinish(w http.ResponseWriter, r *http.Request, linking bool) {

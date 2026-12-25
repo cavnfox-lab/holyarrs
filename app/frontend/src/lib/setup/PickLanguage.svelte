@@ -200,7 +200,7 @@
 	:global(.panel.light) .pl-title { color: #111; }
 	:global(.panel.light) .pl-lead { color: rgb(0 0 0 / 0.74); }
 	:global(.panel.light) .langs { color: #1d1d1f; }
-	:global(.panel.light) .hint { color: rgb(0 0 0 / 0.62); }
+	:global(.panel.light) .hint { color: rgb(0 0 0 / 0.74); }
 	:global(.panel.light) .langs li.on { background: rgb(255 255 255 / 0.55); }
 	.langs .box { border-color: currentColor; opacity: 1; }
 	.spin { width: 10px; height: 10px; border-radius: 50%; border: 2px solid currentColor; border-top-color: transparent; animation: pl-spin 0.8s linear infinite; }

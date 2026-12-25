@@ -75,8 +75,8 @@ const join = (...parts: (string | false | null | undefined)[]) => parts.filter(B
 /** Capitalises the first letter but leaves names like "qBittorrent" and "iPhone" alone. */
 export const cap = (s: string) => (s && !/^[a-z][A-Z]/.test(s) ? s[0].toUpperCase() + s.slice(1) : s);
 
-/** A health check's message. A newer release's drops "(this is 1.3.23)": the row's name already says this version, and phones cut the line before the news (#1554). */
-export const checkMessage = (d: Record<string, unknown>) => (d.check === 'update' ? str(d.message).replace(/\s*\([^)]*\)$/, '') : str(d.message));
+/** A health check's message, without the "Source Nyaa: " in front: the row's name says it. A newer release's drops "(this is 1.3.23)": the row's name already says this version, and phones cut the line before the news (#1554). */
+export const checkMessage = (d: Record<string, unknown>) => (d.check === 'update' ? str(d.message).replace(/\s*\([^)]*\)$/, '') : str(d.message).replace(`Source ${str(d.subject)}: `, ''));
 
 const problemWords: Record<string, string> = {
 	get picture() { return say('downloads.hl.problem.picture'); },
@@ -234,7 +234,9 @@ export function eventText(e: EventRecord, ctx: LineContext = {}): RowText {
 			return eps.length || e.episode ? t(TAG.aired, say('downloads.hl.aired', { when: dayWord(e.At, now) })) : t(TAG.out, say('downloads.hl.outToWatch', { when: dayWord(e.At, now) }));
 		case 'title_added': {
 			const by = who(e, ctx);
-			const how = str(d.why_added) === 'list' ? (str(d.list_name) ? say('downloads.hl.addedListNamed', { list: str(d.list_name) }) : say('downloads.hl.addedList')) : str(d.why_added) === 'import' ? say('downloads.hl.addedImport') : str(d.why_added) === 'ask' ? (by ? say('downloads.hl.addedAskBy', { by }) : say('downloads.hl.addedAsk')) : by ? say('downloads.hl.addedBy', { by }) : say('downloads.hl.addedByApp');
+			// "by you" is a line of its own: most languages word it another way than "You".
+			const own = by !== '' && by === say('downloads.hs.who.me');
+			const how = str(d.why_added) === 'list' ? (str(d.list_name) ? say('downloads.hl.addedListNamed', { list: str(d.list_name) }) : say('downloads.hl.addedList')) : str(d.why_added) === 'import' ? say('downloads.hl.addedImport') : str(d.why_added) === 'ask' ? (own ? say('downloads.hl.addedAskYou') : by ? say('downloads.hl.addedAskBy', { by }) : say('downloads.hl.addedAsk')) : own ? say('downloads.hl.addedYou') : by ? say('downloads.hl.addedBy', { by }) : say('downloads.hl.addedByApp');
 			return t(TAG.added, how);
 		}
 		case 'list_synced': return t(TAG.added, say('downloads.hl.addedList'));
@@ -272,6 +274,7 @@ export function eventText(e: EventRecord, ctx: LineContext = {}): RowText {
 			return t(TAG.changed, join(say('downloads.hl.settingsChangedCap'), keepLine(c)));
 		}
 		case 'details_source_changed': return t(TAG.changed, say('downloads.hl.detailsSource'));
+		case 'match_changed': return t(TAG.changed, say('downloads.hl.matchChanged', { to: str(d.to), from: str(d.from) }));
 		case 'version_changed': return t(TAG.changed, say('downloads.hl.versionsChanged'));
 		case 'renamed': return t(TAG.changed, say('downloads.hl.renamed'));
 		case 'rename_planned': return t(TAG.changed, say('downloads.hl.renameReady'));
@@ -441,7 +444,7 @@ function who(e: EventRecord, ctx: LineContext): string {
 	const named = asActor(str(d.asked_by) || (Array.isArray(d.asked_by) ? str(d.asked_by[0]) : ''), e.actor_name);
 	if (e.Actor?.kind === 'user') {
 		const id = e.Actor.id;
-		return (id != null && ctx.people?.get(id)) || (id != null && id === ctx.me ? 'you' : '') || shownPerson(e.actor_name) || shownPerson(named) || 'a member';
+		return (id != null && ctx.people?.get(id)) || (id != null && id === ctx.me ? say('downloads.hs.who.me') : '') || shownPerson(e.actor_name) || shownPerson(named) || say('downloads.hl.aMember');
 	}
 	return '';
 }
@@ -452,14 +455,17 @@ function withoutTitle(summary: string, name: string): string {
 	if (name) {
 		const esc = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 		s = s.replace(new RegExp(`^${esc}(\\s*\\(\\d{4}\\))?(\\s+S\\d+E\\d+)?\\s*:?\\s*`, 'i'), '');
-		s = s.replace(new RegExp(`\\s*\\b${esc}\\b(\\s*\\(\\d{4}\\))?`, 'gi'), ' it').replace(/\s+/g, ' ').trim();
+		if (english()) s = s.replace(new RegExp(`\\s*\\b${esc}\\b(\\s*\\(\\d{4}\\))?`, 'gi'), ' it').replace(/\s+/g, ' ').trim();
 	}
 	return cap(s);
 }
 
+// "it" fits an English sentence only: any other language keeps the name.
+const english = () => lang.value === 'en';
+
 /** Line 2 never repeats the title; a leftover mention becomes "it". */
 function scrub(line: string, name: string): string {
-	if (!name || name === 'HolyArrs') return cap(line);
+	if (!name || name === 'HolyArrs' || !english()) return cap(line);
 	const esc = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 	return cap(line.replace(new RegExp(`(^|[^\\w])${esc}(\\s*\\(\\d{4}\\))?(?=$|[^\\w])`, 'gi'), '$1it').replace(/\s+/g, ' ').trim());
 }

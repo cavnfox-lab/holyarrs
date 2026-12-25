@@ -9,6 +9,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/importer"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
@@ -130,6 +131,9 @@ func Add(ctx context.Context, s *database.Store, v *secrets.Vault, in Input, by 
 		}
 		return nil
 	})
+	if err == nil {
+		importer.NoteLinkPairs([]domain.Downloader{d})
+	}
 	return d, err
 }
 
@@ -200,6 +204,9 @@ func Change(ctx context.Context, s *database.Store, v *secrets.Vault, id int64, 
 		}
 		return database.Update(tx, "downloaders", &d, by)
 	})
+	if err == nil {
+		importer.NoteLinkPairs([]domain.Downloader{d})
+	}
 	return d, err
 }
 

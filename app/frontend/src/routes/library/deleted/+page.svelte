@@ -146,7 +146,7 @@
 <LibraryToolPage title={t('library.deleted.title')} count={loaded && !error && files.length ? t('mediafiles.unit.file.' + (files.length === 1 ? 'one' : 'other'), { n: files.length.toLocaleString(appLocale()) }) : ''}>
 	{#snippet bar()}
 		{#if replacedN && replacedN < files.length}
-			<SegmentedControl size="sm" label={t('library.deleted.show')} bind:value={reason} options={[{ value: 'all', label: t('library.deleted.all') }, { value: 'deleted', label: t('library.deleted.tagDeleted') }, { value: 'replaced', label: t('library.deleted.tagReplaced') }]} testid="deleted-reason" />
+			<SegmentedControl size="sm" fit label={t('library.deleted.show')} bind:value={reason} options={[{ value: 'all', label: t('library.deleted.all') }, { value: 'deleted', label: t('library.deleted.tagDeleted') }, { value: 'replaced', label: t('library.deleted.tagReplaced') }]} testid="deleted-reason" />
 		{/if}
 		<span class="tp-gap"></span>
 		<span class="tp-cap">

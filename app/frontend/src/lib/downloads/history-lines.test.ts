@@ -1,6 +1,6 @@
 import { dayWord, episodeBits, eventText, fakeEpisodeName, plainWhy, resolutionOf, rowText } from './history-lines.ts';
 import { groupDownloads } from './history.ts';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import { lang } from '../core/i18n/i18n.svelte.ts';
 import { serverWords } from '../core/i18n/server-words.ts';
 import de from '../core/i18n/test-words/de/server-lines.json';
@@ -271,6 +271,41 @@ describe('a newer release (#1554)', () => {
 	it('says which one is out, without repeating this version (#1554)', () => {
 		const msg = 'HolyArrs 1.3.27 is out (this is 1.3.23)';
 		expect(eventText(ev('health_broken', { TitleID: undefined, title_name: undefined, Summary: msg, Data: { check: 'update', state: 'warning', subject: 'HolyArrs 1.3.23', message: msg } }), ctx).line).toBe('HolyArrs 1.3.27 is out');
+	});
+});
+
+describe('another language (#2637)', () => {
+	const start = { value: lang.value, words: lang.words };
+	const spanish = () => {
+		lang.value = 'es';
+		lang.words = Object.fromEntries(Object.entries(en as Record<string, string>).map(([k, v]) => [k, `es:${v}`]));
+	};
+	const broken = (check: string, subject: string, message: string) => eventText(ev('health_broken', { TitleID: undefined, title_name: subject, Summary: message, Data: { check, state: 'warning', subject, message } }), ctx).line;
+	const resting = 'Source Nyaa: No answer in time. Check the address, and that no firewall is in the way. HolyArrs tries again on its own.';
+	afterEach(() => {
+		lang.value = start.value;
+		lang.words = start.words;
+	});
+
+	it('keeps the name where English says "it"', () => {
+		expect(broken('media_server:1', 'Plex', 'HolyArrs could not connect to Plex.')).toBe('HolyArrs could not connect to it');
+		spanish();
+		expect(broken('media_server:1', 'Plex', 'HolyArrs could not connect to Plex.')).toBe('HolyArrs could not connect to Plex');
+	});
+
+	it('words your own add and ask as whole lines, and stands you alone as You', () => {
+		const own = (Kind: string, Data: Record<string, unknown> = {}) => eventText(ev(Kind, { Actor: { kind: 'user', id: 1 } as EventRecord['Actor'], Data }), { ...ctx, people: undefined }).line;
+		expect(own('title_added')).toBe('Added to the Library by you');
+		expect(own('title_added', { why_added: 'ask' })).toBe('Added after an ask by you');
+		expect(own('ask_made', { seasons: 'S01' })).toBe('You · S01');
+	});
+
+	it('translates a resting Source and the update line, each without what the row name says', () => {
+		expect(broken('source:1', 'Nyaa', resting)).toBe(resting.replace('Source Nyaa: ', '').slice(0, -1));
+		expect(broken('update', 'HolyArrs 1.4.3', 'HolyArrs 1.4.5 is out (this is 1.4.3)')).toBe('HolyArrs 1.4.5 is out');
+		spanish();
+		expect(broken('source:1', 'Nyaa', resting)).toBe(`Es:es:${resting.replace('Source Nyaa: ', '')}`);
+		expect(broken('update', 'HolyArrs 1.4.3', 'HolyArrs 1.4.5 is out (this is 1.4.3)')).toBe('Es:HolyArrs 1.4.5 is out');
 	});
 });
 

@@ -138,7 +138,7 @@ export function createOwnedTitle() {
 			}
 		}
 		// Every manager tool, grouped; all of them open on this page (sheets, or the Library tab).
-		type OwnTool = { label: string; icon: 'search' | 'list' | 'copy' | 'plus' | 'tools' | 'check' | 'refresh' | 'clock' | 'trash'; href?: string; run?: () => void; busy?: boolean; danger?: boolean; sub?: string };
+		type OwnTool = { label: string; icon: 'search' | 'list' | 'copy' | 'plus' | 'tools' | 'check' | 'refresh' | 'clock' | 'trash' | 'pencil'; href?: string; run?: () => void; busy?: boolean; danger?: boolean; sub?: string };
 		const ownTools = $derived.by((): { group: string; items: OwnTool[] }[] => {
 			const o = owned;
 			if (!o) return [];
@@ -155,6 +155,7 @@ export function createOwnedTitle() {
 				{ group: t('discover.titleOwned.groupKeep'), items: [
 					{ label: o.keep_up_to_date ? t('discover.titleOwned.stopKeeping') : t('discover.titleOwned.keepUpToDate'), icon: 'check', run: () => ownRun('keep'), busy: busyAction === 'keep', sub: keepWords(o) },
 					{ label: t('discover.titleOwned.refreshDetails'), icon: 'refresh', run: () => ownRun('refresh'), busy: busyAction === 'refresh' },
+					{ label: t('mediafiles.match.title'), icon: 'pencil', run: () => (matchOpen = true) },
 					{ label: t('discover.titleOwned.allHistory'), icon: 'clock', href: to(`/downloads/history?title=${o.id}`) },
 					{ label: o.kind === 'show' ? t('discover.titleOwned.deleteShow') : t('discover.titleOwned.deleteMovie'), icon: 'trash', run: () => (deleteOpen = true), danger: true }
 				] }
@@ -207,6 +208,7 @@ export function createOwnedTitle() {
 		const moreMenu = $derived<MenuItem[]>([...(manage ? ownMenu : []), ...(mayReport ? [...(manage ? [{ kind: 'separator' as const }] : []), { label: t('discover.titleOwned.reportProblem'), icon: 'alert' as const, onselect: () => (reportOpen = true) }] : [])]);
 		let renameOpen = $state(false);
 		let deleteOpen = $state(false);
+		let matchOpen = $state(false);
 		let pickOpen = $state(typeof location !== 'undefined' && new URLSearchParams(location.search).has('pick'));
 
 	return {
@@ -267,6 +269,12 @@ export function createOwnedTitle() {
 		},
 		set deleteOpen(v) {
 			deleteOpen = v;
+		},
+		get matchOpen() {
+			return matchOpen;
+		},
+		set matchOpen(v) {
+			matchOpen = v;
 		},
 		get reportOpen() {
 			return reportOpen;

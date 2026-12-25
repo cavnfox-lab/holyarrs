@@ -45,17 +45,22 @@
 	let limit = $state(100);
 	// A torrent's file list is read from its .torrent only when its row asks, once per sheet.
 	let filesId = $state(0);
-	let fileLists = $state<Record<number, ReleaseFiles | 'loading' | 'failed'>>({});
+	// Lists are kept by the address they are read from: a check numbers its releases from 1, so its ids are not stored releases' ids.
+	// gone: the server's line, said when a check's results are no longer kept.
+	let fileLists = $state<Record<string, ReleaseFiles | 'loading' | 'failed' | { gone: string }>>({});
+	const filesPath = (r: ReleaseView) => (check ? check.filesPath(r) : `/release-files/${r.id}`);
 	async function toggleFiles(r: ReleaseView) {
 		filesId = filesId === r.id ? 0 : r.id;
-		const had = fileLists[r.id];
+		const path = filesPath(r);
+		const had = fileLists[path];
 		// A list, or a reason that will not change, is kept; a failed read is tried again.
-		if (!filesId || (had && had !== 'failed' && !(typeof had === 'object' && had.reason === 'unreadable'))) return;
-		fileLists[r.id] = 'loading';
+		if (!filesId || (had && had !== 'failed' && !(typeof had === 'object' && 'reason' in had && had.reason === 'unreadable'))) return;
+		fileLists[path] = 'loading';
 		try {
-			fileLists[r.id] = await api.get<ReleaseFiles>(`/release-files/${r.id}`);
-		} catch {
-			fileLists[r.id] = 'failed';
+			fileLists[path] = await api.get<ReleaseFiles>(path);
+		} catch (e) {
+			// A check's results are kept for a while only; once they go, the server says so.
+			fileLists[path] = e instanceof ApiError && e.status === 410 ? { gone: message(e) } : 'failed';
 		}
 	}
 	// Words typed to search for instead of the name: kept while the sheet is open, never saved.
@@ -125,6 +130,9 @@
 			// Another Source was picked while this list was on its way.
 			if (from !== src) return;
 			releases = p.releases;
+			// A new check numbers its releases from 1 again: an open file list that belongs to no row of this list closes.
+			const open = releases.find((r) => r.id === filesId);
+			if (filesId && (!open || !(filesPath(open) in fileLists))) filesId = 0;
 			sources = p.sources ?? sourcesOf(p.releases);
 			total = p.total;
 			last = p.last_search ?? null;
@@ -143,6 +151,8 @@
 			searches++;
 			const w = wordsOn && wordsOpen && wordsOk && typed !== name ? { words: typed } : {};
 			const ids = check ? await check.search() : (await api.post<{ job_ids: number[] }>(`/titles/${titleId}/search`, { ...(scope?.body ?? {}), choose: false, ...w })).job_ids;
+			// A new check numbers its releases from 1 again: an open question or opened reasons would move to another release.
+			if (check) confirmId = whyId = 0;
 			running = [...new Set([...running, ...ids])];
 		} catch (e) {
 			toasts.push(t('mediafiles.title.startFailed'), 'fail', { body: message(e) });
@@ -352,10 +362,11 @@
 								{#each why as w, i (i)}<p class="rs-why {w.effect}">{serverWords(w.text)}</p>{/each}
 							{/if}
 							{#if filesId === r.id}
-								{@const fl = fileLists[r.id]}
+								{@const fl = fileLists[filesPath(r)]}
 								<div class="rs-files" id="rs-files-{r.id}" data-testid="release-file-list" aria-live="polite">
 									{#if fl === 'loading' || fl === undefined}<p class="muted">{t('mediafiles.releaseSheet.filesLoading')}</p>
 									{:else if fl === 'failed'}<p class="muted">{t('mediafiles.releaseSheet.filesNone.unreadable')}</p>
+									{:else if 'gone' in fl}<p class="muted">{fl.gone}</p>
 									{:else if fl.reason}<p class="muted">{t(`mediafiles.releaseSheet.filesNone.${fl.reason}`)}</p>
 									{:else}
 										<ul>{#each fl.files as f, i (i)}<li><span class="rs-fpath">{f.path}</span><span class="rs-fsize">{bytes(f.size)}</span></li>{/each}</ul>

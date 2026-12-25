@@ -518,6 +518,13 @@ export function copyName(name: string): string {
 	return [...name].slice(0, 200 - tail.length).join('') + tail;
 }
 
+/** The body of a copy. It is the owner's own: importing again or a sync app changes only the original. */
+export function copyBody(body: PickRulesBody): PickRulesBody {
+	const b = structuredClone(body);
+	if (b.synced?.from === 'import') b.synced.profile_id = '';
+	return b;
+}
+
 function joinWords(parts: string[]): string {
 	return parts.length < 2 ? parts.join('') : say('downloads.pr.andJoin', { first: parts.slice(0, -1).join(', '), last: parts.at(-1) ?? '' });
 }

@@ -24,11 +24,10 @@ type ReleaseFacts struct {
 	PublishedAt    time.Time
 	InfoHash       string
 	Files          []string
-	SourcePriority int  // lower wins
-	Trusted        bool // its Source is one a person trusts; it may be posted before its air date
-	Freeleech      bool
-	// Dangerous: a Download of this Release (by info hash or name) failed
-	// before because its files were a program.
+	SourcePriority int // lower wins
+	// Trusted: a person trusts its Source, so it may be posted before its air date.
+	Freeleech, Trusted bool
+	// Dangerous: a Download of this Release (by info hash or name) failed before because its files were a program.
 	Dangerous bool
 	// PolicyPrefer is a release policy's preference: an extra priority
 	// when ranking, ahead of quality and points among passing Releases.
@@ -79,9 +78,9 @@ type Current struct {
 	Group      string
 	Fix        int
 	ImportedAt time.Time
-	// Download is the name of the download the file came from ("": not
-	// known); a Release of the same name is never better (sameRelease).
-	Download string
+	// Download names the download the file came from, Release the file itself
+	// ("": not known); a Release of either name is never better (sameRelease).
+	Download, Release string
 	// Protocol is the protocol the file was downloaded on ("": not known,
 	// such as files from before it was stored or added by hand).
 	Protocol string
@@ -102,7 +101,7 @@ type SlotSet struct {
 	Out           bool // the ReleaseFacts gate is open (movies) or the air date passed
 	MinSeeders    *int
 	FreeleechOnly bool
-	TurnedDown    []string // names or info hashes turned down for these Slots
+	TurnedDown    []string // names, info hashes or FailedOn names turned down for these Slots
 	Current       *Current
 	HandSearch    bool // a person started a single-Item search
 	Listing       bool // the search only lists Releases; a person picks one, nothing is chosen on its own
@@ -123,8 +122,8 @@ type SlotSet struct {
 	// their lengths is known (RuntimeMinutes 0): the fake-size floor then
 	// counts Checks.EpisodeMinutes for each.
 	FloorEpisodes int
-	// Checks are the early and fake-size checks (4.3.5); the zero value
-	// checks nothing.
+	OtherCopy     int // what another copy of the Item takes (see OtherCopies)
+	// Checks are the early and fake-size checks (4.3.5); the zero value checks nothing.
 	Checks Checks
 }
 
@@ -674,7 +673,7 @@ func Judge(rel ReleaseFacts, set SlotSet, rules PickRulesBody) Verdict {
 	default:
 		v.add("hard", "gate", "fail", "the Title is not out yet", 0)
 	}
-	if slices.Contains(set.TurnedDown, rel.Name) || (rel.InfoHash != "" && slices.Contains(set.TurnedDown, rel.InfoHash)) {
+	if rel.TurnedDownIn(set.TurnedDown) {
 		v.add("hard", "turned_down", "fail", "this Release was turned down for this Slot before", 0)
 	} else {
 		v.add("hard", "turned_down", "pass", "not turned down before", 0)
@@ -699,6 +698,7 @@ func Judge(rel ReleaseFacts, set SlotSet, rules PickRulesBody) Verdict {
 		v.Step = &StepRef{Index: idx, Name: step}
 		v.add("step", "allowed", "pass", StepWord(step)+" is allowed", 0)
 	}
+	v.leaveToOtherCopy(rel, rules, set.OtherCopy)
 
 	// 4. Better than what we have.
 	if set.Current != nil && v.Step != nil {

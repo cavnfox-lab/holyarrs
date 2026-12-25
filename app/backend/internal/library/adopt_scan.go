@@ -202,6 +202,9 @@ func (s *Service) Rescan(ctx context.Context, by domain.Actor) (RescanResult, er
 // files in it when titleID is set. The unreachable and mass-gone guards
 // hold the same way either way.
 func (s *Service) rescanFolder(ctx context.Context, lf mediafiles.LibraryFolder, titleID int64, res *RescanResult, backfillLeft *int, by domain.Actor) error {
+	if err := s.adoptFilledNotes(ctx, lf.ID, titleID, by); err != nil {
+		return err
+	}
 	db := s.Store.Read()
 	files, err := database.Select[mediafiles.File](ctx, db, "files", `state IN ('present', 'missing') AND version_id IN
 		(SELECT v.id FROM versions v JOIN titles t ON t.id = v.title_id WHERE v.library_folder_id = ? AND t.state != 'removed' AND (? = 0 OR t.id = ?)) ORDER BY id`, lf.ID, titleID, titleID)
@@ -218,6 +221,10 @@ func (s *Service) rescanFolder(ctx context.Context, lf mediafiles.LibraryFolder,
 	if err := s.followCaseRenames(ctx, lf, files, func(fn func() error) error { return fn() }, by); err != nil {
 		return err
 	}
+	originals, err := mediafiles.OriginalLanguages(ctx, db, lf.ID)
+	if err != nil {
+		return err
+	}
 	knownPaths := map[string]bool{}
 	type change struct {
 		f  mediafiles.File
@@ -231,7 +238,7 @@ func (s *Service) rescanFolder(ctx context.Context, lf mediafiles.LibraryFolder,
 		_, statErr := os.Stat(filepath.Join(lf.Path, filepath.FromSlash(f.RelativePath)))
 		if lf.Kind != "music" && f.Role == "main" && statErr == nil {
 			backfill := *backfillLeft > 0 && importer.NeedsFacts(f.MediaInfo)
-			_, stored, err := s.inspectFile(ctx, lf, f, backfill, by)
+			_, stored, err := s.inspectFile(ctx, lf, f, backfill, originals[f.VersionID], by)
 			if err != nil {
 				return err
 			}
@@ -345,22 +352,28 @@ func libraryFile(root, relative string) (string, os.FileInfo) {
 	return full, fi
 }
 
-// inspectLibraryVideo reads a regular movie/show file only when its real path
+// videoFactsUnchanged says old was read from the file as it is now: same size
+// and modified time.
+func videoFactsUnchanged(old map[string]any, fi os.FileInfo) bool {
+	size, ok := inspectionSize(old["inspection_size"])
+	return ok && size == fi.Size() && fmt.Sprint(old["inspection_modified"]) == strconv.FormatInt(fi.ModTime().UnixNano(), 10)
+}
+
+// InspectLibraryVideo reads a regular movie/show file only when its real path
 // remains inside the Library folder. Existing non-inspection facts, including a
 // confirmed edition, are retained. An unchanged file is read again only when
 // backfill is set, and a failed read of it (a network share timing out)
 // keeps the old facts so a later rescan tries again.
-func InspectLibraryVideo(root, relative string, old map[string]any, backfill bool) (map[string]any, bool) {
+func InspectLibraryVideo(root, relative string, old map[string]any, backfill bool, original string) (map[string]any, bool) {
 	full, fi := libraryFile(root, relative)
 	if fi == nil {
 		return nil, false
 	}
-	size, ok := inspectionSize(old["inspection_size"])
-	unchanged := ok && size == fi.Size() && fmt.Sprint(old["inspection_modified"]) == strconv.FormatInt(fi.ModTime().UnixNano(), 10)
+	unchanged := videoFactsUnchanged(old, fi)
 	if unchanged && !backfill {
 		return old, false
 	}
-	fresh := importer.InspectFacts(full)
+	fresh := importer.InspectFacts(full, original)
 	if unchanged && fresh["inspection_status"] == "error" {
 		return old, false
 	}
@@ -397,9 +410,17 @@ func (s *Service) updateFileInspection(ctx context.Context, fileID int64, info m
 		return err
 	}
 	return s.Store.Write(ctx, func(tx *sql.Tx) error {
-		_, err := tx.Exec("UPDATE files SET media_info = json(?), languages = json(?), updated_at = ?, updated_by = json(?) WHERE id = ?",
-			string(raw), string(languages), database.FormatTime(s.now()), ActorText(by), fileID)
-		return err
+		var was mediafiles.File
+		if err := database.Get(ctx, tx, "files", fileID, &was); errors.Is(err, database.ErrNotFound) {
+			return nil
+		} else if err != nil {
+			return err
+		}
+		if _, err := tx.Exec("UPDATE files SET media_info = json(?), languages = json(?), updated_at = ?, updated_by = json(?) WHERE id = ?",
+			string(raw), string(languages), database.FormatTime(s.now()), ActorText(by), fileID); err != nil {
+			return err
+		}
+		return recheckAudioTx(ctx, tx, was, info, by)
 	})
 }
 
@@ -603,7 +624,7 @@ func (s *Service) recordFound(ctx context.Context, lf mediafiles.LibraryFolder, 
 				continue
 			}
 			release := strings.TrimSuffix(path.Base(vid.Path), path.Ext(vid.Path))
-			info, _ := InspectLibraryVideo(lf.Path, vid.Path, nil, false)
+			info, _ := InspectLibraryVideo(lf.Path, vid.Path, nil, false, mediafiles.OriginalLanguageOf(ctx, s.Store.Read(), v.ID))
 			if info == nil {
 				info = map[string]any{}
 			}
@@ -675,6 +696,14 @@ func (s *Service) linkFoundMovie(ctx context.Context, lf mediafiles.LibraryFolde
 		return s.markLeftovers(ctx, only, reason)
 	}
 	return err
+}
+
+// adoptFilledNotes puts right the files a Slot points at whose rows still say
+// found, as a restore from Recently deleted once left them.
+func (s *Service) adoptFilledNotes(ctx context.Context, libraryFolderID, titleID int64, by domain.Actor) error {
+	return s.Store.Write(ctx, func(tx *sql.Tx) error {
+		return mediafiles.AdoptFilledNotesTx(ctx, tx, libraryFolderID, titleID, s.now(), by)
+	})
 }
 
 // markLeftovers stores why found files stay notes.

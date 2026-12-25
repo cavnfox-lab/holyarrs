@@ -17,9 +17,9 @@ import (
 // Slots in one write. When another search took some of a pick's Slots first, it
 // picks again for the rest. It returns how many were chosen and held, the Slots
 // they took and the picks that took them. note is what the search or feed says
-// about the Sources it used.
+// about the Sources it used. send is told of each chosen Release (see OnChosen).
 func (s *Searcher) settlePicks(ctx context.Context, by domain.Actor, jobID *int64, titleID int64, labels map[int64]string, all []found, vs []mediafiles.Verdict, ids []int64,
-	picks []showPick, how, note string) (int, int, map[int64]bool, []showPick) {
+	picks []showPick, how, note string, send func(ctx context.Context, slotID, releaseID int64)) (int, int, map[int64]bool, []showPick) {
 	chosen, held := 0, 0
 	took := map[int64]bool{}
 	var settled []showPick
@@ -76,8 +76,8 @@ func (s *Searcher) settlePicks(ctx context.Context, by domain.Actor, jobID *int6
 			continue
 		}
 		chosen++
-		if s.OnChosen != nil {
-			s.OnChosen(ctx, pk.slots[0], ids[pk.idx])
+		if send != nil {
+			send(ctx, pk.slots[0], ids[pk.idx])
 		}
 	}
 	return chosen, held, took, settled
@@ -144,7 +144,7 @@ func (s *Searcher) settleChosenMany(ctx context.Context, slotIDs []int64, releas
 		}
 		return pickReleaseTx(tx, releaseID, "chosen", nil, slotIDs, by)
 	})
-	s.settleLost(ctx, err, releaseID, by)
+	s.settleLost(ctx, err, releaseID, slotIDs, by)
 	return err
 }
 
@@ -179,7 +179,7 @@ func (s *Searcher) settleHeldMany(ctx context.Context, slotIDs []int64, releaseI
 		}
 		return pickReleaseTx(tx, releaseID, "held", &until, slotIDs, by)
 	})
-	s.settleLost(ctx, err, releaseID, by)
+	s.settleLost(ctx, err, releaseID, slotIDs, by)
 	return err
 }
 

@@ -15,7 +15,7 @@
 	import { SkCard } from '#lib/ui/sk/index.ts';
 	import { cardAction, cardTmdb, discoverCard, followsByTmdb, ownedMark, ownedTitle, type ProviderItem } from '#lib/ui/title-cards.ts';
 	import { api } from '#lib/core/api.ts';
-	import { t } from '#lib/core/i18n/i18n.svelte.ts';
+	import { appLocale, t } from '#lib/core/i18n/i18n.svelte.ts';
 	import { catalogPath, emptyFilter, type CatalogFilter } from './catalog.ts';
 	import { countryName, langName } from './title-words.ts';
 	import type { Genre } from './genres.ts';
@@ -115,8 +115,8 @@
 		if (f.from) out.push({ key: 'from', label: t('discover.catalog.fromValue', { value: f.from }), next: { ...f, from: '' } });
 		if (f.to) out.push({ key: 'to', label: t('discover.catalog.toValue', { value: f.to }), next: { ...f, to: '' } });
 		if (f.min > 0 || f.max < 10) out.push({ key: 'score', label: t('discover.catalog.scoreRange', { min: f.min, max: f.max }), next: { ...f, min: 0, max: 10 } });
-		if (f.votes > 0) out.push({ key: 'votes', label: `${f.votes.toLocaleString()}+ votes`, next: { ...f, votes: 0 } });
-		if (f.rated) out.push({ key: 'rated', label: 'Scored only', next: { ...f, rated: false } });
+		if (f.votes > 0) out.push({ key: 'votes', label: t('discover.catalog.nVotes', { n: f.votes.toLocaleString(appLocale()) }), next: { ...f, votes: 0 } });
+		if (f.rated) out.push({ key: 'rated', label: t('discover.catalog.scoredOnly'), next: { ...f, rated: false } });
 		for (const l of f.lang) out.push({ key: `l${l}`, label: langName(l), next: { ...f, lang: without(f.lang, l) } });
 		for (const l of f.nolang) out.push({ key: `n${l}`, label: langName(l), excluded: true, next: { ...f, nolang: without(f.nolang, l) } });
 		if (f.origin) out.push({ key: 'origin', label: countryName(f.origin), next: { ...f, origin: '' } });

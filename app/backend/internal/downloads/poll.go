@@ -33,6 +33,7 @@ func (m *Manager) SyncOnce(ctx context.Context) (int, error) {
 	if err != nil {
 		return 0, err
 	}
+	m.keepEarlyMarks(dls)
 	useStore := m.storeOn()
 	finished := finishedRows(ctx, db)
 	if len(dls) == 0 {

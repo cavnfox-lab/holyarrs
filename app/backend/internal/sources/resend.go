@@ -24,7 +24,7 @@ func (s *Searcher) Resend(ctx context.Context, slotID, releaseID int64, by domai
 	if s.autoOff(ctx) {
 		return fmt.Errorf("%w: %s", ErrBusy, autoOffWhy)
 	}
-	if turnedDownFor(rel, slotID) {
+	if TurnedDownFor(rel, slotID) {
 		return fmt.Errorf("%w: the Release was turned down", ErrBusy)
 	}
 	var also []int64
@@ -49,7 +49,7 @@ func (s *Searcher) Resend(ctx context.Context, slotID, releaseID int64, by domai
 		// The others still wanted after that lost send are chosen again with it, so
 		// the one grab takes them all instead of each sending the pack once more.
 		for _, id := range PickSlots(rel) {
-			if id == slotID || turnedDownFor(rel, id) || !mediafiles.SlotNotSent(ctx, tx, id) {
+			if id == slotID || TurnedDownFor(rel, id) || !mediafiles.SlotNotSent(ctx, tx, id) {
 				continue
 			}
 			if st, err := choiceStateTx(tx, id); err != nil || st != mediafiles.SlotWanted {

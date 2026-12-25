@@ -303,7 +303,7 @@
 	<div class="types-mark" bind:this={typesMark} aria-hidden="true"></div>
 	<div class="types" class:stuck={typesStuck} class:wait={!partsNow.answer && !partsNow.failed} data-pin-pills>
 		<div class="pillbox">
-			<SegmentedControl options={typeOptions} value={type} label={t('discover.popular.show')} testid="new-type" announce={(l) => t('discover.popular.showing', { label: l })} onchange={setType} />
+			<SegmentedControl options={typeOptions} value={type} fit label={t('discover.popular.show')} testid="new-type" announce={(l) => t('discover.popular.showing', { label: l })} onchange={setType} />
 			<div class="filter-seg"><CatalogButton {catalog} {musicGenres} /></div>
 		</div>
 	</div>
@@ -423,9 +423,9 @@
 	/* Phones: the shared control's 13px type, so long words (Hungarian) are not cut. */
 	/* Phones have no top bar: the pills sit at the top of the page above the hero, not 56px down over it. */
 	@media (max-width: 767px) { .types { top: max(16px, env(safe-area-inset-top)); } }
-	@media (max-width: 767px) { .types :global(.ui-seg) { display: grid; width: 100%; } .types :global(.ui-seg button) { padding: 0 8px; font-size: 13px; } }
+	@media (max-width: 767px) { .types :global(.ui-seg) { display: flex; width: 100%; } .types :global(.ui-seg button) { padding: 4px 8px; font-size: 13px; } }
 	/* Phones: the words win, the glyphs step aside, so no label is clipped. */
-	@media (min-width: 360px) and (max-width: 479px) { .types :global(.ui-seg button svg) { display: none; } }
+	@media (max-width: 479px) { .types :global(.ui-seg button svg) { display: none; } }
 	.row-wrap { display: contents; }
 	/* Same box as the hero (Billboard), so the page doesn't jump when it arrives. */
 	.hero-wait { margin: 8px 0 0; border-radius: calc(24px * var(--radius-scale, 1)); overflow: hidden; min-height: max(380px, min(77svh, calc((100vw - var(--gutter) * 2) / 2.18))); display: grid; }
@@ -452,12 +452,13 @@
 	.why li.why-top10 { background: color-mix(in srgb, var(--accent) 80%, transparent); border-color: transparent; }
 	@media (max-width: 767px) { .np { --explore-item: 54vw; --title-item: calc((100cqi - var(--shelf-gap)) / 1.6 / .78); gap: 26px; } }
 	/* J1: Filters is the last segment of the same pill, after a thin divider. */
-	.pillbox { pointer-events: auto; display: flex; align-items: center; flex: 0 1 auto; min-width: 0; max-width: 100%; background: var(--surface-2); border-radius: var(--r-btn); transition: transform var(--bar-glide), box-shadow var(--bar-glide), background-color var(--bar-glide); transform-origin: top center; }
-	.pillbox :global(.ui-seg) { flex: 1 1 auto; min-width: 0; background: transparent !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; transform: none !important; }
+	.pillbox { pointer-events: auto; display: flex; align-items: stretch; flex: 0 1 auto; min-width: 0; max-width: 100%; background: var(--surface-2); border-radius: var(--r-btn); transition: transform var(--bar-glide), box-shadow var(--bar-glide), background-color var(--bar-glide); transform-origin: top center; }
+	.pillbox :global(.ui-seg) { flex: 1 1 auto; min-width: 0; overflow: auto hidden; scrollbar-width: none; background: transparent !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; transform: none !important; }
+	.pillbox :global(.ui-seg::-webkit-scrollbar) { display: none; }
 	.types.stuck .pillbox { transform: scale(0.9); background: color-mix(in srgb, var(--surface-2) 70%, transparent); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); box-shadow: 0 10px 30px color-mix(in srgb, var(--shade, #000) 28%, transparent), 0 0 0 0.5px color-mix(in srgb, var(--text) 14%, transparent); }
 	:global(html[data-look='minimal']) .types.stuck .pillbox { background: var(--surface-2); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 0 0 0.5px color-mix(in srgb, var(--text) 14%, transparent); }
 	@media (max-width: 767px) { .pillbox { flex: 1 1 auto; } .types.stuck .pillbox { transform: none; } }
 	@media (prefers-reduced-motion: reduce) { .pillbox { transition: none; } }
-	.filter-seg { position: relative; display: flex; align-items: center; flex: none; padding: 2px 2px 2px 0; margin-inline-start: 4px; }
-	.filter-seg::before { content: ''; position: absolute; inset-inline-start: -3px; top: 50%; width: 1px; height: 18px; transform: translateY(-50%); background: color-mix(in srgb, var(--text) 18%, transparent); }
+	.filter-seg { position: relative; display: flex; align-items: center; flex: none; padding-block: 3px; padding-inline: 6px 3px; margin-inline-start: 2px; }
+	.filter-seg::before { content: ''; position: absolute; inset-inline-start: 0; top: 50%; width: 1px; height: 18px; transform: translateY(-50%); background: color-mix(in srgb, var(--text) 18%, transparent); }
 </style>

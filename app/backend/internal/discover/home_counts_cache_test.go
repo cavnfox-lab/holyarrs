@@ -109,7 +109,7 @@ func TestHomeLibraryCountsCacheLifecycle(t *testing.T) {
 	kinds := []string{"movie", "show", "artist"}
 	where, args := homeWhere(kinds, metadata.View{})
 
-	// 1. First read populates the cache; minute rollover with same HomeTag hits.
+	// 1. First read populates the cache; minute rollover with same LibraryTag hits.
 	got1, err := h.cachedHomeLibraryCounts(t.Context(), where, args, base, kinds, metadata.View{})
 	if err != nil {
 		t.Fatal(err)
@@ -125,7 +125,7 @@ func TestHomeLibraryCountsCacheLifecycle(t *testing.T) {
 		t.Fatalf("unexpected counts across hit: got1=%+v got2=%+v", got1["show"], got2["show"])
 	}
 
-	// 2. Bookkeeping write leaves HomeTag unchanged, so cache still hits.
+	// 2. Bookkeeping write leaves LibraryTag unchanged, so cache still hits.
 	if err := s.WriteBookkeeping(t.Context(), func(tx *sql.Tx) error {
 		_, err := tx.Exec(`INSERT INTO jobs (created_at,created_by,updated_at,updated_by,kind,run_after,asked_by)
 			VALUES ('2026-06-01','{}','2026-06-01','{}','fixture','2026-06-01','{}')`)
@@ -140,7 +140,7 @@ func TestHomeLibraryCountsCacheLifecycle(t *testing.T) {
 		t.Fatalf("bookkeeping write should not bust cache, got %d queries", calls.Load())
 	}
 
-	// 3. Relevant write advances HomeTag, busting cache and returning updated counts.
+	// 3. Relevant write advances LibraryTag, busting cache and returning updated counts.
 	if err := s.Write(t.Context(), func(tx *sql.Tx) error {
 		_, err := tx.Exec(`UPDATE slots SET state = 'wanted' WHERE id = ?`, slotID)
 		return err
@@ -166,6 +166,55 @@ func TestHomeLibraryCountsCacheLifecycle(t *testing.T) {
 	}
 	if calls.Load() != 2 || got4["show"].Titles != 1 {
 		t.Fatalf("mutated caller map leaked into cache: calls=%d titles=%d", calls.Load(), got4["show"].Titles)
+	}
+}
+
+// Writes outside the tables the counts read keep them, though they move
+// HomeTag; a change to any table they read is counted at once.
+func TestHomeLibraryCountsKeptAcrossOtherWrites(t *testing.T) {
+	t.Parallel()
+	s := homeStore(t)
+	h := testHandlers(s, metadata.Lab())
+	base := time.Date(2026, 6, 1, 12, 0, 0, 0, time.UTC)
+	insertCountsShow(t, s, "Show A", base.Add(-time.Hour), "wanted")
+	var calls atomic.Int32
+	countQueryHook(h, &calls, nil)
+	kinds := []string{"movie", "show", "artist"}
+	where, args := homeWhere(kinds, metadata.View{})
+	counts := func() homeLibraryKind {
+		t.Helper()
+		got, err := h.cachedHomeLibraryCounts(t.Context(), where, args, base, kinds, metadata.View{})
+		if err != nil {
+			t.Fatal(err)
+		}
+		return got["show"]
+	}
+	if got := counts(); got.Titles != 1 || got.Parts != 1 || got.Items != 1 || got.Missing != 1 {
+		t.Fatalf("first counts: %+v", got)
+	}
+	for _, c := range []struct {
+		name, sql string
+		recount   bool
+		want      homeLibraryKind
+	}{
+		{"another table", "UPDATE pick_rules SET updated_at = updated_at || 'x'", false, homeLibraryKind{Titles: 1, Parts: 1, Items: 1, Missing: 1}},
+		{"an episode no longer kept up to date", "UPDATE items SET keep_up_to_date = 0", true, homeLibraryKind{Titles: 1, Parts: 1, Items: 1}},
+		{"a season dropped", "UPDATE parts SET dropped_at = '2026-01-01T00:00:00Z'", true, homeLibraryKind{Titles: 1}},
+		{"a title removed", "UPDATE titles SET state = 'removed'", true, homeLibraryKind{}},
+	} {
+		home, before := s.HomeTag(), calls.Load()
+		if err := s.Write(t.Context(), func(tx *sql.Tx) error { _, err := tx.Exec(c.sql); return err }); err != nil {
+			t.Fatalf("%s: %v", c.name, err)
+		}
+		if s.HomeTag() == home {
+			t.Fatalf("%s: the write changed no row", c.name)
+		}
+		if got := counts(); got != c.want {
+			t.Errorf("%s: got %+v, want %+v", c.name, got, c.want)
+		}
+		if recount := calls.Load() != before; recount != c.recount {
+			t.Errorf("%s: counted again = %v, want %v", c.name, recount, c.recount)
+		}
 	}
 }
 

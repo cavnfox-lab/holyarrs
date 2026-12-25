@@ -61,7 +61,7 @@ const (
 // writing: its folder got its first files or moved, or its ids changed.
 var idFileEvents = map[string]bool{
 	"import_done": true, "import_partly_done": true, domain.EventTitleMoved: true, domain.EventRenamed: true,
-	"adopted": true, "details_source_changed": true, "title_refreshed": true, "title_edited": true,
+	"adopted": true, "details_source_changed": true, "title_refreshed": true, "title_edited": true, domain.EventMatchChanged: true,
 }
 
 // WatchIDFiles queues writing a title's ID files after an Event that can

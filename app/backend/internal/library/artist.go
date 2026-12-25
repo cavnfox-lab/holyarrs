@@ -498,7 +498,7 @@ func (s *Service) artistPicture(ctx context.Context, titleID int64, mbid string,
 		return
 	}
 	if name := s.artistPoster(ctx, titleID, mbid); name != "" {
-		s.fillArt(ctx, titleID, name, by)
+		s.fillArt(ctx, titleID, mbid, name, by)
 	}
 }
 

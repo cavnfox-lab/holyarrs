@@ -288,6 +288,7 @@ GET /api/v1/public/signin-pic/t/p/{size}/{file} see
 GET /api/v1/public/theme-assets/{id}/{version}/{file...} see
 GET /api/v1/release-files/{id} control
 GET /api/v1/releases/check/{id} see
+GET /api/v1/releases/check/{id}/files/{rid} control
 GET /api/v1/rename see
 GET /api/v1/reports see
 GET /api/v1/schedules see
@@ -392,6 +393,8 @@ GET /blocklist see
 GET /calendar see
 GET /command see
 GET /command/{id} see
+GET /config/downloadclient see
+GET /config/downloadclient/{id} see
 GET /config/mediamanagement see
 GET /config/mediamanagement/{id} see
 GET /config/naming see
@@ -419,6 +422,7 @@ GET /indexer see
 GET /indexer/schema see
 GET /indexer/{id} see
 GET /language see
+GET /language/{id} see
 GET /languageprofile see
 GET /lidarr/ see
 GET /live see
@@ -736,6 +740,7 @@ POST /api/v1/titles/{id}/files/{fid}/keep-and-add add
 POST /api/v1/titles/{id}/leftovers/match add
 POST /api/v1/titles/{id}/leftovers/unmatch add
 POST /api/v1/titles/{id}/leftovers/{fid}/version add
+POST /api/v1/titles/{id}/match add
 POST /api/v1/titles/{id}/move add
 POST /api/v1/titles/{id}/refresh add
 POST /api/v1/titles/{id}/rename add

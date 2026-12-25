@@ -63,6 +63,8 @@ func fetchGrabLinkHeader(ctx context.Context, raw string, limit int64, rt http.R
 		Timeout:   clientTimeout,
 		Transport: rt,
 		CheckRedirect: func(r *http.Request, via []*http.Request) error {
+			// Go tells the next server the address it came from, which can hold the Source's key.
+			r.Header.Del("Referer")
 			if len(via) >= 5 {
 				return errors.New("too many redirects")
 			}

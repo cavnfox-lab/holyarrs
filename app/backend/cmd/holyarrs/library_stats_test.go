@@ -2,6 +2,7 @@ package main
 
 import (
 	"encoding/json"
+	"net/http"
 	"testing"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
@@ -51,4 +52,31 @@ func TestLibraryStatsAndWatchHistoryOverHTTP(t *testing.T) {
 		t.Fatalf("watched %+v %v", sum, err)
 	}
 	r.owner.call("PUT", "/api/v1/settings/watch-history", `{"enabled":false}`, 200)
+}
+
+// Library Stats carries an ETag, so a revisit with an unchanged reply is a 304.
+func TestLibraryStatsRevisitIsNotModified(t *testing.T) {
+	t.Parallel()
+	r := newAskRig(t)
+	get := func(tag string) *http.Response {
+		t.Helper()
+		req, _ := http.NewRequest("GET", r.owner.base+"/api/v1/library/stats", nil)
+		if tag != "" {
+			req.Header.Set("If-None-Match", tag)
+		}
+		resp, err := r.owner.c.Do(req)
+		if err != nil {
+			t.Fatal(err)
+		}
+		resp.Body.Close()
+		return resp
+	}
+	first := get("")
+	tag := first.Header.Get("ETag")
+	if first.StatusCode != http.StatusOK || tag == "" {
+		t.Fatalf("first read: %d, ETag %q", first.StatusCode, tag)
+	}
+	if again := get(tag); again.StatusCode != http.StatusNotModified {
+		t.Fatalf("revisit: %d, want 304", again.StatusCode)
+	}
 }

@@ -417,6 +417,7 @@
 
 {#snippet typeSeg(primary: boolean)}
 	<SegmentedControl
+		fit
 		label={t('discover.calendar.moviesShowsOrMusic')}
 		testid={primary ? 'cal-titles' : undefined}
 		value={which}
@@ -436,7 +437,7 @@
 			<button type="button" role="radio" aria-checked={follows === k} class:on={follows === k} onclick={() => pickFollows(k)} data-testid="cal-follows-{k}">
 				<span class="tick" aria-hidden="true">{#if follows === k}<Icon name="check" size={16} />{/if}</span>
 				<span class="sw"><b>{followsWords[k].label}</b><span>{followsWords[k].text}</span></span>
-				<span class="n" aria-label="{followsCount[k]} {followsCount[k] === 1 ? 'date' : 'dates'} in view">{followsCount[k]}</span>
+				<span class="n" aria-label={t(followsCount[k] === 1 ? 'discover.calendar.dateInView' : 'discover.calendar.datesInView', { n: followsCount[k] })}>{followsCount[k]}</span>
 			</button>
 		{/each}
 	</div>
@@ -535,7 +536,8 @@
 					{:else if agenda.length === 0}
 						<EmptyState compact icon="calendar" title={t('discover.calendar.noDatesFrom', { rangeName })} />
 					{:else}
-						<CalListRows days={agenda} layout={1} today={todayKey} {look} {follows} {flipping} ahead={nothingAhead ? t('discover.calendarScroll.nothingFromToday') : ''} onfollow={flipFollow} />
+						<!-- Another choice of dates starts afresh: days drawn before would all fill up with the new list's rows at once. -->
+						{#key follows}<CalListRows days={agenda} layout={1} today={todayKey} {look} {follows} {flipping} ahead={nothingAhead ? t('discover.calendarScroll.nothingFromToday') : ''} onfollow={flipFollow} />{/key}
 					{/if}
 				</div>
 			{/key}

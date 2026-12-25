@@ -153,12 +153,12 @@
 	</section>
 	{@render diskTile('')}
 	<a class="tile stat" href={to(admin ? '/downloads/history' : '/health')}>
-		{@render head('list', 'orange', 'Today')}
+		{@render head('list', 'orange', t('discover.calendar.today'))}
 		{#if !today}
 			{@render wait()}
 		{:else}
-			<span class="sm p7s">{n(today.grabbed)} grabbed today</span>
-			<span class="p7"><span><b>{n(today.imported)}</b><i>imported</i></span><span><b class:bad={today.failed > 0}>{n(today.failed)}</b><i>failed</i></span></span>
+			<span class="sm p7s">{t('home.grabbedToday', { n: n(today.grabbed) })}</span>
+			<span class="p7"><span><b>{n(today.imported)}</b><i>{t('home.importedLow')}</i></span><span><b class:bad={today.failed > 0}>{n(today.failed)}</b><i>{t('home.failedLow')}</i></span></span>
 		{/if}
 	</a>
 	<a class="tile stat" href={to(admin ? (partOff('sources') ? '/settings/parts' : '/settings/sources') : '/health')}>
@@ -175,8 +175,8 @@
 			<span class="sm">{t('home.addASourceTo')}</span>
 		{:else}
 			{@const p = attentionView.srcs}
-			<span class="sm p7s">{n(p.total)} {p.total === 1 ? 'indexer' : 'indexers'}</span>
-			<span class="p7"><span><b class:warn={p.on > 0 && !p.working}>{n(p.working)}</b><i>working</i></span><span><b class:warn={p.failing > 0}>{n(p.failing)}</b><i>failing</i></span></span>
+			<span class="sm p7s">{t(p.total === 1 ? 'home.nIndexer' : 'welcome.choose.nIndexers', { n: n(p.total) })}</span>
+			<span class="p7"><span><b class:warn={p.on > 0 && !p.working}>{n(p.working)}</b><i>{t('home.workingLow')}</i></span><span><b class:warn={p.failing > 0}>{n(p.failing)}</b><i>{t('home.failingLow')}</i></span></span>
 		{/if}
 	</a>
 	<a class="tile stat run18" href={to('/health')}>
@@ -219,7 +219,7 @@
 	.p7 b { font-size: 22px; line-height: 24px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
 	.p7 b.bad { color: var(--fail-text); }
 	.p7 b.warn { color: var(--wait); }
-	.p7 i { font-style: normal; font-size: 11px; line-height: 15px; color: var(--text-3); }
+	.p7 i { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-style: normal; font-size: 11px; line-height: 15px; color: var(--text-3); }
 	@media (max-width: 767px) { .p7 > span { padding: 5px 8px; } }
 	.run18 > .num, .run18 > .sm, .run18 > .word { align-self: center; text-align: center; }
 	.run18 > .num { margin-top: auto; font-size: 34px; }

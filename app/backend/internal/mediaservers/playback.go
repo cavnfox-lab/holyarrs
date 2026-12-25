@@ -240,6 +240,29 @@ func (l *Linker) pollPlaybackSource(ctx context.Context, server playbackSource) 
 	return err
 }
 
+const maxPlaybackShows = 1024
+
+type playbackCache struct {
+	mu sync.Mutex
+	m  map[string]any
+}
+
+func (c *playbackCache) Load(key string) (any, bool) {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	v, ok := c.m[key]
+	return v, ok
+}
+
+func (c *playbackCache) Store(key string, val any) {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	if c.m == nil || len(c.m) >= maxPlaybackShows {
+		c.m = make(map[string]any)
+	}
+	c.m[key] = val
+}
+
 // showGUIDs reads a show's TMDB, TVDB and IMDb ids once: a session names
 // the show only by its plex:// id, which the Library cannot match.
 func (l *Linker) showGUIDs(ctx context.Context, m domain.MediaServer, key string) []string {

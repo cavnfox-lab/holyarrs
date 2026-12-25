@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"log"
 	"net/http"
 	"net/url"
 	"os"
@@ -42,9 +43,10 @@ const (
 	settingUpdateURL   = "update_check_url"        // where the newest version is read; empty uses ReleaseFeed
 )
 
-// Checker asks the signed update list or the release feed whether a newer
-// HolyArrs is out, at most once per update_check_every_days, and keeps the
-// last answer so a restart does not ask again.
+// Checker asks the signed update list, or the person's own release feed when
+// one is saved, whether a newer HolyArrs is out, at most once per
+// update_check_every_days, and keeps the last answer so a restart does not
+// ask again.
 type Checker struct {
 	Store *database.Store
 	// MetadataOn and AddonUpdatesOn say whether the metadata server and the
@@ -147,9 +149,14 @@ func CheckOn(v string) bool {
 	return v != "off"
 }
 
-// feed is the release feed to ask: the setting, else the engine's default.
+// ownFeed is the release feed address the person saved ("" when none is).
+func (e *Checker) ownFeed(ctx context.Context) string {
+	return strings.TrimSpace(e.setting(ctx, settingUpdateURL))
+}
+
+// feed is the release feed to ask: the person's own, else the default.
 func (e *Checker) feed(ctx context.Context) string {
-	if v := strings.TrimSpace(e.setting(ctx, settingUpdateURL)); v != "" {
+	if v := e.ownFeed(ctx); v != "" {
 		return v
 	}
 	return e.ReleaseFeed
@@ -202,8 +209,21 @@ func (e *Checker) checkLocked(ctx context.Context, force bool) UpdateInfo {
 	var latest, link string
 	var none bool
 	var err error
-	if listMode {
-		latest, link, next.Notes, none, err = e.readList(ctx)
+	switch own := e.ownFeed(ctx); {
+	case own != "":
+		// The person's own address says what is out. The signed list is only
+		// read for installing in the app, and only for that same version.
+		latest, link, none, err = e.readLatest(ctx, own)
+		if e.installsOn(ctx) {
+			if err == nil {
+				e.Installer.keepReady(latest)
+			}
+			if _, _, _, _, lerr := e.readList(ctx, func(v string) bool { return err == nil && sameVersion(v, latest) }); lerr != nil {
+				log.Printf("updates: the signed list cannot be read, so no update is got ready to install: %v", lerr)
+			}
+		}
+	case listMode:
+		latest, link, next.Notes, none, err = e.readList(ctx, nil)
 		// The notice must not depend on the list: when it cannot be read,
 		// the release feed still says whether a new version exists.
 		// Installing still needs the signed list.
@@ -212,7 +232,7 @@ func (e *Checker) checkLocked(ctx context.Context, force bool) UpdateInfo {
 				latest, link, none, err = l, lk, n, nil
 			}
 		}
-	} else {
+	default:
 		latest, link, none, err = e.readLatest(ctx, cur.Feed)
 	}
 	switch {
@@ -238,6 +258,9 @@ func (e *Checker) ResetUpdate(ctx context.Context) {
 	defer e.updMu.Unlock()
 	e.upd = &UpdateInfo{}
 	_ = e.saveSetting(ctx, settingUpdateState, "")
+	if e.ownFeed(ctx) != "" && e.Installer != nil {
+		e.Installer.keepReady("") // the person's own feed has not named it yet
+	}
 }
 
 // Scheduled is the regular check's part: it asks the feed when the last

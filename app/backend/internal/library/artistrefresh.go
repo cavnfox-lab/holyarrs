@@ -83,7 +83,7 @@ func (s *Service) RefreshArtist(ctx context.Context, titleID int64, by domain.Ac
 		return out, err
 	}
 	err = s.Store.Write(ctx, func(tx *sql.Tx) error {
-		if err := database.Get(ctx, tx, "titles", titleID, &t); err != nil {
+		if err := StillMatchedTx(ctx, tx, &t); err != nil {
 			return err
 		}
 		applyArtist(&t, a)
@@ -161,7 +161,7 @@ func (s *Service) RefreshArtist(ctx context.Context, titleID int64, by domain.Ac
 		refusedInRow = 0
 		read++
 		err = s.Store.Write(ctx, func(tx *sql.Tx) error {
-			res, err := syncPressingsTx(ctx, tx, t, al.ID, ps, cut, defs.PressingRule, now, by)
+			res, err := syncAlbumPressingsTx(ctx, tx, t, al, ps, cut, defs.PressingRule, now, by)
 			out.add(res)
 			return err
 		})

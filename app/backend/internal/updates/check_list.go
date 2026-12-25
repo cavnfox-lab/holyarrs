@@ -68,8 +68,9 @@ func (e *Checker) bucket(ctx context.Context) int {
 
 // readList reads the signed update list from the server, and from the
 // Pages copy after listFailuresForCopy failures or a bad signature; when
-// both answer, the higher serial wins.
-func (e *Checker) readList(ctx context.Context) (latest, link, notes string, none bool, err error) {
+// both answer, the higher serial wins. The version it offers is only got
+// ready to install when may allows it (nil: any).
+func (e *Checker) readList(ctx context.Context, may func(version string) bool) (latest, link, notes string, none bool, err error) {
 	keys := e.listKeys()
 	minSerial, _ := strconv.ParseInt(e.setting(ctx, settingListSerial), 10, 64)
 	fails, _ := strconv.Atoi(e.setting(ctx, settingListFailures))
@@ -112,7 +113,7 @@ func (e *Checker) readList(ctx context.Context) (latest, link, notes string, non
 	if !ok {
 		return "", "", "", true, nil
 	}
-	e.offered(ctx, best, bestData, bestSig, c)
+	e.offered(ctx, best, bestData, bestSig, c, may == nil || may(c.Version))
 	return c.Version, c.ChangelogURL, c.NotesShort, false, nil
 }
 

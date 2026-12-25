@@ -9,6 +9,7 @@
 	import LoadError from '#lib/ui/LoadError.svelte';
 	import { airDateChoices, colonChoices, deletedChoice, deletedChoices, multiEpisodeChoices, illegalChoices, withDeletedChoice, type DeletedChoice, musicWords, showWords, type EpisodeExamples, type FileRules, type MusicExamples, type NamingSettings, type NamingView } from '#lib/mediafiles/index.ts';
 	import { onMount } from 'svelte';
+	import { to } from '#lib/core/paths.ts';
 	import { api } from '#lib/core/api.ts';
 	import { plainMessage as message } from '#lib/core/settings.ts';
 	import { toasts } from '#lib/core/toasts.svelte.ts';
@@ -29,6 +30,9 @@
 	let ask = 0;
 	// What the server holds now, to tell changes and to put them back.
 	let saved = $state('');
+	// The deleted-file choices as the page opened: switching one to Look for them again says what happens to files already missing.
+	let opened = $state<FileRules | null>(null);
+	const nowLooking = (k: 'movies' | 'episodes' | 'tracks') => !!opened && deletedChoice(fr, k) === 'look_again' && deletedChoice(opened, k) !== 'look_again';
 	const snapshot = () => JSON.stringify({ ns, fr });
 	const dirty = $derived(loaded && !!saved && snapshot() !== saved);
 	function discard() {
@@ -50,6 +54,7 @@
 			episodes = n.example_episodes;
 			music = n.example_music;
 			fr = f;
+			opened = { ...f };
 			saved = snapshot();
 		} catch (e) {
 			loadError = message(e);
@@ -256,6 +261,11 @@
 	</div>
 {/snippet}
 
+<!-- Takes the hint's place right after Look for them again is picked: files already marked missing need the disk check. -->
+{#snippet earlier(k: 'movies' | 'episodes' | 'tracks')}
+	{#if nowLooking(k)}<span class="hint" role="status" data-testid="deleted-earlier-{k}">{t('settings.naming.deletedEarlier')} <a href={to('/settings/library-folders')}>{t('settings.naming.deletedEarlierLink')}</a></span>{/if}
+{/snippet}
+
 {#if !loaded}
 	<SkSettings rows={4} />
 {:else if loadError}
@@ -273,20 +283,23 @@
 				<span><b>{t('settings.naming.deleteAtOnce')}</b><br /><span class="hint">{t('settings.naming.deleteAtOnceHint')}</span></span>
 			</label>
 			<!-- A file deleted outside HolyArrs: leave it, stop looking (the old apps' "unmonitor deleted"), or look for it again. -->
-			<Field id="deleted-movies" label={t('settings.naming.deletedMovies')} hint={t('settings.naming.deletedHint')}>
+			<Field id="deleted-movies" label={t('settings.naming.deletedMovies')} hint={nowLooking('movies') ? undefined : t('settings.naming.deletedHint')}>
 				<select id="deleted-movies" class="input" value={deletedChoice(fr, 'movies')} onchange={(e) => (fr = withDeletedChoice(fr, 'movies', e.currentTarget.value as DeletedChoice))}>
 					{#each deletedChoices as [v, label] (v)}<option value={v}>{label}</option>{/each}
 				</select>
+				{@render earlier('movies')}
 			</Field>
-			<Field id="deleted-episodes" label={t('settings.naming.deletedEpisodes')} hint={t('settings.naming.deletedHint')}>
+			<Field id="deleted-episodes" label={t('settings.naming.deletedEpisodes')} hint={nowLooking('episodes') ? undefined : t('settings.naming.deletedHint')}>
 				<select id="deleted-episodes" class="input" value={deletedChoice(fr, 'episodes')} onchange={(e) => (fr = withDeletedChoice(fr, 'episodes', e.currentTarget.value as DeletedChoice))}>
 					{#each deletedChoices as [v, label] (v)}<option value={v}>{label}</option>{/each}
 				</select>
+				{@render earlier('episodes')}
 			</Field>
-			<Field id="deleted-tracks" label={t('settings.naming.deletedTracks')} hint={t('settings.naming.deletedHint')}>
+			<Field id="deleted-tracks" label={t('settings.naming.deletedTracks')} hint={nowLooking('tracks') ? undefined : t('settings.naming.deletedHint')}>
 				<select id="deleted-tracks" class="input" value={deletedChoice(fr, 'tracks')} onchange={(e) => (fr = withDeletedChoice(fr, 'tracks', e.currentTarget.value as DeletedChoice))}>
 					{#each deletedChoices as [v, label] (v)}<option value={v}>{label}</option>{/each}
 				</select>
+				{@render earlier('tracks')}
 			</Field>
 			<Field id="id-files" label={t('settings.naming.idFiles')} hint={t('settings.naming.idFilesHint')}>
 				<select id="id-files" class="input" bind:value={fr.id_files}>

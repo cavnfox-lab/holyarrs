@@ -11,6 +11,7 @@ import (
 	"path"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"sort"
 	"strings"
 	"time"
@@ -153,12 +154,13 @@ func matchShowFolder(ctx context.Context, p metadata.ShowProvider, folder string
 // disagree, or naming an episode a bigger file holds too, is listed with
 // the reason and left alone.
 func mapEpisodeFiles(vids []library.AdoptVideo, sh metadata.Show, order string) []library.AdoptEpisodeFile {
-	x := newEpisodeIndex(sh)
+	x, ref := newEpisodeIndex(sh), nameRef(sh)
+	by := folderNumbering(vids, ref, order, x.refs)
 	out := make([]library.AdoptEpisodeFile, 0, len(vids))
 	ms := make([]fileMatch, 0, len(vids))
 	for _, v := range vids { // biggest first
 		var m fileMatch
-		p := releasename.Parse(path.Base(v.Path), releasename.Hints{Size: v.Size, Show: true})
+		p := mediafiles.ParseForShow(path.Base(v.Path), releasename.Hints{Size: v.Size}, ref, nil, order, x.refs, by)
 		switch {
 		case !p.IsShow():
 			m.why = "the file name gives no episode numbers"
@@ -358,12 +360,12 @@ type ShowAdoption struct {
 // adoptFileInfo is the media info of one mapped file: the quality step its
 // name gives, and with read its header facts. It reads the disk, so it runs
 // before the write.
-func adoptFileInfo(root string, af library.AdoptEpisodeFile, read bool) map[string]any {
+func adoptFileInfo(root string, af library.AdoptEpisodeFile, read bool, original string) map[string]any {
 	release := strings.TrimSuffix(path.Base(af.Path), path.Ext(af.Path))
 	p := releasename.Parse(release, releasename.Hints{Size: af.Size, Show: true})
 	info := map[string]any{"step": mediafiles.StepFor(p)}
 	if read {
-		if inspected, ok := library.InspectLibraryVideo(root, af.Path, info, false); ok {
+		if inspected, ok := library.InspectLibraryVideo(root, af.Path, info, false, original); ok {
 			info = inspected
 		}
 	}
@@ -372,11 +374,11 @@ func adoptFileInfo(root string, af library.AdoptEpisodeFile, read bool) map[stri
 
 // inspectAdoptFiles reads the header facts of every mapped file with
 // episodes, outside the write.
-func inspectAdoptFiles(root string, files []library.AdoptEpisodeFile) map[string]map[string]any {
+func inspectAdoptFiles(root string, files []library.AdoptEpisodeFile, original string) map[string]map[string]any {
 	out := make(map[string]map[string]any, len(files))
 	for _, af := range files {
 		if len(af.Keys) > 0 {
-			out[af.Path] = adoptFileInfo(root, af, true)
+			out[af.Path] = adoptFileInfo(root, af, true, original)
 		}
 	}
 	return out
@@ -386,13 +388,13 @@ func inspectAdoptFiles(root string, files []library.AdoptEpisodeFile) map[string
 // Files of the new show's main Version: each file fills the Slots of the
 // episodes it holds (in the Library, or looking for a better copy when it
 // is below good enough and kept up to date).
-func adoptEpisodesTx(ctx context.Context, tx *sql.Tx, titleID, versionID, pickRulesID int64, keep bool, files []library.AdoptEpisodeFile, a *ShowAdoption, now time.Time, by domain.Actor) error {
+func adoptEpisodesTx(ctx context.Context, tx *sql.Tx, v mediafiles.Version, keep bool, files []library.AdoptEpisodeFile, a *ShowAdoption, now time.Time, by domain.Actor) error {
 	var pr mediafiles.PickRules
-	if err := database.Get(ctx, tx, "pick_rules", pickRulesID, &pr); err != nil {
+	if err := database.Get(ctx, tx, "pick_rules", v.PickRulesID, &pr); err != nil {
 		return err
 	}
 	var ti mediafiles.Title
-	if err := database.Get(ctx, tx, "titles", titleID, &ti); err != nil {
+	if err := database.Get(ctx, tx, "titles", v.TitleID, &ti); err != nil {
 		return err
 	}
 	for _, af := range files {
@@ -402,7 +404,7 @@ func adoptEpisodesTx(ctx context.Context, tx *sql.Tx, titleID, versionID, pickRu
 				// Noted in this same write, so no scan links it first.
 				release := strings.TrimSuffix(path.Base(af.Path), path.Ext(af.Path))
 				reason := seasonsDiffer
-				f := &mediafiles.File{SlotIDs: []int64{}, VersionID: versionID, RelativePath: af.Path, Size: af.Size, AddedAt: now, Languages: []string{},
+				f := &mediafiles.File{SlotIDs: []int64{}, VersionID: v.ID, RelativePath: af.Path, Size: af.Size, AddedAt: now, Languages: []string{},
 					MediaInfo: map[string]any{}, ReleaseName: &release, Origin: "found", PlacedBy: "none", Role: "main", State: "present", LeftoverReason: &reason}
 				if _, err := database.Insert(tx, "files", f, by); err != nil {
 					return err
@@ -414,7 +416,7 @@ func adoptEpisodesTx(ctx context.Context, tx *sql.Tx, titleID, versionID, pickRu
 		for _, k := range af.Keys {
 			var sid int64
 			err := tx.QueryRow(`SELECT s.id FROM slots s JOIN items i ON i.id = s.item_id WHERE i.title_id = ? AND s.version_id = ?
-				AND json_extract(i.numbers, '$.season') = ? AND json_extract(i.numbers, '$.episode') = ?`, titleID, versionID, k[0], k[1]).Scan(&sid)
+				AND json_extract(i.numbers, '$.season') = ? AND json_extract(i.numbers, '$.episode') = ?`, v.TitleID, v.ID, k[0], k[1]).Scan(&sid)
 			if errors.Is(err, sql.ErrNoRows) {
 				continue
 			}
@@ -432,14 +434,14 @@ func adoptEpisodesTx(ctx context.Context, tx *sql.Tx, titleID, versionID, pickRu
 		p := releasename.Parse(release, releasename.Hints{Size: af.Size, Show: true})
 		info, ok := a.inspected[af.Path]
 		if !ok {
-			info = adoptFileInfo(a.LibraryPath, af, false)
+			info = adoptFileInfo(a.LibraryPath, af, false, "")
 		}
 		judge := mediafiles.JudgeName(release, info)
 		if judge != release {
 			p = releasename.Parse(judge, releasename.Hints{Size: af.Size, Show: true})
 			info["step"] = mediafiles.StepFor(p)
 		}
-		f := &mediafiles.File{SlotIDs: slotIDs, VersionID: versionID, RelativePath: af.Path, Size: af.Size, AddedAt: now,
+		f := &mediafiles.File{SlotIDs: slotIDs, VersionID: v.ID, RelativePath: af.Path, Size: af.Size, AddedAt: now,
 			Quality:   mediafiles.Quality{Resolution: p.Resolution.Value, Source: p.Source.Value, Codec: p.Codec.Value, HDR: p.HDR.Value},
 			Languages: library.InspectedLanguages(info), MediaInfo: info, ReleaseName: &release, Origin: "adopted",
 			PlacedBy: "none", Role: "main", State: "present"}
@@ -453,7 +455,7 @@ func adoptEpisodesTx(ctx context.Context, tx *sql.Tx, titleID, versionID, pickRu
 		if err != nil {
 			return err
 		}
-		ge := mediafiles.OwnedReachesGoodEnoughFor(release, info, ti, pr.Body)
+		ge := mediafiles.OwnedFileReachesGoodEnough(*f, release, v, ti, pr.Body)
 		state, why := mediafiles.SlotInLibrary, "adopted from "+a.FolderName
 		if !ge && keep {
 			state, why = mediafiles.SlotBetterWanted, "adopted below good enough, so a better copy is sought"
@@ -558,7 +560,7 @@ func storedShow(ctx context.Context, db library.Reader, t mediafiles.Title) (met
 	}
 	// The source says whether the stored running numbers are its own or
 	// counted by place, which the matcher does not trust.
-	sh := metadata.Show{Source: t.MetadataSource, Name: t.Name, OtherNames: t.Aliases}
+	sh := metadata.Show{Source: t.MetadataSource, Name: t.Name, OtherNames: append(slices.Clone(t.Aliases), t.SearchName()), Seasons: storedSeasons(ctx, db, t.ID)}
 	if t.Year != nil {
 		sh.Year = *t.Year
 	}
@@ -657,7 +659,7 @@ func (s *Service) recordFoundEpisodes(ctx context.Context, lf mediafiles.Library
 		if len(slotIDs) > 0 && len(slotIDs) == len(af.Keys) {
 			linked := false
 			a := &ShowAdoption{FolderName: v.FolderName, LibraryPath: lf.Path,
-				inspected: map[string]map[string]any{af.Path: adoptFileInfo(lf.Path, af, true)}}
+				inspected: map[string]map[string]any{af.Path: adoptFileInfo(lf.Path, af, true, mediafiles.OriginalLanguageOf(ctx, s.Store.Read(), v.ID))}}
 			err := s.Store.Write(ctx, func(tx *sql.Tx) error {
 				var stale []int64
 				for _, sid := range slotIDs {
@@ -702,7 +704,7 @@ func (s *Service) recordFoundEpisodes(ctx context.Context, lf mediafiles.Library
 					}
 				}
 				a.Adopted, a.Episodes, a.Unknown = 0, 0, nil
-				if err := adoptEpisodesTx(ctx, tx, t.ID, v.ID, v.PickRulesID, v.KeepUpToDate, []library.AdoptEpisodeFile{af}, a, s.Clock(), by); err != nil {
+				if err := adoptEpisodesTx(ctx, tx, v, v.KeepUpToDate, []library.AdoptEpisodeFile{af}, a, s.Clock(), by); err != nil {
 					return err
 				}
 				if a.Adopted == 0 {
@@ -736,7 +738,7 @@ func (s *Service) recordFoundEpisodes(ctx context.Context, lf mediafiles.Library
 			continue
 		}
 		release := strings.TrimSuffix(path.Base(af.Path), path.Ext(af.Path))
-		info, _ := library.InspectLibraryVideo(lf.Path, af.Path, nil, false)
+		info, _ := library.InspectLibraryVideo(lf.Path, af.Path, nil, false, mediafiles.OriginalLanguageOf(ctx, s.Store.Read(), v.ID))
 		if info == nil {
 			info = map[string]any{}
 		}

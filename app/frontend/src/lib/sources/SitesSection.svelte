@@ -10,6 +10,7 @@
 	import { SkSettings } from '../ui/sk/index.ts';
 	import { api } from '../core/api.ts';
 	import { t } from '../core/i18n/i18n.svelte.ts';
+	import { serverWords } from '../core/i18n/server-words.ts';
 	import { to } from '../core/paths.ts';
 	import { plainMessage } from '../core/settings.ts';
 	import { toasts } from '../core/toasts.svelte.ts';
@@ -48,7 +49,7 @@
 	const items = $derived.by(() => {
 		const out = sites.map((s) => {
 			const mine = have ? siteTaken(s, have) : undefined;
-			return { key: s.id, name: s.name, about: facts[s.id]?.about || siteFacts(s), mark: s.name.replace(/[^\p{L}\p{N}]/gu, '').slice(0, 2).toUpperCase(), group: t(mine ? 'migrate.added' : 'sources.suggest.notAdded'), fact: host(s.url), installed: !!mine, site: s, mine, now: nowOf(checks[s.id]), check: checks[s.id] };
+			return { key: s.id, name: s.name, about: serverWords(facts[s.id]?.about) || siteFacts(s), mark: s.name.replace(/[^\p{L}\p{N}]/gu, '').slice(0, 2).toUpperCase(), group: t(mine ? 'migrate.added' : 'sources.suggest.notAdded'), fact: host(s.url), installed: !!mine, site: s, mine, now: nowOf(checks[s.id]), check: checks[s.id] };
 		});
 		const order: Record<string, number> = { up: 0, limited: 1, unknown: 2, down: 3, open: 0, signup: 1, private: 2 };
 		const val = (i: (typeof out)[number]): string | number =>

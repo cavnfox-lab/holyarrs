@@ -88,7 +88,7 @@
 	.pic { position: relative; display: block; aspect-ratio: 16 / 9; margin-bottom: 5px; border-radius: calc(9px * var(--radius-scale, 1)); overflow: hidden; background: var(--surface-2); }
 	.pic img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--dur-slow) var(--ease-out); }
 	.vcard:hover img { transform: scale(1.04); }
-	.glyph { position: absolute; left: 8px; bottom: 8px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: rgb(0 0 0 / 45%); border: 1px solid rgb(255 255 255 / 35%); color: #fff; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); transition: transform var(--dur) var(--ease-spring), background var(--dur-fast) var(--ease-out); }
+	.glyph { position: absolute; left: 8px; bottom: 8px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: rgb(0 0 0 / 45%); border: 1px solid rgb(255 255 255 / 35%); color: #fff; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: transform var(--dur) var(--ease-spring), background var(--dur-fast) var(--ease-out); }
 	.vcard:hover .glyph { transform: scale(1.1); background: rgb(0 0 0 / 60%); }
 	.len { position: absolute; right: 8px; bottom: 8px; padding: 2px 6px; border-radius: var(--r-sm); background: rgb(0 0 0 / 60%); color: #fff; font: 600 11.5px/1.3 var(--font-ui); font-variant-numeric: tabular-nums; }
 	.vcard:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: var(--r-btn); }

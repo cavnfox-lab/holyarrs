@@ -111,3 +111,27 @@ func videoFiles(cands []Candidate) int {
 	}
 	return n
 }
+
+func (t Target) fileName(p releasename.Result, source string) string {
+	ns := mediafiles.NamingDefaults()
+	if t.Naming != nil {
+		ns = *t.Naming
+	}
+	base, ext := libraryExt(source)
+	if !ns.RenameOnImport {
+		return EditionFileName(mediafiles.CleanWith(ns, base)+strings.ToLower(ext), mediafiles.CleanWith(ns, t.Edition))
+	}
+	release, p := t.movieName(source, p)
+	facts := mediafiles.FactsFrom(t.TitleName, t.Year, t.IDs, p, release, ext).WithTorrent(t.ReleaseName)
+	if facts.FrenchVersion == "" && mediafiles.UsesWord(ns.FilePattern, "french_version") {
+		facts.AddFrenchVersion(FrenchVersionOf(source))
+	}
+	if t.Edition != "" {
+		facts.Edition = t.Edition
+	}
+	if facts.NeedsMedia(ns.FilePattern) {
+		facts.AddMedia(InspectFacts(source, t.OriginalLanguage)) // as Rename files does later, so both agree
+	}
+	name := mediafiles.FileName(ns, facts)
+	return NameWithEdition(ns, name, t.Edition)
+}

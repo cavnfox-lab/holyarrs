@@ -288,6 +288,7 @@ GET /api/v1/public/signin-pic/t/p/{size}/{file} auth=public scope=admin assuranc
 GET /api/v1/public/theme-assets/{id}/{version}/{file...} auth=public scope=admin assurance=false part=core
 GET /api/v1/release-files/{id} auth=manage_library scope=write assurance=false part=media
 GET /api/v1/releases/check/{id} auth=manage_library scope=read assurance=false part=movies
+GET /api/v1/releases/check/{id}/files/{rid} auth=manage_library scope=write assurance=false part=movies
 GET /api/v1/rename auth=manage_library scope=read assurance=false part=media
 GET /api/v1/reports auth=signed_in scope=read assurance=false part=core
 GET /api/v1/schedules auth=manage_library scope=read assurance=false part=core
@@ -392,6 +393,8 @@ GET /blocklist auth=unlisted scope=admin assurance=false part=-
 GET /calendar auth=unlisted scope=admin assurance=false part=-
 GET /command auth=unlisted scope=admin assurance=false part=-
 GET /command/{id} auth=unlisted scope=admin assurance=false part=-
+GET /config/downloadclient auth=unlisted scope=admin assurance=false part=-
+GET /config/downloadclient/{id} auth=unlisted scope=admin assurance=false part=-
 GET /config/mediamanagement auth=unlisted scope=admin assurance=false part=-
 GET /config/mediamanagement/{id} auth=unlisted scope=admin assurance=false part=-
 GET /config/naming auth=unlisted scope=admin assurance=false part=-
@@ -419,6 +422,7 @@ GET /indexer auth=unlisted scope=admin assurance=false part=-
 GET /indexer/schema auth=unlisted scope=admin assurance=false part=-
 GET /indexer/{id} auth=unlisted scope=admin assurance=false part=-
 GET /language auth=unlisted scope=admin assurance=false part=-
+GET /language/{id} auth=unlisted scope=admin assurance=false part=-
 GET /languageprofile auth=unlisted scope=admin assurance=false part=-
 GET /lidarr/ auth=manage_library scope=compat assurance=false part=music
 GET /live auth=signed_in scope=read assurance=false part=core
@@ -736,6 +740,7 @@ POST /api/v1/titles/{id}/files/{fid}/keep-and-add auth=manage_library scope=writ
 POST /api/v1/titles/{id}/leftovers/match auth=manage_library scope=write assurance=false part=title
 POST /api/v1/titles/{id}/leftovers/unmatch auth=manage_library scope=write assurance=false part=title
 POST /api/v1/titles/{id}/leftovers/{fid}/version auth=manage_library scope=write assurance=false part=title
+POST /api/v1/titles/{id}/match auth=manage_library scope=write assurance=false part=title
 POST /api/v1/titles/{id}/move auth=manage_library scope=write assurance=false part=title
 POST /api/v1/titles/{id}/refresh auth=manage_library scope=write assurance=false part=title
 POST /api/v1/titles/{id}/rename auth=manage_library scope=write assurance=false part=title

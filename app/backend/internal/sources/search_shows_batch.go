@@ -95,8 +95,7 @@ func (b *slotCurrentBatch) of(ctx context.Context, db *sql.DB, it mediafiles.Ite
 	if f.ReleaseName != nil && *f.ReleaseName != "" {
 		name = *f.ReleaseName
 	}
-	audio := mediafiles.FileLanguages(f.MediaInfo, b.ver.AudioLanguages)
-	if cur := mediafiles.CurrentOfOwnedFile(f, name, audio, b.ti, b.pr.Body); cur.Step != "" {
+	if cur := mediafiles.CurrentOfOwnedFile(f, name, b.ver, b.ti, b.pr.Body); cur.Step != "" {
 		return &cur, true
 	}
 	if mediafiles.IsMusicRules(b.pr.Body) {
@@ -152,8 +151,7 @@ func currentOfFile(ctx context.Context, db *sql.DB, ti mediafiles.Title, sl medi
 	}
 	var ver mediafiles.Version
 	_ = database.Get(ctx, db, "versions", sl.VersionID, &ver)
-	audio := mediafiles.FileLanguages(f.MediaInfo, ver.AudioLanguages)
-	if cur := mediafiles.CurrentOfOwnedFile(f, name, audio, ti, pr.Body); cur.Step != "" {
+	if cur := mediafiles.CurrentOfOwnedFile(f, name, ver, ti, pr.Body); cur.Step != "" {
 		return &cur, true
 	}
 	if mediafiles.IsMusicRules(pr.Body) {

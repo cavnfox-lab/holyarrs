@@ -85,6 +85,8 @@
 	const sentence = (x: string) => (x && !/[.!?…]$/.test(x) ? x + '.' : x);
 	// One plain sentence, built from what the Events kept: the reason for a failure, the time a download took, else the row's own line.
 	const hero = $derived.by(() => {
+		// What to do about a refused folder says more than the server's code, which stays under Why.
+		if (row.head.Kind === 'media_server_failed' && v.full) return sentence(serverWords(v.line));
 		if (failed) return plain(sentence(fact('Why')?.value || (v.steps.length ? serverWords(v.line) : '')));
 		if (span) return t('downloads.hdet.afterGrab', { span });
 		return sentence(serverWords(v.line));

@@ -73,20 +73,23 @@ func turnDownTx(ctx context.Context, tx *sql.Tx, releaseID, slotID int64, reason
 	if slotID > 0 && len(rel.MatchedSlotIDs) > 0 && !slices.Contains(rel.MatchedSlotIDs, slotID) {
 		return ErrNoSlot
 	}
-	if err := markTurnedDownTx(tx, rel.ID, reason, by); err != nil {
+	if err := TurnDownWholeTx(tx, rel.ID, reason, by); err != nil {
 		return err
 	}
-	if slotID > 0 {
-		if err := setTurnedDownSlotsTx(tx, rel.ID, append(TurnedDownSlots(*rel), slotID)); err != nil {
+	only := TurnedDownSlots(*rel)
+	if whole := rel.State == "turned_down" && len(only) == 0; slotID > 0 && !whole {
+		if err := setTurnedDownSlotsTx(tx, rel.ID, append(only, slotID)); err != nil {
 			return err
 		}
 	}
 	return unholdTx(tx, rel.ID, "Held Release turned down", by)
 }
 
-// markTurnedDownTx puts a Release on the Turned down list with the reason.
-func markTurnedDownTx(tx *sql.Tx, releaseID int64, reason string, by domain.Actor) error {
-	_, err := tx.Exec(`UPDATE releases SET state = 'turned_down', hold_until = NULL, verdict = json_set(COALESCE(verdict, '{}'), '$.turned_down_reason', ?),
+// TurnDownWholeTx puts a Release on the Turned down list with the reason, for
+// every Slot: an earlier turn-down for some of them no longer limits it.
+func TurnDownWholeTx(tx *sql.Tx, releaseID int64, reason string, by domain.Actor) error {
+	_, err := tx.Exec(`UPDATE releases SET state = 'turned_down', hold_until = NULL,
+			verdict = json_remove(json_set(COALESCE(verdict, '{}'), '$.turned_down_reason', ?), '$.turned_down_slot_ids'),
 			updated_at = ?, updated_by = ? WHERE id = ?`, reason, database.FormatTime(time.Now()), actorText(by), releaseID)
 	return err
 }
@@ -305,8 +308,19 @@ func dangerousDownloads(ctx context.Context, db *sql.DB) ([]dangerousPair, error
 // updateJudgedTx records a new verdict on a Release that is already stored:
 // its state follows the verdict unless it is chosen, its verdict for this
 // Slot is merged in, the Slots it matched are added to, and the Slots it was
-// chosen or held for stay listed.
-func updateJudgedTx(tx *sql.Tx, releaseID int64, state string, hold *time.Time, v mediafiles.Verdict, bySlot map[string]any, by domain.Actor) error {
+// chosen or held for stay listed. A Release another Version or album still
+// waits on keeps waiting: only what was judged for slotID is merged in.
+func updateJudgedTx(tx *sql.Tx, releaseID, slotID int64, state string, hold *time.Time, v mediafiles.Verdict, bySlot map[string]any, by domain.Actor) error {
+	if state != "held" {
+		if _, waits, err := mediafiles.WaitersTx(tx, releaseID, slotID); err != nil {
+			return err
+		} else if waits {
+			_, err := tx.Exec(`UPDATE releases SET verdict = json_set(verdict, '$.by_slot', json_patch(COALESCE(json_extract(verdict, '$.by_slot'), '{}'), json(?))),
+				matched_slot_ids = (SELECT json_group_array(value) FROM (SELECT value FROM json_each(matched_slot_ids) UNION SELECT value FROM json_each(?))),
+				updated_at = ?, updated_by = ? WHERE id = ?`, jsonText(bySlot), jsonText(nonNil(v.SlotIDs)), database.FormatTime(time.Now()), actorText(by), releaseID)
+			return err
+		}
+	}
 	_, err := tx.Exec(`UPDATE releases SET state = CASE WHEN state = 'chosen' THEN state ELSE ? END,
 					hold_until = CASE WHEN state = 'chosen' THEN hold_until ELSE ? END,
 					verdict = json_patch(json_patch(json_set(json(?), '$.by_slot', json_patch(COALESCE(json_extract(verdict, '$.by_slot'), '{}'), json(?))),
@@ -364,10 +378,24 @@ func passOverHeldReleaseTx(tx *sql.Tx, releaseID int64, by domain.Actor) error {
 	return err
 }
 
+// refusedContent says a failed download was ended for what it held, or by a
+// person, so its name stays refused on every protocol. SABnzbd translates its
+// reasons: one not known here counts as a failed transfer, and the other
+// download's files get the same fake and dangerous checks.
+func refusedContent(why string) bool {
+	for _, p := range []string{"fake files", "dangerous files", "marked failed", "the Downloader says Marked bad", "the Downloader says Deleted in NZBGet by hand"} {
+		if strings.HasPrefix(why, p) {
+			return true
+		}
+	}
+	return strings.Contains(strings.ToLower(why), "unwanted ext")
+}
+
 // turnedDownNames lists the names and info hashes of Releases turned down
-// for the Slot, whole or for it alone.
+// for the Slot, whole or for it alone. One whose download failed counts for
+// its own protocol only, unless what it held was refused (refusedContent).
 func turnedDownNames(ctx context.Context, db *sql.DB, slotID int64) ([]string, error) {
-	rows, err := db.QueryContext(ctx, `SELECT name, COALESCE(info_hash, '') FROM releases
+	rows, err := db.QueryContext(ctx, `SELECT name, COALESCE(info_hash, ''), protocol, COALESCE(json_extract(verdict, '$.turned_down_reason'), '') FROM releases
 		WHERE (state = 'turned_down' AND EXISTS (SELECT 1 FROM json_each(COALESCE(json_extract(verdict, '$.turned_down_slot_ids'), matched_slot_ids))
 			WHERE value = ?))
 		OR (json_extract(verdict, '$.turned_down_slot_ids') IS NOT NULL AND EXISTS (SELECT 1 FROM json_each(json_extract(verdict, '$.turned_down_slot_ids')) WHERE value = ?))`, slotID, slotID)
@@ -377,9 +405,12 @@ func turnedDownNames(ctx context.Context, db *sql.DB, slotID int64) ([]string, e
 	defer rows.Close()
 	var out []string
 	for rows.Next() {
-		var n, h string
-		if err := rows.Scan(&n, &h); err != nil {
+		var n, h, protocol, why string
+		if err := rows.Scan(&n, &h, &protocol, &why); err != nil {
 			return nil, err
+		}
+		if why, failed := strings.CutPrefix(why, "the download failed: "); failed && !refusedContent(why) {
+			n = mediafiles.FailedOn(protocol, n)
 		}
 		out = append(out, n)
 		if h != "" {
@@ -462,6 +493,9 @@ func latestSearchJobs(ctx context.Context, db *sql.DB, titleID int64, filters []
 			return nil, err
 		}
 		jobIDs = append(jobIDs, id)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
 	}
 	return jobIDs, nil
 }

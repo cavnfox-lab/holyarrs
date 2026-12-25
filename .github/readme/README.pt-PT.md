@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.12: páginas do telemóvel mais organizadas, descompactação mais segura.** Os botões de plugins, os botões de ordenar, a lista de músicas e o trailer de Explorar encaixam melhor no telemóvel, e as transferências esperam por espaço livre antes de descompactar. [Veja as novidades](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.14: mais rápido com bibliotecas grandes, mais partes da app no seu idioma.** As novas análises, as importações e as Definições demoram muito menos, os ficheiros que indicam a temporada pelo nome vão parar ao episódio certo, e pode mudar a que filme, série ou artista um título corresponde. [Veja as novidades](https://holyarrs.com/whats-new/)
 
 > Todos os posters, trailers e classificações no teu HolyArrs vêm de um servidor que eu próprio giro e pago, para que continue gratuito para toda a gente. Se o HolyArrs tornou a tua noite de cinema um pouco melhor, um patrocínio mantém as luzes acesas para todos nós 💛
 >

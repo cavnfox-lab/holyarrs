@@ -192,6 +192,14 @@ func (m *Manager) claimAttempt(ctx context.Context, d domain.Downloader, release
 			}
 			return nil
 		}
+		// The last look before anything is sent: a Release turned down since is not.
+		var rel domain.Release
+		if err := database.Get(ctx, tx, "releases", releaseID, &rel); err != nil {
+			return err
+		}
+		if sources.TurnedDownFor(rel, slotID) {
+			return staleGrab{turnedDownWhileWaiting}
+		}
 		if !journalAdapter(d.Adapter) {
 			return nil
 		}
@@ -247,10 +255,6 @@ func (m *Manager) claimAttempt(ctx context.Context, d domain.Downloader, release
 		} else if !errors.Is(err, sql.ErrNoRows) {
 			return err
 		}
-		var rel domain.Release
-		if err := database.Get(ctx, tx, "releases", releaseID, &rel); err != nil {
-			return err
-		}
 		covered := []int64{slotID}
 		if many := sources.PickSlots(rel); slices.Contains(many, slotID) {
 			covered = many
@@ -291,6 +295,87 @@ func (m *Manager) claimAttempt(ctx context.Context, d domain.Downloader, release
 		return err
 	})
 	return a, err
+}
+
+// alsoChosen lists the other Slots chosen for the Release that no grab Job or
+// send of their own covers, those of the Slot's Version first: a season pack or
+// discography is one grab for many Slots. Another Version that has a grab Job of
+// its own for the Release is left to that. The + keeps SQLite to the waiting
+// Jobs; without it, it reads every past grab Job again for each Slot.
+func (m *Manager) alsoChosen(ctx context.Context, slotID, releaseID int64) []int64 {
+	rows, err := m.Store.Read().QueryContext(ctx, `SELECT s.id FROM slots s LEFT JOIN slots me ON me.id = ?
+		WHERE s.state = 'chosen' AND s.chosen_release_id = ? AND s.id <> ?
+		AND NOT EXISTS (SELECT 1 FROM jobs j JOIN slots o ON o.id = json_extract(j.subject, '$.id')
+			WHERE +j.kind = 'grab' AND j.state IN ('queued', 'running') AND json_extract(j.params, '$.release_id') = s.chosen_release_id
+			AND (o.id = s.id OR o.version_id = s.version_id AND s.version_id IS NOT me.version_id))
+		AND NOT EXISTS (SELECT 1 FROM downloader_attempts a WHERE a.state = 'pending' AND a.release_id = s.chosen_release_id
+			AND EXISTS (SELECT 1 FROM json_each(a.slot_snapshots) x WHERE json_extract(x.value, '$.id') = s.id))
+		ORDER BY s.version_id IS NOT me.version_id, s.id`, slotID, releaseID, slotID)
+	if err != nil {
+		return nil
+	}
+	defer rows.Close()
+	var rest []int64
+	for rows.Next() {
+		var id int64
+		if rows.Scan(&id) == nil {
+			rest = append(rest, id)
+		}
+	}
+	return rest
+}
+
+// waitingSlotsTx lists the Slots chosen for the Release that no send can have
+// reached a Downloader for: none with an unknown outcome, and none a running
+// grab Job other than jobID may be making (of the same copy, when jobID is set).
+// The Slot Job jobID is named after is its own to answer for, whoever else runs.
+func waitingSlotsTx(ctx context.Context, tx *sql.Tx, releaseID, jobID int64) ([]int64, error) {
+	rows, err := tx.QueryContext(ctx, `SELECT s.id FROM slots s WHERE s.state = 'chosen' AND s.chosen_release_id = ?
+		AND (s.id = (SELECT json_extract(me.subject, '$.id') FROM jobs me WHERE me.id = ?) OR NOT EXISTS (SELECT 1 FROM jobs j LEFT JOIN slots o ON o.id = json_extract(j.subject, '$.id')
+			WHERE +j.kind = 'grab' AND j.state = 'running' AND j.id <> ? AND json_extract(j.params, '$.release_id') = s.chosen_release_id
+			AND (? = 0 OR o.version_id = s.version_id)))
+		AND NOT EXISTS (SELECT 1 FROM downloader_attempts a WHERE a.state = 'pending' AND a.release_id = s.chosen_release_id
+			AND EXISTS (SELECT 1 FROM json_each(a.slot_snapshots) x WHERE json_extract(x.value, '$.id') = s.id))
+		ORDER BY s.id`, releaseID, jobID, jobID, jobID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var out []int64
+	for rows.Next() {
+		var id int64
+		if err := rows.Scan(&id); err != nil {
+			return nil, err
+		}
+		out = append(out, id)
+	}
+	return out, rows.Err()
+}
+
+// freeChosenTx takes the Release a Slot is chosen for off it again: back to
+// wanted, or to waiting for an earlier Download that still runs. It says false
+// when the Slot has moved on.
+func freeChosenTx(ctx context.Context, tx *sql.Tx, slotID, releaseID int64, reason string, by domain.Actor) (mediafiles.SlotState, bool, error) {
+	to := mediafiles.SlotWanted
+	res, err := tx.ExecContext(ctx, "UPDATE slots SET chosen_release_id = NULL WHERE id = ? AND state = 'chosen' AND chosen_release_id = ?", slotID, releaseID)
+	if err != nil {
+		return to, false, err
+	}
+	if n, err := res.RowsAffected(); err != nil || n == 0 {
+		return to, false, err
+	}
+	// A Download that was never taken or has ended must not hold the Slot,
+	// or no search looks at it again.
+	if _, err := tx.ExecContext(ctx, "UPDATE slots SET active_download_id = NULL WHERE id = ? AND active_download_id IS NOT NULL AND "+endedDownloadSQL("slots.active_download_id"), slotID); err != nil {
+		return to, false, err
+	}
+	// One that still runs keeps it: the Slot goes back to waiting for it.
+	if _, active, _, err := mediafiles.SlotDownloadTx(tx, slotID); err != nil {
+		return to, false, err
+	} else if active.Valid {
+		to = mediafiles.SlotStalled
+	}
+	return to, true, mediafiles.MoveSlotTx(tx, slotID, to, reason, by)
 }
 
 func journalAdapter(adapter string) bool {

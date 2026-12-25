@@ -22,6 +22,11 @@ func (l *Linker) see(ctx context.Context, e domain.Event) {
 	if old, _ := e.Data["old_folder"].(string); e.Kind == domain.EventTitleMoved && old != "" && e.TitleID != nil {
 		// A show folder a rename moved: the old one is gone, the new one is new.
 		kind := mediafiles.TitleKind(ctx, l.Store.Read(), *e.TitleID)
+		// Changes gathered for it before the rename no longer count: merged with
+		// them it would be sent as changed, and Silo refuses a folder that is gone.
+		l.mu.Lock()
+		delete(l.pending, old)
+		l.mu.Unlock()
 		l.queue(ctx, old, Deleted, kind)
 		for _, f := range l.Folders(ctx, *e.TitleID) {
 			l.queue(ctx, f, Modified, kind)

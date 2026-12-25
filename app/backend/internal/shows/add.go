@@ -226,7 +226,7 @@ func (s *Service) AddShow(ctx context.Context, id string, opt ShowAddOptions, by
 			}
 		}
 		opt.Adopt.SeasonsDiffer = opt.SeasonsDiffer
-		opt.Adopt.inspected = inspectAdoptFiles(opt.Adopt.LibraryPath, adoptFiles)
+		opt.Adopt.inspected = inspectAdoptFiles(opt.Adopt.LibraryPath, adoptFiles, sh.OriginalLanguage)
 		if opt.SeasonFolders == "" {
 			opt.SeasonFolders = library.SeasonFoldersOnDisk(opt.Adopt.FolderName, adoptFiles)
 		}
@@ -406,7 +406,7 @@ func (s *Service) AddShow(ctx context.Context, id string, opt ShowAddOptions, by
 		if opt.Adopt == nil {
 			return nil
 		}
-		if err := adoptEpisodesTx(ctx, tx, t.ID, v.ID, prID, keep, adoptFiles, opt.Adopt, now, by); err != nil || !opt.KeepHave || !keep {
+		if err := adoptEpisodesTx(ctx, tx, *v, keep, adoptFiles, opt.Adopt, now, by); err != nil || !opt.KeepHave || !keep {
 			return err
 		}
 		// The episodes a file was adopted for stay kept up to date, so they

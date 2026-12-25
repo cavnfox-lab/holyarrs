@@ -46,6 +46,8 @@ type Handlers struct {
 	Deps
 	// rated keeps TMDB ratings looked up for Kid limits.
 	rated ratingState
+	// stats keeps the last Library Stats reply.
+	stats statsCache
 }
 
 // Routes registers the Library files routes.
