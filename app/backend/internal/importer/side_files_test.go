@@ -15,7 +15,7 @@ import (
 
 func init() {
 	UseLanguages(func(s string) string {
-		return map[string]string{"en": "en", "eng": "en", "english": "en", "fr": "fr", "french": "fr", "de": "de"}[s]
+		return map[string]string{"en": "en", "eng": "en", "english": "en", "fr": "fr", "french": "fr", "de": "de", "be": "be", "mt": "mt"}[s]
 	})
 }
 
@@ -70,6 +70,22 @@ func TestSideFilesSingleVideoAndSubsFolder(t *testing.T) {
 	// Without the single-video rule, names that do not match are not taken.
 	if got := sideFilesFor(filepath.Join(dir, "Movie.mkv"), "/lib/M/M.mkv", cands, false, false, []string{"srt"}); len(got) != 0 {
 		t.Fatalf("got %s", targetsOf(got))
+	}
+}
+
+// "Be" and "Mt" in a title are English words, not Belarusian or Maltese (#2954).
+func TestSideFilesTitleWordIsNoLanguage(t *testing.T) {
+	for _, c := range [][3]string{
+		{"How.to.Be.Single.2016.1080p.mkv", "How.to.Be.Single.2016.eng.srt", "M.en.srt"},
+		{"How.to.Be.Single.2016.1080p.mkv", "How.to.Be.Single.2016.srt", "M.srt"},
+		{"Mt. Example (2020) 1080p.mkv", "mt example 2020 french forced.srt", "M.fr.forced.srt"},
+		{"Movie.2016.1080p.mkv", "Movie.2016.be.srt", "M.be.srt"},
+		{"How.to.Be.Single.2016.mkv", "How.to.Be.Single.2016.be.srt", "M.be.srt"},
+		{"Movie.2016.mkv", "2_mt.srt", "M.mt.srt"},
+	} {
+		if got := targetsOf(sideFilesFor("/d/"+c[0], "/lib/M/M.mkv", []string{"/d/" + c[1]}, true, false, []string{"srt"})); got != c[2] {
+			t.Errorf("%s beside %s: got %s, want %s", c[1], c[0], got, c[2])
+		}
 	}
 }
 

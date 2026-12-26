@@ -9,7 +9,7 @@ type language struct {
 }
 
 var languages = []language{
-	{"af", "afr", "afr", "Afrikaans"}, {"ar", "ara", "ara", "Arabic"}, {"bg", "bul", "bul", "Bulgarian"},
+	{"af", "afr", "afr", "Afrikaans"}, {"ar", "ara", "ara", "Arabic"}, {"be", "bel", "bel", "Belarusian"}, {"bg", "bul", "bul", "Bulgarian"},
 	{"bn", "ben", "ben", "Bengali"}, {"bs", "bos", "bos", "Bosnian"}, {"ca", "cat", "cat", "Catalan"},
 	{"cs", "cze", "ces", "Czech"}, {"cy", "wel", "cym", "Welsh"}, {"da", "dan", "dan", "Danish"},
 	{"de", "ger", "deu", "German"}, {"el", "gre", "ell", "Greek"}, {"en", "eng", "eng", "English"},
@@ -22,9 +22,9 @@ var languages = []language{
 	{"hu", "hun", "hun", "Hungarian"}, {"hy", "arm", "hye", "Armenian"}, {"id", "ind", "ind", "Indonesian"},
 	{"is", "ice", "isl", "Icelandic"}, {"it", "ita", "ita", "Italian"}, {"ja", "jpn", "jpn", "Japanese"},
 	{"ka", "geo", "kat", "Georgian"}, {"kk", "kaz", "kaz", "Kazakh"}, {"km", "khm", "khm", "Khmer"},
-	{"ko", "kor", "kor", "Korean"}, {"ku", "kur", "kur", "Kurdish"}, {"lt", "lit", "lit", "Lithuanian"},
+	{"ko", "kor", "kor", "Korean"}, {"ku", "kur", "kur", "Kurdish"}, {"lb", "ltz", "ltz", "Luxembourgish"}, {"lt", "lit", "lit", "Lithuanian"},
 	{"lv", "lav", "lav", "Latvian"}, {"mk", "mac", "mkd", "Macedonian"}, {"ml", "mal", "mal", "Malayalam"},
-	{"mn", "mon", "mon", "Mongolian"}, {"mr", "mar", "mar", "Marathi"}, {"kn", "kan", "kan", "Kannada"}, {"rm", "roh", "roh", "Romansh"}, {"ms", "may", "msa", "Malay"}, {"my", "bur", "mya", "Burmese"},
+	{"mn", "mon", "mon", "Mongolian"}, {"mr", "mar", "mar", "Marathi"}, {"kn", "kan", "kan", "Kannada"}, {"rm", "roh", "roh", "Romansh"}, {"ms", "may", "msa", "Malay"}, {"mt", "mlt", "mlt", "Maltese"}, {"my", "bur", "mya", "Burmese"},
 	{"nb", "nob", "nob", "Norwegian Bokmål"}, {"ne", "nep", "nep", "Nepali"}, {"nl", "dut", "nld", "Dutch"},
 	{"nn", "nno", "nno", "Norwegian Nynorsk"}, {"no", "nor", "nor", "Norwegian"}, {"pa", "pan", "pan", "Punjabi"},
 	{"pl", "pol", "pol", "Polish"}, {"pt", "por", "por", "Portuguese"}, {"pt-br", "pob", "pob", "Portuguese (Brazil)"},

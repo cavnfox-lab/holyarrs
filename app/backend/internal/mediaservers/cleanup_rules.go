@@ -28,7 +28,8 @@ import (
 // (Recently deleted), so a mistake can be undone. A rule never picks a
 // title marked Keep, one with a protected copy, one still downloading, one
 // somebody asked for that is not available yet, or one added today; and a
-// watch condition never matches a title nobody has watch data for.
+// watch condition never matches a title nobody has watch data for. A title
+// already on the list stays there when a new file comes, and waits again.
 
 // KindCleanupRules is the daily run of the clean-up rules.
 const KindCleanupRules = "cleanup_rules"
@@ -89,7 +90,9 @@ type CleanupConditions struct {
 	FinishedBy *FinishedBy `json:"finished_by,omitempty"`
 	// LastWatchedDays: somebody watched it, last at least this many days ago.
 	LastWatchedDays *int `json:"last_watched_days,omitempty"`
-	// AddedUnwatchedDays: added at least this many days ago and never watched.
+	// AddedUnwatchedDays: never watched, and its file (a show's first episode
+	// file) arrived at least this many days ago; time spent waiting for a
+	// file does not count.
 	AddedUnwatchedDays *int `json:"added_unwatched_days,omitempty"`
 	// AskedBy: one of these people asked for it.
 	AskedBy []int64 `json:"asked_by,omitempty"`
@@ -345,7 +348,8 @@ func (c *Cleanup) Run(ctx context.Context, by domain.Actor) (CleanupRunResult, e
 		}
 		var picked []CleanupMatch
 		for _, m := range evaluate(r, snap, now) {
-			if m.Skip == "" {
+			// A listed title stays when a new file comes: people were shown its date.
+			if _, listed := marks[m.TitleID]; m.Skip == "" || listed && m.Skip == "added_today" {
 				picked = append(picked, m)
 			}
 		}
@@ -385,7 +389,10 @@ func (c *Cleanup) Run(ctx context.Context, by domain.Actor) (CleanupRunResult, e
 			old, had := marks[id]
 			mk := cleanupMark{TitleID: id, RuleID: r.ID, Why: m.Why, Bytes: m.Bytes, MarkedAt: now, LeavesAt: now.AddDate(0, 0, r.GraceDays)}
 			if had {
-				mk.MarkedAt, mk.LeavesAt = old.MarkedAt, old.LeavesAt
+				if m.Skip != "" { // a new file: the wait starts again, for a day at least
+					old.MarkedAt, r.GraceDays = now, max(r.GraceDays, 1)
+				}
+				mk.MarkedAt, mk.LeavesAt = old.MarkedAt, stillLeaves(old.MarkedAt, old.LeavesAt, r.GraceDays)
 			} else {
 				res.Marked++
 				newNames = append(newNames, m.Name)
@@ -410,6 +417,18 @@ func (c *Cleanup) Run(ctx context.Context, by domain.Actor) (CleanupRunResult, e
 		return res, err
 	}
 	return res, nil
+}
+
+// stillLeaves is when something already on Leaving soon goes, now that its
+// rule waits graceDays: a longer wait (the rule was changed, or another rule
+// picks it now) counts from the day it was marked and moves it later. A
+// shorter one never moves it earlier: people were shown the first date, and
+// it could already be past, so the title would go with no warning.
+func stillLeaves(marked, leaves time.Time, graceDays int) time.Time {
+	if at := marked.AddDate(0, 0, graceDays); at.After(leaves) {
+		return at
+	}
+	return leaves
 }
 
 // removeDue deletes the marked titles whose wait is over, oldest first,

@@ -134,11 +134,11 @@ func sideFilesFor(video, target string, candidates []string, onlyVideo, show boo
 			// "x.en.srt" beside "x.mkv.ts" (#1615).
 			tags = cstem[len(short)+1:]
 		case filepath.Dir(c) != filepath.Dir(video) && strings.EqualFold(filepath.Base(filepath.Dir(c)), stem):
-			tags = cstem
+			tags = withoutTitleWords(cstem, stem)
 		case eps != "" && episodeKey(filepath.Base(c)) == eps:
-			tags = cstem
+			tags = withoutTitleWords(cstem, stem)
 		case onlyVideo:
-			tags = cstem
+			tags = withoutTitleWords(cstem, stem)
 		default:
 			continue
 		}
@@ -151,6 +151,23 @@ func sideFilesFor(video, target string, candidates []string, onlyVideo, show boo
 		out = append(out, sideFile{src: c, target: name})
 	}
 	return out
+}
+
+// withoutTitleWords drops "be" and "mt" from a whole side file name when the
+// video's name has them too: there they are English ("How to Be Single",
+// "Mt."), not Belarusian or Maltese.
+func withoutTitleWords(side, video string) string {
+	title := sideWords(video)
+	return strings.Join(slices.DeleteFunc(sideWords(side), func(w string) bool {
+		return (w == "be" || w == "mt") && slices.Contains(title, w)
+	}), ".")
+}
+
+// sideWords is a file name in lower case, split into words.
+func sideWords(name string) []string {
+	return strings.FieldsFunc(strings.ToLower(name), func(r rune) bool {
+		return r == '.' || r == '_' || r == ' ' || r == '[' || r == ']' || r == '(' || r == ')'
+	})
 }
 
 // episodeKey is the season and episode numbers a name carries, or "".
@@ -172,11 +189,8 @@ func episodeKey(name string) string {
 // sideSuffix reads a language and the forced or hearing impaired tags from
 // the words of a side file name: ".en", ".en.forced", ".en.hi" or "".
 func sideSuffix(tags string) string {
-	words := strings.FieldsFunc(strings.ToLower(tags), func(r rune) bool {
-		return r == '.' || r == '_' || r == ' ' || r == '[' || r == ']' || r == '(' || r == ')'
-	})
 	lang, forced, hi := "", false, false
-	for _, w := range words {
+	for _, w := range sideWords(tags) {
 		switch w {
 		case "forced", "foreign":
 			forced = true

@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"os"
 	"path/filepath"
 	"runtime"
 	"strconv"
@@ -38,6 +39,9 @@ func guardPlanWith(plan []mediafiles.PlanStep, lib string, cands []Candidate, ru
 				key = dir
 			}
 			size := sizeOf(cands, plan[i].SourceFile)
+			if fi, err := os.Lstat(plan[i].TargetPath); err == nil && fi.Mode().IsRegular() && fi.Size() == size {
+				continue // a run that was cut off already copied it there: place compares the two
+			}
 			if err := checkSpaceReserved(dir, size, reserved[key], rules.MinFreeMB); err != nil {
 				errors.As(err, &lowSpace)
 				plan[i].Method, plan[i].TargetPath = "refuse", ""

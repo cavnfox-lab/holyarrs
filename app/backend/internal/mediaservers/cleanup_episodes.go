@@ -227,7 +227,7 @@ func (c *Cleanup) runEpisodes(ctx context.Context, by domain.Actor, rules []Clea
 			r := byID[ruleOf[id]]
 			mk := episodeMark{ItemID: id, TitleID: m.TitleID, RuleID: r.ID, Why: m.Why, Bytes: m.Bytes, MarkedAt: now, LeavesAt: now.AddDate(0, 0, r.GraceDays)}
 			if old, had := marks[id]; had {
-				mk.MarkedAt, mk.LeavesAt = old.MarkedAt, old.LeavesAt
+				mk.MarkedAt, mk.LeavesAt = old.MarkedAt, stillLeaves(old.MarkedAt, old.LeavesAt, r.GraceDays)
 			} else {
 				res.Marked++
 				newNames = append(newNames, fmt.Sprintf("%s S%02dE%02d", m.Name, m.Season, m.Episode))

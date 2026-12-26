@@ -21,9 +21,14 @@ type CleanupCandidate struct {
 	Year      int
 	Rating    string
 	Bytes     int64
-	AddedAt   time.Time
 	Keep      bool
 	Protected bool
+	// AddedAt is when there was something to watch, never before the title was
+	// added: a movie's newest file (a better copy starts it again), or the
+	// oldest file a show's numbered episodes still have, so a show that keeps
+	// getting episodes does not look new for ever. A trailer or another extra
+	// does not count.
+	AddedAt time.Time
 	// Folders are the Library folders its present files live in.
 	Folders []int64
 	// Episodes are a show's season and episode numbers that have a file.
@@ -36,7 +41,8 @@ var ErrNoTitle = errors.New("no such title in the Library")
 // CleanupCandidates lists every movie and show in the Library with present
 // files, biggest first, with what clean-up rules need to judge each.
 func CleanupCandidates(ctx context.Context, db database.Lister) ([]CleanupCandidate, error) {
-	rows, err := db.QueryContext(ctx, `SELECT t.id, t.kind, t.name, COALESCE(t.year, 0), t.rating, t.created_at, t.keep,
+	rows, err := db.QueryContext(ctx, `SELECT t.id, t.kind, t.name, COALESCE(t.year, 0), t.rating, t.created_at,
+		COALESCE(MAX(CASE WHEN f.role = 'main' AND f.leftover_reason IS NOT 'extra' THEN f.added_at END), MAX(f.added_at)), t.keep,
 		SUM(f.size), MAX(f.protected), group_concat(DISTINCT v.library_folder_id)
 		FROM titles t JOIN versions v ON v.title_id = t.id JOIN files f ON f.version_id = v.id AND f.state = 'present'
 		WHERE t.kind IN ('movie', 'show') AND t.state != 'removed'
@@ -46,15 +52,18 @@ func CleanupCandidates(ctx context.Context, db database.Lister) ([]CleanupCandid
 	}
 	out := []CleanupCandidate{}
 	at := map[int64]int{}
+	created := map[int64]time.Time{}
 	for rows.Next() {
 		var c CleanupCandidate
-		var added string
+		var added, filed string
 		var folders sql.NullString
-		if err := rows.Scan(&c.ID, &c.Kind, &c.Name, &c.Year, &c.Rating, &added, &c.Keep, &c.Bytes, &c.Protected, &folders); err != nil {
+		if err := rows.Scan(&c.ID, &c.Kind, &c.Name, &c.Year, &c.Rating, &added, &filed, &c.Keep, &c.Bytes, &c.Protected, &folders); err != nil {
 			rows.Close()
 			return nil, err
 		}
 		c.AddedAt, _ = time.Parse(time.RFC3339Nano, added)
+		created[c.ID] = c.AddedAt
+		c.AddedAt = laterOf(c.AddedAt, filed)
 		c.Folders = splitIDs(folders.String)
 		at[c.ID] = len(out)
 		out = append(out, c)
@@ -63,24 +72,41 @@ func CleanupCandidates(ctx context.Context, db database.Lister) ([]CleanupCandid
 	if err := rows.Err(); err != nil {
 		return nil, err
 	}
-	eps, err := db.QueryContext(ctx, `SELECT DISTINCT i.title_id, COALESCE(json_extract(i.numbers, '$.season'), 0), COALESCE(json_extract(i.numbers, '$.episode'), 0)
+	eps, err := db.QueryContext(ctx, `SELECT i.title_id, COALESCE(json_extract(i.numbers, '$.season'), 0), COALESCE(json_extract(i.numbers, '$.episode'), 0), MIN(f.added_at)
 		FROM slots s JOIN items i ON i.id = s.item_id JOIN files f ON f.id = s.file_id AND f.state = 'present'
-		WHERE i.kind = 'episode' AND COALESCE(json_extract(i.numbers, '$.season'), 0) > 0`)
+		WHERE i.kind = 'episode' AND COALESCE(json_extract(i.numbers, '$.season'), 0) > 0
+		GROUP BY 1, 2, 3`)
 	if err != nil {
 		return nil, err
 	}
 	defer eps.Close()
+	first := map[int64]string{} // stored times sort as text
 	for eps.Next() {
 		var title int64
 		var se [2]int
-		if err := eps.Scan(&title, &se[0], &se[1]); err != nil {
+		var filed string
+		if err := eps.Scan(&title, &se[0], &se[1], &filed); err != nil {
 			return nil, err
 		}
 		if i, ok := at[title]; ok {
 			out[i].Episodes = append(out[i].Episodes, se)
+			if was, ok := first[title]; !ok || filed < was {
+				first[title] = filed
+			}
 		}
 	}
+	for id, filed := range first {
+		out[at[id]].AddedAt = laterOf(created[id], filed)
+	}
 	return out, eps.Err()
+}
+
+// laterOf is t, or the stored time filed when that is later.
+func laterOf(t time.Time, filed string) time.Time {
+	if f, err := time.Parse(time.RFC3339Nano, filed); err == nil && f.After(t) {
+		return f
+	}
+	return t
 }
 
 // CleanupEpisode is one episode of a show with a present file, as an

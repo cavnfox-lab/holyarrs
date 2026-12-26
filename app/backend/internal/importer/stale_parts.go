@@ -6,6 +6,10 @@ import (
 	"strings"
 )
 
+// SweepStaleParts removes the half copies a cut-off copy left in dir. One that
+// is being written now stays.
+func SweepStaleParts(dir string) { sweepStaleParts(dir) }
+
 func sweepStaleParts(dir string) {
 	ents, err := os.ReadDir(dir)
 	if err != nil {

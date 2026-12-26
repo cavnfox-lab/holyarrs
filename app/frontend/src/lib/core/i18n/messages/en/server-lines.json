@@ -3060,5 +3060,6 @@
 	"server.health.does-not-answer": "does not answer",
 	"server.health.does-not-answer-2": "does not answer: {d}",
 	"server.health.turned-down-the-sign-in": "turned down the sign-in",
-	"server.health.turned-down-the-sign-in-2": "turned down the sign-in: {d}"
+	"server.health.turned-down-the-sign-in-2": "turned down the sign-in: {d}",
+	"server.library.moved-files-to-library-folder-still": "Moved {moved} files to Library folder {label}; still in the old folder: {left}"
 }

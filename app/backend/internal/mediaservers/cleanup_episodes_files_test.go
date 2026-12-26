@@ -227,7 +227,7 @@ func TestCleanupEpisodeFileMatesGoTogether(t *testing.T) {
 	at := time.Now()
 	c.Now = func() time.Time { return at }
 	// Day 0: only E1 is marked (as if E2 had been picked later).
-	execAll(t, w, "INSERT INTO cleanup_episode_marks(item_id, title_id, rule_id, marked_at, leaves_at) SELECT id, title_id, "+strconv.FormatInt(rule.ID, 10)+", '"+at.UTC().Format(time.RFC3339)+"', '"+at.UTC().Format(time.RFC3339)+"' FROM items WHERE id = "+strconv.FormatInt(ids[0], 10))
+	execAll(t, w, "INSERT INTO cleanup_episode_marks(item_id, title_id, rule_id, marked_at, leaves_at) SELECT id, title_id, "+strconv.FormatInt(rule.ID, 10)+", '"+at.UTC().AddDate(0, 0, -3).Format(time.RFC3339)+"', '"+at.UTC().Format(time.RFC3339)+"' FROM items WHERE id = "+strconv.FormatInt(ids[0], 10))
 	res, _ := c.Run(context.Background(), domain.System) // E2 gets marked now, E1 is due but waits
 	var keep int
 	_ = w.s.Read().QueryRow("SELECT keep_up_to_date FROM items WHERE id = ?", ids[0]).Scan(&keep)
